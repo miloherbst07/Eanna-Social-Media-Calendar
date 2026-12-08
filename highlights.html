@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Highlights · Éanna Media</title>
+<meta name="theme-color" content="#120B50">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--navy:#1C2070;--navy-deep:#120B50;--orange:#FF5A00;--gold:#FFC21A;
+--bg:#0B0C2C;--surface:#14164A;--surface-2:#1A1D5C;--line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.18);--ink:#F4F4FF;--muted:#A6A8D6;
+--S:#FFC21A;--A:#FF5A00;--B:#7FA8FF;--C:#8C8FB8;--ok:#7CFFB2}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,select,textarea{font:inherit;color:var(--ink)}
+a{color:#FFC9A8}
+.disp{font-family:var(--display);font-style:italic;font-weight:800;letter-spacing:.3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* shell */
+.app{display:flex;min-height:100vh}
+.side{width:244px;flex:none;position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#2A1606 0%,#1A0F3E 50%,var(--navy-deep) 100%);padding:18px 12px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.side::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--orange) 55%,transparent);pointer-events:none}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 16px}
+.brand svg{width:40px;flex:none}.brand b{font-family:var(--display);font-style:italic;font-weight:800;font-size:22px;line-height:1;display:block}
+.brand small{font-size:12px;color:var(--muted)}
+.back{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:7px 10px;border-radius:9px;border:1px solid var(--line);margin-bottom:10px;background:rgba(255,255,255,.04);text-decoration:none}
+.teamsw{width:100%;display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,194,26,.45);margin-bottom:4px;text-align:left}
+.dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:15px;color:#fff;flex:none}
+.teamsw b{display:block;font-size:14.5px}.teamsw small{color:var(--muted);font-size:11.5px}
+.teamsw .car{margin-left:auto;color:var(--muted)}
+.teammenu{display:flex;flex-direction:column;gap:4px;margin:4px 0 6px}
+.teammenu button{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;text-align:left;font-weight:600;font-size:14px}
+.teammenu button:hover{background:rgba(255,255,255,.08)}
+.shead{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:rgba(255,214,102,.75);padding:12px 12px 4px}
+.tab{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-weight:600;font-size:14.5px;color:#D9DAF5;width:100%;text-align:left}
+.tab svg{width:19px;height:19px;flex:none;opacity:.85}
+.tab:hover{background:rgba(255,255,255,.06)}
+.tab[aria-current="page"]{background:rgba(255,255,255,.12);box-shadow:inset 3px 0 0 var(--gold);color:#fff}
+.tab em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;background:var(--orange);color:#fff;padding:1px 8px;border-radius:99px}
+.tab em.q{background:var(--surface-2);color:var(--muted)}
+.side .sp{flex:1;min-height:12px}
+.store{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.04);line-height:1.5;margin-top:8px}
+.store b{color:#fff}.store .ok{color:var(--ok);font-weight:700}.store .wait{color:#FFD766;font-weight:700}
+main{flex:1;min-width:0;padding:24px 30px 60px;background:radial-gradient(70% 50% at 80% 0%,rgba(255,160,0,.08),transparent 70%),var(--bg)}
+.top{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.top h2{margin:0;font-size:44px;line-height:.9}
+.top .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.top .right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;width:240px}
+.search::placeholder{color:var(--muted)}
+.btn{border-radius:11px;padding:9px 15px;font-weight:700;font-size:14px;background:var(--orange);color:#fff;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.btn.ghost{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:#D9DAF5;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-color:var(--ink)}
+.chip.hot{background:rgba(255,90,0,.16);border-color:rgba(255,90,0,.45);color:#FFC9A8}
+.drive{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#BFD3FF;padding:5px 11px;border-radius:99px;background:rgba(66,133,244,.14);border:1px solid rgba(110,160,255,.4);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.empty{color:var(--muted);font-size:14px;padding:20px 4px}
+.notice{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:rgba(255,194,26,.12);border:1px solid rgba(255,194,26,.35);font-size:13.5px;color:#FFE6A6}
+
+/* thumbs + clips */
+.th{position:relative;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#05061A;flex:none;display:block;width:100%}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .dur{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.7);padding:1px 6px;border-radius:5px}
+.th .ed{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:rgba(124,255,178,.9);color:#062B17}
+.th .ed.raw{background:rgba(255,255,255,.85);color:#222}
+.th .tier{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;color:#141650}
+.th .nw{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.65);color:#FFD766}
+.th .used{position:absolute;left:6px;top:28px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(124,170,255,.92);color:#0B1240}
+.th .newb{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;background:var(--orange);color:#fff}
+.th .dlb{position:absolute;right:34px;top:6px;width:24px;height:22px;border-radius:6px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:13px;opacity:.9;cursor:pointer}
+.th .dlb:hover{background:var(--orange)}
+.pls{display:flex;flex-wrap:wrap;gap:6px}
+.pls button{padding:6px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:#D9DAF5;font-weight:600;font-size:12.5px}
+.pls button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.postl{display:flex;flex-direction:column;gap:6px}
+.postl .pr{display:flex;gap:8px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}
+.postl .pr small{color:var(--muted)}.postl .pr button{margin-left:auto;background:none;border:0;color:#FF9C9C;font-size:14px}
+.gsearch{width:100%;margin-top:10px}
+@media(max-width:700px){.cscroll{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-16px!important;padding-right:16px}.cscroll>*{flex:none}}
+.reel{margin-top:16px;border:1px solid rgba(255,90,0,.35);background:rgba(255,90,0,.06);border-radius:16px;padding:14px}
+.reel .rr{display:grid;grid-template-columns:28px 110px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.reel .rr:last-child{border-bottom:0}.reel .rr .no{font-family:var(--display);font-weight:800;font-size:20px;color:var(--orange);text-align:center}
+.reel .rr .th{width:110px}.reel .rr small{display:block;color:var(--muted);font-size:12px}
+.reel .ra{display:flex;gap:4px}.reel .ra button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:#fff}
+@media(max-width:700px){.reel .rr{grid-template-columns:22px 80px 1fr}.reel .rr .th{width:80px}.reel .ra{grid-column:2/-1}}
+.th .favb{position:absolute;right:62px;top:6px;min-width:24px;height:22px;padding:0 5px;border-radius:6px;display:flex;gap:3px;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font-size:14px;cursor:pointer}
+.th .favb.on{background:#FFC21A;color:#141650}.th .favb i{font-style:normal;font-size:10px;font-weight:800}
+.favp{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.favp button{display:flex;gap:9px;align-items:center;padding:7px 14px 7px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:#D9DAF5;font-weight:700}
+.favp button small{color:var(--muted);font-weight:600}
+.favp button[aria-pressed="true"]{background:#FFC21A;border-color:#FFC21A;color:#141650}.favp button[aria-pressed="true"] small{color:rgba(20,22,80,.7)}
+.favp .pav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:12px}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.av{border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#3B3FB0,#1A1C66);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.avs{display:flex}.avs .av{margin-left:-7px;border-color:#14164A}.avs .av:first-child{margin-left:0}
+.clip{display:flex;flex-direction:column;gap:7px;text-align:left;min-width:0}
+.clip:hover .th{box-shadow:0 0 0 2px rgba(255,194,26,.6)}
+.clip .t{font-weight:600;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.clip .m{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);min-width:0}
+.clip .m .names{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clip .m .sn{margin-left:auto;color:#FFC9A8;font-weight:600;white-space:nowrap}
+.clip .m .uq{color:#FF8FA3;font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+
+/* by game */
+.gv{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.glist{display:flex;flex-direction:column;gap:8px;position:sticky;top:16px}
+.gi{display:flex;gap:11px;align-items:center;padding:9px;border-radius:13px;background:var(--surface);border:1px solid var(--line);text-align:left;width:100%}
+.gi[aria-current="true"]{background:linear-gradient(120deg,rgba(255,194,26,.2),rgba(255,90,0,.1));border-color:rgba(255,180,60,.55)}
+.gi .th{width:78px;border-radius:8px}
+.gi b{display:block;font-size:14.5px}.gi small{color:var(--muted);font-size:12px}
+.gi .n{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:700;text-align:right;line-height:1.3}
+.gi.newf{border-style:dashed;color:var(--muted);justify-content:center;font-weight:600;font-size:13.5px;padding:13px}
+.ghead{display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.ghead .sc{font-family:var(--display);font-weight:800;font-style:italic;font-size:38px;line-height:.9;text-transform:uppercase}
+.ghead .sc span{color:var(--muted);font-size:20px}
+.ghead .meta{color:var(--muted);font-size:13.5px;margin-top:4px}
+.ghead .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px;padding:14px;border-radius:15px;background:linear-gradient(135deg,rgba(255,194,26,.14),rgba(255,90,0,.06));border:1px solid rgba(255,194,26,.3)}
+.top5h{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-bottom:-2px}
+.top5h b{font-family:var(--display);font-style:italic;font-weight:800;font-size:24px;color:#FFD766}
+.top5h small{color:var(--muted);font-size:12.5px}
+.rk{position:relative;min-width:0}
+.rk .no{position:absolute;left:-6px;top:-8px;z-index:2;font-family:var(--display);font-weight:800;font-style:italic;font-size:44px;line-height:1;color:#FFD766;text-shadow:0 3px 10px rgba(0,0,0,.7);pointer-events:none}
+.rk.empty .th{border:2px dashed rgba(255,214,102,.45);background:rgba(0,0,0,.2);display:grid;place-items:center;color:rgba(255,214,102,.8);font-size:12.5px;font-weight:600;text-align:center;padding:6px}
+.tiers{display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:stretch}
+.tl{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:34px;color:#141650;line-height:.9;min-height:80px}
+.tl small{font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.04em;opacity:.8}
+.tclips{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding:10px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid var(--line);min-height:80px}
+.trow.un .tl{background:transparent;border:2px dashed var(--line-strong);color:var(--muted);font-size:15px}
+.more{grid-column:1/-1;justify-self:start}
+
+/* players */
+.pstrip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:thin}
+.pc{display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;flex:none;font-size:13px;font-weight:600;color:#D9DAF5}
+.pc small{color:var(--muted);font-weight:500;font-size:11.5px}
+.pc[aria-pressed="true"] .av{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,90,0,.4)}
+.pc[aria-pressed="true"]{color:#fff}
+.pc.uns .av{background:linear-gradient(135deg,#8A2340,#3A0F22);font-size:22px}
+.pstrip{gap:10px}
+.pcard{position:relative;flex:none;width:118px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 0 8px;border-radius:14px;background:linear-gradient(180deg,#2A2D7A 0%,#16173F 100%);border:1.5px solid rgba(255,255,255,.08);color:#D9DAF5;font-weight:700;font-size:13px;overflow:hidden;transition:transform .15s,border-color .15s}
+.pcard:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.pcard[aria-pressed="true"]{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,90,0,.35);color:#fff}
+.pcard .pimg{width:100%;height:132px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 75%,rgba(255,90,0,.28),transparent 65%)}
+.pcard .pimg img{height:128px;width:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.pcard .pimg i{font-style:normal;font-size:34px;color:#8C8FD6;margin-bottom:34px}
+.pcard .pnum{position:absolute;top:6px;left:8px;font:800 20px/1 var(--disp,inherit);color:rgba(255,255,255,.85);text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.pcard .pname{padding:6px 6px 0;text-align:center;line-height:1.15}
+.pcard small{color:var(--muted);font-weight:500;font-size:11.5px;text-align:center;padding:0 6px}
+.pcard.out{opacity:.55}
+.pdiv{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 4px 0 14px;margin-left:4px;border-left:1.5px solid rgba(255,255,255,.14);writing-mode:vertical-rl;transform:rotate(180deg);font:800 12px/1 var(--disp,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pcard.teamc .pimg img{height:92px;margin-bottom:18px}
+.pstrip .pc.uns{align-self:center}
+.phero{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.phero .phimg{height:170px;width:auto;margin:-10px 0 -16px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.hnum{color:var(--orange)}
+@media(max-width:700px){.phero{flex-wrap:nowrap;align-items:flex-end;gap:12px}.phero .phimg{height:118px;margin:-6px 0 -10px}.phero h3{font-size:30px!important}.phero .kpis{display:none}.pcard{width:104px}.pcard .pimg{height:118px}.pcard .pimg img{height:114px}}
+.gchips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.gchip{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#D9DAF5;font-weight:600;font-size:13px}
+.gchip small{color:var(--muted);margin-left:4px}
+.gchip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.gchip[aria-pressed="true"] small{color:#fff}
+.ggroup h4{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:15px}
+.ggroup h4 small{color:var(--muted);font-weight:500}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:9px 13px;min-width:90px}
+.kpi b{display:block;font-family:var(--display);font-style:italic;font-weight:800;font-size:28px;line-height:1}
+.kpi small{color:var(--muted);font-size:12px}
+.urow{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:8px}
+.urow .th{width:150px}
+.urow b{display:block;font-size:14.5px}.urow small{color:var(--muted);font-size:12.5px}
+.urow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* sounds */
+.srow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:8px;width:100%;text-align:left}
+.srow .pl{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center;flex:none;font-size:12px}
+.srow b{display:block;font-size:14px}.srow small{color:var(--muted);font-size:12px}
+.srow .cnt{margin-left:auto;font-size:12.5px;font-weight:700;color:#FFC9A8;white-space:nowrap}
+
+/* manage */
+.mg{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.ph2{font-family:var(--display);font-style:italic;font-weight:800;font-size:24px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.ph2 small{font-family:var(--body);font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.lrow{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);font-size:13.5px}
+.lrow:first-of-type{border-top:0}
+.lrow .grow{flex:1;min-width:0}
+.lrow small{color:var(--muted);display:block;font-size:12px}
+.inp{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:8px 11px;font-size:14px;width:100%}
+.form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.form .inp{flex:1;min-width:120px}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(5,6,25,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{width:min(1220px,100%);max-height:calc(100vh - 32px);background:#121444;border:1px solid var(--line-strong);border-radius:22px;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.player{background:#000;position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.player video{width:100%;max-height:calc(100vh - 32px);display:block;background:#000}
+.player .nov{position:relative;width:100%;aspect-ratio:16/9}
+.player .nov img{width:100%;height:100%;object-fit:contain;opacity:.55}
+.player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
+.side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto}
+.side2 h3{margin:0;font-size:30px;line-height:1}
+.x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
+.lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.tierbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tierbtns button{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:10px;padding:7px 0;font-family:var(--display);font-weight:800;font-size:22px;line-height:1}
+.tierbtns button small{display:block;font-family:var(--body);font-weight:600;font-size:10px;color:var(--muted)}
+.tierbtns button[aria-pressed="true"]{color:#141650}
+.tierbtns button[aria-pressed="true"] small{color:rgba(20,22,80,.7)}
+.rank{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.rank button{width:40px;height:36px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface-2);font-weight:800}
+.rank button[aria-pressed="true"]{background:#FFD766;color:#141650;border-color:#FFD766}
+.rank span{font-size:12px;color:var(--muted)}
+.pchips{display:flex;flex-wrap:wrap;gap:7px}
+.pchip{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 3px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-strong);font-size:13px;font-weight:600}
+.pchip[aria-pressed="false"]{opacity:.5;border-style:dashed}
+.pchip.uq{border-color:#FF8FA3;color:#FFC0CC;padding:5px 12px}
+.snds{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.snd{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);text-align:left;width:100%}
+.snd[aria-pressed="true"]{border-color:rgba(255,90,0,.6);background:rgba(255,90,0,.14)}
+.snd b{font-size:13.5px}.snd small{font-size:11.5px;color:var(--muted);margin-left:auto}
+textarea.inp{min-height:70px;resize:vertical}
+.file{font-size:11.5px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#fff;color:#141650;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw}
+
+/* phone */
+.pbar{display:none}
+.ptabs{display:none}
+@media (max-width:860px){
+  .side{display:none}
+  .pbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:linear-gradient(90deg,#2A1606,var(--navy-deep));position:sticky;top:0;z-index:20;border-bottom:2px solid var(--orange)}
+  .pbar svg{width:30px}.pbar b{font-family:var(--display);font-style:italic;font-weight:800;font-size:22px}
+  .pbar a{margin-left:auto;text-decoration:none}
+  main{padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 90px)}
+  .top h2{font-size:34px}
+  .top .right{margin-left:0;width:100%}.search{width:100%}
+  .pteams{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+  .gv{grid-template-columns:1fr}
+  .glist{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .gi{flex:none;width:auto;padding:7px 12px;border-radius:99px}
+  .gi .th,.gi small,.gi .n{display:none}
+  .gi b{font-size:13.5px;white-space:nowrap}
+  .panel{padding:12px;border-radius:14px}
+  .ghead .sc{font-size:28px}
+  .top5{grid-template-columns:repeat(5,72%);overflow-x:auto;padding:12px;gap:10px}
+  .trow{grid-template-columns:42px 1fr;gap:8px}.tl{font-size:26px}
+  .tclips{grid-template-columns:1fr 1fr;padding:8px;gap:9px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .mg{grid-template-columns:1fr}
+  .urow{grid-template-columns:100px 1fr}.urow .th{width:100px}.urow .acts{grid-column:1/-1;justify-content:flex-start}
+  .modal{grid-template-columns:1fr;max-height:calc(100vh - 20px);overflow:auto}
+  .scrim{padding:10px;align-items:start}
+  .player{min-height:0}
+  .ptabs{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(10,11,40,.96);border-top:1px solid var(--line);z-index:30}
+  .ptabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);min-width:48px}
+  .ptabs svg{width:21px;height:21px}
+  .ptabs button[aria-current="page"]{color:#fff}.ptabs button[aria-current="page"] svg{color:var(--gold)}
+}
+@media (min-width:861px){.pteams{display:none}}
+@media (prefers-reduced-motion:no-preference){.clip .th,.gi,.tab{transition:box-shadow .15s,background .15s}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
+<symbol id="hlLogo" viewBox="0 0 120 120"><rect x="6" y="10" width="108" height="100" rx="24" fill="url(#hlg)"/>
+<g fill="#1C2070" opacity=".35"><rect x="18" y="17" width="10" height="8" rx="2"/><rect x="36" y="17" width="10" height="8" rx="2"/><rect x="54" y="17" width="10" height="8" rx="2"/><rect x="72" y="17" width="10" height="8" rx="2"/><rect x="90" y="17" width="10" height="8" rx="2"/><rect x="18" y="95" width="10" height="8" rx="2"/><rect x="36" y="95" width="10" height="8" rx="2"/><rect x="54" y="95" width="10" height="8" rx="2"/><rect x="72" y="95" width="10" height="8" rx="2"/><rect x="90" y="95" width="10" height="8" rx="2"/></g>
+<circle cx="56" cy="62" r="25" fill="#1C2070"/><g fill="none" stroke="#FFB23A" stroke-width="3.2" stroke-linecap="round"><path d="M56 37v50M31 62h50M39 44c8 8 8 28 0 36M73 44c-8 8-8 28 0 36"/></g>
+<path d="M94 30l3.2 9.3 9.3 3.2-9.3 3.2L94 55l-3.2-9.3-9.3-3.2 9.3-3.2z" fill="#fff"/><path d="M86 64l1.6 4.4 4.4 1.6-4.4 1.6L86 76l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff" opacity=".85"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-player" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9v6l5-3z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</defs></svg>
+
+<div class="pbar"><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><b>Game Highlights</b><a class="chip" href="./">⌂ Spaces</a></div>
+<div class="app">
+  <aside class="side" aria-label="Highlights menu">
+    <div class="brand"><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><div><b>Game Highlights</b><small>Season 26-27</small></div></div>
+    <a class="back" href="./">← All spaces</a>
+    <button class="teamsw" id="teamsw" aria-expanded="false"></button>
+    <div class="teammenu" id="teammenu" hidden></div>
+    <div class="shead">HIGHLIGHTS</div>
+    <nav id="nav"></nav>
+    <div class="sp"></div>
+    <div id="storeBox"></div>
+  </aside>
+  <main>
+    <div class="notice" id="notice" hidden></div>
+    <div class="pteams" id="pteams"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<nav class="ptabs" id="ptabs" aria-label="Highlights sections"></nav>
+<div id="modalHost"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch, getDocs, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* Records live in the calendar's "items" collection:
+   hlteam_<id>   {kind:"hlteam", name, short, color, folder, order}
+   hlgame_<id>   {kind:"hlgame", team, name, opp, date, top5:[clipId], order, driveUrl}
+   hlclip_<id>   {kind:"hlclip", team, game, title, file, rel, finished, shooter, dur, players:[], unsure:[], tier, sounds:[], notes, web, thumb, driveUrl, removed}
+   hlplayer_<id> {kind:"hlplayer", team, name, order}
+   Sounds = the calendar's ideas in "Sounds for Highlights" and Music › "Highlights and recaps". */
+const SOUND_TOPICS=["tp-cat-highlight","tp-music-2"];
+const KINDS=["hlteam","hlgame","hlclip","hlplayer"];
+const TIERS=[["S","Elite"],["A","Great"],["B","Good"],["C","Filler"]];
+const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDur=s=>{s=Math.round(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const PH=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const DEMO=PH&&new URLSearchParams(location.search).has("demo");
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function note(t){const n=$("#notice");n.textContent=t||"";n.hidden=!t}
+
+let data={hlteam:{},hlgame:{},hlclip:{},hlplayer:{}}, sounds={}, posts={}, people=[], whoami={}, me=null, store=null;
+let st={team:localStorage.getItem("hl.team")||"", view:"games", game:"", player:"", q:"", f:"all", play:"", fav:"", open:null, sound:"", teamMenu:false};
+
+/* ---------- storage: Firestore, or in-memory sample data for the local preview ---------- */
+function fsStore(fdb){
+  const listeners=[];
+  onSnapshot(query(collection(fdb,"items"),where("kind","in",KINDS)),s=>{
+    const d={hlteam:{},hlgame:{},hlclip:{},hlplayer:{}};
+    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(d[v.kind])d[v.kind][id]={...v,id}});
+    data=d;note("");render();
+  },e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"Highlights couldn't load. Reload the page to try again."));
+  onSnapshot(query(collection(fdb,"items"),where("topic","in",SOUND_TOPICS)),s=>{
+    const o={};s.forEach(x=>{const v=x.data();if(!v.kind)o[x.id]={id:x.id,title:v.title||"Untitled",artist:v.artist||"",link:v.link||"",topic:v.topic}});sounds=o;render();
+  },()=>{});
+  /* calendar posts (entries with a date and no kind) so a clip can be linked to the post it was used in */
+  onSnapshot(query(collection(fdb,"items"),where("date",">=","2026-08-01")),s=>{
+    const o={};s.forEach(x=>{const v=x.data();if(!v.kind&&v.title)o[x.id]={id:x.id,title:v.title,date:v.date||"",status:v.status||""}});posts=o;render();
+  },()=>{});
+  onSnapshot(doc(fdb,"config","settings"),d=>{const v=d.data()||{};people=v.people||[];whoami=v.whoami||{};render()},()=>{});
+  return{
+    fav:(id,pid,on)=>updateDoc(doc(fdb,"items","hlclip_"+id),{favBy:on?arrayUnion(pid):arrayRemove(pid)}),
+    set:(kind,id,o)=>setDoc(doc(fdb,"items",kind+"_"+id),{...o,kind}),
+    update:(kind,id,o)=>updateDoc(doc(fdb,"items",kind+"_"+id),o),
+    async batchSet(rows){for(let i=0;i<rows.length;i+=400){const b=writeBatch(fdb);rows.slice(i,i+400).forEach(([k,id,o])=>b.set(doc(fdb,"items",k+"_"+id),{...o,kind:k}));await b.commit()}}
+  };
+}
+function memStore(){
+  const fire=()=>setTimeout(render);
+  return{fav:(id,pid,on)=>{const c=data.hlclip[id];const l=(c.favBy||[]).filter(x=>x!==pid);if(on)l.push(pid);c.favBy=l;fire();return Promise.resolve()},
+    set:(k,id,o)=>{data[k][id]={...o,kind:k,id};fire();return Promise.resolve()},
+    update:(k,id,o)=>{Object.assign(data[k][id],o);fire();return Promise.resolve()},
+    batchSet:async rows=>{rows.forEach(([k,id,o])=>data[k][id]={...o,kind:k,id});fire()}};
+}
+const save=(k,id,o)=>store.update(k,id,{...o,updated:Date.now(),updatedBy:me?.name||""}).catch(e=>toast(e.code==="permission-denied"?"You can view highlights but not change them.":"Couldn't save. Try again."));
+
+/* ---------- derived ---------- */
+const teams=()=>Object.values(data.hlteam).sort((a,b)=>(a.order??9)-(b.order??9)||a.name.localeCompare(b.name));
+const curTeam=()=>{const t=teams();return t.find(x=>x.id===st.team)||t[0]};
+const clipsAll=()=>Object.values(data.hlclip);
+const live=c=>!c.removed;
+const teamClips=t=>clipsAll().filter(c=>c.team===t&&live(c));
+const games=t=>Object.values(data.hlgame).filter(g=>g.team===t).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c));
+const roster=t=>Object.values(data.hlplayer).filter(p=>p.team===t).sort((a,b)=>((a.role==="coach")-(b.role==="coach"))||(!!a.note-!!b.note)||a.name.localeCompare(b.name));
+const isCoach=p=>p&&p.role==="coach";
+const sortClips=a=>a.sort((x,y)=>"SABC".indexOf(x.tier||"Z")-"SABC".indexOf(y.tier||"Z")||(y.finished-x.finished)||x.title.localeCompare(y.title));
+const PLAYS=[["dunk","Dunk"],["three","Three"],["mid","Mid-range"],["layup","Layup / finish"],["block","Block"],["steal","Steal"],["assist","Assist"],["andone","And-one"],["defence","Defence"],["hype","Celebration"]];
+const PL=Object.fromEntries(PLAYS);
+const PGUESS=[["dunk",/dunk|slam|jam|poster/i],["three",/\b3\b|three|3pt|triple|from deep|logo/i],["mid",/middy|mid ?range|pull ?up|jumper|fadeaway/i],["layup",/lay ?up|floater|finish|reverse|euro|scoop|putback|put back/i],["block",/block|swat|reject/i],["steal",/steal|pick ?pocket/i],["assist",/assist|dime|alley|lob|\bto [A-Z]/],["andone",/and[ -]?(1|one)\b/i],["defence",/defen[cs]e|charge|lockdown/i],["hype",/celebrat|hype|bench|crowd|walk ?out/i]];
+const playsOf=c=>Array.isArray(c.plays)?c.plays:PGUESS.filter(([k,r])=>r.test(c.title||"")).map(x=>x[0]);
+const seenAt=t=>{const k="hl.seen."+t;let v=+localStorage.getItem(k);if(!v){v=Date.now();localStorage.setItem(k,v)}return v};
+const isNew=c=>(c.created||0)>seenAt(c.team);
+const markSeen=t=>{localStorage.setItem("hl.seen."+t,Date.now());render()};
+const matchQ=(c,q)=>(c.title+" "+(c.players||[]).join(" ")+" "+(data.hlgame[c.game]?.name||"")+" "+(data.hlgame[c.game]?.opp||"")+" "+playsOf(c).map(k=>PL[k]).join(" ")+" "+(c.notes||"")).toLowerCase().includes(q);
+async function dl(c){
+  if(!c.web){if(c.driveUrl){open(c.driveUrl,"_blank");return}toast("The web copy isn't up yet. The original is on Google Drive.");return}
+  const name=(c.title||"clip").replace(/[\\/:*?"<>|]+/g,"").trim()+".mp4";toast("Downloading "+name+"…");
+  try{const r=await fetch(c.web);if(!r.ok)throw 0;const b=await r.blob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+  catch(e){open(c.web,"_blank")}
+}
+const personById=id=>people.find(p=>p.id===id);
+function myPid(){const em=(me?.email||"").toLowerCase();if(whoami[em]&&personById(whoami[em]))return whoami[em];const f=(me?.name||"").trim().toLowerCase();const p=f&&people.find(x=>x.name.trim().toLowerCase()===f);return p?p.id:""}
+const isFav=c=>{const m=myPid();return !!m&&(c.favBy||[]).includes(m)};
+function toggleFav(c){const m=myPid();if(!m){toast("Your name isn't set up in the calendar's Settings yet, so we can't tell whose favourite it is.");return}
+  const on=!(c.favBy||[]).includes(m);store.fav(c.id,m,on).then(()=>toast(on?"Added to your favourites":"Taken out of your favourites"),e=>toast(e?.code==="permission-denied"?"You can view highlights but not change them.":"Couldn't save. Try again."))}
+const pRec=n=>Object.values(data.hlplayer).find(p=>p.name===n&&p.team!=="_removed");
+const initials=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
+function av(n,s=24){const f=pRec(n)?.photo;return `<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px" title="${esc(n)}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(initials(n)||"?")}</span>`}
+function pcard(p,n,on){return `<button class="pcard${p.note?" out":""}" data-player="${esc(p.name)}" aria-pressed="${on}"><span class="pimg">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:`<i>${esc(initials(p.name))}</i>`}</span>${p.num!=null&&p.num!==""?`<span class="pnum">${esc(String(p.num))}</span>`:""}<span class="pname">${esc(p.name)}</span><small>${p.note?esc(p.note):n+" clip"+(n===1?"":"s")}</small></button>`}
+function th(c,o={}){const top=o.rank?"":"";return `<span class="th">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:`<span class="ph">No preview</span>`}
+  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}${!c.web?'<span class="nw">web copy soon</span>':""}${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}<span class="dur">${fmtDur(c.dur)}</span></span>`}
+function clipCard(c,o={}){const ps=c.players||[];return `<button class="clip" data-clip="${esc(c.id)}">${th(c,o)}<span class="t">${o.prefix||""}${esc(c.title)}</span>
+  <span class="m">${ps.length?`<span class="avs">${ps.slice(0,3).map(p=>av(p,22)).join("")}</span><span class="names">${esc(ps.join(", "))}</span>`:""}${(c.unsure||[]).length?`<span class="uq">? ${esc(c.unsure.join(", "))}</span>`:""}${(c.sounds||[]).length?`<span class="sn">♫ ${c.sounds.length}</span>`:""}</span></button>`}
+const teamDot=t=>`<span class="dot" style="background:${esc(t.color||"#FF5A00")}">${esc(t.short||t.name.slice(0,2))}</span>`;
+const unsureClips=t=>teamClips(t).filter(c=>(c.unsure||[]).length);
+/* clips with nobody tagged (bench, coach, warmups, crowd...) live on the Team card */
+const teamOnly=t=>teamClips(t).filter(c=>!(c.players||[]).length&&!(c.unsure||[]).length);
+
+/* ---------- nav ---------- */
+const VIEWS=[["games","By game","i-game"],["players","By player","i-player"],["favs","Favourites","i-heart"],["all","All clips","i-all"],["top5","Top 5s","i-star"],["sounds","Sounds","i-sound"],["manage","Teams & folders","i-folder"],["bin","Removed","i-bin"]];
+function renderNav(){const t=curTeam();const tid=t?.id;
+  const badge={games:tid?teamClips(tid).filter(isNew).length:0,all:tid?teamClips(tid).filter(c=>!c.tier).length:0,players:tid?unsureClips(tid).length:0,bin:clipsAll().filter(c=>c.removed).length};
+  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>`${n===6?'<div class="shead">MANAGE</div>':""}<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${badge[k]?`<em class="${k==="bin"?"q":""}" title="${k==="games"?"new since your last visit":k==="all"?"not tiered yet":k==="players"?"unsure players":"removed"}">${badge[k]}</em>`:""}</button>`).join("");
+  $("#ptabs").innerHTML=VIEWS.filter(v=>v[0]!=="bin"&&v[0]!=="sounds").map(([k,l,i])=>`<button data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${({games:"Games",players:"Players",favs:"Faves",all:"All clips",top5:"Top 5s",sounds:"Sounds",manage:"Folders"})[k]}</button>`).join("");
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{st.view=b.dataset.view;st.player=st.view==="players"?st.player:"";render();scrollTo(0,0)});
+  $("#teamsw").innerHTML=t?`${teamDot(t)}<span><b>${esc(t.name)}</b><small>${teamClips(t.id).length} clips · switch team</small></span><span class="car">▾</span>`:`<span><b>No teams yet</b></span>`;
+  $("#teamsw").setAttribute("aria-expanded",st.teamMenu);$("#teammenu").hidden=!st.teamMenu;
+  $("#teammenu").innerHTML=teams().map(x=>`<button data-team="${esc(x.id)}">${teamDot(x)}${esc(x.name)}</button>`).join("")+`<button data-view="manage">＋ Add a team</button>`;
+  $("#pteams").innerHTML=teams().map(x=>`<button class="chip" data-team="${esc(x.id)}" aria-pressed="${x.id===t?.id}">${esc(x.name)}</button>`).join("");
+  document.querySelectorAll("[data-team]").forEach(b=>b.onclick=()=>{st.team=b.dataset.team;localStorage.setItem("hl.team",st.team);st.game="";st.player="";st.teamMenu=false;render()});
+  $("#teamsw").onclick=()=>{st.teamMenu=!st.teamMenu;renderNav()};
+  const all=clipsAll().filter(live),nw=all.filter(c=>c.web).length;
+  $("#storeBox").innerHTML=`<input class="search gsearch" id="gq" type="search" placeholder="Search all clips…" aria-label="Search all clips" value="${esc(st.view==="all"?st.q:"")}">`+`<div class="store"><b>▶ Watching in the site</b><br>${nw?`<span class="ok">${nw}</span> of ${all.length} clips have a web copy`:`<span class="wait">Web copies coming</span>: clips show a preview until then`}</div>
+   <div class="store"><b>⤓ Originals</b><br>Google Drive · GC Éanna Super League › 2026/2027</div>`;
+}
+
+/* ---------- views ---------- */
+function top(title,sub,right=""){return `<div class="top"><div><h2 class="disp">${title}</h2><div class="sub">${sub}</div></div><div class="right">${right}</div></div>`}
+const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${ph}" value="${esc(st.q)}" aria-label="${ph}">`;
+
+function vGames(t){
+  const gs=games(t.id);if(!gs.length)return top("By game",esc(t.name))+`<p class="empty">No game folders yet. Add one in Teams &amp; folders.</p>`;
+  if(!gs.find(g=>g.id===st.game))st.game=gs[0].id;
+  const g=data.hlgame[st.game],cs=sortClips(gameClips(g.id));
+  const t5=(g.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
+  const list=gs.map(x=>{const xc=gameClips(x.id),u=xc.filter(c=>!c.tier).length,f=xc.find(c=>c.thumb);
+    const nn=xc.filter(isNew).length;
+    return `<button class="gi" data-game="${esc(x.id)}" aria-current="${x.id===g.id}">${f?`<span class="th"><img src="${esc(f.thumb)}" alt="" loading="lazy"><span class="dur">${xc.length}</span></span>`:""}<span><b>${esc(x.name)}</b><small>${esc(x.opp||"")}${x.date?" · "+esc(x.date):""}</small></span><span class="n">${nn?`<span style="color:var(--orange);font-weight:800">${nn} new</span><br>`:""}${u?`<span style="color:#FF8FA3">${u} to tier</span>`:(x.top5||[]).length?'<span style="color:var(--S)">★ Top 5</span>':""}</span></button>`}).join("");
+  const fin=cs.filter(c=>c.finished).length;
+  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow"><div class="tl" style="background:${TC[k]}">${k}<small>${n}</small></div><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
+  const un=cs.filter(c=>!c.tier),lim=st.showAll?un.length:24;
+  const allNew=teamClips(t.id).filter(isNew).length;
+  return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist">${list}</div><div class="panel">
+   <div class="ghead"><div><div class="sc">Éanna <span>vs</span> ${esc(g.opp||g.name.replace(/^[A-Z]+ vs /i,""))}</div><div class="meta">${esc(t.name)} · ${esc(g.name)} · ${cs.length} clips (${fin} finished, ${cs.length-fin} unedited)</div></div>
+   <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span></div></div>
+   <div class="top5"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Open a clip and pick its rank</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
+   <div class="tiers">${tiers}<div class="trow un"><div class="tl">NEW<small>${un.length}</small></div><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
+}
+function vPlayers(t){
+  const ro=roster(t.id),tc=teamClips(t.id),uq=unsureClips(t.id);
+  const count=n=>tc.filter(c=>(c.players||[]).includes(n)).length;
+  if(!st.player)st.player=uq.length?"?unsure":(ro[0]?.name||"");
+  const strip=`<div class="pstrip">${uq.length?`<button class="pc uns" data-player="?unsure" aria-pressed="${st.player==="?unsure"}"><span class="av" style="width:64px;height:64px">?</span>Unsure<small>${uq.length} clips</small></button>`:""}<button class="pcard teamc" data-player="?team" aria-pressed="${st.player==="?team"}"><span class="pimg"><img src="hl/crest.png" alt=""></span><span class="pname">Team</span><small>${teamOnly(t.id).length} clips</small></button>${ro.filter(p=>!isCoach(p)).map(p=>pcard(p,count(p.name),st.player===p.name)).join("")}${ro.some(isCoach)?`<span class="pdiv">Coaches</span>${ro.filter(isCoach).map(p=>pcard(p,count(p.name),st.player===p.name)).join("")}`:""}</div>`;
+  let body="";
+  if(st.player==="?unsure"){
+    body=`<div class="panel"><div class="ph2">Unsure <small>A name in the file could be more than one player. Pick who it is.</small></div>${uq.map(c=>`<div class="urow"><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · already tagged: ${esc((c.players||[]).join(", ")||"nobody")}</small></div>
+      <div class="acts">${c.unsure.map(u=>ro.filter(p=>p.name.split(" ")[0]===u).map(p=>`<button class="btn small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("")+`<button class="btn ghost small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="">Not a player</button>`).join("")}</div></div>`).join("")||'<p class="empty">Nothing unsure.</p>'}</div>`;
+  }else if(st.player==="?team"){
+    const allT=sortClips(teamOnly(t.id)),tT=st.play?allT.filter(c=>playsOf(c).includes(st.play)):allT;
+    const byGall=games(t.id).map(g=>[g,tT.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
+    if(st.pgame&&!byGall.find(x=>x[0].id===st.pgame))st.pgame="";
+    const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall;
+    const gchips=byGall.length?`<div class="gchips"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${tT.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
+    body=`<div class="panel"><div class="phero"><img class="phimg" src="hl/crest.png" alt="" style="height:96px;margin:0"><div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">Team</h3><div class="sub" style="color:var(--muted);font-size:14px">${esc(t.name)} · ${allT.length} clips with no one player or coach: bench, warmups, crowd, walkouts. Tag a player in a clip and it moves to them.</div></div></div>
+      ${gchips}${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
+  }else if(st.player){
+    const mineAll=sortClips(tc.filter(c=>(c.players||[]).includes(st.player)));
+    const mine=st.play?mineAll.filter(c=>playsOf(c).includes(st.play)):mineAll;
+    const byGall=games(t.id).map(g=>[g,mine.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
+    if(st.pgame&&!byGall.find(x=>x[0].id===st.pgame))st.pgame="";
+    const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall,pr=pRec(st.player)||{};
+    const gchips=byGall.length?`<div class="gchips"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${mine.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
+    const inTop=games(t.id).reduce((n,g)=>n+(g.top5||[]).filter(id=>mine.find(c=>c.id===id)).length,0);
+    const pchips=`<div class="gchips cscroll" style="margin-top:8px">${[["","Any play"],...PLAYS].map(([k,l])=>{const n=k?mineAll.filter(c=>playsOf(c).includes(k)).length:mineAll.length;return n||!k?`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l} <small>${n}</small></button>`:""}).join("")}</div>`;
+    const reel=st.reel?reelPanel(t,pr,mineAll):"";
+    body=`<div class="panel"><div class="phero">${pr.photo?`<img class="phimg" src="${esc(pr.photo)}" alt="">`:av(st.player,84)}<div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">${pr.num!=null&&pr.num!==""?`<span class="hnum">#${esc(String(pr.num))}</span> `:""}${esc(st.player)}</h3><div class="sub" style="color:var(--muted);font-size:14px">${isCoach(pr)?"Coach · ":""}${esc(t.name)} · tagged in ${mine.length} clips across ${byGall.length} games${pr.note?" · "+esc(pr.note):""}</div>
+      <div class="kpis"><div class="kpi"><b>${mine.length}</b><small>clips</small></div><div class="kpi"><b style="color:var(--S)">${mine.filter(c=>c.tier==="S").length}</b><small>S tier</small></div><div class="kpi"><b style="color:#FFD766">${inTop}</b><small>in a Top 5</small></div><div class="kpi"><b>${mine.filter(c=>c.finished).length}</b><small>finished</small></div></div>
+      <button class="btn small" id="reelBtn" style="margin-top:6px">🎬 ${st.reel?"Hide season reel":"Season reel"}</button></div></div>
+      ${reel}${gchips}${pchips}${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
+  }else body=`<p class="empty">No players yet. Add the roster in Teams &amp; folders.</p>`;
+  return top("By player",`${esc(t.name)} · one clip can tag several players`)+strip+body;
+}
+function reelDefault(t,mine){const gs=games(t.id).slice().reverse(),rank=c=>{const g=data.hlgame[c.game]||{},i=(g.top5||[]).indexOf(c.id);return i>=0?i:9};
+  return mine.filter(c=>c.tier==="S"||c.tier==="A"||(data.hlgame[c.game]?.top5||[]).includes(c.id)).sort((a,b)=>gs.findIndex(g=>g.id===a.game)-gs.findIndex(g=>g.id===b.game)||rank(a)-rank(b)||"SA".indexOf(a.tier)-"SA".indexOf(b.tier)).map(c=>c.id)}
+function reelPanel(t,pr,mine){
+  const ids=(pr.reel&&pr.reel.length?pr.reel:reelDefault(t,mine)).filter(id=>data.hlclip[id]&&live(data.hlclip[id]));st.reelIds=ids;
+  const cs=ids.map(id=>data.hlclip[id]),tot=cs.reduce((n,c)=>n+(c.dur||0),0),rest=mine.filter(c=>!ids.includes(c.id));
+  return `<div class="reel"><div class="ph2" style="margin-bottom:4px">🎬 ${esc(pr.name||st.player)} · season reel <small>${cs.length} clips · ${fmtDur(tot)} of footage${pr.reel&&pr.reel.length?" · saved order":" · suggested: Top 5s, Elite and Great, oldest game first"}</small></div>
+   ${cs.map((c,i)=>`<div class="rr"><span class="no">${i+1}</span><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · ${c.tier||"no tier"} · ${fmtDur(c.dur)}</small></div><div class="ra"><button data-rmv="${i}" data-d="-1" aria-label="Move up">↑</button><button data-rmv="${i}" data-d="1" aria-label="Move down">↓</button><button data-rdel="${i}" aria-label="Take out" style="color:#FF9C9C">✕</button></div></div>`).join("")||'<p class="empty">No Elite, Great or Top 5 clips yet. Tier some clips, or add any clip below.</p>'}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn small" id="reelCopy">Copy file list</button>${pr.reel&&pr.reel.length?`<button class="btn ghost small" id="reelReset">Reset to suggested</button>`:""}</div>
+   ${rest.length?`<details style="margin-top:12px"><summary class="chip" style="cursor:pointer">＋ Add another of ${esc((pr.name||st.player).split(" ")[0])}'s clips (${rest.length})</summary><div class="pchips" style="margin-top:8px">${rest.map(c=>`<button class="pchip" data-radd="${esc(c.id)}">${esc(c.title)} <small style="color:var(--muted)">${esc(data.hlgame[c.game]?.opp||"")}</small></button>`).join("")}</div></details>`:""}</div>`;
+}
+function vFavs(t){
+  const tc=teamClips(t.id),ppl=people.length?people:[...new Set(tc.flatMap(c=>c.favBy||[]))].map(id=>({id,name:id}));
+  if(!st.fav||!ppl.find(p=>p.id===st.fav))st.fav=myPid()||ppl.find(p=>tc.some(c=>(c.favBy||[]).includes(p.id)))?.id||ppl[0]?.id||"";
+  const p=personById(st.fav)||ppl.find(x=>x.id===st.fav),mine=sortClips(tc.filter(c=>(c.favBy||[]).includes(st.fav)));
+  const byG=games(t.id).map(g=>[g,mine.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
+  const chips=`<div class="favp">${ppl.map(x=>{const n=tc.filter(c=>(c.favBy||[]).includes(x.id)).length;return `<button data-favp="${esc(x.id)}" aria-pressed="${x.id===st.fav}"><span class="pav">${esc(initials(x.name))}</span>${esc(x.name)}'s favourites <small>${n}</small></button>`}).join("")}</div>`;
+  return top("Favourites",`${esc(t.name)} · tap ☆ on any clip to add it to your own list`)+chips+(p?`<div class="panel"><div class="ph2">★ ${esc(p.name)}'s favourites <small>${mine.length} clips${st.fav===myPid()?" · yours":""}</small></div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||`<p class="empty">${st.fav===myPid()?"No favourites yet. Tap ☆ on a clip to add it.":"No favourites yet."}</p>`}</div>`:'<p class="empty">Add the team in the calendar\'s Settings › People first.</p>');
+}
+function vAll(t){
+  const F=[["all","All"],["fresh","New since last visit"],["new","Not tiered"],["unused","Not used in a post"],["used","Used in a post"],["finished","Finished"],["raw","Unedited"],["noplayer","No players"],["web","Has web copy"]];
+  let cs=teamClips(t.id);const q=st.q.toLowerCase();
+  const fl={fresh:isNew,unused:c=>!(c.posts||[]).length,used:c=>!!(c.posts||[]).length,new:c=>!c.tier,finished:c=>c.finished,raw:c=>!c.finished,noplayer:c=>!(c.players||[]).length,web:c=>!!c.web}[st.f];
+  if(fl)cs=cs.filter(fl);if(st.play)cs=cs.filter(c=>playsOf(c).includes(st.play));if(q)cs=cs.filter(c=>matchQ(c,q));
+  cs=sortClips(cs);const lim=st.showAll?cs.length:120;
+  return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…"))+`<div class="cscroll" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}</div>
+   <div class="gchips cscroll" style="margin:0 0 14px">${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
+   <div class="grid">${cs.slice(0,lim).map(c=>clipCard(c,{raw:1,prefix:`<span style="color:var(--muted)">${esc(data.hlgame[c.game]?.name||"")} · </span>`})).join("")||'<p class="empty">No clips match.</p>'}</div>${cs.length>lim?`<p><button class="btn ghost" id="showAll">Show all ${cs.length}</button></p>`:""}`;
+}
+function vTop5(t){
+  const gs=games(t.id);
+  const s5=(t.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
+  const season=`<div class="top5" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small></div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
+  return top("Top 5s",`${esc(t.name)} · the season's best five, then the best five from every game`)+season+gs.map(g=>{const t5=(g.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
+    return `<div class="top5"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small><button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
+}
+function vSounds(t){
+  const list=Object.values(sounds).sort((a,b)=>a.title.localeCompare(b.title));
+  const linked=id=>clipsAll().filter(c=>live(c)&&(c.sounds||[]).includes(id));
+  const s=st.sound&&sounds[st.sound];
+  return top("Sounds",`From Ideas › “Sounds for Highlights” and Music › “Highlights and recaps” · ${list.length} sounds`)+`<div class="mg"><div class="panel">${list.map(x=>`<button class="srow" data-sound="${esc(x.id)}" ${st.sound===x.id?'style="border-color:rgba(255,90,0,.6)"':""}><span class="pl">♫</span><span><b>${esc(x.title)}</b><small>${x.topic==="tp-music-2"?"Music · Highlights and recaps":"Sounds for Highlights"}${x.artist?" · "+esc(x.artist):""}</small></span><span class="cnt">${linked(x.id).length||""}${linked(x.id).length?" clips":""}</span></button>`).join("")||'<p class="empty">No highlight sounds in Ideas yet.</p>'}</div>
+   <div class="panel">${s?`<div class="ph2">${esc(s.title)} <small>${linked(s.id).length} linked clips</small></div>${s.link?`<p><a href="${esc(s.link)}" target="_blank" rel="noopener">Open the sound ↗</a></p>`:""}<div class="grid">${linked(s.id).map(c=>clipCard(c,{raw:1})).join("")||'<p class="empty">No clips linked yet. Open a clip and pick this sound.</p>'}</div>`:'<p class="empty">Pick a sound to see the clips it’s linked to.</p>'}</div></div>`;
+}
+function vManage(t){
+  const gs=t?games(t.id):[],ro=t?roster(t.id):[];
+  return top("Teams &amp; folders","Every team has its own game folders, matching the Kodak drive and Google Drive")+`<div class="mg"><div style="display:flex;flex-direction:column;gap:18px">
+   <div class="panel"><div class="ph2">Teams <small>${teams().length}</small></div>${teams().map(x=>`<div class="lrow">${teamDot(x)}<div class="grow"><b>${esc(x.name)}</b><small>Folder “${esc(x.folder||"")}” · ${games(x.id).length} games · ${teamClips(x.id).length} clips · ${roster(x.id).filter(p=>!isCoach(p)).length} players${roster(x.id).some(isCoach)?" · "+roster(x.id).filter(isCoach).length+" coaches":""}</small></div><button class="btn ghost small" data-rename-team="${esc(x.id)}">Rename</button></div>`).join("")}
+    <form class="form" id="addTeam"><input class="inp" name="name" placeholder="New team, e.g. U20s or Women's D1" required maxlength="40"><button class="btn small">＋ Add team</button></form></div>
+   ${t?`<div class="panel"><div class="ph2">Game folders · ${esc(t.name)} <small>${gs.length}</small></div>${gs.map(g=>`<div class="lrow"><div class="grow"><b>${esc(g.name)}</b><small>${gameClips(g.id).length} clips${g.date?" · "+esc(g.date):""}${g.opp?" · vs "+esc(g.opp):""}</small></div>${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Drive ↗</a>`:""}<button class="btn ghost small" data-edit-game="${esc(g.id)}">Edit</button></div>`).join("")}
+    <form class="form" id="addGame"><input class="inp" name="name" placeholder="Folder name, e.g. SL vs Neptune" required maxlength="50"><input class="inp" name="date" type="date" aria-label="Game date" style="flex:0 0 160px"><button class="btn small">＋ New folder</button></form>
+    <p class="file" style="margin-top:8px">The matching Google Drive folder gets made automatically once Drive is connected.</p></div>`:""}</div>
+   ${t?`<div class="panel"><div class="ph2">Roster · ${esc(t.name)} <small>${ro.length} players</small></div><p style="color:var(--muted);font-size:13px;margin:0 0 8px">Clips are tagged when a player's name is in the clip's file name. Use the name as it's written in file names (e.g. “Neil C”).</p>
+    ${ro.map(p=>`<div class="lrow">${av(p.name,30)}<div class="grow"><b>${esc(p.name)}</b><small>${teamClips(t.id).filter(c=>(c.players||[]).includes(p.name)).length} clips</small></div><button class="btn ghost small" data-rm-player="${esc(p.id)}">Remove</button></div>`).join("")}
+    <form class="form" id="addPlayer"><input class="inp" name="name" placeholder="Add a player" required maxlength="30"><button class="btn small">＋ Add</button></form></div>`:""}</div>`;
+}
+function vBin(){
+  const rm=clipsAll().filter(c=>c.removed).sort((a,b)=>(b.removed.at||0)-(a.removed.at||0));
+  return top("Removed","Kept here for 30 days. The original on Google Drive is never deleted.")+`<div class="panel">${rm.map(c=>{const left=Math.max(0,30-Math.floor((Date.now()-(c.removed.at||0))/864e5));return `<div class="lrow"><span style="width:96px">${th(c)}</span><div class="grow"><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · removed by ${esc(c.removed.by||"someone")} · ${left} days left</small></div><button class="btn small" data-restore="${esc(c.id)}">↺ Restore</button></div>`}).join("")||'<p class="empty">Nothing removed.</p>'}</div>`;
+}
+
+/* ---------- clip viewer ---------- */
+function openClip(id){st.open=id;renderModal()}
+function renderModal(){
+  const c=st.open&&data.hlclip[st.open];const host=$("#modalHost");
+  if(!c){host.innerHTML="";document.body.style.overflow="";return}
+  document.body.style.overflow="hidden";
+  const g=data.hlgame[c.game]||{},ro=roster(c.team),rank=(g.top5||[]).indexOf(c.id),tm=data.hlteam[c.team]||{},srank=(tm.top5||[]).indexOf(c.id);
+  const ps=c.players||[],others=ro.filter(p=>!ps.includes(p.name));
+  const sl=Object.values(sounds).sort((a,b)=>((c.sounds||[]).includes(b.id))-((c.sounds||[]).includes(a.id))||a.title.localeCompare(b.title));
+  host.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
+   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<video src="${esc(c.web)}" ${c.thumb?`poster="${esc(c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
+   <div class="side2">
+    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><h3 class="disp">${esc(c.title)}</h3>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
+    <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
+    <div><div class="lab">Top 5 for ${esc(g.name||"this game")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-rank="${n}" aria-pressed="${rank===n-1}">${n}</button>`).join("")}${rank>=0?`<button data-rank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${rank>=0?"Picking a number moves the others down":"Pick a spot"}</span></div></div>
+    <div><div class="lab">🏆 Season Top 5 · ${esc(tm.name||"")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-srank="${n}" aria-pressed="${srank===n-1}">${n}</button>`).join("")}${srank>=0?`<button data-srank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${srank>=0?"Picking a number moves the others down":"The best five of the whole season"}</span></div></div>
+    <div><div class="lab">Players in this clip</div><div class="pchips">${ps.map(p=>`<button class="pchip" data-tag="${esc(p)}" aria-pressed="true" title="Tap to untag">${av(p,26)}${esc(p)} ✕</button>`).join("")}
+      ${(c.unsure||[]).map(u=>`<span class="pchip uq">? ${esc(u)}: who is it?</span>${ro.filter(p=>p.name.split(" ")[0]===u).map(p=>`<button class="pchip" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}`).join("")}</div>
+      ${others.length?`<details style="margin-top:8px"><summary class="chip" style="cursor:pointer">＋ Tag player</summary><div class="pchips" style="margin-top:8px">${others.map(p=>`<button class="pchip" data-tag="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}</div></details>`:""}</div>
+    <div><div class="lab">Play type ${Array.isArray(c.plays)?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed from the clip name</span>"}</div><div class="pls">${PLAYS.map(([k,l])=>`<button data-play-t="${k}" aria-pressed="${playsOf(c).includes(k)}">${l}</button>`).join("")}</div></div>
+    <div><div class="lab">Used in a post</div><div class="postl">${(c.posts||[]).map(id=>{const p=posts[id];return `<div class="pr">📅 <span><b>${esc(p?.title||"A post")}</b><br><small>${esc(p?.date||"")}${p?.status?" · "+esc(p.status):""}</small></span><button data-unpost="${esc(id)}" aria-label="Unlink">✕</button></div>`}).join("")}
+      ${Object.keys(posts).length?`<select class="inp" id="mpost"><option value="">＋ Link to a calendar post…</option>${Object.values(posts).filter(p=>!(c.posts||[]).includes(p.id)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200).map(p=>`<option value="${esc(p.id)}">${esc(p.date)} · ${esc(p.title)}</option>`).join("")}</select>`:'<span class="empty" style="padding:0">Calendar posts show here once you’re signed in.</span>'}</div></div>
+    <div><div class="lab">Sounds · Ideas › Highlights</div><div class="snds">${sl.map(s=>`<button class="snd" data-snd="${esc(s.id)}" aria-pressed="${(c.sounds||[]).includes(s.id)}"><b>${(c.sounds||[]).includes(s.id)?"✓ ":"♫ "}${esc(s.title)}</b><small>${s.topic==="tp-music-2"?"Music":"Highlights"}</small></button>`).join("")||'<span class="empty" style="padding:0">No highlight sounds in Ideas yet.</span>'}</div></div>
+    <div><div class="lab">Notes</div><textarea class="inp" id="mnotes" placeholder="What makes this clip good, where to use it…">${esc(c.notes||"")}</textarea></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${c.web?`<button class="btn small" id="mdl">⤓ Download clip</button>`:""}${c.driveUrl?`<a class="btn ghost small" href="${esc(c.driveUrl)}" target="_blank" rel="noopener">⤓ Original (Drive)</a>`:""}<button class="btn ghost small" id="mrm" style="color:#FF9C9C">🗑 Remove</button></div>
+    <div class="file">${esc(c.rel?"Highlights › "+c.rel.split("/").join(" › "):c.file||"")}</div>
+   </div></div></div>`;
+  const close=()=>{st.open=null;renderModal()};
+  $("#mx").onclick=close;$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
+  host.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{tier:b.dataset.tier}));
+  host.querySelectorAll("[data-rank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.rank;let t5=(g.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlgame",g.id,{top5:t5.slice(0,5)})});
+  host.querySelectorAll("[data-srank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.srank;let t5=(tm.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlteam",tm.id,{top5:t5.slice(0,5)})});
+  host.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const p=b.dataset.tag;const cur=c.players||[];save("hlclip",c.id,{players:cur.includes(p)?cur.filter(x=>x!==p):[...cur,p]})});
+  host.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{const s=b.dataset.snd;const cur=c.sounds||[];save("hlclip",c.id,{sounds:cur.includes(s)?cur.filter(x=>x!==s):[...cur,s]})});
+  host.querySelectorAll("[data-play-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.playT,cur=playsOf(c);save("hlclip",c.id,{plays:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]})});
+  host.querySelectorAll("[data-unpost]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{posts:(c.posts||[]).filter(x=>x!==b.dataset.unpost)}));
+  const mp=$("#mpost");if(mp)mp.onchange=()=>{if(mp.value)save("hlclip",c.id,{posts:[...(c.posts||[]),mp.value]}).then(()=>toast("Linked to the post"))};
+  $("#mfav").onclick=()=>toggleFav(c);
+  const md=$("#mdl");if(md)md.onclick=()=>dl(c);
+  bindResolve(host);
+  $("#mnotes").onchange=e=>save("hlclip",c.id,{notes:e.target.value.trim()});
+  $("#mrm").onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to remove";setTimeout(()=>{delete b.dataset.sure;b.textContent="🗑 Remove"},3000);return}
+    const t5=(g.top5||[]).filter(x=>x!==c.id);if(t5.length!==(g.top5||[]).length)save("hlgame",g.id,{top5:t5});
+    const s5=(tm.top5||[]).filter(x=>x!==c.id);if(s5.length!==(tm.top5||[]).length)save("hlteam",tm.id,{top5:s5});
+    save("hlclip",c.id,{removed:{by:me?.name||"",at:Date.now()}});close();toast("Moved to Removed. You can restore it for 30 days.")};
+}
+function bindResolve(host){host.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{const c=data.hlclip[b.dataset.res];const u=b.dataset.u,p=b.dataset.p;
+  const players=p&&!(c.players||[]).includes(p)?[...(c.players||[]),p]:(c.players||[]);save("hlclip",c.id,{players,unsure:(c.unsure||[]).filter(x=>x!==u)});if(p)toast(`Tagged ${p}`)})}
+
+/* ---------- render ---------- */
+function render(){
+  renderNav();const t=curTeam();const v=$("#view");
+  if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;return}
+  const act=document.activeElement&&document.activeElement.id==="q";
+  v.innerHTML={games:()=>vGames(t),players:()=>vPlayers(t),favs:()=>vFavs(t),all:()=>vAll(t),top5:()=>vTop5(t),sounds:()=>vSounds(t),manage:()=>vManage(t),bin:vBin}[st.view]();
+  v.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(data.hlclip[b.dataset.fav])});
+  v.querySelectorAll("[data-favp]").forEach(b=>b.onclick=()=>{st.fav=b.dataset.favp;render()});
+  v.querySelectorAll("[data-dl]").forEach(b=>b.onclick=e=>{e.stopPropagation();dl(data.hlclip[b.dataset.dl])});
+  v.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>openClip(b.dataset.clip));
+  v.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{st.play=b.dataset.play;st.showAll=false;render()});
+  const ms=$("#markSeen");if(ms)ms.onclick=()=>markSeen(t.id);
+  const rb=$("#reelBtn");if(rb)rb.onclick=()=>{st.reel=!st.reel;render()};
+  const pr=st.player&&pRec(st.player),setReel=ids=>save("hlplayer",pr.id,{reel:ids});
+  v.querySelectorAll("[data-rmv]").forEach(b=>b.onclick=()=>{const a=[...st.reelIds],i=+b.dataset.rmv,j=i+(+b.dataset.d);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setReel(a)});
+  v.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{const a=[...st.reelIds];a.splice(+b.dataset.rdel,1);setReel(a)});
+  v.querySelectorAll("[data-radd]").forEach(b=>b.onclick=()=>setReel([...st.reelIds,b.dataset.radd]));
+  const rr=$("#reelReset");if(rr)rr.onclick=()=>setReel([]);
+  const rc=$("#reelCopy");if(rc)rc.onclick=()=>{const txt=st.reelIds.map((id,i)=>{const c=data.hlclip[id];return `${i+1}. ${c.title} (${data.hlgame[c.game]?.name||""}, ${fmtDur(c.dur)}) · ${c.rel||c.file||""}`}).join("\n");navigator.clipboard.writeText(txt).then(()=>toast("File list copied"),()=>{prompt("Copy the list",txt)})};
+  v.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>{st.game=b.dataset.game;st.showAll=false;if(b.dataset.go)st.view=b.dataset.go;render()});
+  v.querySelectorAll("[data-player]").forEach(b=>b.onclick=()=>{st.player=b.dataset.player;st.pgame="";st.play="";render()});
+  v.querySelectorAll("[data-pgame]").forEach(b=>b.onclick=()=>{st.pgame=b.dataset.pgame;render()});
+  v.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{st.f=b.dataset.f;st.showAll=false;render()});
+  v.querySelectorAll("[data-sound]").forEach(b=>b.onclick=()=>{st.sound=b.dataset.sound;render()});
+  v.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>save("hlclip",b.dataset.restore,{removed:null}).then(()=>toast("Restored")));
+  bindResolve(v);
+  const sa=$("#showAll");if(sa)sa.onclick=()=>{st.showAll=true;render()};
+  const q=$("#q");if(q){q.oninput=e=>{st.q=e.target.value;render()};if(act){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+  const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const fT=$("#addTeam");if(fT)fT.onsubmit=e=>{e.preventDefault();const n=fT.name.value.trim();if(!n)return;const tid=id();
+    store.set("hlteam",tid,{name:n,short:n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(),color:"#2F37B5",folder:n,order:teams().length,created:Date.now()}).then(()=>{st.team=tid;toast("Team added")})};
+  const fG=$("#addGame");if(fG)fG.onsubmit=e=>{e.preventDefault();const n=fG.name.value.trim();if(!n)return;
+    store.set("hlgame",id(),{team:t.id,name:n,opp:n.replace(/^[A-Za-z]+ vs\.? /i,""),date:fG.date.value||"",top5:[],created:Date.now(),by:me?.name||""}).then(()=>toast("Folder added"))};
+  const fP=$("#addPlayer");if(fP)fP.onsubmit=e=>{e.preventDefault();const n=fP.name.value.trim();if(!n)return;store.set("hlplayer",id(),{team:t.id,name:n,created:Date.now()}).then(()=>toast(n+" added"))};
+  v.querySelectorAll("[data-rm-player]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}store.update("hlplayer",b.dataset.rmPlayer,{team:"_removed"})});
+  v.querySelectorAll("[data-rename-team]").forEach(b=>b.onclick=()=>{const x=data.hlteam[b.dataset.renameTeam];const n=prompt("Team name",x.name);if(n&&n.trim())save("hlteam",x.id,{name:n.trim()})});
+  v.querySelectorAll("[data-edit-game]").forEach(b=>b.onclick=()=>{const g=data.hlgame[b.dataset.editGame];const n=prompt("Folder name",g.name);if(!n||!n.trim())return;const o=prompt("Opponent (as shown on the game page)",g.opp||"");const d=prompt("Game date (YYYY-MM-DD, optional)",g.date||"");save("hlgame",g.id,{name:n.trim(),opp:(o||"").trim(),date:(d||"").trim()})});
+  const gq=$("#gq");if(gq){gq.oninput=e=>{st.q=e.target.value;if(st.view!=="all"){st.view="all";st.f="all"}render();const g2=$("#gq");g2.focus();g2.setSelectionRange(g2.value.length,g2.value.length)}}
+  if(st.open)renderModal();
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;renderModal()}});
+
+/* ---------- import (used by Claude from the signed-in page: window.hl) ---------- */
+window.hl={
+  counts:()=>Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])),
+  /* rows from tools/hl_prep.py manifest.json; adds teams, game folders, players and clips that aren't there yet (never overwrites edits) */
+  async importManifest(rows,{teamsDef,roster:ros}={}){
+    const out=[],now=Date.now();
+    for(const t of teamsDef||[])if(!data.hlteam[t.id])out.push(["hlteam",t.id,{...t,created:now}]);
+    const alias={};
+    for(const [tid,list] of Object.entries(ros||{}))for(const x of list){const p=typeof x==="string"?{name:x}:x;alias[tid]=alias[tid]||{};for(const tg of [p.name,...(p.tags||[])])alias[tid][tg]=p.name;
+      const pid=(tid+"-"+p.name).toLowerCase().replace(/[^a-z0-9]+/g,"-");if(!data.hlplayer[pid])out.push(["hlplayer",pid,{team:tid,name:p.name,num:p.num??"",tags:p.tags||[],photo:p.photo||"",...(p.role?{role:p.role}:{}),...(p.note?{note:p.note}:{}),created:now}])}
+    const coachTags=(tid,title)=>(ros?.[tid]||[]).filter(x=>x&&x.role==="coach").filter(x=>[x.name,...(x.tags||[])].some(tg=>new RegExp("\\b"+tg.replace(/[^\w ]/g,"")+"\\b","i").test(title))).map(x=>x.name);
+    const mapP=(tid,a)=>[...new Set((a||[]).map(n=>(alias[tid]||{})[n]||n))];
+    const gid=(t,g)=>(t+"-"+g).toLowerCase().replace(/[^a-z0-9]+/g,"-");const seen=new Set();
+    for(const r of rows){const g=gid(r.team,r.game);if(!data.hlgame[g]&&!seen.has(g)){seen.add(g);out.push(["hlgame",g,{team:r.team,name:r.game,opp:r.opp||r.game.replace(/^[A-Za-z]+ vs\.? /i,""),date:r.date||"",top5:[],created:now,by:"Kodak import"}])}
+      if(!data.hlclip[r.id])out.push(["hlclip",r.id,{team:r.team,game:g,title:r.title,file:r.file,rel:r.rel,finished:!!r.finished,shooter:r.shooter||"",dur:r.dur||0,w:r.w||0,h:r.h||0,players:[...new Set([...mapP(r.team,r.players),...coachTags(r.team,r.title)])],unsure:r.unsure||[],tier:"",sounds:[],notes:"",web:r.web||"",thumb:r.thumb||"",driveUrl:r.driveUrl||"",removed:null,created:now,by:"Kodak import"}])}
+    await store.batchSet(out);return {written:out.length};
+  },
+  /* {clipId:{web,thumb,driveUrl}} -> fills in links once files are uploaded */
+  async setLinks(map){let n=0;for(const [id,o] of Object.entries(map))if(data.hlclip[id]){await store.update("hlclip",id,o);n++}return n},
+  /* {gameId:folderUrl} -> "Originals in Drive" link on each game */
+  async setGameLinks(map){let n=0;for(const [id,u] of Object.entries(map))if(data.hlgame[id]){await store.update("hlgame",id,{driveUrl:u});n++}return n},
+};
+
+/* ---------- boot ---------- */
+const firebaseConfig={apiKey:"AIzaSyAsWri-GSXMJVGg1Q3eKVsOKC6JQtCTQl4",authDomain:"eanna-media-calendar.firebaseapp.com",projectId:"eanna-media-calendar",storageBucket:"eanna-media-calendar.firebasestorage.app",messagingSenderId:"364025776600",appId:"1:364025776600:web:474dc0ac15931bf39dcaad"};
+if(DEMO){
+  store=memStore();me={name:"Milo"};people=[{id:"p-milo",name:"Milo"},{id:"p-clyde",name:"Clyde"},{id:"p-anna",name:"Anna"}];
+  fetch("hl-demo.json").then(r=>r.json()).then(d=>{data=d.data;sounds=d.sounds;/* preview only: a few sample "new" clips and calendar posts so those features can be seen */
+    const cl=Object.values(data.hlclip).filter(c=>!c.removed);cl.filter(c=>c.team==="sl").slice(-9).forEach(c=>c.created=Date.now()+864e5);
+    posts=Object.fromEntries([["p1","2026-11-29","Sligo highlights reel","Posted"],["p2","2026-11-16","Tralee game-day recap","Posted"],["p3","2026-12-06","Ballincollig top plays","Scheduled"],["p4","2026-12-10","Misha player feature","Idea"]].map(([id,date,title,status])=>[id,{id,date,title,status}]));
+    cl.filter(c=>c.team==="sl").forEach((c,i)=>{if(i%23===0)c.favBy=["p-clyde"];if(i%31===0)c.favBy=[...(c.favBy||[]),"p-anna"];if(i%37===0)c.favBy=[...(c.favBy||[]),"p-milo"]});
+    cl.filter(c=>c.team==="sl").slice(0,4).forEach((c,i)=>c.posts=[["p1","p2","p3","p1"][i]]);
+    note("Preview with the real clip list. Nothing here is saved.");render()});
+}else{
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app);let booted=false;
+  note("Loading…");
+  onAuthStateChanged(auth,u=>{
+    if(!u){$("#notice").innerHTML=`Sign in on the <a href="./">Éanna Media Calendar</a> first, then come back here.`;$("#notice").hidden=false;return}
+    if(booted)return;booted=true;me={name:(u.displayName||u.email||"").split(" ")[0],email:u.email};store=fsStore(fdb);
+  });
+}
+render();
+</script>
+</body></html>
