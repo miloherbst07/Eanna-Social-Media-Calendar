@@ -1062,6 +1062,31 @@ body.at-home{overflow:hidden}
 
 #e-draft,[data-todraft]{display:none!important}
 
+
+/* Option A dropdowns (2026-12-08) */
+.fdd-src{display:none!important}
+.fddrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 14px}
+.fddrow[hidden]{display:none}
+.fddbox{position:relative;min-width:150px;flex:0 1 210px}
+.fddsel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:7px 34px 7px 12px;border-radius:10px;background:var(--surface,#14164A);border:1px solid var(--line-strong,rgba(255,255,255,.18));text-align:left;position:relative;color:var(--ink,#F4F4FF);cursor:pointer;font:inherit}
+.fddsel small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#A6A8D6);font-weight:700;line-height:1.3}
+.fddsel span{font-weight:700;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fddsel::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted,#A6A8D6);border-bottom:2px solid var(--muted,#A6A8D6);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.fddbox.open .fddsel::after{transform:translateY(-25%) rotate(225deg)}
+.fddsel.on{border-color:var(--orange,#FF5A00)}.fddsel.on span{color:var(--fdd-act,color-mix(in srgb,var(--orange,#FF5A00) 72%,var(--ink,#fff)))}
+.fddsel:hover{border-color:rgba(255,255,255,.32)}
+.fddmenu{position:absolute;z-index:80;left:0;top:calc(100% + 6px);min-width:100%;width:max-content;max-width:min(320px,88vw);max-height:min(360px,60vh);overflow:auto;background:var(--surface,#1E2166);border:1px solid var(--line-strong,rgba(255,255,255,.18));border-radius:12px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.35);animation:fddIn .14s ease-out}
+@keyframes fddIn{from{opacity:0;transform:translateY(-4px)}}
+.fddopt{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--ink,#F4F4FF);text-align:left;background:none;border:0;cursor:pointer;font:inherit}
+.fddopt .fddt{flex:1}
+.fddopt small{color:var(--muted,#A6A8D6);font-size:12.5px;margin-left:12px}
+.fddopt:hover{background:color-mix(in srgb,var(--ink,#fff) 7%,transparent)}
+.fddopt.act{background:color-mix(in srgb,var(--orange,#FF5A00) 16%,transparent);color:var(--fdd-act,color-mix(in srgb,var(--orange,#FF5A00) 72%,var(--ink,#fff)));font-weight:700}
+.fddck{width:18px;height:18px;border-radius:5px;border:2px solid var(--line-strong,rgba(255,255,255,.3));flex:none;position:relative}
+.fddck.on{background:var(--orange,#FF5A00);border-color:var(--orange,#FF5A00)}
+.fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fddextra{align-self:center;margin-left:6px}
+@media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
 </style>
 </head>
 <body class="has-side at-home">
@@ -1224,7 +1249,7 @@ body.at-home{overflow:hidden}
         <button class="btn" data-q="30">Next 30 days</button>
       </div>
     </div>
-    <div class="filters" id="filters"></div>
+    <div class="filters" id="filters" data-fdd="Categories" data-fdd-multi></div>
     <div id="calbody"></div>
   </section>
 
@@ -1238,7 +1263,7 @@ body.at-home{overflow:hidden}
       <button class="btn primary" id="newidea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New idea</button>
     </div>
     <div class="ideatools"><span class="hint" id="ideahint"></span><button class="btn" type="button" id="ideaexpand">Open all</button></div>
-    <div class="whochips" id="ideawho"></div>
+    <div class="whochips" id="ideawho" data-fdd="Submitted by"></div>
     <div class="board" id="board"></div>
     <details class="bank" id="bank">
       <summary>
@@ -1286,7 +1311,7 @@ body.at-home{overflow:hidden}
       <button class="btn" id="newgoaltopic">+ New topic</button>
       <button class="btn primary" id="newgoal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New goal</button>
     </div>
-    <div class="whochips" id="goalwho"></div>
+    <div class="whochips" id="goalwho" data-fdd="Whose"></div>
     <div class="seg gtermseg" id="goalterm" role="group" aria-label="Which term to show"></div>
     <div class="gboard" id="goalboard"></div>
   </section>
@@ -1314,7 +1339,7 @@ body.at-home{overflow:hidden}
       </div>
       <button class="btn primary" id="newtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New task</button>
     </div>
-    <div class="filters" id="taskfilters"></div>
+    <div class="filters" id="taskfilters" data-fdd="Whose"></div>
     <div class="board" id="taskboard"></div>
   </section>
 
@@ -1337,7 +1362,7 @@ body.at-home{overflow:hidden}
       <span style="flex:1"></span>
       <button class="btn primary" id="newshoot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add video</button>
     </div>
-    <div class="filters" id="shootfilters"></div>
+    <div class="filters" id="shootfilters" data-fdd="Stage"></div>
     <div id="shootbody"></div>
   </section>
 
@@ -1361,7 +1386,7 @@ body.at-home{overflow:hidden}
         <option value="">All platforms (totals)</option>
       </select>
     </div>
-    <div class="filters" id="sfilters"></div>
+    <div class="filters" id="sfilters" data-fdd="Categories" data-fdd-multi></div>
 
     <div class="tiles" id="tiles"></div>
     <details class="block fol" id="followers"></details>
@@ -4135,6 +4160,65 @@ document.querySelectorAll("#home .hpane").forEach(p=>{
 
 renderAll();
 window.matchMedia("(max-width:760px)").addEventListener("change",()=>renderCalendar());
+})();
+</script>
+<script>
+/* Option A dropdowns (2026-12-08): any element with data-fdd="Label" that holds a row of pill
+   buttons (aria-pressed / aria-current) is shown as dropdown boxes instead. The pill buttons stay
+   in the page, hidden, and picking an option clicks the real button, so every filter keeps working.
+   data-fdd-multi  -> tick-box list that stays open (e.g. category on/off)
+   data-fdd-phone  -> only turn into a dropdown on phones (<=860px)
+   <span class="wlab">Label</span> inside the row starts a new box with that label. */
+(function(){
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const on=b=>b.getAttribute("aria-pressed")==="true"||b.getAttribute("aria-current")==="true"||b.getAttribute("aria-current")==="page";
+  const phone=()=>matchMedia("(max-width:860px)").matches;
+  const partsOf=b=>{const c=b.cloneNode(true);let n="";c.querySelectorAll("small,b,.n,.dur").forEach(x=>{const v=x.textContent.trim();if(/^[\d.,]+[kKmM]?$/.test(v)){if(!n)n=v;x.remove()}else if(x.tagName==="SMALL"||x.classList.contains("n"))x.remove()});c.querySelectorAll("i,.pav,.th,svg,img").forEach(x=>x.remove());
+    return {t:c.textContent.replace(/\s+/g," ").trim()||b.title||"…",n}};
+  let openKey=null;
+  function groups(src){
+    const out=[];let cur={label:src.dataset.fdd,btns:[]};
+    for(const el of src.children){
+      if(el.classList.contains("wlab")){if(cur.btns.length)out.push(cur);cur={label:el.textContent.trim(),btns:[]};continue}
+      if(el.tagName==="BUTTON"||el.getAttribute("role")==="button")cur.btns.push(el);
+    }
+    if(cur.btns.length)out.push(cur);return out;
+  }
+  function build(src){
+    const key=src.id||src.dataset.fdd,multi=src.hasAttribute("data-fdd-multi");
+    let row=src.previousElementSibling;
+    if(!row||!row.classList.contains("fddrow")){row=document.createElement("div");row.className="fddrow";src.before(row)}
+    const active=!src.hasAttribute("data-fdd-phone")||phone();
+    src.classList.toggle("fdd-src",active);
+    const hidden=src.style.display==="none"||src.hidden;
+    row.hidden=!active||hidden;
+    if(!active||hidden){row.innerHTML="";return}
+    const gs=groups(src);
+    row.innerHTML=gs.map((g,i)=>{
+      const sel=g.btns.filter(on),k=key+"#"+i;
+      let val;
+      if(multi)val=sel.length===g.btns.length?"All":sel.length===0?"None":sel.length<=2?sel.map(b=>partsOf(b).t).join(", "):sel.length+" of "+g.btns.length;
+      else val=sel.length?partsOf(sel[0]).t:"Any";
+      const changed=multi?sel.length!==g.btns.length:(sel.length&&g.btns.indexOf(sel[0])!==0);
+      const menu=openKey===k?`<div class="fddmenu" role="listbox">${g.btns.map((b,j)=>{const p=partsOf(b);return `<button type="button" class="fddopt${on(b)?" act":""}" data-fddi="${j}" role="option" aria-selected="${on(b)}">${multi?`<span class="fddck${on(b)?" on":""}"></span>`:""}<span class="fddt">${esc(p.t)}</span>${p.n?`<small>${esc(p.n)}</small>`:""}</button>`}).join("")}</div>`:"";
+      return `<div class="fddbox${openKey===k?" open":""}" data-fddk="${esc(k)}"><button type="button" class="fddsel${changed?" on":""}" aria-haspopup="listbox" aria-expanded="${openKey===k}"><small>${esc(g.label||"Show")}</small><span>${esc(val)}</span></button>${menu}</div>`;
+    }).join("");
+    // keep anything else that lived in the row (e.g. the calendar legend)
+    [...src.children].filter(el=>!el.classList.contains("wlab")&&el.tagName!=="BUTTON"&&el.getAttribute("role")!=="button").forEach(el=>{const c=el.cloneNode(true);c.classList.add("fddextra");row.appendChild(c)});
+    row.querySelectorAll(".fddbox").forEach((box,i)=>{
+      const g=gs[i],k=box.dataset.fddk;
+      box.querySelector(".fddsel").onclick=e=>{e.stopPropagation();openKey=openKey===k?null:k;build(src)};
+      box.querySelectorAll("[data-fddi]").forEach(o=>o.onclick=e=>{e.stopPropagation();const b=g.btns[+o.dataset.fddi];if(!multi)openKey=null;b.click();setTimeout(()=>{const s=document.getElementById(src.id)||src;if(s.isConnected)build(s)},0)});
+    });
+    src._ddSig=src.innerHTML+"|"+src.style.display+"|"+active;
+  }
+  function scan(){document.querySelectorAll("[data-fdd]").forEach(src=>{const sig=src.innerHTML+"|"+src.style.display+"|"+(!src.hasAttribute("data-fdd-phone")||phone());if(src._ddSig!==sig)build(src)})}
+  let q=0;const kick=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;scan()})}};
+  new MutationObserver(muts=>{if(muts.some(m=>!(m.target.closest&&m.target.closest(".fddrow"))))kick()}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","aria-pressed","aria-current","hidden"]});
+  addEventListener("click",e=>{if(openKey&&!e.target.closest(".fddbox")&&!e.target.closest("[data-fdd]")){openKey=null;document.querySelectorAll("[data-fdd]").forEach(s=>s._ddSig=null);kick()}});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&openKey){openKey=null;document.querySelectorAll("[data-fdd]").forEach(s=>s._ddSig=null);kick()}});
+  addEventListener("resize",kick);
+  if(document.readyState==="loading")addEventListener("DOMContentLoaded",scan);else scan();
 })();
 </script>
 </body>

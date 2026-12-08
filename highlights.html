@@ -162,6 +162,7 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .phero .phimg{height:170px;width:auto;margin:-10px 0 -16px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 .hnum{color:var(--orange)}
 @media(max-width:700px){.phero{flex-wrap:nowrap;align-items:flex-end;gap:12px}.phero .phimg{height:118px;margin:-6px 0 -10px}.phero h3{font-size:30px!important}.phero .kpis{display:none}.pcard{width:104px}.pcard .pimg{height:118px}.pcard .pimg img{height:114px}}
+.fddwrap{display:flex;flex-wrap:wrap;gap:8px}
 .gchips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
 .gchip{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#D9DAF5;font-weight:600;font-size:13px}
 .gchip small{color:var(--muted);margin-left:4px}
@@ -231,13 +232,19 @@ textarea.inp{min-height:70px;resize:vertical}
 
 /* phone */
 .pbar{display:none}
+.sscrim,.menubtn{display:none}
 .ptabs{display:none}
 @media (max-width:860px){
-  .side{display:none}
+  .side{display:flex;position:fixed;left:0;top:0;bottom:0;height:100%;width:min(280px,84vw);z-index:60;overflow-y:auto;padding-top:calc(env(safe-area-inset-top,0px) + 18px);transform:translateX(-105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:10px 0 40px rgba(0,0,0,.5)}
+  body.menu-open .side{transform:none}
+  .sscrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(5,6,25,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.menu-open .sscrim{opacity:1;pointer-events:auto}
+  .menubtn{display:flex;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;align-items:center;justify-content:center;flex:none}
+  .menubtn svg{width:22px!important;height:22px}
   .pbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:linear-gradient(90deg,#2A1606,var(--navy-deep));position:sticky;top:0;z-index:20;border-bottom:2px solid var(--orange)}
   .pbar svg{width:30px}.pbar b{font-family:var(--display);font-style:italic;font-weight:800;font-size:22px}
   .pbar a{margin-left:auto;text-decoration:none}
-  main{padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 90px)}
+  main{padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
   .top h2{font-size:34px}
   .top .right{margin-left:0;width:100%}.search{width:100%}
   .pteams{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
@@ -257,13 +264,38 @@ textarea.inp{min-height:70px;resize:vertical}
   .modal{grid-template-columns:1fr;max-height:calc(100vh - 20px);overflow:auto}
   .scrim{padding:10px;align-items:start}
   .player{min-height:0}
-  .ptabs{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(10,11,40,.96);border-top:1px solid var(--line);z-index:30}
+  .ptabs{display:none!important;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(10,11,40,.96);border-top:1px solid var(--line);z-index:30}
   .ptabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);min-width:48px}
   .ptabs svg{width:21px;height:21px}
   .ptabs button[aria-current="page"]{color:#fff}.ptabs button[aria-current="page"] svg{color:var(--gold)}
 }
 @media (min-width:861px){.pteams{display:none}}
 @media (prefers-reduced-motion:no-preference){.clip .th,.gi,.tab{transition:box-shadow .15s,background .15s}}
+
+/* Option A dropdowns (2026-12-08) */
+.fdd-src{display:none!important}
+.fddrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 14px}
+.fddrow[hidden]{display:none}
+.fddbox{position:relative;min-width:150px;flex:0 1 210px}
+.fddsel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:7px 34px 7px 12px;border-radius:10px;background:var(--surface,#14164A);border:1px solid var(--line-strong,rgba(255,255,255,.18));text-align:left;position:relative;color:var(--ink,#F4F4FF);cursor:pointer;font:inherit}
+.fddsel small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#A6A8D6);font-weight:700;line-height:1.3}
+.fddsel span{font-weight:700;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fddsel::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted,#A6A8D6);border-bottom:2px solid var(--muted,#A6A8D6);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.fddbox.open .fddsel::after{transform:translateY(-25%) rotate(225deg)}
+.fddsel.on{border-color:var(--orange,#FF5A00)}.fddsel.on span{color:var(--fdd-act,color-mix(in srgb,var(--orange,#FF5A00) 72%,var(--ink,#fff)))}
+.fddsel:hover{border-color:rgba(255,255,255,.32)}
+.fddmenu{position:absolute;z-index:80;left:0;top:calc(100% + 6px);min-width:100%;width:max-content;max-width:min(320px,88vw);max-height:min(360px,60vh);overflow:auto;background:var(--surface,#1E2166);border:1px solid var(--line-strong,rgba(255,255,255,.18));border-radius:12px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.35);animation:fddIn .14s ease-out}
+@keyframes fddIn{from{opacity:0;transform:translateY(-4px)}}
+.fddopt{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--ink,#F4F4FF);text-align:left;background:none;border:0;cursor:pointer;font:inherit}
+.fddopt .fddt{flex:1}
+.fddopt small{color:var(--muted,#A6A8D6);font-size:12.5px;margin-left:12px}
+.fddopt:hover{background:color-mix(in srgb,var(--ink,#fff) 7%,transparent)}
+.fddopt.act{background:color-mix(in srgb,var(--orange,#FF5A00) 16%,transparent);color:var(--fdd-act,color-mix(in srgb,var(--orange,#FF5A00) 72%,var(--ink,#fff)));font-weight:700}
+.fddck{width:18px;height:18px;border-radius:5px;border:2px solid var(--line-strong,rgba(255,255,255,.3));flex:none;position:relative}
+.fddck.on{background:var(--orange,#FF5A00);border-color:var(--orange,#FF5A00)}
+.fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fddextra{align-self:center;margin-left:6px}
+@media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -281,7 +313,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
 </defs></svg>
 
-<div class="pbar"><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><b>Game Highlights</b><a class="chip" href="./">⌂ Spaces</a></div>
+<div class="pbar"><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><b>Game Highlights</b><a class="chip" href="./">⌂ Spaces</a></div>
 <div class="app">
   <aside class="side" aria-label="Highlights menu">
     <div class="brand"><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><div><b>Game Highlights</b><small>Season 26-27</small></div></div>
@@ -295,13 +327,14 @@ textarea.inp{min-height:70px;resize:vertical}
   </aside>
   <main>
     <div class="notice" id="notice" hidden></div>
-    <div class="pteams" id="pteams"></div>
+    <div class="pteams" id="pteams" data-fdd="Team" data-fdd-phone></div>
     <div id="view"></div>
   </main>
 </div>
 <nav class="ptabs" id="ptabs" aria-label="Highlights sections"></nav>
 <div id="modalHost"></div>
 <div class="toast" id="toast" hidden></div>
+<div class="sscrim" id="sscrim"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -371,6 +404,7 @@ const games=t=>Object.values(data.hlgame).filter(g=>g.team===t).sort((a,b)=>(b.d
 const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c));
 const roster=t=>Object.values(data.hlplayer).filter(p=>p.team===t).sort((a,b)=>((a.role==="coach")-(b.role==="coach"))||(!!a.note-!!b.note)||a.name.localeCompare(b.name));
 const isCoach=p=>p&&p.role==="coach";
+const ddInner=h=>h.replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"");
 const sortClips=a=>a.sort((x,y)=>"SABC".indexOf(x.tier||"Z")-"SABC".indexOf(y.tier||"Z")||(y.finished-x.finished)||x.title.localeCompare(y.title));
 const PLAYS=[["dunk","Dunk"],["three","Three"],["mid","Mid-range"],["layup","Layup / finish"],["block","Block"],["steal","Steal"],["assist","Assist"],["andone","And-one"],["defence","Defence"],["hype","Celebration"]];
 const PL=Object.fromEntries(PLAYS);
@@ -410,7 +444,7 @@ function renderNav(){const t=curTeam();const tid=t?.id;
   const badge={games:tid?teamClips(tid).filter(isNew).length:0,all:tid?teamClips(tid).filter(c=>!c.tier).length:0,players:tid?unsureClips(tid).length:0,bin:clipsAll().filter(c=>c.removed).length};
   $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>`${n===6?'<div class="shead">MANAGE</div>':""}<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${badge[k]?`<em class="${k==="bin"?"q":""}" title="${k==="games"?"new since your last visit":k==="all"?"not tiered yet":k==="players"?"unsure players":"removed"}">${badge[k]}</em>`:""}</button>`).join("");
   $("#ptabs").innerHTML=VIEWS.filter(v=>v[0]!=="bin"&&v[0]!=="sounds").map(([k,l,i])=>`<button data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${({games:"Games",players:"Players",favs:"Faves",all:"All clips",top5:"Top 5s",sounds:"Sounds",manage:"Folders"})[k]}</button>`).join("");
-  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{st.view=b.dataset.view;st.player=st.view==="players"?st.player:"";render();scrollTo(0,0)});
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{setMenu(false);st.view=b.dataset.view;st.player=st.view==="players"?st.player:"";render();scrollTo(0,0)});
   $("#teamsw").innerHTML=t?`${teamDot(t)}<span><b>${esc(t.name)}</b><small>${teamClips(t.id).length} clips · switch team</small></span><span class="car">▾</span>`:`<span><b>No teams yet</b></span>`;
   $("#teamsw").setAttribute("aria-expanded",st.teamMenu);$("#teammenu").hidden=!st.teamMenu;
   $("#teammenu").innerHTML=teams().map(x=>`<button data-team="${esc(x.id)}">${teamDot(x)}${esc(x.name)}</button>`).join("")+`<button data-view="manage">＋ Add a team</button>`;
@@ -438,7 +472,7 @@ function vGames(t){
   const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow"><div class="tl" style="background:${TC[k]}">${k}<small>${n}</small></div><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
   const un=cs.filter(c=>!c.tier),lim=st.showAll?un.length:24;
   const allNew=teamClips(t.id).filter(isNew).length;
-  return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist">${list}</div><div class="panel">
+  return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist" data-fdd="Game" data-fdd-phone>${list}</div><div class="panel">
    <div class="ghead"><div><div class="sc">Éanna <span>vs</span> ${esc(g.opp||g.name.replace(/^[A-Z]+ vs /i,""))}</div><div class="meta">${esc(t.name)} · ${esc(g.name)} · ${cs.length} clips (${fin} finished, ${cs.length-fin} unedited)</div></div>
    <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span></div></div>
    <div class="top5"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Open a clip and pick its rank</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
@@ -458,7 +492,7 @@ function vPlayers(t){
     const byGall=games(t.id).map(g=>[g,tT.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
     if(st.pgame&&!byGall.find(x=>x[0].id===st.pgame))st.pgame="";
     const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall;
-    const gchips=byGall.length?`<div class="gchips"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${tT.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
+    const gchips=byGall.length?`<div class="gchips" data-fdd="Game"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${tT.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
     body=`<div class="panel"><div class="phero"><img class="phimg" src="hl/crest.png" alt="" style="height:96px;margin:0"><div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">Team</h3><div class="sub" style="color:var(--muted);font-size:14px">${esc(t.name)} · ${allT.length} clips with no one player or coach: bench, warmups, crowd, walkouts. Tag a player in a clip and it moves to them.</div></div></div>
       ${gchips}${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
   }else if(st.player){
@@ -467,14 +501,14 @@ function vPlayers(t){
     const byGall=games(t.id).map(g=>[g,mine.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
     if(st.pgame&&!byGall.find(x=>x[0].id===st.pgame))st.pgame="";
     const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall,pr=pRec(st.player)||{};
-    const gchips=byGall.length?`<div class="gchips"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${mine.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
+    const gchips=byGall.length?`<div class="gchips" data-fdd="Game"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${mine.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
     const inTop=games(t.id).reduce((n,g)=>n+(g.top5||[]).filter(id=>mine.find(c=>c.id===id)).length,0);
     const pchips=`<div class="gchips cscroll" style="margin-top:8px">${[["","Any play"],...PLAYS].map(([k,l])=>{const n=k?mineAll.filter(c=>playsOf(c).includes(k)).length:mineAll.length;return n||!k?`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l} <small>${n}</small></button>`:""}).join("")}</div>`;
     const reel=st.reel?reelPanel(t,pr,mineAll):"";
     body=`<div class="panel"><div class="phero">${pr.photo?`<img class="phimg" src="${esc(pr.photo)}" alt="">`:av(st.player,84)}<div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">${pr.num!=null&&pr.num!==""?`<span class="hnum">#${esc(String(pr.num))}</span> `:""}${esc(st.player)}</h3><div class="sub" style="color:var(--muted);font-size:14px">${isCoach(pr)?"Coach · ":""}${esc(t.name)} · tagged in ${mine.length} clips across ${byGall.length} games${pr.note?" · "+esc(pr.note):""}</div>
       <div class="kpis"><div class="kpi"><b>${mine.length}</b><small>clips</small></div><div class="kpi"><b style="color:var(--S)">${mine.filter(c=>c.tier==="S").length}</b><small>S tier</small></div><div class="kpi"><b style="color:#FFD766">${inTop}</b><small>in a Top 5</small></div><div class="kpi"><b>${mine.filter(c=>c.finished).length}</b><small>finished</small></div></div>
       <button class="btn small" id="reelBtn" style="margin-top:6px">🎬 ${st.reel?"Hide season reel":"Season reel"}</button></div></div>
-      ${reel}${gchips}${pchips}${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
+      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
   }else body=`<p class="empty">No players yet. Add the roster in Teams &amp; folders.</p>`;
   return top("By player",`${esc(t.name)} · one clip can tag several players`)+strip+body;
 }
@@ -493,7 +527,7 @@ function vFavs(t){
   if(!st.fav||!ppl.find(p=>p.id===st.fav))st.fav=myPid()||ppl.find(p=>tc.some(c=>(c.favBy||[]).includes(p.id)))?.id||ppl[0]?.id||"";
   const p=personById(st.fav)||ppl.find(x=>x.id===st.fav),mine=sortClips(tc.filter(c=>(c.favBy||[]).includes(st.fav)));
   const byG=games(t.id).map(g=>[g,mine.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
-  const chips=`<div class="favp">${ppl.map(x=>{const n=tc.filter(c=>(c.favBy||[]).includes(x.id)).length;return `<button data-favp="${esc(x.id)}" aria-pressed="${x.id===st.fav}"><span class="pav">${esc(initials(x.name))}</span>${esc(x.name)}'s favourites <small>${n}</small></button>`}).join("")}</div>`;
+  const chips=`<div class="favp" data-fdd="Whose favourites">${ppl.map(x=>{const n=tc.filter(c=>(c.favBy||[]).includes(x.id)).length;return `<button data-favp="${esc(x.id)}" aria-pressed="${x.id===st.fav}"><span class="pav">${esc(initials(x.name))}</span>${esc(x.name)}'s favourites <small>${n}</small></button>`}).join("")}</div>`;
   return top("Favourites",`${esc(t.name)} · tap ☆ on any clip to add it to your own list`)+chips+(p?`<div class="panel"><div class="ph2">★ ${esc(p.name)}'s favourites <small>${mine.length} clips${st.fav===myPid()?" · yours":""}</small></div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||`<p class="empty">${st.fav===myPid()?"No favourites yet. Tap ☆ on a clip to add it.":"No favourites yet."}</p>`}</div>`:'<p class="empty">Add the team in the calendar\'s Settings › People first.</p>');
 }
 function vAll(t){
@@ -502,8 +536,7 @@ function vAll(t){
   const fl={fresh:isNew,unused:c=>!(c.posts||[]).length,used:c=>!!(c.posts||[]).length,new:c=>!c.tier,finished:c=>c.finished,raw:c=>!c.finished,noplayer:c=>!(c.players||[]).length,web:c=>!!c.web}[st.f];
   if(fl)cs=cs.filter(fl);if(st.play)cs=cs.filter(c=>playsOf(c).includes(st.play));if(q)cs=cs.filter(c=>matchQ(c,q));
   cs=sortClips(cs);const lim=st.showAll?cs.length:120;
-  return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…"))+`<div class="cscroll" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}</div>
-   <div class="gchips cscroll" style="margin:0 0 14px">${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
+  return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…"))+`<div class="fddwrap" data-fdd="Show">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}<span class="wlab">Play type</span>${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
    <div class="grid">${cs.slice(0,lim).map(c=>clipCard(c,{raw:1,prefix:`<span style="color:var(--muted)">${esc(data.hlgame[c.game]?.name||"")} · </span>`})).join("")||'<p class="empty">No clips match.</p>'}</div>${cs.length>lim?`<p><button class="btn ghost" id="showAll">Show all ${cs.length}</button></p>`:""}`;
 }
 function vTop5(t){
@@ -651,6 +684,12 @@ window.hl={
   async setGameLinks(map){let n=0;for(const [id,u] of Object.entries(map))if(data.hlgame[id]){await store.update("hlgame",id,{driveUrl:u});n++}return n},
 };
 
+/* ---------- phone menu (slide-out sidebar, like the calendar) ---------- */
+function setMenu(on){document.body.classList.toggle("menu-open",on);const b=document.getElementById("menubtn");if(b)b.setAttribute("aria-expanded",on)}
+document.getElementById("menubtn").onclick=()=>setMenu(!document.body.classList.contains("menu-open"));
+document.getElementById("sscrim").onclick=()=>setMenu(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+
 /* ---------- boot ---------- */
 const firebaseConfig={apiKey:"AIzaSyAsWri-GSXMJVGg1Q3eKVsOKC6JQtCTQl4",authDomain:"eanna-media-calendar.firebaseapp.com",projectId:"eanna-media-calendar",storageBucket:"eanna-media-calendar.firebasestorage.app",messagingSenderId:"364025776600",appId:"1:364025776600:web:474dc0ac15931bf39dcaad"};
 if(DEMO){
@@ -670,5 +709,64 @@ if(DEMO){
   });
 }
 render();
+</script>
+<script>
+/* Option A dropdowns (2026-12-08): any element with data-fdd="Label" that holds a row of pill
+   buttons (aria-pressed / aria-current) is shown as dropdown boxes instead. The pill buttons stay
+   in the page, hidden, and picking an option clicks the real button, so every filter keeps working.
+   data-fdd-multi  -> tick-box list that stays open (e.g. category on/off)
+   data-fdd-phone  -> only turn into a dropdown on phones (<=860px)
+   <span class="wlab">Label</span> inside the row starts a new box with that label. */
+(function(){
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const on=b=>b.getAttribute("aria-pressed")==="true"||b.getAttribute("aria-current")==="true"||b.getAttribute("aria-current")==="page";
+  const phone=()=>matchMedia("(max-width:860px)").matches;
+  const partsOf=b=>{const c=b.cloneNode(true);let n="";c.querySelectorAll("small,b,.n,.dur").forEach(x=>{const v=x.textContent.trim();if(/^[\d.,]+[kKmM]?$/.test(v)){if(!n)n=v;x.remove()}else if(x.tagName==="SMALL"||x.classList.contains("n"))x.remove()});c.querySelectorAll("i,.pav,.th,svg,img").forEach(x=>x.remove());
+    return {t:c.textContent.replace(/\s+/g," ").trim()||b.title||"…",n}};
+  let openKey=null;
+  function groups(src){
+    const out=[];let cur={label:src.dataset.fdd,btns:[]};
+    for(const el of src.children){
+      if(el.classList.contains("wlab")){if(cur.btns.length)out.push(cur);cur={label:el.textContent.trim(),btns:[]};continue}
+      if(el.tagName==="BUTTON"||el.getAttribute("role")==="button")cur.btns.push(el);
+    }
+    if(cur.btns.length)out.push(cur);return out;
+  }
+  function build(src){
+    const key=src.id||src.dataset.fdd,multi=src.hasAttribute("data-fdd-multi");
+    let row=src.previousElementSibling;
+    if(!row||!row.classList.contains("fddrow")){row=document.createElement("div");row.className="fddrow";src.before(row)}
+    const active=!src.hasAttribute("data-fdd-phone")||phone();
+    src.classList.toggle("fdd-src",active);
+    const hidden=src.style.display==="none"||src.hidden;
+    row.hidden=!active||hidden;
+    if(!active||hidden){row.innerHTML="";return}
+    const gs=groups(src);
+    row.innerHTML=gs.map((g,i)=>{
+      const sel=g.btns.filter(on),k=key+"#"+i;
+      let val;
+      if(multi)val=sel.length===g.btns.length?"All":sel.length===0?"None":sel.length<=2?sel.map(b=>partsOf(b).t).join(", "):sel.length+" of "+g.btns.length;
+      else val=sel.length?partsOf(sel[0]).t:"Any";
+      const changed=multi?sel.length!==g.btns.length:(sel.length&&g.btns.indexOf(sel[0])!==0);
+      const menu=openKey===k?`<div class="fddmenu" role="listbox">${g.btns.map((b,j)=>{const p=partsOf(b);return `<button type="button" class="fddopt${on(b)?" act":""}" data-fddi="${j}" role="option" aria-selected="${on(b)}">${multi?`<span class="fddck${on(b)?" on":""}"></span>`:""}<span class="fddt">${esc(p.t)}</span>${p.n?`<small>${esc(p.n)}</small>`:""}</button>`}).join("")}</div>`:"";
+      return `<div class="fddbox${openKey===k?" open":""}" data-fddk="${esc(k)}"><button type="button" class="fddsel${changed?" on":""}" aria-haspopup="listbox" aria-expanded="${openKey===k}"><small>${esc(g.label||"Show")}</small><span>${esc(val)}</span></button>${menu}</div>`;
+    }).join("");
+    // keep anything else that lived in the row (e.g. the calendar legend)
+    [...src.children].filter(el=>!el.classList.contains("wlab")&&el.tagName!=="BUTTON"&&el.getAttribute("role")!=="button").forEach(el=>{const c=el.cloneNode(true);c.classList.add("fddextra");row.appendChild(c)});
+    row.querySelectorAll(".fddbox").forEach((box,i)=>{
+      const g=gs[i],k=box.dataset.fddk;
+      box.querySelector(".fddsel").onclick=e=>{e.stopPropagation();openKey=openKey===k?null:k;build(src)};
+      box.querySelectorAll("[data-fddi]").forEach(o=>o.onclick=e=>{e.stopPropagation();const b=g.btns[+o.dataset.fddi];if(!multi)openKey=null;b.click();setTimeout(()=>{const s=document.getElementById(src.id)||src;if(s.isConnected)build(s)},0)});
+    });
+    src._ddSig=src.innerHTML+"|"+src.style.display+"|"+active;
+  }
+  function scan(){document.querySelectorAll("[data-fdd]").forEach(src=>{const sig=src.innerHTML+"|"+src.style.display+"|"+(!src.hasAttribute("data-fdd-phone")||phone());if(src._ddSig!==sig)build(src)})}
+  let q=0;const kick=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;scan()})}};
+  new MutationObserver(muts=>{if(muts.some(m=>!(m.target.closest&&m.target.closest(".fddrow"))))kick()}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style","aria-pressed","aria-current","hidden"]});
+  addEventListener("click",e=>{if(openKey&&!e.target.closest(".fddbox")&&!e.target.closest("[data-fdd]")){openKey=null;document.querySelectorAll("[data-fdd]").forEach(s=>s._ddSig=null);kick()}});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&openKey){openKey=null;document.querySelectorAll("[data-fdd]").forEach(s=>s._ddSig=null);kick()}});
+  addEventListener("resize",kick);
+  if(document.readyState==="loading")addEventListener("DOMContentLoaded",scan);else scan();
+})();
 </script>
 </body></html>
