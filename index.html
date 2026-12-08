@@ -914,6 +914,15 @@ body.at-home{overflow:hidden}
 .home[data-style="1"] .hpane::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 34%,var(--glow,rgba(255,90,0,.35)),transparent 72%);pointer-events:none}
 .home[data-style="1"] .hpane[data-space="youtube"]{--glow:rgba(255,0,0,.28)}
 .home[data-style="1"] .hpane[data-space="aad"]{--glow:rgba(163,103,175,.35)}
+.hp-logo.hl{width:60%}.hp-logo.lib{width:60%}
+.home[data-style="1"] .hpane[data-space="highlights"]{--glow:rgba(255,170,0,.38)}
+.home[data-style="1"] .hpane[data-space="library"]{--glow:rgba(110,150,255,.35)}
+.home[data-style="2"] .hpane[data-space="highlights"]{background:linear-gradient(165deg,#C46A0A,#6A2A10 55%,#2A1606)}
+.home[data-style="2"] .hpane[data-space="library"]{background:linear-gradient(165deg,#3B5FC4,#1C2A78 55%,#0E1240)}
+.home[data-style="3"] .hpane[data-space="highlights"] .hp-led{background-image:radial-gradient(circle,#FFB020 2.5px,transparent 3px);filter:drop-shadow(0 0 4px #FFB020)}
+.home[data-style="3"] .hpane[data-space="library"] .hp-led{background-image:radial-gradient(circle,#7FA8FF 2.5px,transparent 3px);filter:drop-shadow(0 0 4px #7FA8FF)}
+.home[data-style="5"] .hpane[data-space="highlights"]{background:radial-gradient(90% 60% at 50% 45%,#7A4A10,#3A2008 60%,#160C04)}
+.home[data-style="5"] .hpane[data-space="library"]{background:radial-gradient(90% 60% at 50% 45%,#2F4A9A,#16224A 60%,#090E24)}
 .home[data-style="1"] .hp-ring{padding:5px;background:conic-gradient(from 200deg,rgba(255,255,255,.6),var(--glow,#FF5A00),rgba(255,255,255,.08),rgba(255,255,255,.6));box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .home[data-style="1"] .hp-ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(120% 120% at 50% 0%,#2A2F9A,#151360 55%,#0B0A3A);z-index:-1}
 .home[data-style="1"] .hpane.live:hover{--ty:-6px;border-color:rgba(255,140,60,.6);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,140,60,.3),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -1116,6 +1125,41 @@ body.at-home{overflow:hidden}
           <span class="uc-tape"><span>UNDER CONSTRUCTION · UNDER CONSTRUCTION · UNDER CONSTRUCTION · UNDER CONSTRUCTION · </span></span>
           <svg class="uc-cone" viewBox="0 0 64 72"><path d="M26 6h12l16 56H10z" fill="#FF6A00"/><path d="M22.5 20h19l3 11h-25zM17.6 38h28.8l3 11H14.6z" fill="#fff"/><rect x="4" y="60" width="56" height="8" rx="3" fill="#E35500"/></svg>
           <svg class="uc-barrier" viewBox="0 0 160 90"><defs><pattern id="ucs2" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#FFC21A"/><rect x="11" width="11" height="22" fill="#15173D"/></pattern></defs><rect x="8" y="14" width="144" height="26" rx="4" fill="url(#ucs2)"/><path d="M28 40l-14 46M132 40l14 46M28 40l14 46M132 40l-14 46" stroke="#C9CBE0" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="10" r="7" fill="#FF6A00"/><circle cx="140" cy="10" r="7" fill="#FF6A00"/></svg>
+          <span class="uc-led">COMING SOON</span>
+          <span class="uc-stamp">Under construction</span>
+          <span class="uc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18a7 7 0 0114 0M12 5v3M9 8h6"/></svg>Under construction</span>
+        </span>
+      </div>
+      <div class="hpane soon" data-space="highlights" role="button" tabindex="0" aria-disabled="true" style="--i:3">
+        <span class="hp-led" aria-hidden="true"></span>
+        <span class="hp-art"><span class="hp-ring"><svg class="hp-logo hl" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hpHlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient></defs><rect x="6" y="10" width="108" height="100" rx="24" fill="url(#hpHlG)"/>
+          <g fill="#1C2070" opacity=".35"><rect x="18" y="17" width="10" height="8" rx="2"/><rect x="36" y="17" width="10" height="8" rx="2"/><rect x="54" y="17" width="10" height="8" rx="2"/><rect x="72" y="17" width="10" height="8" rx="2"/><rect x="90" y="17" width="10" height="8" rx="2"/><rect x="18" y="95" width="10" height="8" rx="2"/><rect x="36" y="95" width="10" height="8" rx="2"/><rect x="54" y="95" width="10" height="8" rx="2"/><rect x="72" y="95" width="10" height="8" rx="2"/><rect x="90" y="95" width="10" height="8" rx="2"/></g>
+          <circle cx="56" cy="62" r="25" fill="#1C2070"/><g fill="none" stroke="#FFB23A" stroke-width="3.2" stroke-linecap="round"><path d="M56 37v50M31 62h50M39 44c8 8 8 28 0 36M73 44c-8 8-8 28 0 36"/></g>
+          <path d="M94 30l3.2 9.3 9.3 3.2-9.3 3.2L94 55l-3.2-9.3-9.3-3.2 9.3-3.2z" fill="#fff"/><path d="M86 64l1.6 4.4 4.4 1.6-4.4 1.6L86 76l-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff" opacity=".85"/></svg></span></span>
+        <span class="hp-txt"><span class="hp-name">Game Highlights</span><span class="hp-sub">Every highlight, by team, game and player</span></span>
+        <span class="uc" aria-hidden="true">
+          <span class="uc-tape"><span>UNDER CONSTRUCTION · UNDER CONSTRUCTION · UNDER CONSTRUCTION · UNDER CONSTRUCTION · </span></span>
+          <svg class="uc-cone" viewBox="0 0 64 72"><path d="M26 6h12l16 56H10z" fill="#FF6A00"/><path d="M22.5 20h19l3 11h-25zM17.6 38h28.8l3 11H14.6z" fill="#fff"/><rect x="4" y="60" width="56" height="8" rx="3" fill="#E35500"/></svg>
+          <svg class="uc-barrier" viewBox="0 0 160 90"><defs><pattern id="ucs3" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#FFC21A"/><rect x="11" width="11" height="22" fill="#15173D"/></pattern></defs><rect x="8" y="14" width="144" height="26" rx="4" fill="url(#ucs3)"/><path d="M28 40l-14 46M132 40l14 46M28 40l14 46M132 40l-14 46" stroke="#C9CBE0" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="10" r="7" fill="#FF6A00"/><circle cx="140" cy="10" r="7" fill="#FF6A00"/></svg>
+          <span class="uc-led">COMING SOON</span>
+          <span class="uc-stamp">Under construction</span>
+          <span class="uc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18a7 7 0 0114 0M12 5v3M9 8h6"/></svg>Under construction</span>
+        </span>
+      </div>
+
+      <div class="hpane soon" data-space="library" role="button" tabindex="0" aria-disabled="true" style="--i:4">
+        <span class="hp-led" aria-hidden="true"></span>
+        <span class="hp-art"><span class="hp-ring"><svg class="hp-logo lib" viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="22" y="14" width="70" height="86" rx="10" fill="#7FA8FF" transform="rotate(-10 57 57)"/>
+          <rect x="30" y="20" width="70" height="86" rx="10" fill="#FFFFFF" transform="rotate(6 65 63)"/>
+          <g transform="rotate(6 65 63)"><rect x="37" y="28" width="56" height="44" rx="6" fill="#1C2070"/><circle cx="52" cy="42" r="6" fill="#FFC21A"/><path d="M37 66l17-15 12 10 10-7 17 12v2a6 6 0 01-6 6H43a6 6 0 01-6-6z" fill="#FF5A00"/>
+          <rect x="37" y="80" width="40" height="6" rx="3" fill="#1C2070" opacity=".55"/><rect x="37" y="91" width="26" height="6" rx="3" fill="#1C2070" opacity=".3"/></g>
+          <circle cx="94" cy="92" r="15" fill="#FF5A00"/><path d="M90 85v14l11-7z" fill="#fff"/></svg></span></span>
+        <span class="hp-txt"><span class="hp-name">Library</span><span class="hp-sub">Everything we've posted, plus every photo</span></span>
+        <span class="uc" aria-hidden="true">
+          <span class="uc-tape"><span>UNDER CONSTRUCTION · UNDER CONSTRUCTION · UNDER CONSTRUCTION · UNDER CONSTRUCTION · </span></span>
+          <svg class="uc-cone" viewBox="0 0 64 72"><path d="M26 6h12l16 56H10z" fill="#FF6A00"/><path d="M22.5 20h19l3 11h-25zM17.6 38h28.8l3 11H14.6z" fill="#fff"/><rect x="4" y="60" width="56" height="8" rx="3" fill="#E35500"/></svg>
+          <svg class="uc-barrier" viewBox="0 0 160 90"><defs><pattern id="ucs4" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#FFC21A"/><rect x="11" width="11" height="22" fill="#15173D"/></pattern></defs><rect x="8" y="14" width="144" height="26" rx="4" fill="url(#ucs4)"/><path d="M28 40l-14 46M132 40l14 46M28 40l14 46M132 40l-14 46" stroke="#C9CBE0" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="10" r="7" fill="#FF6A00"/><circle cx="140" cy="10" r="7" fill="#FF6A00"/></svg>
           <span class="uc-led">COMING SOON</span>
           <span class="uc-stamp">Under construction</span>
           <span class="uc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18a7 7 0 0114 0M12 5v3M9 8h6"/></svg>Under construction</span>
