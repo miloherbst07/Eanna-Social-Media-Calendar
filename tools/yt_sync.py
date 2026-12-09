@@ -100,5 +100,5 @@ hist = old.get("hist", {})
 subs = None if cs.get("hiddenSubscriberCount") else int(cs.get("subscriberCount", 0))
 hist[today] = {"s": subs, "v": int(cs.get("viewCount", 0))}
 chan_ref.set({"kind": "ytchan", "id_": ch["id"], "title": ch["snippet"].get("title", ""), "subs": subs, "views": int(cs.get("viewCount", 0)),
-              "videos": n, "uploads90": up90, "hist": hist, "at": int(dt.datetime.now().timestamp() * 1000), "error": firestore.DELETE_FIELD})
+              "videos": n, "uploads90": up90, "hist": hist, "at": int(dt.datetime.now().timestamp() * 1000), "error": firestore.DELETE_FIELD}, merge=True)
 print(f"{ch['snippet'].get('title')}: {subs} subs, {n} videos, {up90} public uploads in 90 days")
