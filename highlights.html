@@ -266,12 +266,16 @@ textarea.inp{min-height:70px;resize:vertical}
   .scrim{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);align-items:start}
   .player{min-height:0;position:sticky;top:0;z-index:4}
   .player video{max-height:46dvh}
+  .player{flex-direction:column;padding-top:46px}
+  .player .x{top:6px;right:8px;width:36px;height:36px;background:rgba(255,255,255,.14)}
+  .player .x.fs{right:52px}
   .ptabs{display:none!important;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(10,11,40,.96);border-top:1px solid var(--line);z-index:30}
   .ptabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);min-width:48px}
   .ptabs svg{width:21px;height:21px}
   .ptabs button[aria-current="page"]{color:#fff}.ptabs button[aria-current="page"] svg{color:var(--gold)}
 }
 @media (min-width:861px){.pteams{display:none}}
+@media (max-width:860px) and (display-mode:standalone){.scrim{padding-top:max(calc(env(safe-area-inset-top,0px) + 10px),54px)}}
 @media (prefers-reduced-motion:no-preference){.clip .th,.gi,.tab{transition:box-shadow .15s,background .15s}}
 
 /* Option A dropdowns (2026-12-08) */
