@@ -109,7 +109,7 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 
 /* by game */
-.gv{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.gv{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 .glist{display:flex;flex-direction:column;gap:8px;position:sticky;top:16px}
 .gi{display:flex;gap:11px;align-items:center;padding:9px;border-radius:13px;background:var(--surface);border:1px solid var(--line);text-align:left;width:100%}
 .gi[aria-current="true"]{background:linear-gradient(120deg,rgba(255,194,26,.2),rgba(255,90,0,.1));border-color:rgba(255,180,60,.55)}
@@ -612,11 +612,11 @@ function vPhotos(){
   if(!cnt(st.set)){const f=SETS.find(([k])=>cnt(k));if(f)st.set=f[0]}
   const ph=inG.filter(p=>p.set===st.set);
   const lim=st.showAll?ph.length:240;
-  const list=`<div class="glist2" data-fdd="Game" data-fdd-phone>${gs.map(g=>`<button data-pg="${esc(g.name)}" aria-current="${g.name===st.game}"><b>${esc(g.name)}</b><small>${g.n} photos</small></button>`).join("")}<button data-addgame style="border-style:dashed"><b>+ Add a game or event</b></button></div>`;
+  const list=`<div class="glist2" data-fdd="Game">${gs.map(g=>`<button data-pg="${esc(g.name)}" aria-current="${g.name===st.game}"><b>${esc(g.name)}</b><small>${g.n} photos</small></button>`).join("")}</div>`;
   const selbar=st.selMode?`<div class="selbar"><b>${st.sel.size} selected</b><button class="btn ghost small" id="selAll">Select all ${ph.length}</button><button class="btn ghost small" id="selDl" ${st.sel.size?"":"disabled"}>⤓ Download</button><button class="btn small" id="selRm" style="background:#C0392B" ${st.sel.size?"":"disabled"}>🗑 Remove ${st.sel.size||""}</button><button class="btn ghost small" id="selDone">Done</button></div>`:"";
-  return top("Photos",`${all.length.toLocaleString()} photos · every game split into JPEG, RAW and Edited`)+`<div class="ltwo">${list}<div>
+  return top("Photos",`${all.length.toLocaleString()} photos · every game split into JPEG, RAW and Edited`)+`<div class="lone">${list}<div>
     <div class="fddwrap" data-fdd="Type">${SETS.map(([k,l])=>`<button data-set="${k}" aria-pressed="${st.set===k}">${l} <small>${cnt(k)}</small></button>`).join("")}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px"><button class="btn ghost small" id="selMode">${st.selMode?"Selecting…":"☑ Select to remove"}</button>${st.set==="raw"?'<span class="chip">RAW files show their JPEG twin here. Download gets the photo; the RAW itself is on the Kodak drive.</span>':""}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px"><button class="btn ghost small" id="selMode">${st.selMode?"Selecting…":"☑ Select to remove"}</button><button class="btn ghost small" data-addgame>+ Add a game or event</button>${st.set==="raw"?'<span class="chip">RAW files show their JPEG twin here. Download gets the photo; the RAW itself is on the Kodak drive.</span>':""}</div>
     ${selbar}<div class="lgrid sq">${ph.slice(0,lim).map(p=>`<button class="lcard" data-photo="${esc(p.id)}"><span class="lth sq${st.sel.has(p.id)?" picked":""}">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy">`:`<span class="ph"><small>${esc(p.file)}</small></span>`}${st.selMode?'<span class="sel"></span>':""}</span></button>`).join("")}</div>
     ${ph.length>lim?`<p style="text-align:center;margin:18px 0"><button class="btn ghost" id="showAll">Show all ${ph.length}</button></p>`:""}
     ${!ph.length?'<p class="empty">No photos here yet.</p>':""}
@@ -780,7 +780,7 @@ render();
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const on=b=>b.getAttribute("aria-pressed")==="true"||b.getAttribute("aria-current")==="true"||b.getAttribute("aria-current")==="page";
   const phone=()=>matchMedia("(max-width:860px)").matches;
-  const partsOf=b=>{const c=b.cloneNode(true);let n="";c.querySelectorAll("small,b,.n,.dur").forEach(x=>{const v=x.textContent.trim();if(/^[\d.,]+[kKmM]?$/.test(v)){if(!n)n=v;x.remove()}else if(x.tagName==="SMALL"||x.classList.contains("n"))x.remove()});c.querySelectorAll("i,.pav,.th,svg,img").forEach(x=>x.remove());
+  const partsOf=b=>{if(b.dataset.fddt)return {t:b.dataset.fddt,n:b.dataset.fddn||""};const c=b.cloneNode(true);let n="";c.querySelectorAll("small,b,.n,.dur").forEach(x=>{const v=x.textContent.trim();if(/^[\d.,]+[kKmM]?$/.test(v)){if(!n)n=v;x.remove()}else if(x.tagName==="SMALL"||x.classList.contains("n"))x.remove()});c.querySelectorAll("i,.pav,.th,svg,img").forEach(x=>x.remove());
     return {t:c.textContent.replace(/\s+/g," ").trim()||b.title||"…",n}};
   let openKey=null;
   function groups(src){
