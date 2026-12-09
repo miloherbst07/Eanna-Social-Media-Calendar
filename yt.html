@@ -389,6 +389,31 @@ body.modal-open{overflow:hidden}
   .glist div{grid-template-columns:1fr 1fr 1fr 24px}.glist div span:nth-child(4){display:none}
 }
 
+/* Structure tab */
+.sx{font-size:17px;line-height:1.5;margin:0}.sx2{font-size:14px;line-height:1.5;margin:8px 0}
+.sxl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bp{display:flex;flex-direction:column}
+.bpr{display:grid;grid-template-columns:56px 1.1fr 1.3fr 1.3fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}.bpr:first-child{border-top:0}
+.bpt{font-family:var(--display);font-style:italic;font-weight:800;font-size:20px;color:var(--yt)}
+.bpn b{display:block;font-size:15px}.bpn small{color:var(--muted);font-size:12.5px}
+.bps i,.bpo i,.ifit i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.bpo{color:#FFD9A8}
+.vt3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.vt3 div{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}.vt3 .pill{align-self:flex-start}.vt3 small{color:var(--muted);font-size:12.5px;line-height:1.4}
+.ifit{display:grid;grid-template-columns:1.3fr 130px 1.2fr 1.4fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}.ifit:first-child{border-top:0}.ifit b{display:block;font-size:14px}
+@media (max-width:1100px){.g3{grid-template-columns:1fr}.bpr{grid-template-columns:48px 1fr}.bps,.bpo{grid-column:2}.ifit{grid-template-columns:1fr}}
+
+.apg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+.ap h4{margin:0 0 4px;font-size:22px;font-family:var(--display);font-style:italic}.ap ol{margin:10px 0;padding-left:20px;font-size:13.5px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.apb,.apw{font-size:13px;line-height:1.45;margin-top:8px}.apb i,.apw i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.apw{color:#FFB0B0}
+.kitr{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}.kitr:first-of-type{border:0}.kitr small{color:var(--muted);font-size:12px}
+.vt3 .kt{color:#FFD9A8!important}
+.thg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.thg img{width:100%;border-radius:12px;display:block;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:860px){.thg{grid-template-columns:1fr}}
+.thr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.thx{display:flex;flex-direction:column;gap:4px;padding:10px}.thx img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:4px}.thx b{font-size:13.5px;line-height:1.3}.thx .fine{margin:4px 0 0}
+@media (max-width:860px){.thr{grid-template-columns:1fr}}
+a.thx,a.thx:hover{text-decoration:none;color:inherit}a.thx:hover{border-color:rgba(255,255,255,.3)}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -715,6 +740,7 @@ function vPage(v){
     <div class="clist">${PODCHECK.map(([k,n])=>`<div class="chk"><button class="tick ${c[k]?"y":""}" data-check="${k}">${c[k]?"✓":""}</button><span>${n}</span></div>`).join("")}</div></div>`:""}
   </div><div class="vcol">
    <div class="card"><div class="lab">Script <span class="r"><button class="btn small ghost" id="sprompt">✨ Copy prompt for Claude</button></span></div>
+    ${typeof APPROACHES!=="undefined"&&v.series!=="pod"?`<label class="fl">Approach · the prompt asks Claude to build it this way<select class="inp" id="vappr">${APPROACHES.map((a,j)=>`<option value="${j}" ${j===apprOf(v)?"selected":""}>${esc(a[0])}</option>`).join("")}</select></label>`:""}
     <textarea class="inp script" id="vscript" placeholder="Write the script here, or press “Copy prompt for Claude”, paste it into Claude, and paste the reply here.">${esc(v.script||"")}</textarea>
     <div class="form"><button class="btn small" id="ssave">Save script</button>${v.scriptAt?`<small class="fine">saved ${new Date(v.scriptAt).toLocaleString("en-IE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${v.scriptBy?" by "+esc(v.scriptBy):""}</small>`:""}</div></div>
    <div class="card"><div class="lab">Packaging</div>
@@ -756,6 +782,8 @@ async function toggleRec(v,btn){
   rec.start();btn.textContent="⏹ Stop and save";
 }
 const addNote=(v,o)=>save(v.id,{notes:[...(v.notes||[]),{id:rid(),by:me?.name||"",at:Date.now(),...o}]});
+const APPR_FOR={hl:0,mic:0,iv:3,deb:2,rank:4,story:3};
+const apprOf=v=>v.approach!=null?+v.approach:(APPR_FOR[v.series]??2);
 function promptFor(v){
   const notes=(v.notes||[]).filter(n=>n.t!=="voice"&&n.t!=="photo").map(n=>"- "+n.text).join("\n")||"- (no written notes yet)";
   const s=SER(v.series);
@@ -766,7 +794,12 @@ Series: ${s[1]}${v.series==="pod"?`\nThis is a podcast episode. Guests: ${v.gues
 
 Our notes:
 ${notes}
-
+${typeof APPROACHES!=="undefined"&&v.series!=="pod"?(a=>`
+Build it as "${a[0].split(" · ")[1]}" (${a[1]}):
+${a[2].map((x,i)=>`${i+1}. ${x}`).join("\n")}
+Watch out: ${a[4]}
+Throughout: link beats with "but" and "so", never "and then". Open a question early and answer it late, and re-hook every 2–3 minutes. For each section, add an [ON SCREEN] line saying which clip, photo, stat card, play diagram or graphic goes there.
+`)(APPROACHES[apprOf(v)]):""}
 Write it in sections with a rough time for each (e.g. "Hook · 0:00"). Start with a strong hook in the first 15 seconds. Put camera or edit directions in [square brackets]. Keep the voice natural and Irish, not American hype. End with a question for the comments. Don't invent facts, scores or quotes: leave [brackets] where a real fact is needed.`;
 }
 
@@ -796,6 +829,7 @@ function renderModal(){
   $("#vfootsave").onclick=()=>save(v.id,{footage:$("#vfoot").value.trim()}).then(()=>toast("Saved"));
   if($("#podsave"))$("#podsave").onclick=()=>save(v.id,{guests:$("#vguests").value.trim(),runsheet:$("#vrun").value}).then(()=>toast("Saved"));
   sc.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>save(v.id,{checks:{...(v.checks||{}),[b.dataset.check]:!(v.checks||{})[b.dataset.check]}}));
+  if($("#vappr"))$("#vappr").onchange=e=>save(v.id,{approach:+e.target.value});
   $("#sprompt").onclick=()=>navigator.clipboard.writeText(promptFor(v)).then(()=>toast("Prompt copied. Paste it into Claude, then paste the reply in the script box."),()=>toast("Couldn't copy"));
   $("#ssave").onclick=()=>save(v.id,{script:$("#vscript").value,scriptAt:Date.now(),scriptBy:me?.name||""}).then(()=>toast("Script saved"));
   sc.querySelectorAll("[data-usetitle]").forEach(b=>b.onclick=()=>save(v.id,{title:v.titles[+b.dataset.usetitle]}));
@@ -825,7 +859,7 @@ function goalForm(){
 }
 
 /* ---------- render ---------- */
-const VIEWS=[["overview","Overview","▦"],["ideas","Ideas","💡"],["pipeline","Video pipeline","☰"],["podcast","Podcast","🎙"],["series","Series","▤"],["schedule","Upload schedule","🗓"],["goals","Goals & stats","🎯"],["settings","Settings","⚙"]];
+const VIEWS=[["overview","Overview","▦"],["ideas","Ideas","💡"],["pipeline","Video pipeline","☰"],["podcast","Podcast","🎙"],["series","Series","▤"],...(typeof vStructure==="function"?[["structure","Structure","🧱"],["graphics","Graphics & motion","✨"],["thumbs","Thumbnails","🖼"]]:[]),["schedule","Upload schedule","🗓"],["goals","Goals & stats","🎯"],["settings","Settings","⚙"]];
 function renderNav(){
   const ideas=vids().filter(v=>v.stage==="idea").length,wip=vids().filter(v=>v.stage!=="idea"&&v.stage!=="live").length;
   $("#nav").innerHTML=VIEWS.map(([k,l,i])=>`<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><span class="ti">${i}</span>${l}${k==="ideas"&&ideas?`<em class="q">${ideas}</em>`:k==="pipeline"&&wip?`<em class="q">${wip}</em>`:""}</button>`).join("");
@@ -835,7 +869,7 @@ function renderNav(){
 function go(view){st.view=view;history.replaceState(null,"","#"+view);render();scrollTo(0,0)}
 function render(){
   renderNav();const v=$("#view");
-  v.innerHTML={overview:vOverview,ideas:vIdeas,pipeline:vPipeline,podcast:vPodcast,series:vSeries,schedule:vSchedule,goals:vGoals,settings:vSettings}[st.view]();
+  v.innerHTML={overview:vOverview,ideas:vIdeas,pipeline:vPipeline,podcast:vPodcast,series:vSeries,structure:typeof vStructure==="function"?vStructure:vOverview,graphics:typeof vGraphics==="function"?vGraphics:vOverview,thumbs:typeof vThumbs==="function"?vThumbs:vOverview,schedule:vSchedule,goals:vGoals,settings:vSettings}[st.view]();
   const open=id=>{st.open=id;renderModal()};
   v.querySelectorAll("[data-open]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-star],[data-start],[data-topod]"))return;open(b.dataset.open)});
   v.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -878,6 +912,187 @@ function setMenu(on){document.body.classList.toggle("menu-open",on);const b=docu
 document.getElementById("menubtn").onclick=()=>setMenu(!document.body.classList.contains("menu-open"));
 document.getElementById("sscrim").onclick=()=>setMenu(false);
 addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+
+/* ---------- Structure tab (draft 2026-12-09, waiting for Milo's OK) ----------
+   The Éanna long-form system: one blueprint for 15-20 minute debates and video essays,
+   variants for stories and rankings, a 9-step routine, where clips and motion graphics go, and the targets. */
+const APPROACHES=[ /* [name, where it comes from, the shape, best for, watch out] */
+  ["1 · The retention ladder","MrBeast's production guide (leaked 2024) and creators like Kallaway (“dopamine ladder”)",
+   ["First minute: prove the thumbnail was true and show the best thing coming","Minutes 1–3: start delivering straight away, raise the stakes","Minutes 3–6: a new question or a bigger challenge every 60–90 seconds","6 to the end: escalate, save the biggest moment for last"],
+   "Mic'd up, challenges, “Coach mic'd up · match”, behind-the-scenes, game-day videos","Built for spectacle. On a debate it can feel like hype; keep the ideas, drop the shouting."],
+  ["2 · The investigation","Johnny Harris and Vox: “question → report → new question”, told like a detective story",
+   ["Ask one question on screen","Show the evidence before explaining it (clips, numbers, places)","Each answer raises the next question","The reveal answers the first question in a way they didn't expect"],
+   "“Why there are no point guards anymore”, “Why being a top Irish player is unsustainable”, “Why basketball is at the highest level possible”","Needs real evidence for every step. If you can't show it, you can't claim it."],
+  ["3 · The argument","Classic persuasive essay: thesis, evidence, the other side, verdict (this is the 18-minute blueprint below)",
+   ["Cold open with the question","Your side in one line","Three arguments: claim → proof → “but”","The other side at its strongest, then your answer","Verdict + what should change"],
+   "“Should Irish basketball scrap the 2 Irish player rule?”, “Winning or development?”","Strawmen kill it. Give the other side a real voice or the comments will do it for you."],
+  ["4 · The story","Three-act documentary (30 for 30, the hero's journey): a person, a problem, a turning point",
+   ["Cold open on the turning point","Who they are and what they want","What's in the way (2–3 chapters, each ending on a question)","The turning point","Where they are now, and what it means"],
+   "“Making the jump from underage to Super League”, “Éanna Inclusive”, a player's comeback story","Needs a real person who'll go on camera, and time with them. Story beats explanation."],
+  ["5 · The countdown","Rankings and tier lists: a list with a reveal at the end",
+   ["Cold open on the most controversial pick","The rules: how you ranked","Honourable mentions","Countdown with one surprise in the middle","Number 1, then “who did we get wrong?”"],
+   "“Ranking my favourite Éanna SL seasons”, “Ranking Éanna SL players over the years”, top 10 plays of the season","Easy to make boring. Every entry needs a clip and a reason, not just a name."]];
+const TOOLS2=["<b>“But” and “so”, never “and then”</b> (South Park's writers): every beat causes the next.","<b>Open loops:</b> ask a question early, answer it late. Close every loop you open, or viewers stop trusting you.","<b>Re-hook every 2–3 minutes:</b> a new question, a reveal or a change of scene before attention drops."];
+const BP=[ /* [time, beat, what it does, what's said, on screen] for an ~18 min debate (about 2,600 words at 145 words a minute) */
+  ["0:00","Cold open","Win the click back in 15 seconds. Confirm what the title promised, open a question they can't close, prove the answer is coming.",
+   "The strongest line of the whole video, then the question. “Every Super League club in Ireland is built the same way. We think that's killing the game.”",
+   "Best clip you have (a big play, a quote), fast cuts, one stat slammed on screen. No logo, no intro."],
+  ["0:20","The stakes","Why this matters to someone who isn't an Éanna fan.","Who it affects, what's at risk, what most people get wrong.","Interview soundbite, crowd shot, a number that lands."],
+  ["0:45","Thesis + map","Say your side out loud and what the viewer gets by the end.","“By the end you'll know why… and what we'd change.” One sentence each.","Title card at about 1:00, chapter list on screen for 3 seconds."],
+  ["1:30","Act 1 · How we got here","Context in under 3 minutes. Only what's needed to follow the argument.","The rule, the history, the moment it changed.","Animated timeline, rule explainer graphic, archive photos, old full-game footage (the 2017–2020 uploads)."],
+  ["4:00","Act 2 · Our case","Three arguments. Each one: claim → proof → “but”.","Claim in one line, proof (a stat, a clip, a player saying it), then the next question.","Stat cards, court diagrams (Breakdown pack), interview soundbites with lower thirds, clip with freeze-frame and circle."],
+  ["8:30","Midpoint re-hook","The slide starts around here. Reset it with something new.","A twist, a surprising number, or the interview answer you teased at the start.","Pattern break: music drop, black screen with one line, a reveal graphic."],
+  ["9:30","Act 3 · The other side","Steelman it: the best version of the argument against you, ideally in a real person's voice.","“Here's the strongest case against us…” then answer it honestly. Concede what's true.","Coach or player interview, the counter-stat, split screen for/against."],
+  ["13:00","Act 4 · The verdict","Answer the question from the cold open. Then the fix.","Your verdict, what you'd change, who has to act.","Summary graphic (3 points), proposal on screen, best clip saved for here."],
+  ["16:30","Payoff + one ask","Close the loop, call back to the opening clip, ask one question for the comments.","“So should it go? Tell us below. And if you think we're wrong, the next video is for you.”","The cold-open clip again, comment question on screen, end screen to the next video in the series (last 20 seconds)."]];
+const VARIANTS=[
+  ["Debate","15–20 min","A question with two real sides.","Cold open → stakes → our case (3 arguments) → re-hook → the other side, steelmanned → verdict → one question for the comments.",
+   "Pick the side, but give the other side its best voice. Comments come from people who disagree, so leave them something to push back on."],
+  ["Video essay / story","15–20 min","A person or a journey, told as a story.","Cold open on the turning point → who they were → the problem → the struggle (2–3 chapters) → the turning point → where they are now → what it means.",
+   "Chapters are scenes, not topics. Each one ends on a question the next one answers. Real people on camera beat narration."],
+  ["Ranking","15–20 min","A countdown with a reveal.","Cold open on the controversial pick → the rules (how we ranked) → honourable mentions → 10 to 6 → midpoint upset → 5 to 2 → number 1 → “who did we get wrong?”",
+   "Hold number 1 to the end, put one surprise in the middle, and show the tier board filling up so people can see where it's going."]];
+const ROUTINE=[
+  ["Pick the angle, not the topic","Write 3 titles and sketch 1 thumbnail before anything else. If no title makes a non-Éanna fan want to click, change the angle."],
+  ["Research sheet","5 facts (with where they came from), 3 clips, 2 voices to interview, 1 number for the thumbnail or cold open. Put it in the video's Notes."],
+  ["Fill the blueprint","Copy the beats below into the Script box: one line per beat first. Then “Copy prompt for Claude” to draft it in full."],
+  ["Five hooks, keep one","Write 5 different cold opens, read them out loud, keep the one you'd click. Score them with Claude if unsure."],
+  ["Read it out loud, cut 10%","Read the whole script at speaking pace. Anything you stumble on or would skip, cut. 18 minutes ≈ 2,600 words."],
+  ["Shot list from the [ON SCREEN] notes","Every beat names what's on screen. Turn those into the shot list: interviews, B-roll, clips to pull from the Library, graphics to make."],
+  ["Edit to the rhythm","Something changes on screen every 5–10 seconds in the first minute, every 15–20 seconds after. A pattern break every 60–90 seconds."],
+  ["Package and publish","Final title + thumbnail, chapters, end screen to the next video, pinned comment with the question, 3–5 Shorts cut from it."],
+  ["48-hour review","Check click-through rate, how many are left at 30 seconds, and the retention graph. Write one thing to change next time in the video's Notes."]];
+const VISUALS=[
+  ["Game clips","Every claim about how Éanna plays. Pull them from Game Highlights (361 clips).","Proof"],
+  ["Interview soundbites","Whenever a real person can say it better than the narrator. Always with a lower third.","Voice"],
+  ["Stat cards","Any number that matters. One number per card, big, with where it came from.","Proof"],
+  ["Court diagrams","Tactics and “why there are no point guards anymore”. The Breakdown pack in Resolve.","Explain"],
+  ["Animated timeline","History in Act 1: rules, seasons, players over the years.","Explain"],
+  ["Archive footage","The old full games on the channel (2017–2020) and old photos. Great for “how we got here”.","Story"],
+  ["Quote cards","Something a player, coach or journalist said, on screen word for word.","Voice"],
+  ["Tier board / countdown","Rankings: the board fills up as you go so viewers see the progress.","Structure"],
+  ["Chapter cards","Start of each act: 2 seconds, same look every time, so it feels like a series.","Structure"],
+  ["Pattern breaks","Music drop, black screen with one line, a freeze frame, a sound effect. Every 60–90 seconds.","Rhythm"]];
+const TARGETS=[["Still watching at 30 s","65–70%+","YouTube calls this the “Intro”. Below 60% means the cold open needs fixing, not the edit."],
+  ["Average % viewed","30–45%","Normal for 15–20 minute videos. 18 min × 35% ≈ 6 minutes 20 seconds a view."],
+  ["Click-through rate","4–8%","Below 3% after the first 2 days: change the thumbnail or title (you can swap them after publishing)."],
+  ["Comments","1 per 100 views","Ask one specific question. Pin it. Reply to the first 20."]];
+const IDEAFIT=[
+  ["deb","Should Irish Basketball scrap the 2 Irish player rule?","Debate","The rule, explained in 60 seconds, then the case for and against it.","Coaches + 2 players for and against; the rule on screen; [real numbers on Irish minutes — check first]."],
+  ["deb","Why being a top Irish basketball player is unsustainable","Debate / essay","Follow one player's week: work, training, travel, games, then the money.","A player's real week on screen as a diary; [costs and hours — get them from the player, don't guess]."],
+  ["deb","What's more important: winning or development?","Debate","Two coaches, two answers. Let them argue it on camera.","Split screen interviews; underage vs Super League clips."],
+  ["deb","Why there are no point guards anymore","Video essay","How the position changed, shown on court diagrams.","Breakdown-pack diagrams, NBA references only as short commentary clips, Éanna examples."],
+  ["deb","Why basketball is at the highest level possible","Debate","Make the claim, then prove it: speed, skill, size, numbers.","Then-vs-now clips (archive vs this season), stat cards."],
+  ["story","Making the jump from underage to Super League","Video essay / story","One player's first season, told in chapters.","Their underage clips vs first SL minutes; them and a coach on camera."],
+  ["story","Éanna Inclusive","Video essay / story","The people first, the club second. Let them tell it.","Training footage, the players and coaches in their own words (check consent for anyone under 18)."],
+  ["rank","Ranking my favourite Éanna SL seasons","Ranking","Countdown with a twist season in the middle.","Archive full games, season stat cards, tier board."],
+  ["rank","Ranking Éanna SL players over the years","Ranking","Rules first (what counts), then the countdown; ask past players to react.","Old photos and footage, player cards, reactions as soundbites."]];
+const FEEDERS="Highlights, interviews and mic'd up videos aren't essays, but they feed them: every interview answer is a soundbite for a debate, every mic'd up moment is B-roll, and every essay needs 3–5 Shorts cut from it to bring people over from Instagram.";
+function vStructure(){
+  const card=(t,b)=>`<div class="card"><div class="lab">${t}</div>${b}</div>`;
+  return top("Structure","How every long Éanna video is built: a blueprint, a routine, and where the clips and graphics go")+
+  `<div class="sh"><h3>Five ways to build a video</h3><span>Pick one per video. They all share the same first 30 seconds: prove the click was worth it.</span></div>`+
+  `<div class="apg">${APPROACHES.map(([n,from,shape,best,warn])=>`<div class="card ap"><div class="lab">${n.split(" · ")[0]}</div><h4>${n.split(" · ")[1]}</h4><small class="fine">${from}</small><ol>${shape.map(x=>`<li>${x}</li>`).join("")}</ol><div class="apb"><i>Best for</i>${best}</div><div class="apw"><i>Watch out</i>${warn}</div></div>`).join("")}</div>`+
+  card("Tools that work in all five",`<ul class="sxl">${TOOLS2.map(x=>`<li>${x}</li>`).join("")}</ul>`)+
+  `<div class="sh" style="margin-top:18px"><h3>Approach 3 in detail</h3><span>The debate blueprint, beat by beat</span></div>`+
+  `<div class="g2">${card("The idea in one line",`<p class="sx">Win the click with the title and thumbnail, win the first 30 seconds with the cold open, then keep a question open the whole way through and only answer it at the end.</p>`)}
+   ${card("Six rules",`<ol class="sxl"><li><b>Package first.</b> Title + thumbnail before the script.</li><li><b>No intro.</b> No logo, no “welcome back”, no subscribe pitch at the start.</li><li><b>“But” and “so”, never “and then”.</b> Every beat should cause the next one.</li><li><b>Always something to look at.</b> Every line has an [ON SCREEN] note.</li><li><b>Real voices beat narration.</b> Players and coaches say the big lines.</li><li><b>One ask at the end.</b> A question for the comments, then the next video.</li></ol>`)}</div>`+
+  card("The blueprint · 18-minute debate",`<div class="bp">${BP.map(([t,n,w,s,o])=>`<div class="bpr"><div class="bpt">${t}</div><div class="bpn"><b>${n}</b><small>${w}</small></div><div class="bps"><i>Say</i>${s}</div><div class="bpo"><i>On screen</i>${o}</div></div>`).join("")}</div>`)+
+  `<div class="sh" style="margin-top:18px"><h3>Three formats</h3><span>Same rules, different shapes</span></div><div class="g3">${VARIANTS.map(([n,l,w,sh,tip])=>card(`${n} <span class="r">${l}</span>`,`<p class="fine">${w}</p><p class="sx2">${sh}</p><p class="fine">${tip}</p>`)).join("")}</div>`+
+  `<div class="g2 wide" style="margin-top:14px">${card("The routine · every video",`<ol class="sxl">${ROUTINE.map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join("")}</ol>`)}
+   ${card("What good looks like",TARGETS.map(([a,b,c])=>`<div class="grow"><span>${a}<small class="sl">${c}</small></span><b>${b}</b></div>`).join("")+`<div class="grow est"><span>10,000 views on an 18-minute video at 35% watched</span><b>≈ 1,050 watch hours</b></div><p class="fine" style="margin-top:8px">Three videos like that and memberships (3,000 hours) are within reach.</p>`)}</div>`+
+  card("Where clips and motion graphics go",`<div class="vt3">${VISUALS.map(([a,b,c])=>`<div><span class="pill">${c}</span><b>${a}</b><small>${b}</small></div>`).join("")}</div>`)+
+  `<div class="sh" style="margin-top:18px"><h3>How the ideas fit</h3><span>${esc(FEEDERS)}</span></div>`+
+  `<div class="card">${IDEAFIT.map(([se,t,f,a,v])=>`<div class="ifit"><div>${serTag(se)}<b>${esc(t)}</b></div><div><span class="pill">${f}</span></div><div><i>Angle</i>${a}</div><div><i>Clips & graphics</i>${v}</div></div>`).join("")}</div>`+
+  card("Getting to tens of thousands of views",`<ol class="sxl"><li><b>Make the title work for people who've never heard of Éanna.</b> “Irish basketball” in the title, Éanna in the video.</li><li><b>Bring the 11,000 followers over.</b> Every video gets 3–5 Shorts and an Instagram reel teaser that ends with “full video on YouTube”.</li><li><b>Borrow audiences.</b> Guests with their own followings, other clubs, Basketball Ireland, players' own accounts sharing it.</li><li><b>Pick topics people already argue about.</b> The debates will travel further than club stories; the stories build the loyal viewers.</li><li><b>Series, not one-offs.</b> Same chapter cards, same look, end screen to the next one.</li></ol>`);
+}
+
+/* ---------- Graphics & motion (draft) ---------- */
+const GFX=[ /* [job, why, [[item, when, have it / build it]]] */
+  ["Prove it","Vox and Johnny Harris show the evidence first, then explain it. Every claim gets something on screen.",
+   [["Telestration on a game clip","Circle a player, draw the cut, label the screen","Have it · EB Marker, EB Arrow, EB Floor Ring, EB Spotlight, EB Word Label"],
+    ["Freeze frame + circle","Stop on the moment that proves the point","Have it · Freeze Frame + EB Transition FX “freeze-frame look” + EB Marker"],
+    ["Stat cards","One number that matters, counting up","Have it · EB Stat Stack"],
+    ["Charts","A trend over seasons, minutes, scores","Have it · EB Stat Chart (bar or line, circles one value)"],
+    ["Counter","“Passes before the shot: 6”","Have it · EB Counter"]]],
+  ["Explain it","When the viewer needs a picture of something they can't see in the footage.",
+   [["Play diagrams","Tactics, “why there are no point guards anymore”","Have it · EB Whiteboard Court (draws the play step by step)"],
+    ["Path / steps","SLOT → MIDDLE → WING, or the steps of an argument","Have it · EB Path Builder"],
+    ["Animated timeline","History: rules, seasons, players over the years","Build once · HyperFrames, 16:9"],
+    ["The rule explained","Words of the rule appear and get highlighted","Build once · kinetic text card, HyperFrames"],
+    ["Map of Ireland with clubs","Where players come from, travel, the league","Build once · HyperFrames map"],
+    ["Split screen","Then vs now, for vs against, coach vs coach","Have it · Resolve crop recipe in the Breakdown pack HOW-TO"]]],
+  ["Give it a voice","Real people saying the big lines beat narration.",
+   [["Name + role lower third","Every interview, first time each person appears","Have it · EB Play Name / EB Name Tag; build a 16:9 interview version"],
+    ["Quote card","Something said in an article, a tweet, a past interview","Build once · quote card with source line"],
+    ["Captions with highlighted words","Key lines, not the whole video","Have it · EB Caption Beat"]]],
+  ["Hold the structure","Viewers stay when they know where they are and what's coming.",
+   [["Chapter cards","Start of each act, 2 seconds, same look every time","Have it · EB Chapter Header"],
+    ["Progress bar","Shows how far through the chapters you are","Have it · EB Progress Bar"],
+    ["Series title","The first 2 seconds after the cold open","Have it · EB Title Pill"],
+    ["Tier board / countdown","Rankings: the board fills as you go","Build once · tier board, HyperFrames"],
+    ["Comment question + end card","The one ask at the end","Have it · EB Poll Ending + EB Crest Outro (ends on the full-colour crest)"]]],
+  ["Story and texture","For the history and the people: makes old material feel like a film.",
+   [["Archive photos with depth","Old photos split into layers that drift (2.5D)","Build once · cut-outs with the lift tool + HyperFrames camera move"],
+    ["Paper / collage look","Johnny Harris-style: paper texture, hand-drawn arrows, cut-out photos","Build once · texture pack from the Brand Style Studio"],
+    ["Old full games","The 2017–2020 uploads on the channel, with a rewind look","Have it · EB Transition FX “rewind VHS look”"],
+    ["Headlines and documents","A newspaper line or a rule document with one sentence highlighted","Build once · highlight-reveal card"]]],
+  ["Keep the rhythm","A change every 5–10 seconds in the first minute, a pattern break every 60–90 seconds.",
+   [["Punch-in zooms","On the key word of a line","Have it · Resolve Zoom keyframes / Dynamic Zoom"],
+    ["Transitions","Flash or brand streak on a big cut, nothing fancy elsewhere","Have it · EB Transition FX"],
+    ["Pattern breaks","Black screen with one line, a music drop, a sound hit","Have it · Sound Effects library + FOUR Editors pack"],
+    ["Music","A bed under the talking, a change at each act","Have it · Epidemic Sound (your trial ends 11 Dec, decide first), CC0 library"]]]];
+const KIT=[["Éanna Breakdown Pack","25 Resolve titles + Blurred Background. Positions are % of the frame, so they work on 16:9 as well as 9:16.","In Resolve › Titles › Eanna Breakdown"],
+  ["Brand Style Studio","Every Éanna style, texture, transition and logo animation you've rated.","Use the ★ picks, never the ✕ ones (Creative Rulebook)"],
+  ["HyperFrames / Remotion","For the “build once” pieces: timelines, maps, tier boards, quote cards, rendered as video with transparency.","Built by Claude, dropped into Resolve as clips"],
+  ["MotionForge + Lemo-Opuscar","200 animation styles for title sequences and explainers.","Good for a series intro and the chapter look"],
+  ["Sound","Sound Effects (CC0 + your own clips), FOUR Editors pack (fine in your own videos, never share the files), Epidemic Sound.","Epidemic covers YouTube monetisation while you pay for it"],
+  ["Temporary voice","Kokoro voice for animatics and timing before you record your own.","~/Developer/kokoro"]];
+const TOBUILD=["16:9 chapter card + series title in the Éanna look","Animated timeline","Kinetic “the rule explained” card","Ireland map with club pins","Quote card","Tier board for rankings","Archive photo 2.5D move","Interview lower third (16:9)"];
+function vGraphics(){
+  const card=(t,b)=>`<div class="card">${t?`<div class="lab">${t}</div>`:""}${b}</div>`;
+  return top("Graphics & motion","Everything you can put on screen, what each one is for, and whether we already have it")+
+  `<div class="g2">${card("What the research says",`<ul class="sxl"><li><b>Evidence first, explanation second.</b> Vox-style videos show the clip, the place or the number, then talk about it.</li><li><b>Something new on screen every few seconds</b> early on, then slower once people are hooked.</li><li><b>Keep sports transitions simple.</b> Flashy effects pull attention off the play.</li><li><b>Contrast does the work:</b> size, colour and outline tell the eye where to look.</li><li><b>Same look every time</b> for chapter cards and titles, so it feels like a series.</li></ul>`)}
+   ${card("Already in the kit",KIT.map(([a,b,c])=>`<div class="kitr"><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join(""))}</div>`+
+  GFX.map(([job,why,items])=>`<div class="sh" style="margin-top:16px"><h3>${job}</h3><span>${why}</span></div><div class="vt3">${items.map(([a,b,c])=>`<div><span class="pill ${c.startsWith("Have")?"st-edited":"st-script"}">${c.split(" · ")[0]}</span><b>${a}</b><small>${b}</small><small class="kt">${c.split(" · ")[1]||""}</small></div>`).join("")}</div>`).join("")+
+  card("To build once for YouTube (16:9)",`<p class="fine">These don't exist yet. Each one is built once, then reused in every video.</p><div class="dots" style="gap:6px;margin-top:8px">${TOBUILD.map(x=>`<i style="font-size:12.5px;padding:5px 10px">${x}</i>`).join("")}</div>`);
+}
+/* ---------- Thumbnails (draft) ---------- */
+const TH_RULES=[["One face, one feeling","vidIQ looked at 500 breakout videos: 69% had a face, 56% used high contrast, 89% had at least one of the two."],
+  ["Under 5 words","Past 5 or 6 words it's unreadable at phone size. The words add to the title, they don't repeat it."],
+  ["Three things, max","A face, a few words, one prop or number. A clean thumbnail beats a busy one."],
+  ["Sharp and lit, never a caption frame","A real photo or a clean frame with the subject in focus. Never a frame with captions or graphics on it."],
+  ["Same look per series","Debates all look like debates, rankings like rankings, so people recognise the series in the feed."],
+  ["Test three, keep the winner","YouTube Studio's Test & Compare runs up to 3 thumbnails and picks by watch time, not just clicks. Change one thing at a time."]];
+const TH_EX=[["Debate","Question in the words, a player in action, “THE DEBATE” tag. Works for any either/or video.","Should Irish Basketball scrap the 2 Irish player rule?"],
+  ["Video essay","One word that sums it up, black and white photo, one colour accent.","Why being a top Irish basketball player is unsustainable"],
+  ["Ranking","Cards with the #1 hidden. The question is the hook.","Ranking Éanna SL players over the years"],
+  ["Highlights","Magazine cover: the peak moment, crowd darkened, both crests.","Highlights vs Tralee"]];
+const TH_REAL=[ /* [format, videoId, channel, title, views, what it does] — other channels' work, reference only */
+  ["Debate","yvNpoXd3sRc","Thinking Basketball","The NBA tightened its rules…and it's glorious","1.7M","The opinion in 4 words (“NO MORE SLOP BALL”), two cut-out players on black, one small line underneath."],
+  ["Debate","fp4but75EjY","Thinking Basketball","What former players get completely WRONG about today's NBA","703K","Shows the argument: the wrong take crossed out, the right one under it, three eras as three faces."],
+  ["Debate","4zxq70PjnC8","JxmyHighroller","The Warriors Should Have Never Won This Championship","3.6M","No words at all. One photo with a feeling (asleep on the trophy) and the title does the arguing."],
+  ["Investigation","MZkrryMibiI","Johnny Harris","Why Ireland is Divided (18:52)","2.3M","Black-and-white archive photo, one red colour, stamped words. Same idea as our essay template."],
+  ["Investigation","-DDbYSg0Alw","Johnny Harris","The REAL reason the US can't beat Iran","6.8M","The place as a red shape, the players in it as icons, the host's face looking at you."],
+  ["Investigation","5sIdNENRCsE","Thinking Basketball","One change made Wemby historically dominant","347K","Same template as their other videos: big spaced words left, one player right. Recognisable in the feed."],
+  ["Story","DdDsZqege98","JxmyHighroller","This Will Never Happen Again","15.8M","A real game frame, red arrows at the players, the scoreboard in shot. You want to know what happened."],
+  ["Story","BD4Nl_brIsQ","Piotrekz Productions","The Story of Derrick Rose","661K","Then and now: child in black and white, adult in colour, one face split down the middle."],
+  ["Story","IbcOgi76Mlk","JxmyHighroller","When You Score 83 Points In A Game And Nobody Cares","1.3M","One number on a handwritten sign. The number is the hook."],
+  ["Ranking","4OLv15zAHLY","Jef","Ranking Every NBA Superstar","395K","Three faces side by side, no text. Simple, but it relies on famous faces."],
+  ["Ranking","eQlmrFjTLVQ","The Deep 3","We Put The Last 20 NBA MVP Runner-Ups In A Tier List","250K","The tier board itself, a hidden “?” in the bottom tier, the host reacting."],
+  ["Ranking","rJwz3TfBW70","JxmyHighroller","Using Numbers To Find The Greatest Individual Season In NBA History","1.7M","A crowd of legends with one in the middle. Says “all-time” without a word."]];
+const TH_LESSONS=["<b>One template per series</b> (Thinking Basketball): people know it's yours before they read it.","<b>Show the argument</b>: crossed-out words, then vs now, a split face.","<b>One number can be the whole thumbnail</b> (the 83).","<b>Real game frame + arrows</b> works when the moment is strange enough.","<b>Black and white + one colour</b> for serious or historical topics.","<b>Hide the answer</b>: the “?” in a tier, the #1 card face down."];
+function vThumbs(){
+  const card=(t,b)=>`<div class="card">${t?`<div class="lab">${t}</div>`:""}${b}</div>`;
+  return top("Thumbnails","The thumbnail and title decide if anyone sees the video. Make them first.")+
+  `<div class="sh"><h3>Six rules</h3><span>From vidIQ, sports thumbnail guides and YouTube's own Test & Compare</span></div><div class="vt3">${TH_RULES.map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`+
+  `<div class="sh" style="margin-top:18px"><h3>Four templates</h3><span>One per format, built in the Éanna colours. The words are examples.</span></div><div class="thg">${TH_EX.map(([n,w,t],i)=>`<div class="card"><img src="ytx/thumb-${i+1}.jpg" alt="${esc(n)} thumbnail example"><div class="lab" style="margin-top:10px">${n}</div><p class="fine">${w}</p><small class="sl">For: ${esc(t)}</small></div>`).join("")}</div>`+
+  `<div class="sh" style="margin-top:18px"><h3>Real examples from the research</h3><span>Big basketball and essay channels. Reference only: never reuse their images.</span></div>`+
+  ["Debate","Investigation","Story","Ranking"].map(f=>`<div class="lab" style="margin:12px 0 8px">${f}</div><div class="thr">${TH_REAL.filter(x=>x[0]===f).map(([,id,ch,t,v,w])=>`<a class="card thx" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><b>${esc(t)}</b><small class="sl">${esc(ch)} · ${v} views</small><p class="fine">${w}</p></a>`).join("")}</div>`).join("")+
+  `<div style="height:14px"></div>`+card("What they have in common",`<ul class="sxl">${TH_LESSONS.map(x=>`<li>${x}</li>`).join("")}</ul>`)+
+  `<div class="g2 wide" style="margin-top:14px">${card("How to make one",`<ol class="sxl"><li><b>Write the title first,</b> then decide what the picture adds.</li><li><b>Pick the photo:</b> real photos first (Kodak › Photos), clean video frames second. Claude scores them for sharpness and light.</li><li><b>Cut out the player</b> if the background is busy (the lift tool, on your Mac).</li><li><b>Drop it in the template</b> for that format (Canva or the HTML templates), change the words.</li><li><b>Make three versions:</b> different photo, different words, or different colour. Only one change each.</li><li><b>Check it small:</b> look at it at phone size next to other sports thumbnails. If you can't read it in a second, cut words.</li><li><b>Upload all three to Test & Compare</b> and leave it to finish.</li></ol>`)}
+   ${card("Never",`<ul class="sxl"><li>Frames with captions or graphics already on them</li><li>Soft or dark photos; drop the shot instead</li><li>More than 5 words, or words that repeat the title</li><li>Promising something the video doesn't deliver: viewers leave in the first 30 seconds and YouTube stops showing it</li><li>Under-18 players on a thumbnail without the club's OK</li></ul>`)}</div>`;
+}
 
 /* ---------- boot ---------- */
 {const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))st.view=h;const q=new URLSearchParams(location.search).get("v");if(q)st.want=q}
