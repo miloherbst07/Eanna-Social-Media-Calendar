@@ -663,6 +663,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;render
 
 /* ---------- import (used by Claude from the signed-in page: window.hl) ---------- */
 window.hl={
+  players:()=>Object.entries(data.hlplayer).map(([id,p])=>({id,name:p.name,team:p.team,photo:p.photo||""})),
+  setPlayer:(id,o)=>{if(!data.hlplayer[id])throw new Error("no player "+id);return save("hlplayer",id,o)},
   counts:()=>Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])),
   /* rows from tools/hl_prep.py manifest.json; adds teams, game folders, players and clips that aren't there yet (never overwrites edits) */
   async importManifest(rows,{teamsDef,roster:ros}={}){

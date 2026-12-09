@@ -1062,6 +1062,7 @@ body.at-home{overflow:hidden}
 
 #e-draft,[data-todraft]{display:none!important}
 
+.nofile{color:#E8A317;font-weight:700;font-size:12px;line-height:1}
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -2054,10 +2055,11 @@ function whoHTML(it){
   const u=[...new Set(PPL_FIELDS.flatMap(f=>peopleIn(it,f)))].map(personById).filter(Boolean);
   return u.length?`<span class="who">${u.map(p=>`<b title="${esc(p.name)}">${esc(initials(p.name))}</b>`).join("")}</span>`:"";
 }
+function nofileMark(it){return it.date&&it.date<=todayStr()&&!it.libHidden&&!(it.libFiles||[]).length?'<span class="nofile" title="No final file in the Library yet">⚠</span>':""}
 function cardHTML(it){
   return `<div class="card" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))}">
     <span class="t">${readyBtn(it)}<span class="tt">${timeLabel(it)?esc(timeLabel(it))+" · ":""}${esc(it.title||"Untitled")}</span></span>
-    <span class="m">${stagePill(stById(it.status))}${platsHTML(it)}${it.link?'<span class="linkmark" title="Has a link">▶</span>':""}${it.insp?'<span class="inspmark" title="Has an inspiration video">✦</span>':""}${whoHTML(it)}</span>
+    <span class="m">${stagePill(stById(it.status))}${platsHTML(it)}${it.link?'<span class="linkmark" title="Has a link">▶</span>':""}${it.insp?'<span class="inspmark" title="Has an inspiration video">✦</span>':""}${nofileMark(it)}${whoHTML(it)}</span>
   </div>`;
 }
 
@@ -2116,7 +2118,7 @@ function dayHTML(){
     const st=hasStats(it)?`<span>${fmt(mval(it,"views"))} views · ${fmt(mval(it,"saves"))} saves · ${fmt(mval(it,"shares"))} shares · ${fmt(mval(it,"follows"))} follows</span>`:"";
     return `<div class="dcard" role="button" tabindex="0" data-id="${it.id}" style="--c:${esc(catColor(it))}">
       <h4>${readyBtn(it)}${timeLabel(it)?esc(timeLabel(it))+" · ":""}${esc(it.title||"Untitled")}</h4>
-      <div class="row">${c?`<strong style="color:var(--ink)">${esc(c.name)}</strong>`:""}${stagePill(stById(it.status))}${platsHTML(it)}${ppl}${it.players?`<span>Featuring ${esc(it.players)}</span>`:""}${it.link?'<span class="linkmark">▶ Link attached</span>':""}${it.insp?`<a class="inspmark" href="${esc(it.insp)}" target="_blank" rel="noopener">✦ Inspiration</a>`:""}${st}</div>
+      <div class="row">${c?`<strong style="color:var(--ink)">${esc(c.name)}</strong>`:""}${stagePill(stById(it.status))}${platsHTML(it)}${ppl}${it.players?`<span>Featuring ${esc(it.players)}</span>`:""}${it.link?'<span class="linkmark">▶ Link attached</span>':""}${nofileMark(it)?'<span class="nofile">⚠ No final file in the Library yet</span>':""}${it.insp?`<a class="inspmark" href="${esc(it.insp)}" target="_blank" rel="noopener">✦ Inspiration</a>`:""}${st}</div>
       ${it.notes?`<div class="notes">${esc(it.notes)}</div>`:""}</div>`}).join("")}
     <button class="btn" data-new="${ds}" style="margin-top:6px">Add another post</button></div>`;
 }
