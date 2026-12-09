@@ -1,0 +1,24 @@
+name: Copy final files to Drive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub often runs it a few minutes late)
+  workflow_dispatch:
+
+concurrency:
+  group: drive-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install firebase-admin google-api-python-client google-auth requests
+      - run: python tools/drive_sync.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
