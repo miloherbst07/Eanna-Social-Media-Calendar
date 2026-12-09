@@ -36,6 +36,13 @@ db = firestore.client()
 drive = build("drive", "v3", credentials=service_account.Credentials.from_service_account_info(
     info, scopes=["https://www.googleapis.com/auth/drive"]), cache_discovery=False)
 
+try:
+    drive.files().get(fileId=ROOT, fields="id,name", supportsAllDrives=True).execute()
+    print("Drive access OK")
+except HttpError as e:
+    sys.exit(f"Drive can't open Finished Videos yet ({e.status_code}). Share that folder with {info.get('client_email')} "
+             "as Content manager, and switch on the Google Drive API for project eanna-media-calendar.")
+
 settings = (db.collection("config").document("settings").get().to_dict() or {})
 stage_ok = {s["id"] for s in settings.get("statuses", []) if str(s.get("name", "")).strip().lower() in SEND_STAGES}
 cat_name = {c["id"]: str(c.get("name", "")).strip().lower() for c in settings.get("categories", [])}
