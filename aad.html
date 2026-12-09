@@ -285,6 +285,7 @@ function renderDetail(){
       <div class="bh"><h4>The video</h4></div>
       ${i.video?`<video controls playsinline preload="metadata" src="${esc(vidSrc(i.video))}"></video><p class="small muted">${esc(i.video.name||"")}</p>`:
         `<p class="empty">${i.audio?"Your voice is in. Send Claude the line below in your chat to build the video.":"Claude builds this once your recording is in."}</p>`}
+      ${i.videoYt?`<h4 style="margin:14px 0 6px">YouTube clips version</h4><video controls playsinline preload="metadata" src="${esc(vidSrc(i.videoYt))}"></video><p class="small muted">${esc(i.videoYt.name||"")}</p>`:""}
       ${i.audio&&!i.video?`<div class="handoff"><code id="handoffTxt">Build "${esc(i.title)}" from Action a Day Studio</code><button class="btn small" id="handoffBtn">Copy</button></div>`:""}
     </section>
 
