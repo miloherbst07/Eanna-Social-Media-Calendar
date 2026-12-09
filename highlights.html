@@ -207,6 +207,7 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
 .side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto}
 .side2 h3{margin:0;font-size:30px;line-height:1}
+.x.fs{right:56px;font-size:18px}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
 .lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .tierbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
@@ -261,9 +262,10 @@ textarea.inp{min-height:70px;resize:vertical}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .mg{grid-template-columns:1fr}
   .urow{grid-template-columns:100px 1fr}.urow .th{width:100px}.urow .acts{grid-column:1/-1;justify-content:flex-start}
-  .modal{grid-template-columns:1fr;max-height:calc(100vh - 20px);overflow:auto}
-  .scrim{padding:10px;align-items:start}
-  .player{min-height:0}
+  .modal{grid-template-columns:1fr;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);overflow:auto;overscroll-behavior:contain}
+  .scrim{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);align-items:start}
+  .player{min-height:0;position:sticky;top:0;z-index:4}
+  .player video{max-height:46dvh}
   .ptabs{display:none!important;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(10,11,40,.96);border-top:1px solid var(--line);z-index:30}
   .ptabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);min-width:48px}
   .ptabs svg{width:21px;height:21px}
@@ -580,7 +582,7 @@ function renderModal(){
   const ps=c.players||[],others=ro.filter(p=>!ps.includes(p.name));
   const sl=Object.values(sounds).sort((a,b)=>((c.sounds||[]).includes(b.id))-((c.sounds||[]).includes(a.id))||a.title.localeCompare(b.title));
   host.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
-   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<video src="${esc(c.web)}" ${c.thumb?`poster="${esc(c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
+   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.web?`<video src="${esc(c.web)}" ${c.thumb?`poster="${esc(c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
    <div class="side2">
     <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><h3 class="disp">${esc(c.title)}</h3>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
@@ -598,7 +600,10 @@ function renderModal(){
     <div class="file">${esc(c.rel?"Highlights › "+c.rel.split("/").join(" › "):c.file||"")}</div>
    </div></div></div>`;
   const close=()=>{st.open=null;renderModal()};
-  $("#mx").onclick=close;$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
+  $("#mx").onclick=close;
+  {const v=host.querySelector(".player video"),fb=$("#mfs");if(fb&&v)fb.onclick=()=>{try{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen()}catch(e){}};
+   const md=host.querySelector(".modal");if(md)md.scrollTop=0;}
+$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   host.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{tier:b.dataset.tier}));
   host.querySelectorAll("[data-rank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.rank;let t5=(g.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlgame",g.id,{top5:t5.slice(0,5)})});
   host.querySelectorAll("[data-srank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.srank;let t5=(tm.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlteam",tm.id,{top5:t5.slice(0,5)})});
