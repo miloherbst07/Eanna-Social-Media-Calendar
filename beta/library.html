@@ -353,6 +353,28 @@ textarea.inp{min-height:70px;resize:vertical}
 
 .drivebtn{margin-left:auto;font:600 12px var(--body,inherit);color:#cfc6ff;text-decoration:none;border:1px solid rgba(207,198,255,.35);border-radius:999px;padding:4px 10px;white-space:nowrap}.drivebtn:hover{background:rgba(207,198,255,.12);color:#fff}.lsec h3{display:flex;align-items:center;gap:8px}.top .right .drivebtn{margin:0 6px 0 0}
 
+/* music + sound effects (2026-12-09) */
+.snote{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+.sh{display:flex;align-items:center;gap:8px;font:italic 800 20px var(--display);margin:0 0 10px}.sh small{color:var(--muted);font:600 13px var(--body,inherit)}
+.stip{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
+.slist{display:flex;flex-direction:column;gap:6px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.srow .grow{flex:1;min-width:0}.srow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow small{color:var(--muted);font-size:12px}
+.sicon,.sdl{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;text-decoration:none;color:#fff;background:var(--surface-2);border:1px solid var(--line)}
+.sdl{background:var(--gold,#F5A623);color:#1a1033;border:0}.sdl svg{width:20px;height:20px}.sdl:hover{filter:brightness(1.1)}.sicon:hover{border-color:var(--gold)}
+.src{margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08)}.src.fe{color:#FFB86B}.src.es{color:#9fd8ff}
+
+/* Commentary */
+.crow{align-items:flex-start}.crow .sicon{margin-top:2px}
+.crow b{white-space:normal!important;overflow:visible!important;font-weight:600;line-height:1.35}
+.cplay{cursor:pointer;font-size:14px}.cplay.on{background:var(--gold,#F5A623);color:#1a1033;border-color:transparent}
+.cacts{display:flex;gap:6px;flex:none;align-self:center}
+.cdl{font:700 11.5px/1 var(--body,inherit);padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:inherit;text-decoration:none;cursor:pointer}
+.cdl:hover{border-color:var(--gold,#F5A623)}
+.ctag{display:inline-block;font:800 10px/1 var(--body,inherit);letter-spacing:.08em;padding:4px 6px;border-radius:6px;margin-right:7px;vertical-align:2px}
+.ctag.hk{background:#FF5A00;color:#fff}.ctag.ck{background:#E0383E;color:#fff}.ctag.ls{background:var(--surface-2);border:1px solid var(--line)}
+@media (max-width:640px){.crow{flex-wrap:wrap}.cacts{width:100%;padding-left:48px}}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -399,6 +421,9 @@ textarea.inp{min-height:70px;resize:vertical}
 <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13" cy="4.5" r="2"/><path d="M9 21l2.5-6 2.5 2.5V21M8 12l2.5-4.5 3.5 1 2 3.5M11.5 15l1-6"/></symbol>
 <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6c4 4 4 8 0 12M18 6c-4 4-4 8 0 12"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-sfx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></symbol>
+<symbol id="i-comm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5"/></symbol>
 </defs></svg>
 
 <div class="pbar"><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><b>Library</b><a class="chip" href="beta/">⌂ Spaces</a></div>
@@ -449,7 +474,7 @@ function note(t){const n=$("#notice");n.textContent=t||"";n.hidden=!t}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let posts={}, libx={}, settings={categories:[],stages:[],people:[]}, me=null, store=null, auth=null;
-let base={photos:[],pgames:[],videos:[],brand:[]};
+let base={photos:[],pgames:[],videos:[],brand:[],sounds:null,comm:null};
 let st={view:"reels", cat:"", show:"posted", sort:"new", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
 
 /* ---------- storage ---------- */
@@ -577,12 +602,12 @@ function bindDrop(id,handle){
 }
 
 /* ---------- nav ---------- */
-const VIEWS=[["reels","Reels","i-reel"],["posts","Posts & carousels","i-post"],["photos","Photos","i-photo"],["interviews","Interviews","i-mic"],["walkouts","Walkouts","i-walk"],["brand","Brand & graphics","i-brand"],["bin","Removed","i-bin"]];
+const VIEWS=[["reels","Reels","i-reel"],["posts","Posts & carousels","i-post"],["photos","Photos","i-photo"],["interviews","Interviews","i-mic"],["walkouts","Walkouts","i-walk"],["brand","Brand & graphics","i-brand"],["music","Music","i-music"],["sfx","Sound effects","i-sfx"],["commentary","Commentary","i-comm"],["bin","Removed","i-bin"]];
 function renderNav(){
-  const counts={reels:libPosts("reel").filter(isPosted).length,posts:libPosts("post").filter(isPosted).length,photos:photosAll().length,interviews:vids("interview").length,walkouts:vids("walkout").length,brand:brandAll().length,
+  const counts={reels:libPosts("reel").filter(isPosted).length,posts:libPosts("post").filter(isPosted).length,photos:photosAll().length,interviews:vids("interview").length,walkouts:vids("walkout").length,brand:brandAll().length,music:base.sounds?.music.length||0,sfx:base.sounds?.sfx.length||0,commentary:base.comm?.clips.length||0,
     bin:Object.values(libx).filter(x=>x.removed&&x.section!=="config").length+Object.values(posts).filter(p=>p.libHidden).length};
   const need=libPosts("reel").filter(p=>isPosted(p)&&!(p.libFiles||[]).length).length;
-  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>(n===5?'<div class="shead">KIT</div>':n===6?'<div class="shead">MANAGE</div>':"")+`<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${k==="reels"&&need?`<em title="Posted reels with no final file yet">${need}</em>`:counts[k]?`<em class="q">${fmtN(counts[k])}</em>`:""}</button>`).join("");
+  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>(n===5?'<div class="shead">KIT</div>':n===9?'<div class="shead">MANAGE</div>':"")+`<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${k==="reels"&&need?`<em title="Posted reels with no final file yet">${need}</em>`:counts[k]?`<em class="q">${fmtN(counts[k])}</em>`:""}</button>`).join("");
   $("#storeBox").innerHTML=`<div class="store"><b>Upload box</b><br>${upURL()?'<span class="ok">On</span> · files go to the club\'s R2 store':'<span class="wait">Not set up yet</span>'}<br><span style="font-size:11px">Reels and posts come straight from the calendar.</span></div>`;
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{setMenu(false);st.view=b.dataset.view;st.cat="";st.selMode=false;st.sel.clear();render();scrollTo(0,0)});
 }
@@ -639,6 +664,78 @@ function vBrand(){
   return top("Brand & graphics",`Logos, partners, colours, team logos and finished graphics · ${bs.length} files`)
     +gs.map(g=>`<section class="lsec"><h3>${esc(g)} <small>${bs.filter(b=>b.group===g).length}</small></h3><div class="bgrid">${bs.filter(b=>b.group===g).map(b=>`<div class="bcard"><div class="bi"><img src="${esc(b.thumb||b.url)}" alt="" loading="lazy"></div><b>${esc(b.title)}</b><div class="acts"><button class="btn small" data-bdl="${esc(b.id)}">⤓ ${esc((b.ext||"").replace(".","").toUpperCase()||"File")}</button><button class="btn ghost small" data-brm="${esc(b.id)}" title="Remove">🗑</button></div></div>`).join("")}</div></section>`).join("")
     +`<div style="margin-top:10px">${dropZone("dropBrand","Add a logo or graphic","image/*,.svg,.pdf")}</div>`;
+}
+/* ---------- Music + Sound effects (2026-12-09): files sit in Milo's Google Drive folder "Éanna Sound Library",
+   shared only with the media team, so a download works only for someone signed in to Google with access. List = lib/sounds.json. */
+const gdl=id=>`https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+const gview=id=>`https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+const gfold=id=>`https://drive.google.com/drive/folders/${encodeURIComponent(id)}`;
+const soundRow=(x,line)=>`<div class="srow"><a class="sicon" href="${gview(x.id)}" target="_blank" rel="noopener" title="Play in Google Drive" aria-label="Play ${esc(x.t)}">▶</a><div class="grow"><b>${esc(x.t)}</b><small>${line}</small></div><a class="sdl" href="${gdl(x.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(x.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></div>`;
+const soundNote=`<div class="snote">Files open from the team's Google Drive folder. Be signed in to Google with the account it's shared with. For Éanna videos only: please don't pass the files on.</div>`;
+function vMusic(){
+  const S=base.sounds;if(!S)return top("Music","Loading…");
+  const pls=S.playlists;if(!st.pl||!pls.find(p=>p.name===st.pl))st.pl=pls[0]?.name||"";
+  const P=pls.find(p=>p.name===st.pl)||{};const q=(st.q||"").toLowerCase();
+  let rows=q?S.music.filter(m=>(m.t+" "+m.a+" "+(m.m||[]).join(" ")).toLowerCase().includes(q)):S.music.filter(m=>m.pl===st.pl);
+  const list=`<div class="glist2" data-fdd="Playlist">${pls.map(p=>`<button data-pl="${esc(p.name)}" aria-current="${!q&&p.name===st.pl}"><b>${esc(p.name.replace(/^\d\d /,""))}</b><small>${S.music.filter(m=>m.pl===p.name).length} tracks</small></button>`).join("")}</div>`;
+  return top("Music",`Epidemic Sound playlists · ${S.music.length} tracks`,(S.folder?`<a class="drivebtn" href="${gfold(S.folder)}" target="_blank" rel="noopener">▸ Drive folder</a>`:"")+searchBox("Search all music…"))+soundNote
+    +`<div class="lone">${list}<div>${q?`<h3 class="sh">${rows.length} matches</h3>`:`<h3 class="sh">${esc(st.pl.replace(/^\d\d /,""))} <small>${rows.length}</small>${P.folder?`<a class="drivebtn" href="${gfold(P.folder)}" target="_blank" rel="noopener" title="Open in Drive. Download the whole folder from there">⤓ Whole playlist</a>`:""}</h3>`}
+    <div class="slist">${rows.map(m=>soundRow(m,[q?esc(m.pl.replace(/^\d\d /,"")):"",esc(m.a),m.bpm?m.bpm+" BPM":"",m.len?fmtDur(m.len):"",(m.m||[]).map(esc).join(", ")].filter(Boolean).join(" · "))).join("")||'<p class="empty">Nothing matches.</p>'}</div></div></div>`;
+}
+function vSfx(){
+  const S=base.sounds;if(!S)return top("Sound effects","Loading…");
+  const q=(st.q||"").toLowerCase(),src=st.src||"";
+  const a=S.sfx.filter(x=>(!src||x.s===src)&&(!q||(x.t+" "+x.w+" "+x.g).toLowerCase().includes(q)));
+  const gs=S.groups.map(g=>[g,a.filter(x=>x.g===g.name)]).filter(x=>x[1].length);
+  return top("Sound effects",`Sorted by job, each named for where it works · ${S.sfx.length} sounds`,(S.guide?`<a class="drivebtn" href="${esc(S.guide)}" target="_blank" rel="noopener">How to use them ↗</a>`:"")+searchBox("Search e.g. whoosh, freeze, dunk…"))+soundNote
+    +`<div class="fddwrap" data-fdd="Source">${[["","All"],["es","Epidemic Sound"],["fe","Four Editors"]].map(([k,l])=>`<button data-src="${k}" aria-pressed="${src===k}">${l} <small>${S.sfx.filter(x=>!k||x.s===k).length}</small></button>`).join("")}</div>`
+    +(gs.map(([g,xs])=>`<section class="lsec"><h3>${esc(g.name.replace(/^\d\d /,""))} <small>${xs.length}</small>${g.folder?`<a class="drivebtn" href="${gfold(g.folder)}" target="_blank" rel="noopener">⤓ Whole folder</a>`:""}</h3>${g.tip?`<p class="stip">${esc(g.tip)}</p>`:""}<div class="slist">${xs.map(x=>soundRow(x,`${esc(x.w)}<span class="src ${x.s}">${x.s==="fe"?"Four Editors":"Epidemic"}</span>`)).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
+}
+/* ---------- Commentary (2026-12-09): live commentary lines from the Full Games (Belfast Star, Ballincollig, Garveys Tralee Warriors),
+   from the Commentary Quote Bank + the Kodak "Commentary" folder. Audio on R2 (lib/c/…), list = lib/commentary.json. */
+const CSEQ={"01":"Kiki three → “Big shot” → Cathal steal “That's Éanna basketball!” → “Absolute hooper” → “Éanna take the big win”",
+  "02":"“The kid. The kid.” → “Young player of the year” → “Nothing fazes this guy” → “Never ceases to impress me how hard that man plays” → “He's got both”",
+  "03":"“Fastest hands in the business” → “one of the smartest players in the Super League” → “extraordinary hands” → “doing captain things” → “bag of chips”",
+  "04":"“young lads coming through” → Adam's threes → Karl “just fearless” → Dean's buzzer → “next five years”",
+  "05":"“two twins back on” → “two Lynches on the court” → “out to his brother for three”",
+  "06":"“never seen someone put someone in the wrong direction” → “Euro step allows him to get that space” → the dunk → “if he sees the seam, he's gone”",
+  "07":"“new signing” → “Misha's on fire” → “shoot, drive, pass” → “you can see the potential”",
+  "08":"The half-court buzzer-beater as one clip, then “very solid in training” as the caption"};
+const cAud=new Audio();cAud.preload="none";let cPlaying="";
+cAud.onended=cAud.onpause=()=>{cPlaying="";document.querySelectorAll(".cplay.on").forEach(b=>{b.classList.remove("on");b.textContent="▶"})};
+function cPlay(b){const u=b.dataset.cplay;if(cPlaying===u&&!cAud.paused){cAud.pause();return}
+  document.querySelectorAll(".cplay.on").forEach(x=>{x.classList.remove("on");x.textContent="▶"});
+  cAud.src=u;cAud.play().then(()=>{cPlaying=u;b.classList.add("on");b.textContent="❚❚"}).catch(()=>toast("Couldn't play that clip."))}
+const cBtn=(u,label)=>`<button class="cplay sicon${cPlaying===u?" on":""}" data-cplay="${esc(u)}" aria-label="Play ${esc(label)}">${cPlaying===u?"❚❚":"▶"}</button>`;
+const cDl=(u,t,l)=>u?`<a class="cdl" href="${esc(u)}" download title="${esc(t)}">${l}</a>`:"";
+const cLine=x=>[esc(x.game),esc(x.tc),esc(x.use),x.players.filter(p=>p!=="Team").map(esc).join(", ")].filter(Boolean).join(" · ");
+function cRow(x){return `<div class="srow crow">${cBtn(x.play,x.line)}<div class="grow"><b>${x.hook?'<span class="ctag hk">HOOK</span>':""}${x.check?'<span class="ctag ck">CHECK FIRST</span>':""}${!x.exact&&!x.check?'<span class="ctag ls" title="Not found word for word: the clip has extra room either side. Have a listen.">LISTEN</span>':""}${esc(x.line)}</b><small>${cLine(x)}</small></div>
+  <div class="cacts">${cDl(x.wav,"Padded clip, levelled (3 s either side)","WAV")}${cDl(x.tight,"The line only, ready to drop on a beat","Tight")}${cDl(x.srt,"Captions for the padded WAV","SRT")}<button class="cdl" data-ccopy="${esc(x.line)}" title="Copy the line">Copy</button></div></div>`}
+function vComm(){
+  const D=base.comm;if(!D)return top("Commentary","Loading…");
+  const m=st.cm||"player",q=(st.q||"").toLowerCase(),g=st.cg||"",hk=!!st.chk;
+  const players=[...new Set(D.clips.flatMap(x=>x.players))].filter(p=>p!=="Team").sort((a,b)=>D.clips.filter(x=>x.players.includes(b)).length-D.clips.filter(x=>x.players.includes(a)).length);
+  const games=[...new Set(D.clips.map(x=>x.game))];
+  const fil=D.clips.filter(x=>(!g||x.game===g)&&(!hk||x.hook)&&(!q||(x.line+" "+x.use+" "+x.players.join(" ")+" "+x.type).toLowerCase().includes(q)));
+  const modes=[["player","By player"],["type","By type"],["seq","Story sequences"],["sting","Stingers & crowd"]];
+  let body="";
+  if(m==="player"||m==="type"){
+    const groups=m==="player"?players.concat(["Team"]).map(p=>[p==="Team"?"Team & hype":p,fil.filter(x=>x.players.includes(p))]):[...new Set(D.clips.map(x=>x.type))].sort().map(t=>[t.replace(/^\d\d /,""),fil.filter(x=>x.type===t)]);
+    const sel=st.cp&&groups.find(([n])=>n===st.cp)?st.cp:"";
+    body=`<div class="fddwrap" data-fdd="${m==="player"?"Player":"Type"}"><button data-cp="" aria-pressed="${!sel}">All <small>${fil.length}</small></button>${groups.filter(([,xs])=>xs.length).map(([n,xs])=>`<button data-cp="${esc(n)}" aria-pressed="${sel===n}">${esc(n)} <small>${xs.length}</small></button>`).join("")}</div>`
+      +(groups.filter(([n,xs])=>xs.length&&(!sel||n===sel)).map(([n,xs])=>`<section class="lsec"><h3>${esc(n)} <small>${xs.length}</small></h3><div class="slist">${xs.map(cRow).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
+  }else if(m==="seq"){
+    body=`<p class="stip">The reels from the Quote Bank's content ideas, already joined in order. Each one is a starting point: swap lines in and out from the other tabs.</p><div class="slist">${D.sequences.map(x=>`<div class="srow crow">${cBtn(x.play,x.title)}<div class="grow"><b>${esc(x.title.replace(/^\d\d /,""))}</b><small>${esc(CSEQ[x.title.slice(0,2)]||"")} · ${fmtDur(x.secs)}</small></div><div class="cacts">${cDl(x.wav,"Download the WAV","WAV")}</div></div>`).join("")}</div>`;
+  }else{
+    const sr=(xs,f)=>xs.map(x=>`<div class="srow crow">${cBtn(x.play,x.title)}<div class="grow"><b>${esc(f(x))}</b><small>${fmtDur(x.secs)} s clip</small></div><div class="cacts">${cDl(x.wav,"Download the WAV","WAV")}</div></div>`).join("");
+    body=`<section class="lsec"><h3>Stingers <small>${D.stingers.length}</small></h3><p class="stip">One-to-three-second calls for hype edits and transitions.</p><div class="slist">${sr(D.stingers,x=>{const p=x.title.split("_");return (p[1]||"").replace(/-/g," ").replace(/^./,c=>c.toUpperCase())+" · "+(p[2]||"")+" "+(p[3]||"").replace(/-/g,":")})}</div></section>`
+      +`<section class="lsec"><h3>Crowd beds <small>${D.beds.length}</small></h3><p class="stip">Loud crowd with no talking, to layer under a hype edit.</p><div class="slist">${sr(D.beds,x=>{const p=x.title.split("_");return (p[1]||"")+" crowd · "+(p[2]||"").replace(/-/g,":")})}</div></section>`;
+  }
+  const filters=m==="player"||m==="type"?`<span class="wlab">Game</span>${[["","All games"],...games.map(x=>[x,x])].map(([k,l])=>`<button data-cg="${esc(k)}" aria-pressed="${g===k}">${esc(l)}</button>`).join("")}<span class="wlab">Show</span><button data-chk="" aria-pressed="${!hk}">Every line</button><button data-chk="1" aria-pressed="${hk}">Hooks only</button>`:"";
+  return top("Commentary",`Live commentary from the Full Games · ${D.clips.length} lines with audio · Belfast Star, Ballincollig, Garveys Tralee Warriors`,`<a class="drivebtn" href="${esc(D.source)}" target="_blank" rel="noopener">Quote Bank ↗</a>`+(m==="player"||m==="type"?searchBox("Search lines, e.g. Euro step, captain…"):""))
+    +`<div class="fddwrap" data-fdd="View">${modes.map(([k,l])=>`<button data-cm="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}${filters}</div>`
+    +`<div class="snote">▶ plays the line with a little room either side. <b>WAV</b> = that clip levelled, <b>Tight</b> = just the words (drops straight on a beat), <b>SRT</b> = captions for the WAV. <b>LISTEN</b> = timing is approximate, give it a quick listen. <b>CHECK FIRST</b> = clear it with the player before using it.</div>`
+    +body;
 }
 function vBin(){
   const hp=Object.values(posts).filter(p=>p.libHidden),rx=Object.values(libx).filter(x=>x.removed);
@@ -711,11 +808,19 @@ addEventListener("keydown",e=>{if(!st.open)return;if(e.key==="Escape"){st.open=n
 /* ---------- render ---------- */
 function render(){
   renderNav();const v=$("#view");const act=document.activeElement&&document.activeElement.id==="q";
-  v.innerHTML={reels:vReels,posts:vPosts,photos:vPhotos,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,bin:vBin}[st.view]();
+  v.innerHTML={reels:vReels,posts:vPosts,photos:vPhotos,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,music:vMusic,sfx:vSfx,commentary:vComm,bin:vBin}[st.view]();
   v.querySelectorAll("[data-post]").forEach(b=>b.onclick=()=>openPost(b.dataset.post));
   v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
   v.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{st.show=b.dataset.show;render()});
   v.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{st.sort=b.dataset.sort;render()});
+  v.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{st.pl=b.dataset.pl;st.q="";render();scrollTo(0,0)});
+  v.querySelectorAll("[data-cm]").forEach(b=>b.onclick=()=>{st.cm=b.dataset.cm;st.cp="";render();scrollTo(0,0)});
+  v.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{st.cp=b.dataset.cp;render()});
+  v.querySelectorAll("[data-cg]").forEach(b=>b.onclick=()=>{st.cg=b.dataset.cg;render()});
+  v.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>{st.chk=!!b.dataset.chk;render()});
+  v.querySelectorAll("[data-cplay]").forEach(b=>b.onclick=()=>cPlay(b));
+  v.querySelectorAll("[data-ccopy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.ccopy).then(()=>toast("Line copied")).catch(()=>toast("Couldn't copy")));
+  v.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{st.src=b.dataset.src;render()});
   v.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{st.game=b.dataset.pg;st.sel.clear();st.showAll=false;render()});
   v.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{st.set=b.dataset.set;st.sel.clear();st.showAll=false;render()});
   v.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>{const id=b.dataset.photo;if(st.selMode){st.sel.has(id)?st.sel.delete(id):st.sel.add(id);render()}else{st.open={t:"photo",id};renderModal()}});
@@ -756,10 +861,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* ---------- boot ---------- */
 async function loadBase(){
-  const [ph,vi,br]=await Promise.all(["lib/photos.json","lib/videos.json","lib/brand.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
+  const [ph,vi,br,so,cm]=await Promise.all(["lib/photos.json","lib/videos.json","lib/brand.json","lib/sounds.json","lib/commentary.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
   if(ph){base.pgames=ph.games.map(([name,team])=>({name,team}));const S=["jpeg","raw","edited"];
     base.photos=ph.rows.map(([id,gi,si,file,src,rel])=>({id,game:ph.games[gi][0],set:S[si],file,rel,thumb:`${PB}/p/t/${src||id}.jpg`,web:`${PB}/p/w/${src||id}.jpg`}))}
-  if(vi)base.videos=vi;if(br)base.brand=br;render();
+  if(vi)base.videos=vi;if(br)base.brand=br;if(so)base.sounds=so;if(cm)base.comm=cm;render();
 }
 const firebaseConfig={apiKey:"AIzaSyAsWri-GSXMJVGg1Q3eKVsOKC6JQtCTQl4",authDomain:"eanna-media-calendar.firebaseapp.com",projectId:"eanna-media-calendar",storageBucket:"eanna-media-calendar.firebasestorage.app",messagingSenderId:"364025776600",appId:"1:364025776600:web:474dc0ac15931bf39dcaad"};
 if(DEMO){
