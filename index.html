@@ -1086,6 +1086,15 @@ body.at-home{overflow:hidden}
 .dhstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
 .dhstats span{display:flex;flex-direction:column;font-size:10px;color:var(--muted,#777);background:var(--surface-2,#f4f4fa);border-radius:6px;padding:3px 5px}
 .dhstats b{font-size:13px;color:var(--ink,#111)}.dhnone{font-size:11.5px;color:var(--muted,#777);font-style:italic}
+#calbody [data-day]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.dhsheet{position:fixed;inset:0;z-index:450;background:rgba(8,10,30,.45);display:flex;align-items:flex-end;opacity:0;transition:opacity .2s}
+.dhsheet[hidden]{display:none}.dhsheet.open{opacity:1}
+.dhsheet .dhin{width:100%;max-height:78vh;overflow:auto;background:var(--surface,#fff);border-radius:20px 20px 0 0;padding:6px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.dhsheet.open .dhin{transform:none}
+.dhgrab{position:absolute;bottom:calc(78vh - 10px);left:50%;width:0;height:0}
+.dhsheet .dhin::before{content:"";align-self:center;width:40px;height:4px;border-radius:4px;background:var(--line-strong,#ccd);margin:4px 0 2px}
+.dhsheet .dhcard{cursor:pointer}.dhsheet .dhimg{width:84px;height:124px}
+.dhclose{margin-top:4px;padding:12px;border-radius:12px;border:1px solid var(--line,#e3e3ee);background:var(--surface-2,#f4f4fa);font:inherit;font-weight:700;color:var(--ink,#111)}
 
 
 /* Option A dropdowns (2026-12-08) */
@@ -2217,7 +2226,7 @@ function toggleReady(id){
 }
 /* ---------- hover a day: cover photo, full title and stats of every post that day (Milo, 2026-12-09) ---------- */
 (function(){
-  if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const HOVER=matchMedia("(hover:hover) and (pointer:fine)").matches;
   const pop=document.createElement("div");pop.className="dayhov";pop.hidden=true;document.body.appendChild(pop);
   let cur=null,timer=0;
   const cover=it=>{const f=(it.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?(f.web||f.url):"")):""};
@@ -2241,6 +2250,32 @@ function toggleReady(id){
     pop.style.left=x+"px";pop.style.top=Math.max(8,y)+"px";
   }
   function hide(){clearTimeout(timer);pop.hidden=true;cur=null}
+  /* phones: press and hold a day (not a post: holding a post deletes it) -> bottom sheet */
+  const sheet=document.createElement("div");sheet.className="dhsheet";sheet.hidden=true;
+  sheet.innerHTML='<div class="dhgrab"></div><div class="dhin"></div>';document.body.appendChild(sheet);
+  const closeSheet=()=>{sheet.classList.remove("open");setTimeout(()=>{if(!sheet.classList.contains("open"))sheet.hidden=true},220)};
+  sheet.addEventListener("click",e=>{if(e.target===sheet)closeSheet()});
+  function openSheet(ds){
+    const list=itemsOn(ds);
+    sheet.querySelector(".dhin").innerHTML=`<div class="dhhead">${esc(shortDate(ds))} · ${list.length?list.length+" post"+(list.length>1?"s":""):"no posts"}</div>${list.map(it=>card(it).replace('class="dhcard"',`class="dhcard" data-open="${esc(it.id)}"`)).join("")}<button class="dhclose" type="button">Close</button>`;
+    sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("open"));
+    sheet.querySelector(".dhclose").onclick=closeSheet;
+    sheet.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>{closeSheet();if(items[c.dataset.open])openEditor(items[c.dataset.open])});
+  }
+  let pt=null,sx=0,sy=0,eat=false;
+  document.addEventListener("touchstart",e=>{
+    const cell=e.target.closest&&e.target.closest("#calbody [data-day]");
+    if(!cell||e.target.closest("[data-id],button:not([data-day]),a,input"))return;
+    const t=e.touches[0];sx=t.clientX;sy=t.clientY;clearTimeout(pt);
+    pt=setTimeout(()=>{pt=null;eat=true;if(navigator.vibrate)navigator.vibrate(12);openSheet(cell.dataset.day)},500);
+  },{passive:true});
+  const stop=()=>{clearTimeout(pt);pt=null};
+  document.addEventListener("touchmove",e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)stop()},{passive:true});
+  document.addEventListener("touchend",stop);document.addEventListener("touchcancel",stop);
+  document.addEventListener("click",e=>{if(eat){eat=false;if(!sheet.contains(e.target)){e.preventDefault();e.stopPropagation()}}},true);
+  document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#calbody [data-day]")&&!e.target.closest("[data-id]")&&!HOVER)e.preventDefault()});
+  window.dayPeek=openSheet;
+  if(!HOVER)return;
   document.addEventListener("mouseover",e=>{
     const cell=e.target.closest&&e.target.closest("#calbody [data-day]");
     if(cell===cur)return;clearTimeout(timer);cur=cell;
