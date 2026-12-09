@@ -1018,22 +1018,22 @@ const GFX=[ /* [job, why, [[item, when, have it / build it]]] */
   ["Explain it","When the viewer needs a picture of something they can't see in the footage.",
    [["Play diagrams","Tactics, “why there are no point guards anymore”","Have it · EB Whiteboard Court (draws the play step by step)"],
     ["Path / steps","SLOT → MIDDLE → WING, or the steps of an argument","Have it · EB Path Builder"],
-    ["Animated timeline","History: rules, seasons, players over the years","Build once · HyperFrames, 16:9"],
-    ["The rule explained","Words of the rule appear and get highlighted","Build once · kinetic text card, HyperFrames"],
-    ["Map of Ireland with clubs","Where players come from, travel, the league","Build once · HyperFrames map"],
+    ["Animated timeline","History: rules, seasons, players over the years","Have it · YouTube Graphics › 03 timeline"],
+    ["The rule explained","Words of the rule appear and get highlighted","Have it · YouTube Graphics › 04 rule explained"],
+    ["Map of Ireland with clubs","Where players come from, travel, the league","Have it · YouTube Graphics › 06 Ireland map (16 clubs)"],
     ["Split screen","Then vs now, for vs against, coach vs coach","Have it · Resolve crop recipe in the Breakdown pack HOW-TO"]]],
   ["Give it a voice","Real people saying the big lines beat narration.",
-   [["Name + role lower third","Every interview, first time each person appears","Have it · EB Play Name / EB Name Tag; build a 16:9 interview version"],
-    ["Quote card","Something said in an article, a tweet, a past interview","Build once · quote card with source line"],
+   [["Name + role lower third","Every interview, first time each person appears","Have it · YouTube Graphics › 09 lower third (transparent)"],
+    ["Quote card","Something said in an article, a tweet, a past interview","Have it · YouTube Graphics › 05 quote card"],
     ["Captions with highlighted words","Key lines, not the whole video","Have it · EB Caption Beat"]]],
   ["Hold the structure","Viewers stay when they know where they are and what's coming.",
-   [["Chapter cards","Start of each act, 2 seconds, same look every time","Have it · EB Chapter Header"],
+   [["Chapter cards","Start of each act, 2 seconds, same look every time","Have it · YouTube Graphics › 01 chapter card"],
     ["Progress bar","Shows how far through the chapters you are","Have it · EB Progress Bar"],
-    ["Series title","The first 2 seconds after the cold open","Have it · EB Title Pill"],
-    ["Tier board / countdown","Rankings: the board fills as you go","Build once · tier board, HyperFrames"],
+    ["Series title","The first 2 seconds after the cold open","Have it · YouTube Graphics › 02 series title"],
+    ["Tier board / countdown","Rankings: the board fills as you go","Have it · YouTube Graphics › 07 tier board"],
     ["Comment question + end card","The one ask at the end","Have it · EB Poll Ending + EB Crest Outro (ends on the full-colour crest)"]]],
   ["Story and texture","For the history and the people: makes old material feel like a film.",
-   [["Archive photos with depth","Old photos split into layers that drift (2.5D)","Build once · cut-outs with the lift tool + HyperFrames camera move"],
+   [["Archive photos","Old photos drop in as polaroids, then a slow push into one (2.5D parallax is ✕ in your Rulebook)","Have it · YouTube Graphics › 08 archive photos"],
     ["Paper / collage look","Johnny Harris-style: paper texture, hand-drawn arrows, cut-out photos","Build once · texture pack from the Brand Style Studio"],
     ["Old full games","The 2017–2020 uploads on the channel, with a rewind look","Have it · EB Transition FX “rewind VHS look”"],
     ["Headlines and documents","A newspaper line or a rule document with one sentence highlighted","Build once · highlight-reveal card"]]],
@@ -1048,14 +1048,14 @@ const KIT=[["Éanna Breakdown Pack","25 Resolve titles + Blurred Background. Pos
   ["MotionForge + Lemo-Opuscar","200 animation styles for title sequences and explainers.","Good for a series intro and the chapter look"],
   ["Sound","Sound Effects (CC0 + your own clips), FOUR Editors pack (fine in your own videos, never share the files), Epidemic Sound.","Epidemic covers YouTube monetisation while you pay for it"],
   ["Temporary voice","Kokoro voice for animatics and timing before you record your own.","~/Developer/kokoro"]];
-const TOBUILD=["16:9 chapter card + series title in the Éanna look","Animated timeline","Kinetic “the rule explained” card","Ireland map with club pins","Quote card","Tier board for rankings","Archive photo 2.5D move","Interview lower third (16:9)"];
+const TOBUILD=["16:9 chapter card + series title in the Éanna look","Animated timeline","Kinetic “the rule explained” card","Ireland map with club pins","Quote card","Tier board for rankings","Archive photos (polaroid drop + slow push)","Interview lower third (16:9)"];
 function vGraphics(){
   const card=(t,b)=>`<div class="card">${t?`<div class="lab">${t}</div>`:""}${b}</div>`;
   return top("Graphics & motion","Everything you can put on screen, what each one is for, and whether we already have it")+
   `<div class="g2">${card("What the research says",`<ul class="sxl"><li><b>Evidence first, explanation second.</b> Vox-style videos show the clip, the place or the number, then talk about it.</li><li><b>Something new on screen every few seconds</b> early on, then slower once people are hooked.</li><li><b>Keep sports transitions simple.</b> Flashy effects pull attention off the play.</li><li><b>Contrast does the work:</b> size, colour and outline tell the eye where to look.</li><li><b>Same look every time</b> for chapter cards and titles, so it feels like a series.</li></ul>`)}
    ${card("Already in the kit",KIT.map(([a,b,c])=>`<div class="kitr"><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join(""))}</div>`+
   GFX.map(([job,why,items])=>`<div class="sh" style="margin-top:16px"><h3>${job}</h3><span>${why}</span></div><div class="vt3">${items.map(([a,b,c])=>`<div><span class="pill ${c.startsWith("Have")?"st-edited":"st-script"}">${c.split(" · ")[0]}</span><b>${a}</b><small>${b}</small><small class="kt">${c.split(" · ")[1]||""}</small></div>`).join("")}</div>`).join("")+
-  card("To build once for YouTube (16:9)",`<p class="fine">These don't exist yet. Each one is built once, then reused in every video.</p><div class="dots" style="gap:6px;margin-top:8px">${TOBUILD.map(x=>`<i style="font-size:12.5px;padding:5px 10px">${x}</i>`).join("")}</div>`);
+  card("Built for YouTube (16:9)",`<p class="fine">All 8 are built in the Éanna look. Files in Documents › Eanna 2026:27 › YouTube Graphics. Change the words in HyperFrames (project ~/Developer/mf-projects/eanna-yt-gfx) or ask Claude, then re-render.</p><div class="dots" style="gap:6px;margin-top:8px">${TOBUILD.map(x=>`<i style="font-size:12.5px;padding:5px 10px">✓ ${x}</i>`).join("")}</div>`);
 }
 /* ---------- Thumbnails (draft) ---------- */
 const TH_RULES=[["One face, one feeling","vidIQ looked at 500 breakout videos: 69% had a face, 56% used high contrast, 89% had at least one of the two."],
