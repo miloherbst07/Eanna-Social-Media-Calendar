@@ -1063,6 +1063,16 @@ body.at-home{overflow:hidden}
 #e-draft,[data-todraft]{display:none!important}
 
 .nofile{color:#E8A317;font-weight:700;font-size:12px;line-height:1}
+#e-files{display:flex;flex-direction:column;gap:8px}
+#e-files .ufile{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#e-files .ufile img,#e-files .uic{width:44px;height:56px;object-fit:cover;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--line)}
+#e-files .un{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}#e-files .un em{font-style:normal;font-weight:600;font-size:11.5px;margin-left:4px}
+#e-files .ud{color:#16A34A}#e-files .uw{color:#B7791F}
+#e-files .udrop{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:14px;border:1.5px dashed var(--line-strong);border-radius:12px;cursor:pointer;position:relative}
+#e-files .udrop.on{border-color:var(--c,#2F37B5);background:color-mix(in srgb,var(--c,#2F37B5) 8%,transparent)}
+#e-files .udrop small{color:var(--muted,#888);font-size:12px}
+#e-files .prog{position:absolute;left:10px;right:10px;bottom:6px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}#e-files .prog i{display:block;height:100%;width:0;background:var(--c,#2F37B5);transition:width .2s}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -1555,6 +1565,7 @@ body.at-home{overflow:hidden}
       <div class="full"><label class="f">Posting on</label><div class="toggles" id="e-plats"></div></div>
       <div class="full"><label class="f" for="e-link">Video or file link</label>
         <div class="linkrow"><input type="url" id="e-link" placeholder="Paste a Google Drive, Dropbox or Frame.io link"><a class="btn" id="e-open" target="_blank" rel="noopener">Open</a></div></div>
+      <div class="full"><label class="f">Final file <span style="font-weight:400">(the video or carousel that goes out)</span></label><div id="e-files"></div></div>
       <div class="full"><label class="f" for="e-insp">Inspiration <span style="font-weight:400">(a video that inspires this one)</span></label>
         <div class="linkrow"><input type="url" id="e-insp" placeholder="Paste an Instagram, TikTok or YouTube link"><a class="btn" id="e-insp-open" target="_blank" rel="noopener">Open</a></div></div>
       <div><label class="f" for="e-working">Working on</label><select id="e-working"></select><div class="moreppl" data-f="workingOn"></div><button type="button" class="addppl" data-f="workingOn">+ Add another name</button></div>
@@ -3654,6 +3665,51 @@ function renderPlatToggles(sel){
   $("#e-plats").innerHTML=PLATFORMS.map(p=>`<button type="button" class="tog" data-p="${p.id}" aria-pressed="${sel.includes(p.id)}">${p.name}</button>`).join("");
   $("#e-plats").querySelectorAll(".tog").forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");renderEditorStats()});
 }
+/* ---------- Final file upload in the post editor (2026-12-09) ----------
+   Files go to R2 through the eanna-library-upload worker (checks calendar sign-in) and are kept on the
+   post as libFiles, the same list the Library uses. tools/drive_sync.py copies files added here (they carry
+   "at") into the matching Finished Videos folder on Google Drive once the post is Scheduled or Posted. */
+const LU_URL="https://eanna-library-upload.miloherbst7.workers.dev";
+const luRid=()=>Math.random().toString(36).slice(2,10);
+async function luPut(blob,name){
+  const safe=(name||"file").normalize("NFKD").replace(/[^\w.-]+/g,"-").replace(/-+/g,"-").slice(-80);
+  const key=`lib/u/${todayStr().replace(/-/g,"")}-${luRid()}/${safe}`;
+  const tk=auth.currentUser?await auth.currentUser.getIdToken():"";const H={Authorization:"Bearer "+tk};const ct=blob.type||"application/octet-stream";
+  if(blob.size<=90e6){const r=await fetch(`${LU_URL}/put?key=${encodeURIComponent(key)}`,{method:"PUT",headers:{...H,"Content-Type":ct},body:blob});if(!r.ok)throw new Error("up "+r.status);return (await r.json()).url}
+  const c=await fetch(`${LU_URL}/mpu/create?key=${encodeURIComponent(key)}`,{method:"POST",headers:{...H,"Content-Type":ct}});if(!c.ok)throw new Error("mpu");
+  const {uploadId}=await c.json();const PART=50e6,parts=[];
+  for(let i=0,n=1;i<blob.size;i+=PART,n++){const r=await fetch(`${LU_URL}/mpu/part?key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}&part=${n}`,{method:"PUT",headers:H,body:blob.slice(i,i+PART)});if(!r.ok)throw new Error("part");parts.push(await r.json());luProg(Math.min(1,(i+PART)/blob.size))}
+  const d=await fetch(`${LU_URL}/mpu/complete?key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}`,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({parts})});
+  if(!d.ok)throw new Error("done");return (await d.json()).url;
+}
+function luShrink(file,max,q=.82){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(img.src);res(b)},"image/jpeg",q)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
+function luThumb(file){return new Promise(res=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(file);
+  v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{const s=480/Math.max(v.videoWidth,v.videoHeight);const c=document.createElement("canvas");c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext("2d").drawImage(v,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(v.src);res({blob:b,dur:v.duration})},"image/jpeg",.8)};v.onerror=()=>res(null);setTimeout(()=>res(null),15000)})}
+let luBusy=false;const luProg=p=>{const f=document.querySelector("#e-files .prog i");if(f)f.style.width=Math.round(p*100)+"%"};
+async function luOne(file){
+  const isV=file.type.startsWith("video/")||/\.(mov|mp4|m4v)$/i.test(file.name),isI=file.type.startsWith("image/")&&!/heic|heif/i.test(file.type);
+  const out={t:isV?"video":"image",name:file.name,size:file.size,at:Date.now(),by:(auth.currentUser&&auth.currentUser.displayName)||""};
+  out.url=await luPut(file,file.name);
+  if(isV){const th=await luThumb(file);if(th&&th.blob){out.thumb=await luPut(th.blob,file.name.replace(/\.\w+$/,"")+"-thumb.jpg");out.dur=th.dur}}
+  else if(isI){const w=await luShrink(file,1600),t=await luShrink(file,480,.78);if(w)out.web=await luPut(w,file.name.replace(/\.\w+$/,"")+"-web.jpg");if(t)out.thumb=await luPut(t,file.name.replace(/\.\w+$/,"")+"-thumb.jpg")}
+  return out;
+}
+function renderFileBox(){
+  const box=document.getElementById("e-files");if(!box||!editing)return;const fs=editing.libFiles||[];
+  box.innerHTML=`${fs.map((f,i)=>`<div class="ufile">${f.thumb||f.t==="image"?`<img src="${esc(f.thumb||f.web||f.url)}" alt="">`:`<span class="uic">▶</span>`}<span class="un">${esc(f.name||"file")}${f.drive?' <em class="ud">✓ on Drive</em>':f.at?' <em class="uw">goes to Drive once Scheduled</em>':""}</span><button type="button" class="btn ghost small" data-ufrm="${i}">Remove</button></div>`).join("")}
+    <label class="udrop"><input type="file" accept="video/*,image/*" multiple hidden><b>${fs.length?"＋ Add more (e.g. carousel slides)":"⤒ Upload the final video or carousel"}</b><small>or drop files here · they go to the Library and the right Drive folder</small><span class="prog" hidden><i></i></span></label>`;
+  box.querySelectorAll("[data-ufrm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}const a=[...(editing.libFiles||[])];a.splice(+b.dataset.ufrm,1);editing.libFiles=a;renderFileBox()});
+  const z=box.querySelector(".udrop"),inp=z.querySelector("input");
+  const go=async files=>{files=[...files];if(!files.length||luBusy)return;if(!auth.currentUser){toast("Sign in first");return}
+    luBusy=true;const bar=z.querySelector(".prog");bar.hidden=false;const keep=editing;let n=0;
+    try{for(const f of files){z.querySelector("b").textContent=`Uploading ${++n} of ${files.length}…`;luProg(.05);const o=await luOne(f);keep.libFiles=[...(keep.libFiles||[]),o]}
+      toast(files.length>1?files.length+" files uploaded. Press Save to keep them.":"Uploaded. Press Save to keep it.")}
+    catch(e){console.error(e);toast("Upload failed. Check your connection and try again.")}
+    finally{luBusy=false;if(editing===keep)renderFileBox()}};
+  inp.onchange=()=>go(inp.files);
+  z.ondragover=e=>{e.preventDefault();z.classList.add("on")};z.ondragleave=()=>z.classList.remove("on");z.ondrop=e=>{e.preventDefault();z.classList.remove("on");go(e.dataTransfer.files)};
+}
+
 function openEditor(it,defaults,full){
   if(!full&&it&&!it.date&&!it.draft){openIdea(it);return}
   const isNew=!it;
@@ -3678,7 +3734,7 @@ function openEditor(it,defaults,full){
   if(hasLegacy(editing)){lg.hidden=false;lg.innerHTML=`<strong>Earlier combined total:</strong> ${METRICS.map(k=>`${fmt(num(editing[k])||0)} ${METRIC_NAMES[k].toLowerCase()}`).join(" · ")}. Once you add platform numbers below, they replace this.`}
   else lg.hidden=true;
   $("#e-delete").style.display=isNew?"none":"";$("#e-dup").style.display=isNew?"none":"";
-  syncModalBits();
+  syncModalBits();renderFileBox();
   $("#scrim").classList.add("open");$("#scrim").setAttribute("aria-hidden","false");
   if(!TOUCH)setTimeout(()=>$(full?"#e-date":"#e-title").focus(),30);
 }
