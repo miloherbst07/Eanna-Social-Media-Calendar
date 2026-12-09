@@ -461,7 +461,10 @@ import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, update
    ytgoal_<id>  {kind:"ytgoal", asof, subs, uploads, hours, shorts, by, at}   numbers typed in from YouTube Studio › Earn
    ytstat_<vid> {kind:"ytstat", ...}  public stats per channel video, written once a day by tools/yt_sync.py
    ytchan_main  {kind:"ytchan", subs, views, videos, uploads90, at, hist:{date:{s,v}}}  written by tools/yt_sync.py
-   ytconf_main  {kind:"ytconf", channel}  the channel the daily job reads (@handle or UC… id) */
+   ytconf_main  {kind:"ytconf", channel}  the channel the daily job reads (@handle or UC… id)
+   Content calendar link: a video with an upload date (and cal !== false) gets a calendar post items/yt-<id>
+   {…normal post fields, category "cat-youtube", ytvid:<id>, ytSync:{title,date,status,link} = what this page last wrote}.
+   A field that differs from ytSync was changed on the calendar and is copied back to the video. */
 
 const KINDS=["ytvid","ytgoal","ytstat","ytchan","ytconf"];
 const $=s=>document.querySelector(s);
@@ -487,32 +490,82 @@ const TIERS=[{k:"mem",name:"Memberships",color:"#7FA8FF",subs:500,hours:3000,sho
 const CHECKS=[["chapters","Chapters checked"],["endscreen","End screen + cards"],["playlist","Added to the series playlist"],["shorts","Shorts cut from it"]];
 const PODCHECK=[["guests","Guests booked"],["runsheet","Run sheet written"],["recorded","Recorded"],["audio","Audio-only version out (Spotify)"],["clips","3–5 clips cut as Shorts"]];
 
-let D={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{}}, people=[], me=null, store=null, auth=null;
+let D={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{}}, people=[], me=null, store=null, auth=null, P={}, S=null, loaded={v:false,p:false,s:false};
 let st={view:"overview", open:null, series:"", sort:"stars", gsort:"views"};
 
 /* ---------- storage ---------- */
 function fsStore(fdb){
   onSnapshot(query(collection(fdb,"items"),where("kind","in",KINDS)),s=>{
     const d={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{}};
-    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(d[v.kind])d[v.kind][id]={...v,id}});D=d;note("");render();
+    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(d[v.kind])d[v.kind][id]={...v,id}});D=d;loaded.v=true;note("");render();calSoon();
   },e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"The YouTube space couldn't load. Reload the page to try again."));
-  onSnapshot(doc(fdb,"config","settings"),d=>{people=(d.data()||{}).people||[];render()},()=>{});
+  onSnapshot(doc(fdb,"config","settings"),d=>{S=d.data()||{};people=S.people||[];loaded.s=true;render();calSoon()},()=>{});
+  onSnapshot(query(collection(fdb,"items"),where("ytvid","!=","")),s=>{const o={};s.forEach(x=>{const v=x.data();if(v.ytvid&&!v.kind)o[v.ytvid]={...v,id:x.id}});P=o;loaded.p=true;calSoon();if(st.open)renderModal()},()=>{});
   return{
     set:(k,id,o)=>setDoc(doc(fdb,"items",k+"_"+id),{...o,kind:k}),
     update:(k,id,o)=>updateDoc(doc(fdb,"items",k+"_"+id),o),
-    del:(k,id)=>deleteDoc(doc(fdb,"items",k+"_"+id))
+    del:(k,id)=>deleteDoc(doc(fdb,"items",k+"_"+id)),
+    setPost:(id,o,merge)=>setDoc(doc(fdb,"items",id),o,merge?{merge:true}:undefined),
+    delPost:id=>deleteDoc(doc(fdb,"items",id)),
+    setCats:cats=>updateDoc(doc(fdb,"config","settings"),{categories:cats})
   };
 }
 function memStore(){
-  const fire=()=>setTimeout(render);
+  const fire=()=>{setTimeout(render);calSoon()};
   return{set:(k,id,o)=>{D[k][id]={...o,kind:k,id};fire();return Promise.resolve()},
     update:(k,id,o)=>{Object.assign(D[k][id],o);fire();return Promise.resolve()},
-    del:(k,id)=>{delete D[k][id];fire();return Promise.resolve()}};
+    del:(k,id)=>{delete D[k][id];fire();return Promise.resolve()},
+    setPost:(id,o,merge)=>{const v=Object.values(P).find(x=>x.id===id);const n=merge&&v?{...v,...o}:{...o,id};P[n.ytvid]=n;fire();calSoon();return Promise.resolve()},
+    delPost:id=>{for(const k in P)if(P[k].id===id)delete P[k];fire();return Promise.resolve()},
+    setCats:c=>{S.categories=c;return Promise.resolve()}};
 }
 const errT=e=>toast(e&&e.code==="permission-denied"?"You can look but not change things here.":"Couldn't save. Try again.");
 const save=(id,o)=>store.update("ytvid",id,{...o,updated:Date.now(),updatedBy:me?.name||""}).catch(errT);
 async function newVideo(o){const id=rid();await store.set("ytvid",id,{title:"Untitled video",series:"other",stage:"idea",owner:me?[me.name]:[],date:"",notes:[],script:"",shots:[],
   footage:"",link:"",titles:[],thumbs:[],desc:"",checks:{},stars:[],guests:"",runsheet:"",created:Date.now(),by:me?.name||"",...o}).catch(errT);return id}
+
+/* ---------- content calendar link ---------- */
+const CAL_CAT={id:"cat-youtube",name:"YouTube",color:"#E5322D"};
+const ST_FOR={idea:"idea",notes:"idea",script:"idea",shot:"filmed",editing:"filmed",edited:"edited",scheduled:"scheduled",live:"posted"};
+const STAGE_FOR={posted:"live",scheduled:"scheduled",edited:"edited",filmed:"shot"};
+const stName=id=>String(((S?.statuses||[]).find(x=>x.id===id)||{}).name||"").trim().toLowerCase();
+function statusFor(stage){const want=ST_FOR[stage]||"idea",l=S?.statuses||[];return(l.find(x=>String(x.name||"").trim().toLowerCase()===want)||l.find(x=>x.id==="st-"+want)||l[0]||{}).id||""}
+const onCal=v=>!v.removed&&v.cal!==false&&!!v.date;
+const postId=v=>"yt-"+v.id;
+const calUrl=v=>"./?post="+encodeURIComponent(P[v.id]?.id||postId(v));
+let calT=0,calBusy=false;
+function calSoon(){clearTimeout(calT);calT=setTimeout(calSync,700)}
+async function calSync(){
+  if(calBusy||!store||!loaded.v||!loaded.p||!loaded.s||!me)return;calBusy=true;
+  try{
+    if(Object.values(D.ytvid).some(onCal)&&!(S.categories||[]).some(c=>c.id===CAL_CAT.id))await store.setCats([...(S.categories||[]),CAL_CAT]);
+    for(const v of Object.values(D.ytvid)){
+      const post=P[v.id];
+      if(!onCal(v)){if(post)await store.delPost(post.id);continue}
+      const vu={};
+      if(post){ /* changed on the calendar since this page last wrote it -> copy back to the video */
+        const b=post.ytSync||{};
+        if(post.date&&post.date!==b.date&&post.date!==v.date)vu.date=post.date;
+        if(post.title&&post.title!==b.title&&post.title!==v.title)vu.title=post.title;
+        if(post.link!==b.link&&(post.link===""||ytId(post.link))&&post.link!==(v.link||""))vu.link=post.link;
+        if(post.status!==b.status){const sg=STAGE_FOR[stName(post.status)];if(sg&&sg!==v.stage)vu.stage=sg}
+        if(Object.keys(vu).length){await save(v.id,vu);Object.assign(v,vu)}
+      }
+      const want={title:v.title||"Untitled video",date:v.date,status:statusFor(v.stage),link:v.link||""};
+      if(post){
+        if(["title","date","status","link"].some(k=>post[k]!==want[k]||(post.ytSync||{})[k]!==want[k])||post.category!==CAL_CAT.id&&!post.category)
+          await store.setPost(post.id,{...want,ytSync:want,updated:Date.now()},true);
+      }else{
+        const ids=(v.owner||[]).map(n=>((S.people||[]).find(p=>p.name===n)||{}).id).filter(Boolean);
+        await store.setPost(postId(v),{...want,ytSync:want,ytvid:v.id,category:CAL_CAT.id,time:"",slot:"",insp:"",platforms:[],ready:false,
+          workingOn:ids[0]||"",editedBy:"",doneBy:"",workingOnMore:ids.slice(1),editedByMore:[],doneByMore:[],players:"",caption:"",
+          notes:"YouTube · "+SER(v.series)[1]+" · open it in the Éanna YouTube space for the script, notes and packaging",
+          draft:false,wasDate:"",views:null,saves:null,shares:null,follows:null,pstats:{},created:Date.now(),updated:Date.now()});
+      }
+    }
+  }catch(e){console.error("calendar link",e)}
+  finally{calBusy=false}
+}
 
 /* ---------- derived ---------- */
 const vids=()=>Object.values(D.ytvid).filter(v=>!v.removed);
@@ -647,6 +700,7 @@ function vPage(v){
   <div class="steps">${STAGES.map(([k,n],j)=>`<button data-stage="${k}" class="${j<SI(v.stage)?"d":j===SI(v.stage)?"on":""}">${j<SI(v.stage)?"✓ ":""}${n}</button>`).join("")}</div>
   <div class="meta"><label>Series<select class="inp" id="vser">${SERIES.map(x=>`<option value="${x[0]}" ${v.series===x[0]?"selected":""}>${esc(x[1])}</option>`).join("")}</select></label>
   <label>Upload date<input class="inp" type="date" id="vdate" value="${esc(v.date||"")}"></label>
+  <label>Content calendar<span class="owners"><button class="chip ${v.cal!==false?"on":""}" id="vcal" title="Put this video on the Éanna Content calendar on its upload date">${v.cal!==false?(v.date?"📅 On the calendar":"📅 Goes on once it has a date"):"Not on the calendar"}</button>${P[v.id]?`<a class="chip" href="${calUrl(v)}">Open post ↗</a>`:""}</span></label>
   <label>Who's on it<span class="owners">${(people.length?people.map(p=>p.name):["Milo","Anna","Clyde"]).map(n=>`<button class="chip ${(v.owner||[]).includes(n)?"on":""}" data-own="${esc(n)}">${esc(n)}</button>`).join("")}</span></label></div>
   <div class="vg"><div class="vcol">
    <div class="card"><div class="lab">YouTube</div>${i?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${i}" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>${s?`<div class="nums inl"><span><i>Views</i>${fmtN(s.views)}</span><span><i>Likes</i>${fmtN(s.likes)}</span><span><i>Comments</i>${fmtN(s.comments)}</span><span><i>Status</i>${esc(s.privacy||"")}</span></div>`:""}`:""}
@@ -729,6 +783,7 @@ function renderModal(){
   sc.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>save(v.id,{stage:b.dataset.stage}));
   $("#vser").onchange=e=>save(v.id,{series:e.target.value});
   $("#vdate").onchange=e=>save(v.id,{date:e.target.value});
+  $("#vcal").onclick=()=>save(v.id,{cal:v.cal===false}).then(()=>toast(v.cal===false?(v.date?"Added to the content calendar":"It goes on the calendar once it has an upload date"):"Taken off the content calendar"));
   sc.querySelectorAll("[data-own]").forEach(b=>b.onclick=()=>{const n=b.dataset.own,o=v.owner||[];save(v.id,{owner:o.includes(n)?o.filter(x=>x!==n):[...o,n]})});
   $("#vlinksave").onclick=()=>{const l=$("#vlink").value.trim();if(l&&!ytId(l)){toast("That doesn't look like a YouTube link");return}save(v.id,{link:l}).then(()=>toast(l?"Link saved":"Link removed"))};
   $("#nsave").onclick=()=>{const t=$("#ntext").value.trim();if(!t)return;addNote(v,{t:"text",text:t})};
@@ -803,6 +858,7 @@ function render(){
   v.querySelectorAll("[data-drag]").forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData("text/plain",c.dataset.drag);c.classList.add("dragging")};c.ondragend=()=>c.classList.remove("dragging")});
   v.querySelectorAll("[data-drop]").forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add("over")};col.ondragleave=()=>col.classList.remove("over");
     col.ondrop=e=>{e.preventDefault();col.classList.remove("over");const id=e.dataTransfer.getData("text/plain");if(D.ytvid[id]&&D.ytvid[id].stage!==col.dataset.drop)save(id,{stage:col.dataset.drop})}});
+  if(st.want&&D.ytvid[st.want]){st.open=st.want;st.want=null;history.replaceState(null,"",location.pathname+"#"+st.view)}
   if(st.open)renderModal();
 }
 addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open&&!e.target.closest?.("textarea,input")){st.open=null;renderModal()}});
@@ -824,11 +880,12 @@ document.getElementById("sscrim").onclick=()=>setMenu(false);
 addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* ---------- boot ---------- */
-{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))st.view=h}
+{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))st.view=h;const q=new URLSearchParams(location.search).get("v");if(q)st.want=q}
 const firebaseConfig={apiKey:"AIzaSyAsWri-GSXMJVGg1Q3eKVsOKC6JQtCTQl4",authDomain:"eanna-media-calendar.firebaseapp.com",projectId:"eanna-media-calendar",storageBucket:"eanna-media-calendar.firebasestorage.app",messagingSenderId:"364025776600",appId:"1:364025776600:web:474dc0ac15931bf39dcaad"};
 if(DEMO){
-  store=memStore();me={name:"Milo"};people=[{name:"Milo"},{name:"Anna"},{name:"Clyde"}];
-  fetch("yt-demo.json").then(r=>r.json()).then(d=>{D={...D,...d};note("Preview with sample data. Nothing here is saved.");render()});
+  store=memStore();me={name:"Milo"};people=[{id:"p-milo",name:"Milo"},{id:"p-anna",name:"Anna"},{id:"p-clyde",name:"Clyde"}];
+  S={people,categories:[],statuses:["idea","filmed","edited","scheduled","posted"].map(n=>({id:"st-"+n,name:n[0].toUpperCase()+n.slice(1)}))};loaded.p=loaded.s=true;
+  fetch("yt-demo.json").then(r=>r.json()).then(d=>{D={...D,...d};loaded.v=true;calSoon();note("Preview with sample data. Nothing here is saved.");render()});
 }else{
   const app=initializeApp(firebaseConfig),fdb=getFirestore(app);auth=getAuth(app);let booted=false;
   note("Loading…");

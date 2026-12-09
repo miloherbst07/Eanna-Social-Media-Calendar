@@ -207,6 +207,7 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
 .side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto}
 .side2 h3{margin:0;font-size:30px;line-height:1}
+.x.fs{right:56px;font-size:18px}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
 .lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .tierbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
@@ -261,15 +262,20 @@ textarea.inp{min-height:70px;resize:vertical}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .mg{grid-template-columns:1fr}
   .urow{grid-template-columns:100px 1fr}.urow .th{width:100px}.urow .acts{grid-column:1/-1;justify-content:flex-start}
-  .modal{grid-template-columns:1fr;max-height:calc(100vh - 20px);overflow:auto}
-  .scrim{padding:10px;align-items:start}
-  .player{min-height:0}
+  .modal{grid-template-columns:1fr;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);overflow:auto;overscroll-behavior:contain}
+  .scrim{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);align-items:start}
+  .player{min-height:0;position:sticky;top:0;z-index:4}
+  .player video{max-height:46dvh}
+  .player{flex-direction:column;padding-top:46px}
+  .player .x{top:6px;right:8px;width:36px;height:36px;background:rgba(255,255,255,.14)}
+  .player .x.fs{right:52px}
   .ptabs{display:none!important;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(10,11,40,.96);border-top:1px solid var(--line);z-index:30}
   .ptabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);min-width:48px}
   .ptabs svg{width:21px;height:21px}
   .ptabs button[aria-current="page"]{color:#fff}.ptabs button[aria-current="page"] svg{color:var(--gold)}
 }
 @media (min-width:861px){.pteams{display:none}}
+@media (max-width:860px) and (display-mode:standalone){.scrim{padding-top:max(calc(env(safe-area-inset-top,0px) + 10px),54px)}}
 @media (prefers-reduced-motion:no-preference){.clip .th,.gi,.tab{transition:box-shadow .15s,background .15s}}
 
 /* ---------- Library (2026-12-08) ---------- */
@@ -485,7 +491,7 @@ function statsOf(p){const o={views:0,saves:0,shares:0,follows:0};let any=false;
 const removed=id=>!!libx[id]?.removed;
 function libPosts(kind){/* kind: "reel" | "post" */
   const want=kind==="post"?postCats().map(c=>c.id):reelCats().map(c=>c.id);
-  return Object.values(posts).filter(p=>!p.libHidden&&(want.includes(p.category)||(kind==="reel"&&!cats().some(c=>c.id===p.category))));
+  return Object.values(posts).filter(p=>!p.libHidden&&!p.ytvid&&(want.includes(p.category)||(kind==="reel"&&!cats().some(c=>c.id===p.category))));
 }
 function filterPosts(list){
   let a=list;
@@ -660,7 +666,7 @@ function renderModal(){
       ${p.caption?`<div><div class="lbl">Caption</div><div class="cap">${esc(p.caption)}</div></div>`:""}
       <div><div class="lbl">Final file${fs.length>1?"s":""} ${fs.length?`· ${fs.length}`:""}</div><div class="files">${fs.map((x,i)=>`<div class="fr">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.url)}" alt="">`:""}<span>${esc(x.name||"file")}${x.size?" · "+fmtSize(x.size):""}</span>${i?`<button class="btn ghost small" data-fup="${i}" title="Move up">↑</button>`:""}<button class="btn ghost small" data-fdl="${i}">⤓</button><button class="btn ghost small" data-frm="${i}" title="Take off">✕</button></div>`).join("")}</div>
       <div style="margin-top:8px">${dropZone("dropPost",fs.length?"Add more (e.g. carousel slides)":"Add the final video or carousel","video/*,image/*")}</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${p.link?`<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}${p.insp?`<a class="btn ghost small" href="${esc(p.insp)}" target="_blank" rel="noopener">Inspiration ↗</a>`:""}<a class="btn ghost small" href="./">Open the calendar</a><button class="btn ghost small" id="mhide" style="color:#FF9C9C">🗑 Take out of the Library</button></div>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${p.link?`<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}${p.insp?`<a class="btn ghost small" href="${esc(p.insp)}" target="_blank" rel="noopener">Inspiration ↗</a>`:""}<a class="btn ghost small" href="./?post=${encodeURIComponent(p.id)}">📅 Open calendar post</a><button class="btn ghost small" id="mhide" style="color:#FF9C9C">🗑 Take out of the Library</button></div>`;
   }else if(o.t==="photo"){
     const ph=photosAll().filter(p=>p.game===st.game&&p.set===st.set),i=Math.max(0,ph.findIndex(p=>p.id===o.id)),p=ph[i];
     if(!p){st.open=null;return renderModal()}st.idx=i;

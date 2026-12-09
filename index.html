@@ -1096,6 +1096,7 @@ body.at-home{overflow:hidden}
 .dhsheet .dhcard{cursor:pointer}.dhsheet .dhimg{width:84px;height:124px}
 .dhclose{margin-top:4px;padding:12px;border-radius:12px;border:1px solid var(--line,#e3e3ee);background:var(--surface-2,#f4f4fa);font:inherit;font-weight:700;color:var(--ink,#111)}
 
+.ytback{display:inline-flex;margin:6px 0 2px;font-size:13px;font-weight:700;color:#FF8A8A;text-decoration:none;border:1px solid rgba(255,90,90,.4);background:rgba(229,50,45,.12);padding:6px 11px;border-radius:10px}.ytback:hover{background:rgba(229,50,45,.22)}.ytback[hidden]{display:none}
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -1973,6 +1974,13 @@ async function doSetup(){
 }
 function stopListening(){unsubs.forEach(u=>u());unsubs=[]}
 function listenErr(e){console.error(e);if(e&&e.code==="permission-denied"){stopListening();showGate("denied")}else toast("Lost connection. Changes will sync when you're back online.")}
+let deepPost=new URLSearchParams(location.search).get("post");
+function openDeepLink(){
+  if(!deepPost)return;const it=items[deepPost];if(!it)return;deepPost=null;
+  history.replaceState(null,"",location.pathname+location.hash);
+  if(it.date){cursor=parseYmd(it.date);renderCalendar()}
+  homeDone=true;enterContent();setTimeout(()=>openEditor(it,null,true),60);
+}
 function startListening(){
   stopListening();
   unsubs.push(onSnapshot(accessRef,s=>{access=s.exists()?s.data():{emails:[]};renderAccess()},listenErr));
@@ -1985,7 +1993,7 @@ function startListening(){
     s.forEach(d=>{const v=Object.assign({},d.data(),{id:d.id});if(v.kind&&r[v.kind])r[v.kind][d.id]=v;else n[d.id]=v});
     // Waiting notifications are sent and cleared by the GitHub job; tidy any that got stuck for over 3 days
     if(!s.metadata||!s.metadata.fromCache)Object.values(r.evt).forEach(e=>{if((e.at||0)<Date.now()-3*864e5)deleteDoc(doc(fdb,"items",e.id)).catch(()=>{})});
-    items=n;recs=r;renderAll();
+    items=n;recs=r;renderAll();openDeepLink();
   },listenErr));
   $("#sync").textContent=me.displayName?me.displayName.split(" ")[0]:me.email;$("#sync").classList.add("shared");
   $("#modeinfo").textContent="Signed in as "+me.email+". Changes save automatically and everyone on the list sees them live.";
@@ -2082,7 +2090,7 @@ function whoHTML(it){
   const u=[...new Set(PPL_FIELDS.flatMap(f=>peopleIn(it,f)))].map(personById).filter(Boolean);
   return u.length?`<span class="who">${u.map(p=>`<b title="${esc(p.name)}">${esc(initials(p.name))}</b>`).join("")}</span>`:"";
 }
-function nofileMark(it){return it.date&&it.date<=todayStr()&&!it.libHidden&&!(it.libFiles||[]).length?'<span class="nofile" title="No final file in the Library yet">⚠</span>':""}
+function nofileMark(it){return !it.ytvid&&it.date&&it.date<=todayStr()&&!it.libHidden&&!(it.libFiles||[]).length?'<span class="nofile" title="No final file in the Library yet">⚠</span>':""}
 function cardHTML(it){
   return `<div class="card" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))}">
     <span class="t">${readyBtn(it)}<span class="tt">${timeLabel(it)?esc(timeLabel(it))+" · ":""}${esc(it.title||"Untitled")}</span></span>
@@ -3787,6 +3795,11 @@ function renderFileBox(){
   z.ondragover=e=>{e.preventDefault();z.classList.add("on")};z.ondragleave=()=>z.classList.remove("on");z.ondrop=e=>{e.preventDefault();z.classList.remove("on");go(e.dataTransfer.files)};
 }
 
+function ytBackLink(){
+  let a=document.getElementById("e-ytlink");
+  if(!a){a=document.createElement("a");a.id="e-ytlink";a.className="ytback";$("#mtitle").after(a)}
+  a.hidden=!editing.ytvid;a.href="yt.html?v="+encodeURIComponent(editing.ytvid||"");a.textContent="▶ Open in the Éanna YouTube space (script, notes, packaging)";
+}
 function openEditor(it,defaults,full){
   if(!full&&it&&!it.date&&!it.draft){openIdea(it);return}
   const isNew=!it;
@@ -3811,7 +3824,7 @@ function openEditor(it,defaults,full){
   if(hasLegacy(editing)){lg.hidden=false;lg.innerHTML=`<strong>Earlier combined total:</strong> ${METRICS.map(k=>`${fmt(num(editing[k])||0)} ${METRIC_NAMES[k].toLowerCase()}`).join(" · ")}. Once you add platform numbers below, they replace this.`}
   else lg.hidden=true;
   $("#e-delete").style.display=isNew?"none":"";$("#e-dup").style.display=isNew?"none":"";
-  syncModalBits();renderFileBox();
+  syncModalBits();renderFileBox();ytBackLink();
   $("#scrim").classList.add("open");$("#scrim").setAttribute("aria-hidden","false");
   if(!TOUCH)setTimeout(()=>$(full?"#e-date":"#e-title").focus(),30);
 }
