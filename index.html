@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="glass">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#1C2070">
+<meta name="theme-color" content="#0B0D2A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Éanna Media">
@@ -1123,6 +1123,167 @@ body.at-home{overflow:hidden}
 .fddextra{align-self:center;margin-left:6px}
 @media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
 </style>
+<style>
+/* ===== Glass night for the whole Éanna Content space (Milo, 2026-12-09) ===== */
+html.glass:root{
+  --bg:#0B0D2A; --surface:rgba(255,255,255,.055); --surface-2:rgba(255,255,255,.035);
+  --ink:#EDEFFA; --muted:#A3A8CF; --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.18);
+  --today:rgba(255,90,0,.1); --tint:28%; --navy:#3A40A0;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.25);
+  --solid:#171940; color-scheme:dark;
+}
+html.glass body{background:#0B0D2A}
+html.glass body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1200px 700px at 85% -10%,#5B2A86 0%,transparent 60%),radial-gradient(900px 600px at 0% 110%,#7A2E12 0%,transparent 55%),linear-gradient(160deg,#0B0D2A,#14123F 60%,#0B0D2A)}
+/* sidebar + phone top bar */
+html.glass body.has-side .top{background:rgba(255,255,255,.035);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.08)}
+html.glass body.has-side .top::after{display:none}
+html.glass body.has-side .tab[aria-selected="true"]{background:rgba(255,90,0,.16)}
+@media (max-width:900px){
+  html.glass body.has-side .top{background:rgba(14,15,46,.82);border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  html.glass body.has-side .tabs{background:#121436}
+}
+/* panels and controls: glass, but things that float stay solid so text stays readable */
+html.glass .panel,html.glass .tile,html.glass .block,html.glass .fcard,html.glass .fday,html.glass .bank,html.glass .chat,html.glass .vwrap,html.glass .dcard{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html.glass .modal,html.glass .modal-foot,html.glass .mentionbox,html.glass .tip,html.glass .fddmenu,html.glass .dayhov,html.glass .dhsheet .dhin,html.glass .dhsheet,html.glass .toast{background:var(--solid)}
+html.glass .modal{border:1px solid rgba(255,255,255,.12)}
+html.glass select option{background:var(--solid);color:var(--ink)}
+html.glass .seg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+html.glass .seg button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
+html.glass .btn{border-color:rgba(255,255,255,.14)}
+html.glass .btn.primary{background:#FF5A00;border-color:#FF5A00;color:#fff}
+html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125A 38%,#070823 100%)}
+
+/* ===== Calendar views ===== */
+#weekby[hidden]{display:none}
+.gvweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.gvday{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:9px;min-height:420px;display:flex;flex-direction:column;gap:8px}
+.gvday.today{border-color:#FF5A00;box-shadow:0 0 0 1px #FF5A00,0 10px 40px rgba(255,90,0,.18)}
+.gvday.over,.gvcell.over,.gvmc.over,.gvtl.over{outline:2px dashed #FF8A4C;outline-offset:-2px}
+.gvdh,.gvhd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;white-space:nowrap;padding:2px 4px 4px}
+.gvdh b,.gvhd b{font-family:var(--display);font-style:italic;font-weight:800;font-size:25px;line-height:1}
+.gvdh span,.gvhd span{color:var(--muted);font-weight:600;font-size:13.5px}
+.gvdh em,.gvhd em{width:100%;margin-top:-2px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#FF8A4C}
+.gvdh .add{margin-left:auto}
+.gvcard{border-radius:12px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);overflow:hidden;cursor:pointer;flex:none;transition:transform .15s,border-color .15s}
+.gvcard:hover{border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.gvcard.dragging{opacity:.4}
+.gvth,.gvdph,.gvnph,.gvm-ph{position:relative;background:#1E2150 center/cover no-repeat}
+.gvth{height:66px}
+.gvth::after,.gvdph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(11,13,42,.88))}
+.gvth.none,.gvdph.none,.gvnph.none,.gvm-ph.none{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#14123F),#14123F)}
+.gvth.none span,.gvdph.none span{position:absolute;left:8px;top:7px;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.gvth b,.gvdph b{position:absolute;left:8px;bottom:5px;z-index:1;font-size:12px;font-weight:700}
+.gvth u,.gvdph u{position:absolute;right:6px;top:6px;z-index:1;text-decoration:none;font-size:10.5px;font-weight:700;background:rgba(11,13,42,.72);border-radius:6px;padding:1px 6px}
+.gvnph b,.gvnph u,.gvm-ph b,.gvm-ph u,.gvnph span,.gvm-ph span{display:none}
+.gvcb{padding:7px 8px 8px;border-top:3px solid var(--c)}
+.gvct{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 60%,#fff)}
+.gvtt{font-size:13px;font-weight:600;line-height:1.22;margin:2px 0 6px;overflow-wrap:anywhere}
+.gvm{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.gvm .who{margin-left:auto}
+.gvseries{display:grid;grid-template-columns:170px repeat(7,minmax(0,1fr));gap:8px}
+.gvcorner{display:flex;align-items:flex-end;padding:0 4px 8px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#8C91C0}
+.gvhd{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:8px 10px;cursor:pointer}
+.gvhd.today{border-color:#FF5A00;box-shadow:0 0 0 1px #FF5A00,0 8px 28px rgba(255,90,0,.2)}
+.gvlane{border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--c);display:flex;flex-direction:column;justify-content:center}
+.gvlane b{font-size:15px;line-height:1.15}.gvlane small{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.gvcell{border-radius:14px;min-height:78px;background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px;padding:0}
+.gvcell.today{background:rgba(255,90,0,.06);border-color:rgba(255,90,0,.28)}
+.gvcell .gvcard{flex:1 1 auto}
+.gvmob{display:none}
+.gvsum{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gvsum div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.gvsum b{color:var(--ink);font-size:15px;margin-right:5px}.gvsum i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+.gvpanel .gvsum{margin:0}
+.gvempty{padding:46px 20px;text-align:center;color:var(--muted);border:1px dashed rgba(255,255,255,.14);border-radius:16px;font-weight:600}
+.gvempty .btn{margin-top:12px}
+.gvmuted{color:var(--muted);font-size:13px}
+/* day */
+.gvstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.gvsd{text-align:left;padding:7px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:var(--ink)}
+.gvsd small{display:block;height:12px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#FF8A4C}
+.gvsd b{font-family:var(--display);font-style:italic;font-weight:800;font-size:21px}.gvsd>span{color:var(--muted);font-weight:600;font-size:13px;margin-left:5px}
+.gvsdots{display:flex!important;gap:4px;margin:5px 0 0!important}.gvsdots i{width:15px;height:5px;border-radius:3px;background:var(--c)}
+.gvsd.today{border-color:#FF5A00;box-shadow:0 0 0 1px #FF5A00}
+.gvsd.on{background:linear-gradient(160deg,rgba(255,90,0,.36),rgba(255,255,255,.06));border-color:rgba(255,138,76,.7)}
+.gvdaywrap,.gvmonthwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.gvtl{position:relative;padding-left:70px;min-height:200px;border-radius:14px}
+.gvtl::before{content:"";position:absolute;left:54px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.1)}
+.gvtl .gvempty{margin-left:-70px}
+.gvev{position:relative;margin-bottom:12px}
+.gvtime{position:absolute;left:-70px;top:4px;width:48px;text-align:right;font-weight:700;font-size:14px;color:#C9CCEB}
+.gvev::before{content:"";position:absolute;left:-20px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #0B0D2A,0 0 12px var(--c)}
+.gvdcard{display:grid;grid-template-columns:170px minmax(0,1fr);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);cursor:pointer}
+.gvdcard:hover{border-color:rgba(255,255,255,.28)}
+.gvdph{min-height:112px}
+.gvdb{padding:11px 14px;border-left:3px solid var(--c);min-width:0}
+.gvdt{font-size:17px;font-weight:700;margin:3px 0 8px;overflow-wrap:anywhere}
+.gvrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:#C9CCEB}
+.gvppl{margin-top:7px}
+.gvnotes{margin-top:8px;font-size:13px;color:#C9CCEB;white-space:pre-wrap;max-height:4.4em;overflow:hidden}
+.gvside{display:flex;flex-direction:column;gap:14px}
+.gvpanel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px}
+.gvh3{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8C91C0;margin:0 0 10px}
+.gvwho{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}.gvwho:last-child{border:0}
+.gvwho b{font-size:14px}.gvwho div div{font-size:12.5px;color:#C9CCEB;line-height:1.45}
+.gvav{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#FF5A00;color:#fff;flex:none}
+.gvnx{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+.gvnph{height:42px;border-radius:8px}
+.gvnx>div>b{font-size:13px;display:block;line-height:1.2}.gvnx>div>small{font-size:11.5px;color:var(--muted)}
+/* month */
+.gvdow,.gvmgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gvdow div{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8C91C0;padding:0 6px 6px;text-transform:uppercase}
+.gvmc{min-height:124px;padding:7px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.gvmc:hover{border-color:rgba(255,255,255,.2)}
+.gvmc.out{opacity:.38}
+.gvmc.today{border-color:#FF5A00;box-shadow:0 0 0 1px #FF5A00,0 8px 26px rgba(255,90,0,.2)}
+.gvmc.wk{outline:1px dashed rgba(255,255,255,.18);outline-offset:2px}
+.gvmh{display:flex;align-items:center;gap:6px;padding:0 2px 2px}
+.gvmh span{font-family:var(--display);font-style:italic;font-weight:800;font-size:20px;line-height:1}
+.gvmh em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.1em;color:#FF8A4C}
+.gvmh .add{margin-left:auto}
+.gvchip{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.075);border-radius:7px;padding:3px 6px 3px 0;overflow:hidden;white-space:nowrap;cursor:pointer}
+.gvchip::before{content:"";width:3px;align-self:stretch;background:var(--c);border-radius:2px;flex:none}
+.gvchip span{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.gvchip i{width:7px;height:7px;border-radius:50%;background:var(--s);flex:none}
+.gvchip:hover{background:rgba(255,255,255,.14)}
+.gvmore{font-size:11px;color:var(--muted);font-weight:600;padding-left:4px}
+.gvdots{display:none}
+.gvmph{height:30px;border-radius:7px;background:center/cover;margin-top:auto;opacity:.85}
+.gvlegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;margin-top:12px}
+.gvlegend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s);margin-right:5px}
+.gvsr{margin-bottom:10px}.gvsr>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}.gvsr small{color:var(--muted);font-weight:600}
+.gvbar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}.gvbar i{display:block;height:100%;background:var(--c)}
+@media (max-width:1100px){.gvdaywrap,.gvmonthwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .gvweek{grid-template-columns:minmax(0,1fr)}
+  .gvday{min-height:0}
+  .gvday .gvcard{display:grid;grid-template-columns:96px minmax(0,1fr)}
+  .gvday .gvth{height:auto;min-height:88px}.gvday .gvcb{border-top:0;border-left:3px solid var(--c)}
+  .gvseries{display:none}.gvmob{display:grid;gap:10px}
+  .gvm-row{border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-left:5px solid var(--c)}
+  .gvm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gvm-h b{font-size:15.5px}.gvm-h small{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+  .gvm-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:9px}
+  .gvm-dots div{text-align:center;font-size:10.5px;font-weight:700;color:#8C91C0}.gvm-dots .td{color:#FF8A4C}
+  .gvm-dots i{display:block;height:30px;border-radius:8px;margin-top:3px;background:rgba(255,255,255,.06) center/cover}
+  .gvm-dots i.on{box-shadow:inset 0 -4px 0 var(--s,#FF5A00);background-color:color-mix(in srgb,var(--s,#FF5A00) 30%,transparent)}
+  .gvm-dots .td i{outline:1.5px solid #FF5A00;outline-offset:1px}
+  .gvm-next{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer}
+  .gvm-ph{height:48px;border-radius:8px}.gvm-next>div>b{display:block;font-size:13px;line-height:1.2}.gvm-next>div>small{font-size:11.5px;color:var(--muted)}
+  .gvstrip{gap:4px}.gvsd{padding:6px 2px;text-align:center}.gvsd b{font-size:16px}.gvsd>span{display:none}.gvsd small{font-size:0;height:0}
+  .gvsdots{justify-content:center}.gvsdots i{width:6px;height:6px;border-radius:50%}
+  .gvtl{padding-left:50px}.gvtl::before{left:36px}.gvtl .gvempty{margin-left:-50px}.gvtime{left:-50px;width:32px;font-size:12px}.gvev::before{left:-18px}
+  .gvdcard{grid-template-columns:92px minmax(0,1fr)}.gvdph{min-height:96px}.gvdt{font-size:15px}
+  .gvtl .btn{margin-left:0!important}
+  .gvdow,.gvmgrid{gap:3px}.gvdow div{padding:0 0 4px;text-align:center;font-size:10px;letter-spacing:.04em}
+  .gvmc{min-height:54px;padding:5px 2px;align-items:center;border-radius:10px}
+  .gvmh{padding:0;justify-content:center}.gvmh span{font-size:16px}.gvmh em,.gvmh .add,.gvchip,.gvmore,.gvmph{display:none}
+  .gvdots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.gvdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+  .gvmc.wk{outline:0}
+}
+
+.gvm-ph b,.gvm-ph u,.gvm-ph span,.gvnph b,.gvnph u,.gvnph span{display:none!important}
+
+</style>
 </head>
 <body class="has-side at-home">
 <!-- Home: pick a space (2026-12-08). data-style = 1 Glass night · 2 Court · 3 Scoreboard · 4 Matchday light · 5 Split screen -->
@@ -1259,6 +1420,7 @@ body.at-home{overflow:hidden}
         <button data-mode="year" aria-pressed="false">Year</button>
         <button data-mode="custom" aria-pressed="false">Custom</button>
       </div>
+      <div class="seg" id="weekby" hidden><button data-by="day" aria-pressed="false">By day</button><button data-by="series" aria-pressed="true">By series</button></div>
       <button class="btn primary" id="newpost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New post</button>
     </div>
     <div class="range" id="range">
@@ -2099,6 +2261,7 @@ function cardHTML(it){
 }
 
 function renderCalendar(){
+  {const wb=document.getElementById("weekby");if(wb){wb.hidden=calMode!=="week";wb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.by===weekBy))}}
   document.querySelectorAll("#calmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===calMode));
   $("#range").classList.toggle("show",calMode==="custom");
   $("#rfrom").value=range.from;$("#rto").value=range.to;
@@ -2112,7 +2275,7 @@ function renderCalendar(){
 }
 function setPeriod(t){$("#period").textContent=t}
 
-function monthHTML(){
+function monthHTMLOld(){
   const y=cursor.getFullYear(),m=cursor.getMonth();setPeriod(MONTHS[m]+" "+y);
   let d=mondayOf(new Date(y,m,1));const end=addDays(mondayOf(new Date(y,m+1,0)),6);
   const today=todayStr();let cells="";const max=window.matchMedia("(max-width:760px)").matches?2:4;
@@ -2125,7 +2288,7 @@ function monthHTML(){
   }
   return `<div class="month"><div class="dow">${DOW.map(x=>`<div>${x}</div>`).join("")}</div><div class="grid">${cells}</div></div>`;
 }
-function daysHTML(from,to,isWeek){
+function daysHTMLOld(from,to,isWeek){
   if(to<from)[from,to]=[to,from];
   const n=daysBetween(from,to)+1;const a=parseYmd(from),b=parseYmd(to);
   setPeriod(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()
@@ -2142,7 +2305,7 @@ function daysHTML(from,to,isWeek){
   const cols=Math.min(n,7);
   return `<div class="days" style="--cols:${cols};--minh:${n>7?"200px":"320px"}">${out}</div>`;
 }
-function dayHTML(){
+function dayHTMLOld(){
   const ds=ymd(cursor),w=(cursor.getDay()+6)%7;
   setPeriod(`${DOWL[w]} ${cursor.getDate()} ${MONTHS[cursor.getMonth()]}`);
   const list=itemsOn(ds);
@@ -2284,6 +2447,139 @@ function toggleReady(id){
     timer=setTimeout(()=>{if(cur===cell)show(cell)},280);
   });
   document.addEventListener("mousedown",hide);document.addEventListener("dragstart",hide);addEventListener("scroll",hide,true);
+})();
+
+/* ---------- Glass calendar views (Milo, 2026-12-09): Day · Week (by day or by series) · Month ---------- */
+let weekBy=(()=>{try{return localStorage.getItem("calWeekBy")||"series"}catch(e){return "series"}})();
+const gvCover=it=>{const f=(it.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?(f.web||f.url):"")):""};
+const gvK=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
+const gvMon3=d=>MONTHS[d.getMonth()].slice(0,3);
+function gvViews(it){if(!hasStats(it))return "";const v=mval(it,"views");return v?`<u>▶ ${gvK(v)}</u>`:""}
+function gvThumb(it,cls){
+  const img=gvCover(it),c=catById(it.category);
+  return `<div class="${cls}${img?"":" none"}"${img?` style="background-image:url('${esc(img)}')"`:""}>${img?"":`<span>${esc(c?c.name:"Post")}</span>`}${timeLabel(it)?`<b>${esc(timeLabel(it))}</b>`:""}${gvViews(it)}</div>`;
+}
+function gvCard(it){
+  const c=catById(it.category);
+  return `<div class="gvcard" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))}">
+    ${gvThumb(it,"gvth")}
+    <div class="gvcb"><div class="gvct">${esc(c?c.name:"No category")}</div><div class="gvtt">${esc(it.title||"Untitled")}</div>
+    <div class="gvm">${readyBtn(it)}${stagePill(stById(it.status))}${nofileMark(it)}${whoHTML(it)}</div></div></div>`;
+}
+function gvPeriod(a,b){
+  setPeriod(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()
+    ?`${a.getDate()} – ${b.getDate()} ${MONTHS[b.getMonth()]}`
+    :`${a.getDate()} ${gvMon3(a)} – ${b.getDate()} ${gvMon3(b)} ${b.getFullYear()}`);
+}
+function gvDayHead(d,ds,today,tag){
+  const w=(d.getDay()+6)%7;
+  return `<b>${DOW[w]}</b><span>${d.getDate()} ${gvMon3(d)}</span>${ds===today?"<em>TODAY</em>":tag?`<em>${tag}</em>`:""}`;
+}
+
+/* Week, by day: one glass column per day */
+function gvWeekDays(a){
+  const today=todayStr();let out="";
+  for(let i=0;i<7;i++){
+    const d=addDays(a,i),ds=ymd(d),list=itemsOn(ds);
+    out+=`<div class="gvday${ds===today?" today":""}" data-drop="${ds}" data-day="${ds}">
+      <div class="gvdh">${gvDayHead(d,ds,today)}<button class="add" data-new="${ds}" aria-label="Add post on ${ds}">+</button></div>
+      ${list.map(gvCard).join("")}</div>`;
+  }
+  return `<div class="gvweek">${out}</div>`;
+}
+
+/* Week, by series: a row per category, a column per day */
+function gvWeekSeries(a){
+  const today=todayStr(),days=[...Array(7)].map((_,i)=>addDays(a,i)),dss=days.map(ymd);
+  const all=dss.flatMap(ds=>itemsOn(ds));
+  const rows=settings.categories.filter(c=>all.some(it=>it.category===c.id));
+  if(all.some(it=>!catById(it.category)))rows.push({id:"",name:"No category",color:"#9AA0C8"});
+  if(!rows.length)return `<div class="gvempty">Nothing planned this week yet.<br><button class="btn primary" data-new="${dss[0]}">Add a post</button></div>`;
+  const inRow=(r,ds)=>itemsOn(ds).filter(it=>r.id?it.category===r.id:!catById(it.category));
+  const posted=it=>{const st=stById(it.status);return !!st&&/post/i.test(st.name)};
+  let g=`<div class="gvcorner">SERIES</div>`+days.map((d,i)=>`<div class="gvhd${dss[i]===today?" today":""}" data-day="${dss[i]}">${gvDayHead(d,dss[i],today)}</div>`).join("");
+  rows.forEach(r=>{
+    const mine=all.filter(it=>r.id?it.category===r.id:!catById(it.category));
+    g+=`<div class="gvlane" style="--c:${esc(r.color)}"><b>${esc(r.name)}</b><small>${mine.length} this week · ${mine.filter(posted).length} posted</small></div>`;
+    dss.forEach(ds=>{const l=inRow(r,ds);g+=`<div class="gvcell${ds===today?" today":""}" data-drop="${ds}">${l.map(gvCard).join("")}</div>`});
+  });
+  /* phones: a card per series with a cover for each day and its next post */
+  const mob=rows.map(r=>{
+    const mine=all.filter(it=>r.id?it.category===r.id:!catById(it.category));
+    const nx=mine.find(it=>it.date>=today&&!posted(it))||mine[mine.length-1];
+    return `<div class="gvm-row" style="--c:${esc(r.color)}"><div class="gvm-h"><b>${esc(r.name)}</b><small>${mine.length}× this week</small></div>
+      <div class="gvm-dots">${days.map((d,i)=>{const it=inRow(r,dss[i])[0],img=it?gvCover(it):"",st=it?stById(it.status):null;
+        return `<div class="${dss[i]===today?"td":""}" data-day="${dss[i]}">${DOW[(d.getDay()+6)%7][0]}<i class="${it?"on":""}" style="${img?`background-image:url('${esc(img)}');`:""}${st?`--s:${esc(st.color)}`:""}"></i></div>`}).join("")}</div>
+      ${nx?`<div class="gvm-next" role="button" tabindex="0" data-id="${nx.id}">${gvThumb(nx,"gvm-ph")}<div><b>${esc(nx.title||"Untitled")}</b><small>${esc(shortDate(nx.date))}${timeLabel(nx)?" "+esc(timeLabel(nx)):""} · ${stById(nx.status)?`<span style="color:${esc(stById(nx.status).color)};font-weight:700">${esc(stById(nx.status).name)}</span>`:"No stage"}</small></div></div>`:""}</div>`}).join("");
+  return `<div class="gvseries">${g}</div><div class="gvmob">${mob}</div>`;
+}
+
+function gvSummary(list){
+  return `<div class="gvsum"><div><b>${list.length}</b>posts</div>${settings.statuses.map(st=>{const n=list.filter(it=>it.status===st.id).length;return n?`<div style="--s:${esc(st.color)}"><i></i><b>${n}</b>${esc(st.name)}</div>`:""}).join("")}</div>`;
+}
+
+function daysHTML(from,to,isWeek){
+  if(!isWeek)return daysHTMLOld(from,to,isWeek);
+  const a=parseYmd(from),b=parseYmd(to);gvPeriod(a,b);
+  const all=[...Array(7)].flatMap((_,i)=>itemsOn(ymd(addDays(a,i))));
+  return (weekBy==="series"?gvWeekSeries(a):gvWeekDays(a))+gvSummary(all);
+}
+
+/* Day: week strip, timeline of posts, who's on what, coming up */
+function dayHTML(){
+  const ds=ymd(cursor),w=(cursor.getDay()+6)%7,today=todayStr();
+  setPeriod(`${DOWL[w]} ${cursor.getDate()} ${MONTHS[cursor.getMonth()]}`);
+  const m=mondayOf(cursor);
+  const strip=[...Array(7)].map((_,i)=>{const d=addDays(m,i),s=ymd(d),l=itemsOn(s);
+    return `<button type="button" class="gvsd${s===today?" today":""}${s===ds?" on":""}" data-day="${s}"><small>${s===today?"TODAY":""}</small><b>${DOW[i]}</b><span>${d.getDate()}</span><span class="gvsdots">${l.slice(0,5).map(it=>`<i style="--c:${esc(catColor(it))}"></i>`).join("")}</span></button>`}).join("");
+  const list=itemsOn(ds);
+  const tl=list.length?list.map(it=>{
+    const c=catById(it.category);
+    const ppl=[["Working on","workingOn"],["Edited by","editedBy"],["Done by","doneBy"]].map(x=>[x[0],peopleNames(it,x[1])]).filter(x=>x[1].length).map(x=>`<span>${x[0]}: <strong>${esc(x[1].join(", "))}</strong></span>`).join("");
+    const st=hasStats(it)?`<span>${fmt(mval(it,"views"))} views · ${fmt(mval(it,"saves"))} saves · ${fmt(mval(it,"shares"))} shares</span>`:"";
+    return `<div class="gvev" style="--c:${esc(catColor(it))}"><span class="gvtime">${esc(timeLabel(it)||"—")}</span>
+      <div class="gvdcard" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}">${gvThumb(it,"gvdph")}
+      <div class="gvdb"><div class="gvct">${esc(c?c.name:"No category")}</div><div class="gvdt">${esc(it.title||"Untitled")}</div>
+      <div class="gvrow">${readyBtn(it)}${stagePill(stById(it.status))}${platsHTML(it)}${nofileMark(it)?'<span class="nofile">⚠ No final file yet</span>':""}${it.link?'<span class="linkmark">▶ Link</span>':""}${it.insp?`<a class="inspmark" href="${esc(it.insp)}" target="_blank" rel="noopener">✦ Inspiration</a>`:""}</div>
+      ${ppl||st?`<div class="gvrow gvppl">${ppl}${st}</div>`:""}${it.notes?`<div class="gvnotes">${esc(it.notes)}</div>`:""}</div></div></div>`}).join("")
+    :`<div class="gvempty">Nothing planned for this day.<br><button class="btn primary" data-new="${ds}">Add a post</button></div>`;
+  const who={};list.forEach(it=>PPL_FIELDS.forEach(f=>peopleIn(it,f).forEach(pid=>{(who[pid]=who[pid]||[]).push(it)})));
+  const whoH=Object.keys(who).length?Object.entries(who).map(([pid,l])=>{const p=personById(pid);return `<div class="gvwho"><span class="gvav">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b>${[...new Set(l)].map(it=>`<div>${esc(timeLabel(it)?timeLabel(it)+" ":"")}${esc(it.title||"Untitled")}</div>`).join("")}</div></div>`}).join("")
+    :`<div class="gvmuted">Nobody is assigned to today's posts yet.</div>`;
+  const next=visibleDated().filter(it=>it.date>ds).sort((a,b)=>a.date.localeCompare(b.date)||sortTime(a).localeCompare(sortTime(b))).slice(0,4);
+  const nextH=next.length?next.map(it=>`<div class="gvnx" role="button" tabindex="0" data-id="${it.id}">${gvThumb(it,"gvnph")}<div><b>${esc(it.title||"Untitled")}</b><small>${esc(shortDate(it.date))}${timeLabel(it)?" "+esc(timeLabel(it)):""}${stById(it.status)?` · <span style="color:${esc(stById(it.status).color)};font-weight:700">${esc(stById(it.status).name)}</span>`:""}</small></div></div>`).join(""):`<div class="gvmuted">Nothing else planned yet.</div>`;
+  return `<div class="gvstrip">${strip}</div><div class="gvdaywrap"><div class="gvtl" data-drop="${ds}">${tl}${list.length?`<button class="btn" data-new="${ds}" style="margin:4px 0 0 70px">Add another post</button>`:""}</div>
+    <aside class="gvside"><div class="gvpanel"><p class="gvh3">WHO'S ON WHAT</p>${whoH}</div><div class="gvpanel"><p class="gvh3">COMING UP</p>${nextH}</div></aside></div>`;
+}
+
+/* Month: glass cells with a coloured line per post, side panel by series */
+function monthHTML(){
+  const y=cursor.getFullYear(),mo=cursor.getMonth();setPeriod(MONTHS[mo]+" "+y);
+  let d=mondayOf(new Date(y,mo,1));const end=addDays(mondayOf(new Date(y,mo+1,0)),6);
+  const today=todayStr(),wk0=ymd(mondayOf(new Date())),wk1=ymd(addDays(mondayOf(new Date()),6));let cells="";
+  while(d<=end){
+    const ds=ymd(d),list=itemsOn(ds),out=d.getMonth()!==mo;const img=list.map(gvCover).find(Boolean);
+    cells+=`<div class="gvmc${out?" out":""}${ds===today?" today":""}${!out&&ds>=wk0&&ds<=wk1?" wk":""}" data-drop="${ds}" data-day="${ds}">
+      <div class="gvmh"><span>${d.getDate()}</span>${ds===today?"<em>TODAY</em>":""}<button class="add" data-new="${ds}" aria-label="Add post on ${ds}">+</button></div>
+      ${list.slice(0,3).map(it=>{const st=stById(it.status);return `<div class="gvchip" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))};--s:${esc(st?st.color:"transparent")}"><span>${esc(it.title||"Untitled")}</span><i></i></div>`}).join("")}
+      ${list.length>3?`<span class="gvmore">+${list.length-3} more</span>`:""}
+      <span class="gvdots">${list.slice(0,5).map(it=>`<i style="--c:${esc(catColor(it))}"></i>`).join("")}</span>
+      ${img&&list.length<=2?`<div class="gvmph" style="background-image:url('${esc(img)}')"></div>`:""}</div>`;
+    d=addDays(d,1);
+  }
+  const inMonth=visibleDated().filter(it=>{const x=parseYmd(it.date);return x.getFullYear()===y&&x.getMonth()===mo});
+  const posted=it=>{const st=stById(it.status);return !!st&&/post/i.test(st.name)};
+  const bySeries=settings.categories.map(c=>{const l=inMonth.filter(it=>it.category===c.id);if(!l.length)return "";const n=l.filter(posted).length;
+    return `<div class="gvsr" style="--c:${esc(c.color)}"><div><span>${esc(c.name)}</span><small>${n} / ${l.length}</small></div><div class="gvbar"><i style="width:${n/l.length*100}%"></i></div></div>`}).join("");
+  return `<div class="gvmonthwrap"><div class="gvmonth"><div class="gvdow">${DOW.map(x=>`<div>${x}</div>`).join("")}</div><div class="gvmgrid">${cells}</div>
+    <div class="gvlegend">${settings.statuses.map(st=>`<span style="--s:${esc(st.color)}">${esc(st.name)}</span>`).join("")}</div></div>
+    <aside class="gvside"><div class="gvpanel"><p class="gvh3">${esc(MONTHS[mo].toUpperCase())} BY SERIES · POSTED / PLANNED</p>${bySeries||'<div class="gvmuted">Nothing planned this month yet.</div>'}</div>
+    <div class="gvpanel">${gvSummary(inMonth)}</div></aside></div>`;
+}
+
+(function(){
+  const wb=document.getElementById("weekby");if(!wb)return;
+  wb.querySelectorAll("button").forEach(b=>b.onclick=()=>{weekBy=b.dataset.by;try{localStorage.setItem("calWeekBy",weekBy)}catch(e){}renderCalendar()});
 })();
 
 function wireCalendar(){
