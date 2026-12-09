@@ -1283,6 +1283,46 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 
 .gvm-ph b,.gvm-ph u,.gvm-ph span,.gvnph b,.gvnph u,.gvnph span{display:none!important}
 
+/* ===== vertical (9:16) covers everywhere, like the reels (Milo, 2026-12-09) ===== */
+.gvp{position:relative}
+.gvp .gvth{height:auto;aspect-ratio:9/16}
+.gvp .gvth::after{background:linear-gradient(180deg,transparent 35%,rgba(11,13,42,.6) 60%,rgba(11,13,42,.96))}
+.gvp .gvth b{bottom:auto;top:7px;background:rgba(11,13,42,.72);border-radius:6px;padding:1px 6px}
+.gvp .gvth.none span{top:auto;bottom:42%;left:8px;right:8px;text-align:center}
+.gvp .gvcb{position:absolute;left:0;right:0;bottom:0;border-top:0;border-bottom:3px solid var(--c);padding:8px}
+.gvhz{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:stretch}
+.gvhz .gvth{height:auto;aspect-ratio:9/16;align-self:start}
+.gvhz .gvth b,.gvhz .gvth span{display:none}
+.gvhz .gvth u{top:auto;bottom:3px;right:3px;font-size:9.5px;padding:0 4px}
+.gvhz .gvcb{border-top:0;border-left:3px solid var(--c);padding:6px 7px}
+.gvhz .gvct{color:#C9CCEB}
+.gvcell .gvcard{flex:none}
+.gvdcard{grid-template-columns:100px minmax(0,1fr)}
+.gvdph{min-height:0;aspect-ratio:9/16}
+.gvdph b{bottom:auto;top:6px;background:rgba(11,13,42,.72);border-radius:6px;padding:1px 6px}
+.gvdph.none span{top:auto;bottom:40%;left:6px;right:6px;text-align:center;font-size:10px}
+.gvnx{grid-template-columns:34px minmax(0,1fr)}
+.gvnph{height:auto;aspect-ratio:9/16;border-radius:6px}
+.gvmthumbs{display:flex;gap:4px;margin-top:auto;padding-top:2px}
+.gvmthumbs i{width:36px;aspect-ratio:9/16;border-radius:6px;background:#1E2150 center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+@media (max-width:760px){
+  .gvday .gvp{display:grid;grid-template-columns:78px minmax(0,1fr)}
+  .gvday .gvp .gvth{min-height:0}
+  .gvday .gvp .gvth::after{background:linear-gradient(180deg,transparent 60%,rgba(11,13,42,.7))}
+  .gvday .gvp .gvth.none span{display:none}
+  .gvday .gvp .gvcb{position:static;border-bottom:0;border-left:3px solid var(--c);align-self:center}
+  .gvdcard{grid-template-columns:80px minmax(0,1fr)}
+  .gvm-next{grid-template-columns:34px minmax(0,1fr)}
+  .gvm-ph{height:auto;aspect-ratio:9/16;border-radius:6px}
+  .gvm-dots i{height:auto;aspect-ratio:9/16}
+  .gvmthumbs{display:none}
+}
+
+.gvhz{grid-template-columns:44px minmax(0,1fr)}
+.gvtt{overflow-wrap:break-word;hyphens:auto}
+.gvhz .gvtt{font-size:12.5px}
+@media (max-width:760px){.gvday .gvp .gvth u{display:none}.gvday .gvp .gvth b{left:5px;top:5px;font-size:11px}}
+
 </style>
 </head>
 <body class="has-side at-home">
@@ -1394,6 +1434,7 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
       <button class="tab" role="tab" data-tab="shoots" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="lbl">Videos shot</span></button>
       <button class="tab" role="tab" data-tab="stats" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span class="lbl">Stats</span></button>
       <button class="tab" role="tab" data-tab="chat" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2z"/></svg><span class="lbl">Chat</span></button>
+      <a class="tab tab-link" href="library.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M7 3h12a2 2 0 012 2v12M8.5 16l2.5-3 2 2.5 1.5-2"/><circle cx="7.5" cy="10.5" r="1.2"/></svg><span class="lbl">Library</span></a>
       <span class="navgap" aria-hidden="true"></span>
       <button class="tab" role="tab" data-tab="settings" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span class="lbl">Settings</span></button>
       <a class="tab tab-link" href="learn.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 006.5 23H20v-5"/></svg><span class="lbl">Learn</span></a>
@@ -2459,11 +2500,11 @@ function gvThumb(it,cls){
   const img=gvCover(it),c=catById(it.category);
   return `<div class="${cls}${img?"":" none"}"${img?` style="background-image:url('${esc(img)}')"`:""}>${img?"":`<span>${esc(c?c.name:"Post")}</span>`}${timeLabel(it)?`<b>${esc(timeLabel(it))}</b>`:""}${gvViews(it)}</div>`;
 }
-function gvCard(it){
+function gvCard(it,side){
   const c=catById(it.category);
-  return `<div class="gvcard" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))}">
+  return `<div class="gvcard ${side?"gvhz":"gvp"}" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))}">
     ${gvThumb(it,"gvth")}
-    <div class="gvcb"><div class="gvct">${esc(c?c.name:"No category")}</div><div class="gvtt">${esc(it.title||"Untitled")}</div>
+    <div class="gvcb"><div class="gvct">${side?esc(timeLabel(it)||"No time"):esc(c?c.name:"No category")}</div><div class="gvtt">${esc(it.title||"Untitled")}</div>
     <div class="gvm">${readyBtn(it)}${stagePill(stById(it.status))}${nofileMark(it)}${whoHTML(it)}</div></div></div>`;
 }
 function gvPeriod(a,b){
@@ -2483,7 +2524,7 @@ function gvWeekDays(a){
     const d=addDays(a,i),ds=ymd(d),list=itemsOn(ds);
     out+=`<div class="gvday${ds===today?" today":""}" data-drop="${ds}" data-day="${ds}">
       <div class="gvdh">${gvDayHead(d,ds,today)}<button class="add" data-new="${ds}" aria-label="Add post on ${ds}">+</button></div>
-      ${list.map(gvCard).join("")}</div>`;
+      ${list.map(it=>gvCard(it)).join("")}</div>`;
   }
   return `<div class="gvweek">${out}</div>`;
 }
@@ -2501,7 +2542,7 @@ function gvWeekSeries(a){
   rows.forEach(r=>{
     const mine=all.filter(it=>r.id?it.category===r.id:!catById(it.category));
     g+=`<div class="gvlane" style="--c:${esc(r.color)}"><b>${esc(r.name)}</b><small>${mine.length} this week · ${mine.filter(posted).length} posted</small></div>`;
-    dss.forEach(ds=>{const l=inRow(r,ds);g+=`<div class="gvcell${ds===today?" today":""}" data-drop="${ds}">${l.map(gvCard).join("")}</div>`});
+    dss.forEach(ds=>{const l=inRow(r,ds);g+=`<div class="gvcell${ds===today?" today":""}" data-drop="${ds}">${l.map(it=>gvCard(it,true)).join("")}</div>`});
   });
   /* phones: a card per series with a cover for each day and its next post */
   const mob=rows.map(r=>{
@@ -2558,13 +2599,14 @@ function monthHTML(){
   let d=mondayOf(new Date(y,mo,1));const end=addDays(mondayOf(new Date(y,mo+1,0)),6);
   const today=todayStr(),wk0=ymd(mondayOf(new Date())),wk1=ymd(addDays(mondayOf(new Date()),6));let cells="";
   while(d<=end){
-    const ds=ymd(d),list=itemsOn(ds),out=d.getMonth()!==mo;const img=list.map(gvCover).find(Boolean);
+    const ds=ymd(d),list=itemsOn(ds),out=d.getMonth()!==mo;const thumbs=list.map(gvCover).filter(Boolean).slice(0,3);
     cells+=`<div class="gvmc${out?" out":""}${ds===today?" today":""}${!out&&ds>=wk0&&ds<=wk1?" wk":""}" data-drop="${ds}" data-day="${ds}">
       <div class="gvmh"><span>${d.getDate()}</span>${ds===today?"<em>TODAY</em>":""}<button class="add" data-new="${ds}" aria-label="Add post on ${ds}">+</button></div>
       ${list.slice(0,3).map(it=>{const st=stById(it.status);return `<div class="gvchip" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))};--s:${esc(st?st.color:"transparent")}"><span>${esc(it.title||"Untitled")}</span><i></i></div>`}).join("")}
       ${list.length>3?`<span class="gvmore">+${list.length-3} more</span>`:""}
+      ${thumbs.length?`<div class="gvmthumbs">${thumbs.map(u=>`<i style="background-image:url('${esc(u)}')"></i>`).join("")}</div>`:""}
       <span class="gvdots">${list.slice(0,5).map(it=>`<i style="--c:${esc(catColor(it))}"></i>`).join("")}</span>
-      ${img&&list.length<=2?`<div class="gvmph" style="background-image:url('${esc(img)}')"></div>`:""}</div>`;
+</div>`;
     d=addDays(d,1);
   }
   const inMonth=visibleDated().filter(it=>{const x=parseYmd(it.date);return x.getFullYear()===y&&x.getMonth()===mo});
