@@ -478,7 +478,7 @@ a.thx,a.thx:hover{text-decoration:none;color:inherit}a.thx:hover{border-color:rg
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Éanna YouTube (2026-12-09). Records live in the calendar's "items" collection:
    ytvid_<id>   {kind:"ytvid", title, series, stage, owner:[name], date, notes:[{id,t,text,url,by,at}], script, shots:[{t,done}],
@@ -1103,7 +1103,7 @@ if(DEMO){
   S={people,categories:[],statuses:["idea","filmed","edited","scheduled","posted"].map(n=>({id:"st-"+n,name:n[0].toUpperCase()+n.slice(1)}))};loaded.p=loaded.s=true;
   fetch("yt-demo.json").then(r=>r.json()).then(d=>{D={...D,...d};loaded.v=true;calSoon();note("Preview with sample data. Nothing here is saved.");render()});
 }else{
-  const app=initializeApp(firebaseConfig),fdb=(()=>{try{return initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){return getFirestore(app)}})();auth=getAuth(app);let booted=false;
+  const app=initializeApp(firebaseConfig),fdb=getFirestore(app);auth=getAuth(app);let booted=false;
   note("Loading…");
   onAuthStateChanged(auth,u=>{
     if(!u){note(`Sign in on the <a href="beta/">Éanna Media Calendar</a> first, then come back here.`);return}

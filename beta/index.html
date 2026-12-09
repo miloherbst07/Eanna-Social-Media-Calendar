@@ -2107,7 +2107,7 @@ const firebaseConfig={
 const fbApp=initializeApp(firebaseConfig);
 const auth=getAuth(fbApp);
 let fdb;
-try{fdb=initializeFirestore(fbApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){fdb=getFirestore(fbApp)}
+fdb=getFirestore(fbApp);
 const accessRef=doc(fdb,"config","access"), settingsRef=doc(fdb,"config","settings");
 let me=null, access={emails:[]}, unsubs=[];
 
