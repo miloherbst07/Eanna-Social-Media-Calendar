@@ -1894,7 +1894,7 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, getDoc, setDoc, updateDoc, deleteField, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, getFirestore, getDocFromCache, persistentLocalCache, persistentMultipleTabManager, doc, collection, getDoc, setDoc, updateDoc, deleteField, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getMessaging, getToken, deleteToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 (function(){
 "use strict";
@@ -2205,10 +2205,12 @@ function startListening(){
 }
 onAuthStateChanged(auth,async user=>{
   stopListening();me=user;items={};
-  if(!user){showGate("signin");return}
-  showGate("loading");
+  if(!user){try{localStorage.removeItem("eannaSignedIn")}catch(e){}showGate("signin");return}
+  try{localStorage.setItem("eannaSignedIn","1")}catch(e){}
+  if(!homeDone)showGate("loading");
   try{
-    const s=await getDoc(accessRef);
+    let s=null;try{s=await getDocFromCache(accessRef)}catch(e){}
+    if(!s||!s.exists())s=await getDoc(accessRef);
     if(!s.exists()){showGate("setup");return}
     access=s.data();startListening();
   }catch(e){console.error(e);if(e.code==="permission-denied")showGate("denied");else showGate("error")}
@@ -4623,6 +4625,7 @@ function enterContent(){
   setTimeout(()=>{h.hidden=true;h.classList.remove("out")},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:400);
 }
 $("#tohome").onclick=()=>showHome(true);
+try{if(localStorage.getItem("eannaSignedIn")){$("#gate").hidden=true;homeOnLoad()}}catch(e){}
 document.querySelectorAll("#home .hpane").forEach(p=>{
   if(p.classList.contains("live")){p.onclick=p.dataset.space==="aad"?()=>{location.href="beta/aad.html"}:p.dataset.space==="highlights"?()=>{location.href="beta/highlights.html"}:p.dataset.space==="library"?()=>{location.href="beta/library.html"}:p.dataset.space==="youtube"?()=>{location.href="beta/yt.html"}:enterContent;}
   else{

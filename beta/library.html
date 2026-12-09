@@ -447,7 +447,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Éanna Library (2026-12-08)
    Reels + Posts & carousels = the calendar's own entries (items with a date and no kind). The Library adds to them:
@@ -871,7 +871,7 @@ if(DEMO){
   store=memStore();me={name:"Milo"};
   fetch("lib-demo.json").then(r=>r.json()).then(d=>{posts=d.posts;settings={...settings,...d.settings};note("Preview with sample posts. Nothing here is saved.");loadBase()});
 }else{
-  const app=initializeApp(firebaseConfig),fdb=getFirestore(app);auth=getAuth(app);window.__fdb=fdb;let booted=false;
+  const app=initializeApp(firebaseConfig),fdb=(()=>{try{return initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){return getFirestore(app)}})();auth=getAuth(app);window.__fdb=fdb;let booted=false;
   note("Loading…");loadBase();
   onAuthStateChanged(auth,u=>{
     if(!u){$("#notice").innerHTML=`Sign in on the <a href="beta/">Éanna Media Calendar</a> first, then come back here.`;$("#notice").hidden=false;return}

@@ -180,7 +180,7 @@ video{width:100%;max-height:520px;background:#000;border-radius:4px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const STAGES=[["idea","Idea"],["picked","Picked"],["script","Script ready"],["voice","Voice in"],["build","Claude building"],["ready","Ready to post"],["posted","Posted"]];
 const SNAME=Object.fromEntries(STAGES);
@@ -579,7 +579,7 @@ if(DEMO){
 const fbApp=DEMO?null:initializeApp(firebaseConfig);
 if(!DEMO){
 const auth=getAuth(fbApp);
-const fdb=getFirestore(fbApp);
+const fdb=(()=>{try{return initializeFirestore(fbApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){return getFirestore(fbApp)}})();
 let booted=false;
 onAuthStateChanged(auth,user=>{
   if(!user){note(`Sign in on the <a href="beta/">Éanna Media Calendar</a> first, then come back here.`,true);$("#ideaList").innerHTML=`<p class="empty">Your ideas show here once you're signed in.</p>`;return;}
