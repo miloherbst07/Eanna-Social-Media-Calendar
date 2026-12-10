@@ -200,13 +200,17 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 
 /* modal */
 .scrim{position:fixed;inset:0;background:rgba(5,6,25,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50;padding:16px}
-.modal{width:min(1220px,100%);max-height:calc(100vh - 32px);background:#121444;border:1px solid var(--line-strong);border-radius:22px;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.modal{width:min(1220px,100%);max-height:calc(100dvh - 32px);grid-template-rows:minmax(0,1fr);background:#121444;border:1px solid var(--line-strong);border-radius:22px;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 .player{background:#000;position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
-.player video{width:100%;max-height:calc(100vh - 32px);display:block;background:#000}
+.player video{width:100%;max-height:calc(100dvh - 32px);display:block;background:#000}
 .player .nov{position:relative;width:100%;aspect-ratio:16/9}
 .player .nov img{width:100%;height:100%;object-fit:contain;opacity:.55}
 .player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
-.side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto}
+.side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto;max-height:calc(100dvh - 32px);overscroll-behavior:contain;min-height:0}
+.side2>*{flex:none}
+.ttl{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.ttl h3{flex:1 1 220px}.tedit{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer;flex:none}.tin{flex:1 1 100%;font:inherit;font-size:16px;font-weight:600;padding:9px 12px;border-radius:10px;background:#1d2068;color:#fff;border:1px solid #FFC21A}
+.shotsel{display:flex;gap:8px;flex-wrap:wrap}.shotsel select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;background:#1d2068!important;color:#fff!important;-webkit-text-fill-color:#fff;border:1px solid rgba(255,255,255,.22);color-scheme:dark;min-width:150px;flex:1 1 150px}.shotsel select option{background:#fff;color:#141650}
+.hlfilt select,.shotsel select{appearance:auto}
 .side2 h3{margin:0;font-size:30px;line-height:1}
 .x.fs{right:56px;font-size:18px}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
@@ -254,10 +258,10 @@ textarea.inp{min-height:70px;resize:vertical}
   .hlfilt .seg{display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;background:rgba(255,255,255,.04)}
   .hlfilt .seg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.75}
   .hlfilt .seg button[aria-pressed="true"]{background:#FFC21A;color:#141650;opacity:1}
-  .hlfilt select{font:inherit;font-size:13px;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;max-width:220px}
+  .hlfilt select{font:inherit;font-size:13px;color:#fff!important;-webkit-text-fill-color:#fff;color-scheme:dark;background:#1d2068!important;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;max-width:220px}
   .hlfilt select option{color:#141650}
   .hlfilt .clr{font-size:12px;opacity:.7;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
-  .shotsel{display:flex;gap:8px;flex-wrap:wrap}.shotsel select{font:inherit;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.14)}.shotsel select option{color:#141650}
+  
   .gv{grid-template-columns:1fr}
   .glist{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
   .gi{flex:none;width:auto;padding:7px 12px;border-radius:99px}
@@ -271,8 +275,9 @@ textarea.inp{min-height:70px;resize:vertical}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .mg{grid-template-columns:1fr}
   .urow{grid-template-columns:100px 1fr}.urow .th{width:100px}.urow .acts{grid-column:1/-1;justify-content:flex-start}
-  .modal{grid-template-columns:1fr;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);overflow:auto;overscroll-behavior:contain}
+  .modal{grid-template-columns:1fr;grid-template-rows:auto;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);overflow:auto;overscroll-behavior:contain}
   .scrim{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);align-items:start}
+  .side2{max-height:none;overflow:visible}
   .player{min-height:0;position:sticky;top:0;z-index:4}
   .player video{max-height:46dvh}
   .player{flex-direction:column;padding-top:46px}
@@ -607,7 +612,7 @@ function renderModal(){
   host.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
    <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.web?`<video src="${esc(c.web)}" ${c.thumb?`poster="${esc(c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
    <div class="side2">
-    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><h3 class="disp">${esc(c.title)}</h3>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
+    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
     <div><div class="lab">Top 5 for ${esc(g.name||"this game")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-rank="${n}" aria-pressed="${rank===n-1}">${n}</button>`).join("")}${rank>=0?`<button data-rank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${rank>=0?"Picking a number moves the others down":"Pick a spot"}</span></div></div>
     <div><div class="lab">🏆 Season Top 5 · ${esc(tm.name||"")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-srank="${n}" aria-pressed="${srank===n-1}">${n}</button>`).join("")}${srank>=0?`<button data-srank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${srank>=0?"Picking a number moves the others down":"The best five of the whole season"}</span></div></div>
@@ -633,6 +638,7 @@ $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   host.querySelectorAll("[data-srank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.srank;let t5=(tm.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlteam",tm.id,{top5:t5.slice(0,5)})});
   host.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const p=b.dataset.tag;const cur=c.players||[];save("hlclip",c.id,{players:cur.includes(p)?cur.filter(x=>x!==p):[...cur,p]})});
   host.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{const s=b.dataset.snd;const cur=c.sounds||[];save("hlclip",c.id,{sounds:cur.includes(s)?cur.filter(x=>x!==s):[...cur,s]})});
+  {const te=host.querySelector("#mTitleEd"),th=host.querySelector("#mTitle");if(te&&th)te.onclick=()=>{const box=th.parentElement;box.innerHTML=`<input id="mTitleIn" class="tin" value="${esc(c.title)}" aria-label="Clip title"><button class="btn small" id="mTitleOk">Save</button><button class="btn ghost small" id="mTitleNo">Cancel</button>`;const i=box.querySelector("#mTitleIn");i.focus();i.select();const done=v=>{if(v!=null&&v.trim()&&v.trim()!==c.title){save("hlclip",c.id,{title:v.trim()});toast("Title saved")}openClip(c.id)};box.querySelector("#mTitleOk").onclick=()=>done(i.value);box.querySelector("#mTitleNo").onclick=()=>done(null);i.onkeydown=e=>{if(e.key==="Enter")done(i.value);if(e.key==="Escape")done(null)}}}
   {const ms=host.querySelector("#mShot"),mb=host.querySelector("#mSub");if(ms){ms.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:""}});mb.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:mb.value}})}}
   host.querySelectorAll("[data-play-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.playT,cur=playsOf(c);save("hlclip",c.id,{plays:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]})});
   host.querySelectorAll("[data-unpost]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{posts:(c.posts||[]).filter(x=>x!==b.dataset.unpost)}));
