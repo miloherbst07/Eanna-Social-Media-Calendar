@@ -1025,7 +1025,7 @@ render();
    and marks them Sent; Done when finished. Stored in Firestore items, kind "editreq". ?demo = localStorage. */
 import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const PAGE = (location.pathname.split("/").pop() || "index.html");
 const SECTION = { "highlights.html": "Highlights", "library.html": "Library", "yt.html": "YouTube", "aad.html": "Action a Day" }[PAGE] || "Calendar";
@@ -1033,7 +1033,9 @@ const DEMO = /[?&]demo\b/.test(location.search);
 let rows = {}, db = null, user = null, open = false, tab = "open", listeners = [];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const rid = () => "editreq_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const who = () => (user?.displayName || "").split(" ")[0] || (DEMO ? "Milo" : "Someone");
+let team = [];
+const who = () => { const w = ((user?.displayName || "") + " " + (user?.email || "").split("@")[0]).toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean);
+  const t = team.find(p => p.name && w.includes(String(p.name).toLowerCase().split(" ")[0])); return t ? t.name : (user?.displayName || "").split(" ")[0] || (DEMO ? "Milo" : "Someone") };
 const changed = () => { draw(); listeners.forEach(f => { try { f(rows) } catch (e) {} }) };
 
 /* ---------- storage ---------- */
@@ -1048,6 +1050,7 @@ function start() {
   db = getFirestore(app);
   onAuthStateChanged(getAuth(app), u => {
     user = u; if (!u) return;
+    getDoc(doc(db, "config", "settings")).then(d => { team = d.data()?.people || [] }).catch(() => {});
     onSnapshot(query(collection(db, "items"), where("kind", "==", "editreq")), s => { rows = {}; s.forEach(d => rows[d.id] = { id: d.id, ...d.data() }); changed() }, () => {});
   });
 }
