@@ -1374,13 +1374,15 @@ function draw() {
   p.innerHTML = `<header><h4>✎ Edit notes</h4><button class="x" data-x aria-label="Close">✕</button></header>
   <div class="tabs">${[["open", "To send"], ["sent", "Sent"], ["done", "Done"]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l} ${window.editReq.list({ status: k }).length}</button>`).join("")}</div>
   <div class="list">${list.length ? Object.entries(by).map(([s, l]) => `<div class="sec">${esc(s)}</div>` + l.map(r => `<div class="it"><div class="t">${r.label ? esc(r.label) + " — " : ""}${esc(r.text)}</div><small>${esc(r.by)} · ${new Date(r.at).toLocaleString("en-IE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${r.status === "done" && r.doneBy ? " · done by " + esc(r.doneBy) : ""}</small>
-    <div class="a">${r.link ? `<a href="${esc(r.link)}">Open</a>` : ""}${r.status !== "done" ? `<button data-done="${r.id}">✓ Done</button>` : `<button data-reopen="${r.id}">↺ Reopen</button>`}<button data-rm="${r.id}">Remove</button></div></div>`).join("")).join("")
+    <div class="a">${r.link ? `<a data-go href="${esc(r.link)}">Open</a>` : ""}${r.status !== "done" ? `<button data-done="${r.id}">✓ Done</button>` : `<button data-reopen="${r.id}">↺ Reopen</button>`}<button data-rm="${r.id}">Remove</button></div></div>`).join("")).join("")
       : `<p class="empty">${tab === "open" ? "Nothing waiting. Add a note below, or use Add time on a clip." : "Nothing here."}</p>`}</div>
   ${tab === "open" ? `<form id="erForm"><textarea placeholder="What needs changing?${c ? "" : " (says which page you're on)"}">${esc(keep || pre || "")}</textarea>
    <div class="row"><span class="grow">${c ? "About: <b>" + esc(c.label) + "</b>" : "Section: " + esc(SECTION)}</span><button class="go ghost" type="button" data-copy ${list.length ? "" : "disabled"}>Copy all to send</button><button class="go" type="submit">Add</button></div></form>` : ""}`;
   pre = null;
   p.querySelector("[data-x]").onclick = () => { open = false; draw() };
   p.querySelectorAll("[data-tab]").forEach(x => x.onclick = () => { tab = x.dataset.tab; draw() });
+  p.querySelectorAll("a[data-go]").forEach(x => x.onclick = e => { const u = new URL(x.href, location.href);
+    if (u.pathname === location.pathname) { e.preventDefault(); open = false; draw(); if (location.hash === u.hash) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = u.hash } });
   p.querySelectorAll("[data-done]").forEach(x => x.onclick = () => window.editReq.done(x.dataset.done));
   p.querySelectorAll("[data-reopen]").forEach(x => x.onclick = () => upd(x.dataset.reopen, { status: "open" }));
   p.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = "Sure?"; return } del(x.dataset.rm) });
