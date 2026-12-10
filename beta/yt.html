@@ -496,6 +496,13 @@ a.thx,a.thx:hover{text-decoration:none;color:inherit}a.thx:hover{border-color:rg
 
 .idea .ithumb{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;padding:0;border:0;background:#000;margin-bottom:8px;cursor:pointer}.idea .ithumb img{width:100%;height:100%;object-fit:cover;display:block}
 
+.topts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:6px}
+.topt{background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:12px;padding:8px}
+.topt.on{border-color:#FF7A30;background:rgba(255,122,48,.12)}
+.topt .tpics{display:grid;grid-template-columns:1fr 34%;gap:6px;align-items:end}
+.topt img{display:block;width:100%;border-radius:7px}.topt img.y{aspect-ratio:16/9;object-fit:cover}.topt img.s{aspect-ratio:9/16;object-fit:cover}
+.topt .tn{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px}.topt .tb2{display:flex;gap:5px;flex-wrap:wrap}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -818,7 +825,7 @@ function vPage(v){
     <div class="snips">${(v.snips||[]).map((x,j)=>`<span class="tb v"><video controls preload="metadata" playsinline src="${esc(x.url)}"></video><a class="xb dl" href="${esc(x.url)}" download target="_blank" rel="noopener" title="Download">⬇</a><button class="xb" data-sniprm="${j}">✕</button></span>`).join("")}<label class="tb v add">＋ Snippet<input type="file" accept="video/*" id="snin" hidden></label></div>
     <div class="fl">Social covers · thumbnails for the snippets</div>
     <div class="snips">${(v.covers||[]).map((u,j)=>`<span class="tb v"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt=""></a><button class="xb" data-covrm="${j}">✕</button></span>`).join("")}<label class="tb v add">＋ Cover<input type="file" accept="image/*" id="covin" hidden></label></div>
-    <p class="fine" style="margin:8px 0 0">The YouTube thumbnail goes under Packaging → Thumbnails.</p></div>
+    <p class="fine" style="margin:8px 0 0">The YouTube thumbnail goes under Packaging → Thumbnails.</p>${(v.thumbOpts||[]).length?`<div class="fl">Thumbnail options · tap Use this on the one you want (YouTube + socials together)</div><div class="topts">${v.thumbOpts.map((o,j)=>`<div class="topt ${v.thumbPick===o.n?"on":""}"><div class="tpics"><a href="${esc(o.yt)}" target="_blank" rel="noopener"><img class="y" src="${esc(o.yt)}" alt="" loading="lazy"></a><a href="${esc(o.so)}" target="_blank" rel="noopener"><img class="s" src="${esc(o.so)}" alt="" loading="lazy"></a></div><div class="tn"><b>${o.n}. ${esc(o.name)}</b>${v.thumbPick===o.n?'<span class="pill">✓ In use</span>':""}</div><div class="tb2"><button class="btn small ${v.thumbPick===o.n?"ghost":""}" data-tuse="${j}">${v.thumbPick===o.n?"✓ Using this":"Use this"}</button><button class="btn small ghost" data-tdl="${esc(o.yt)}" data-tfn="${esc(o.n+" "+o.name+" - YouTube.jpg")}">⬇ YouTube</button><button class="btn small ghost" data-tdl="${esc(o.so)}" data-tfn="${esc(o.n+" "+o.name+" - Socials.jpg")}">⬇ Socials</button></div></div>`).join("")}</div>`:""}</div>
    <div class="card"><div class="lab">YouTube</div>${i?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${i}" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>${s?`<div class="nums inl"><span><i>Views</i>${fmtN(s.views)}</span><span><i>Likes</i>${fmtN(s.likes)}</span><span><i>Comments</i>${fmtN(s.comments)}</span><span><i>Status</i>${esc(s.privacy||"")}</span></div>`:""}`:""}
     <div class="form"><input class="inp" id="vlink" value="${esc(v.link||"")}" placeholder="Paste the YouTube link (Unlisted while reviewing, same link once public)"><button class="btn small ghost" id="vlinksave">Save</button></div></div>
    <div class="card"><div class="lab">Notes <span class="r">anyone can add</span></div><div id="nlist">${(v.notes||[]).map(n=>noteHTML(n)).join("")||'<div class="empty" style="padding:6px 0">No notes yet.</div>'}</div>
@@ -940,6 +947,8 @@ function _renderModal(){
   $("#snin").onchange=async e=>{const f=e.target.files[0];if(!f)return;const x=await vidUp(f,"snippet");if(x)save(v.id,{snips:[...(v.snips||[]),x]}).then(()=>toast("Snippet added"))};
   sc.querySelectorAll("[data-sniprm]").forEach(b=>b.onclick=()=>{const a=[...(v.snips||[])];a.splice(+b.dataset.sniprm,1);save(v.id,{snips:a})});
   $("#covin").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Uploading cover…");try{const url=await upload(await shrink(f,1920),f.name.replace(/\.\w+$/,"")+".jpg");await save(v.id,{covers:[...(v.covers||[]),url]})}catch{toast("Upload failed")}};
+  sc.querySelectorAll("[data-tuse]").forEach(b=>b.onclick=()=>{const o=v.thumbOpts[+b.dataset.tuse];save(v.id,{thumbPick:o.n,thumbs:[o.yt,...(v.thumbs||[]).filter(u=>u!==o.yt&&!(v.thumbOpts||[]).some(x=>x.yt===u))],covers:[o.so,...(v.covers||[]).filter(u=>u!==o.so&&!(v.thumbOpts||[]).some(x=>x.so===u))]}).then(()=>toast(o.name+" is now the thumbnail"))});
+  sc.querySelectorAll("[data-tdl]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await fetch(b.dataset.tdl);const bl=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=b.dataset.tfn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){open(b.dataset.tdl,"_blank")}b.disabled=false});
   sc.querySelectorAll("[data-covrm]").forEach(b=>b.onclick=()=>{const a=[...(v.covers||[])];a.splice(+b.dataset.covrm,1);save(v.id,{covers:a})});
   $("#dsave").onclick=()=>save(v.id,{desc:$("#vdesc").value}).then(()=>toast("Saved"));
   $("#dcopy").onclick=()=>navigator.clipboard.writeText($("#vdesc").value).then(()=>toast("Description copied"));
