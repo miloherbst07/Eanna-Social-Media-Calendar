@@ -1333,6 +1333,15 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 .vemb-frame{position:relative;width:100%;max-width:340px;border-radius:12px;overflow:hidden;background:#000}
 .vemb-frame.v{aspect-ratio:9/16}.vemb-frame.h{aspect-ratio:16/9;max-width:560px}.vemb-frame.ig{height:680px;aspect-ratio:auto;background:#fff}
 .vemb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlb{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:14px;background:rgba(8,8,24,.86);backdrop-filter:blur(6px)}
+.vlb-box{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vlb-box iframe{display:block;width:100%;height:100%;border:0}
+.vlb-box.ig{width:min(520px,94vw);height:min(86vh,900px);background:#fff;overflow-y:auto}
+.vlb-box.v{height:min(86vh,940px);width:calc(min(86vh,940px)*9/16);max-width:94vw}
+.vlb-box.h{width:min(1100px,94vw);aspect-ratio:16/9}
+.vlb-bar{display:flex;gap:16px;align-items:center}
+.vlb-bar a,.vlb-bar button{color:#fff;font:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none}
+.vlb-bar button{background:#FF5A00}
 .vemb-x{display:inline-block;margin-top:6px;font-size:12px;opacity:.75;background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline}
 .itabs{display:inline-flex;gap:4px;margin:0 0 8px;padding:3px;border-radius:10px;background:rgba(127,127,160,.16)}
 .itabs button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;opacity:.7}
@@ -2799,7 +2808,7 @@ function vidInfo(u){
   return null;
 }
 function vembHTML(u,sub){const v=vidInfo(u);if(!v)return "";
-  return `<div class="vemb" data-own><button type="button" class="vemb-tile" data-vplay="${esc(u)}"><span class="pl">&#9654;</span><span>Play the ${esc(v.name)} video here<small>${esc(sub||"Plays inside the calendar")}</small></span></button></div>`}
+  return `<div class="vemb" data-own><button type="button" class="vemb-tile" data-vplay="${esc(u)}"><span class="pl">&#9654;</span><span>Play the ${esc(v.name)} video here<small>${esc(sub||"Opens big, right here")}</small></span></button></div>`}
 async function vembPlay(btn){
   const u=btn.dataset.vplay,box=btn.closest(".vemb");let v=vidInfo(u);if(!v||!box)return;
   if(v.k==="tts"){btn.querySelector("small").textContent="Finding the video…";
@@ -2807,8 +2816,18 @@ async function vembPlay(btn){
       if(id)v={k:"tt",name:"TikTok",src:`https://www.tiktok.com/player/v1/${id}?autoplay=1&description=1&music_info=1&rel=0`};}catch(e){}
     if(!v.src){window.open(u,"_blank","noopener");btn.querySelector("small").textContent="Opened in TikTok (short links can't always play here; paste the full link)";return}}
   const cls=v.k==="ig"?"ig":v.k==="yt"?"h":"v";
-  box.innerHTML=`<div class="vemb-frame ${cls}"><iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.name)} video"></iframe></div><button type="button" class="vemb-x" data-vclose="${esc(u)}">Close video</button> <a class="vemb-x" href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(v.name)}</a>`;
+  vlbClose();const lb=document.createElement("div");lb.className="vlb";lb.id="vlb";
+  lb.innerHTML=`<div class="vlb-box ${cls}"><iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.name)} video"></iframe></div><div class="vlb-bar"><button type="button" data-vlbx>Close</button><a href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(v.name)}</a></div>`;
+  document.body.appendChild(lb);document.documentElement.style.overflow="hidden";
+  lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest("[data-vlbx]"))vlbClose()});
 }
+function vlbClose(){const l=document.getElementById("vlb");if(l){l.remove();document.documentElement.style.overflow=""}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("vlb")){e.stopPropagation();vlbClose()}},true);
+/* Instagram's embed reports its real height: size the frame to it so there's no empty white space */
+window.addEventListener("message",e=>{if(!/instagram\.com$/.test((()=>{try{return new URL(e.origin).hostname}catch(x){return ""}})()))return;
+  let d=e.data;try{if(typeof d==="string")d=JSON.parse(d)}catch(x){return}
+  const h=d&&d.type==="MEASURE"&&d.details&&+d.details.height;if(!h)return;
+  document.querySelectorAll(".vlb-box.ig iframe").forEach(f=>{if(f.contentWindow===e.source){f.style.height=h+"px";const b=f.parentElement;b.style.height=Math.min(h,window.innerHeight*.86)+"px"}})});
 document.addEventListener("click",e=>{
   const p=e.target.closest&&e.target.closest("[data-vplay]");if(p){e.preventDefault();e.stopPropagation();vembPlay(p);return}
   const c=e.target.closest&&e.target.closest("[data-vclose]");if(c){e.preventDefault();e.stopPropagation();const box=c.closest(".vemb");if(box)box.outerHTML=vembHTML(c.dataset.vclose);return}
