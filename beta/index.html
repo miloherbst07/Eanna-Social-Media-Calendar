@@ -1123,6 +1123,21 @@ body.at-home{overflow:hidden}
 .fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .fddextra{align-self:center;margin-left:6px}
 @media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
+
+/*fxbanner-2026-12-10*/
+.ngb{display:flex;align-items:center;gap:18px;margin:0 0 14px;padding:12px 18px;border-radius:18px;background:linear-gradient(100deg,rgba(255,90,0,.22),rgba(28,32,112,.55) 55%,rgba(18,11,80,.6));border:1px solid rgba(255,255,255,.14);color:#fff;position:relative;overflow:hidden}
+.ngb::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 140% at 0% 50%,rgba(255,90,0,.28),transparent 70%);pointer-events:none}
+.ngb .lab{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFC21A;position:relative}
+.ngb .when{font-size:12.5px;opacity:.85;position:relative}
+.ngb .mu{display:flex;align-items:center;gap:12px;position:relative;flex:none}
+.ngb .cr{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.ngb .vs{font-weight:900;font-size:14px;opacity:.7}
+.ngb .txt{display:flex;flex-direction:column;gap:2px;min-width:0;position:relative}
+.ngb .t{font-size:18px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ngb .ha{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.ngb .ha.h{background:#FF5A00;color:#fff}.ngb .ha.a{background:rgba(255,255,255,.16);color:#fff}
+.ngb .cd{margin-left:auto;text-align:right;position:relative;flex:none}.ngb .cd b{display:block;font-size:22px;font-weight:900;line-height:1}.ngb .cd small{font-size:11px;opacity:.75}
+@media(max-width:640px){.ngb{gap:12px;padding:10px 12px}.ngb .cr{width:40px;height:40px}.ngb .t{font-size:15px;white-space:normal}.ngb .cd b{font-size:17px}}
 </style>
 <style>
 /* ===== Glass night for the whole Éanna Content space (Milo, 2026-12-09) ===== */
@@ -1511,6 +1526,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 <main>
   <!-- Calendar -->
   <section class="view active" id="view-calendar">
+    <div class="ngb" id="nextgame" hidden></div>
     <div class="toolbar">
       <button class="btn icon" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button class="btn" id="today">Today</button>
@@ -2527,9 +2543,33 @@ function autoPosted(){
   });
   if(n){try{renderAll()}catch(e){}console.log("auto-posted",n)}
 }
+
+/*fxbanner-2026-12-10*/
+const NG_CREST={"ballincollig":"ballincollig","belfast":"belfast-star","boyne":"boyne-warriors","brunell":"brunell","glanmire":"glanmire","killester":"killester","limerick celtics":"limerick-celtics","limerick eagles":"limerick-sport-eagles","eagles":"limerick-sport-eagles","neptune":"neptune","sligo":"sligo-all-stars","vincent":"st-vincents","tralee":"tralee-warriors","tullamore":"tullamore","ucc":"ucc-demons","ucd":"ucd-marian"};
+const ngCrest=o=>{const l=(o||"").toLowerCase();const k=Object.keys(NG_CREST).find(k=>l.includes(k));return k?"fx/crests/"+NG_CREST[k]+".png":""};
+const ngShort=o=>(o||"").replace(/^(EJ|Energywise Ireland|Garvey's|Garveys)\s+/i,"");
+let ngData=null;
+async function nextGameBanner(){
+  const el=document.getElementById("nextgame");if(!el)return;
+  try{if(!ngData)ngData=await (await fetch(FX_URL+"?t="+Date.now(),{cache:"no-store"})).json()}catch(e){return}
+  const today=todayStr();
+  const g=(ngData.games||[]).filter(x=>x.team==="Men's Super League"&&x.d&&x.d>=today).sort((a,b)=>(a.d+(a.tm||"")).localeCompare(b.d+(b.tm||"")))[0];
+  if(!g){el.hidden=true;return}
+  const home=+g.h===1,dt=parseYmd(g.d),days=Math.round((dt-parseYmd(today))/864e5);
+  const dl=dt.toLocaleDateString("en-IE",{weekday:"long",day:"numeric",month:"long"});
+  const cd=days===0?"Today":days===1?"Tomorrow":"In "+days+" days";
+  const eC='<img class="cr" src="hl/crest.png" alt="Éanna">',oS=ngCrest(g.o),oC=oS?`<img class="cr" src="${oS}" alt="${esc(g.o)}">`:"";
+  el.innerHTML=`<div class="mu">${home?eC:oC}<span class="vs">VS</span>${home?oC:eC}</div>
+    <div class="txt"><span class="lab">Next game · Men's Super League</span><span class="t">${home?"Éanna vs "+esc(ngShort(g.o)):esc(ngShort(g.o))+" vs Éanna"}<span class="ha ${home?"h":"a"}">${home?"HOME":"AWAY"}</span></span>
+    <span class="when">${esc(dl)}${g.tm?" · Tip-off "+esc(g.tm):""}${g.v?" · "+esc(g.v):""}</span></div>
+    <div class="cd"><b>${cd}</b><small>${esc(g.d===today?"Game day":"")}</small></div>`;
+  el.hidden=false;
+}
+window.nextGameBanner=nextGameBanner;
+
 function extrasOnData(){
   try{wireCaptionHelper()}catch(e){}
-  fxSync();
+  nextGameBanner();
   if(!extrasOnData.ap){extrasOnData.ap=1;setTimeout(()=>{try{autoPosted()}catch(e){console.error(e)}},1500)}
   addIdeaGo();
   if(qiState&&$("#qiscrim").classList.contains("open")&&!qiState.dup){const d=qiFindDup(qiState.url);if(d){qiState.dup=d;qiShowDup(d)}}
