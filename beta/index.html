@@ -1324,6 +1324,40 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 .gvhz .gvtt{font-size:12.5px}
 @media (max-width:760px){.gvday .gvp .gvth u{display:none}.gvday .gvp .gvth b{left:5px;top:5px;font-size:11px}}
 
+/*insp-2026-12-10*/
+.vemb{margin:8px 0 10px}
+.vemb-tile{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(47,55,181,.22));color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.vemb-tile:hover{filter:brightness(1.12)}
+.vemb-tile .pl{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#FF5A00;color:#fff;font-size:14px}
+.vemb-tile small{display:block;font-weight:500;opacity:.7;font-size:12px}
+.vemb-frame{position:relative;width:100%;max-width:340px;border-radius:12px;overflow:hidden;background:#000}
+.vemb-frame.v{aspect-ratio:9/16}.vemb-frame.h{aspect-ratio:16/9;max-width:560px}.vemb-frame.ig{height:680px;aspect-ratio:auto;background:#fff}
+.vemb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vemb-x{display:inline-block;margin-top:6px;font-size:12px;opacity:.75;background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline}
+.itabs{display:inline-flex;gap:4px;margin:0 0 8px;padding:3px;border-radius:10px;background:rgba(127,127,160,.16)}
+.itabs button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;opacity:.7}
+.itabs button[aria-pressed="true"]{background:#FF5A00;color:#fff;opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ipick input{width:100%}
+.ipick-res{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:260px;overflow:auto}
+.ipick-res button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line,rgba(127,127,160,.25));background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}
+.ipick-res button:hover{border-color:#FF5A00}
+.ipick-res .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,#9AA0C8)}
+.ipick-res small{opacity:.65;margin-left:auto;font-size:12px;white-space:nowrap}
+.ipick-res mark{background:rgba(255,90,0,.35);color:inherit;border-radius:3px}
+.ichosen{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(255,90,0,.12);font-weight:700}
+.ichosen button{margin-left:auto}
+.board.posted{display:block}
+#view-ideas.posted-mode .fddrow,#view-ideas.posted-mode #ideaexpand,#view-ideas.posted-mode #newtopic{display:none!important}
+.posted-tools input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;font:inherit;background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.22)}
+.pidea mark{background:rgba(255,90,0,.35);color:inherit;border-radius:3px}
+.posted-tools{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.posted-tools input{max-width:360px}
+.pidea{border-radius:14px;padding:12px 14px;margin:0 0 10px;border-left:5px solid var(--c,#9AA0C8);background:var(--card,rgba(255,255,255,.06))}
+.pidea h4{margin:0 0 4px;font-size:16px}
+.pidea .pm{font-size:13px;opacity:.75;margin:0 0 6px}
+.pidea .pposts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pidea .pposts button{border:1px solid var(--line,rgba(127,127,160,.3));background:none;color:inherit;font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer}
+
 </style>
 </head>
 <body class="has-side at-home">
@@ -1780,8 +1814,11 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
       <div class="full"><label class="f" for="e-link">Video or file link</label>
         <div class="linkrow"><input type="url" id="e-link" placeholder="Paste a Google Drive, Dropbox or Frame.io link"><a class="btn" id="e-open" target="_blank" rel="noopener">Open</a></div></div>
       <div class="full"><label class="f">Final file <span style="font-weight:400">(the video or carousel that goes out)</span></label><div id="e-files"></div></div>
-      <div class="full"><label class="f" for="e-insp">Inspiration <span style="font-weight:400">(a video that inspires this one)</span></label>
-        <div class="linkrow"><input type="url" id="e-insp" placeholder="Paste an Instagram, TikTok or YouTube link"><a class="btn" id="e-insp-open" target="_blank" rel="noopener">Open</a></div></div>
+      <div class="full"><label class="f" for="e-insp">Inspiration <span style="font-weight:400">(a video or idea that inspires this one)</span></label>
+        <div class="itabs" id="e-itabs" role="group" aria-label="Inspiration"><button type="button" data-it="link" aria-pressed="true">Paste a link</button><button type="button" data-it="pick" aria-pressed="false">Pick an idea</button></div>
+        <div class="ichosen" id="e-ichosen" hidden></div>
+        <div id="e-ilink"><div class="linkrow"><input type="url" id="e-insp" placeholder="Paste an Instagram, TikTok or YouTube link"><a class="btn" id="e-insp-open" target="_blank" rel="noopener">Open</a></div><div id="e-insp-play"></div></div>
+        <div class="ipick" id="e-ipick" hidden><input type="search" id="e-iq" placeholder="Type any part of the idea's title, e.g. dun, u18 shoot" autocomplete="off"><div class="ipick-res" id="e-ires"></div></div></div>
       <div><label class="f" for="e-working">Working on</label><select id="e-working"></select><div class="moreppl" data-f="workingOn"></div><button type="button" class="addppl" data-f="workingOn">+ Add another name</button></div>
       <div><label class="f" for="e-edited">Edited by</label><select id="e-edited"></select><div class="moreppl" data-f="editedBy"></div><button type="button" class="addppl" data-f="editedBy">+ Add another name</button></div>
       <div><label class="f" for="e-done">Done by</label><select id="e-done"></select><div class="moreppl" data-f="doneBy"></div><button type="button" class="addppl" data-f="doneBy">+ Add another name</button></div>
@@ -2649,7 +2686,7 @@ function setRange(){let f=$("#rfrom").value,t=$("#rto").value;if(!f||!t)return;i
 $("#rfrom").onchange=setRange;$("#rto").onchange=setRange;
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const s=startOfDay(new Date());range={from:ymd(s),to:ymd(addDays(s,+b.dataset.q-1))};renderCalendar()});
 $("#newpost").onclick=()=>openEditor(null,{date:calMode==="day"?ymd(cursor):todayStr()});
-$("#newidea").onclick=()=>openIdea(null,{ideaKind:ideaView});
+$("#newidea").onclick=()=>openIdea(null,{ideaKind:KIND_IDS.includes(ideaView)?ideaView:"media"});
 $("#newdraft").onclick=()=>openEditor(null,{date:"",draft:true});
 
 /* ---------- Drafts ---------- */
@@ -2751,6 +2788,93 @@ function setFilmDate(id,ds){
   persistItem(Object.assign({},it,{filmDate:ds||"",updated:Date.now()}));renderAll();
   toast(ds?"Added to the filming day for "+shortDate(ds):"Taken off its filming day");
 }
+/*insp-2026-12-10*/
+/* Inspiration videos: play inside the site (Instagram, TikTok, YouTube). Nothing from those sites loads until ▶ is tapped. */
+function vidInfo(u){
+  if(!/^https?:\/\//i.test(u||""))return null;let m;
+  if((m=/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/i.exec(u)))return {k:"ig",name:"Instagram",src:`https://www.instagram.com/p/${m[2]}/embed/`};
+  if((m=/tiktok\.com\/(?:@[\w.-]+\/video|embed(?:\/v2)?|player\/v1|v)\/(\d+)/i.exec(u)))return {k:"tt",name:"TikTok",src:`https://www.tiktok.com/player/v1/${m[1]}?autoplay=1&description=1&music_info=1&rel=0`};
+  if(/\/\/(vm|vt)\.tiktok\.com\/|tiktok\.com\/t\//i.test(u))return {k:"tts",name:"TikTok",src:""};
+  if((m=/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/i.exec(u))&&/youtu/i.test(u))return {k:/\/shorts\//i.test(u)?"yts":"yt",name:"YouTube",src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0`};
+  return null;
+}
+function vembHTML(u,sub){const v=vidInfo(u);if(!v)return "";
+  return `<div class="vemb" data-own><button type="button" class="vemb-tile" data-vplay="${esc(u)}"><span class="pl">&#9654;</span><span>Play the ${esc(v.name)} video here<small>${esc(sub||"Plays inside the calendar")}</small></span></button></div>`}
+async function vembPlay(btn){
+  const u=btn.dataset.vplay,box=btn.closest(".vemb");let v=vidInfo(u);if(!v||!box)return;
+  if(v.k==="tts"){btn.querySelector("small").textContent="Finding the video…";
+    try{const r=await fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(u));const j=await r.json();const id=(/data-video-id="(\d+)"/.exec(j.html||"")||[])[1]||j.embed_product_id;
+      if(id)v={k:"tt",name:"TikTok",src:`https://www.tiktok.com/player/v1/${id}?autoplay=1&description=1&music_info=1&rel=0`};}catch(e){}
+    if(!v.src){window.open(u,"_blank","noopener");btn.querySelector("small").textContent="Opened in TikTok (short links can't always play here; paste the full link)";return}}
+  const cls=v.k==="ig"?"ig":v.k==="yt"?"h":"v";
+  box.innerHTML=`<div class="vemb-frame ${cls}"><iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.name)} video"></iframe></div><button type="button" class="vemb-x" data-vclose="${esc(u)}">Close video</button> <a class="vemb-x" href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(v.name)}</a>`;
+}
+document.addEventListener("click",e=>{
+  const p=e.target.closest&&e.target.closest("[data-vplay]");if(p){e.preventDefault();e.stopPropagation();vembPlay(p);return}
+  const c=e.target.closest&&e.target.closest("[data-vclose]");if(c){e.preventDefault();e.stopPropagation();const box=c.closest(".vemb");if(box)box.outerHTML=vembHTML(c.dataset.vclose);return}
+  if(e.target.closest&&e.target.closest(".vemb")&&!e.target.closest("a"))e.stopPropagation();
+},true);
+
+/* Ideas linked to posts. A post stores ideaRef (the idea's id); "Put on the calendar" marks the item fromIdea. */
+const normS=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function isIdeaItem(it){return it&&!it.date&&!it.draft&&!it.kind&&!it.ytvid}
+function postedMap(){const m={};Object.values(items).forEach(p=>{if(p&&p.date&&!p.draft&&p.ideaRef&&items[p.ideaRef])(m[p.ideaRef]=m[p.ideaRef]||[]).push(p)});return m}
+function postedEntries(){
+  const m=postedMap(),out=Object.keys(m).map(id=>({idea:items[id],posts:m[id].sort((a,b)=>(a.date<b.date?-1:1))}));
+  Object.values(items).forEach(p=>{if(p&&p.fromIdea&&p.date&&!p.draft&&!p.kind)out.push({idea:p,posts:[p],self:true})});
+  return out.sort((a,b)=>(b.posts[b.posts.length-1].date||"").localeCompare(a.posts[a.posts.length-1].date||""));
+}
+function hiLite(t,words){let h=esc(t);words.forEach(w=>{if(!w)return;const i=normS(t).indexOf(w);if(i<0)return;const s=esc(t.slice(0,i)),x=esc(t.slice(i,i+w.length)),r=esc(t.slice(i+w.length));h=s+"<mark>"+x+"</mark>"+r});return h}
+function searchIdeas(q,lim){
+  const words=normS(q).split(/\s+/).filter(Boolean),pm=postedMap();
+  let l=Object.values(items).filter(isIdeaItem).filter(it=>ideaKind(it)!=="music");
+  if(words.length)l=l.filter(it=>{const t=normS(it.title);return words.every(w=>t.includes(w))});
+  l.sort((a,b)=>(!!pm[a.id]-!!pm[b.id])||((b.updated||0)-(a.updated||0)));
+  return {list:l.slice(0,lim||12),words,pm,total:l.length};
+}
+let inspTab="link";
+function inspIdeaUI(){
+  if(!editing)return;
+  const ch=$("#e-ichosen"),idea=editing.ideaRef&&items[editing.ideaRef];
+  ch.hidden=!idea;
+  if(idea){const t=topicById(ideaTopic(idea));ch.innerHTML=`<span>&#10022; Inspired by the idea: ${esc(idea.title||"Untitled")}${t?` <small style="opacity:.7;font-weight:500">· ${esc(t.name)}</small>`:""}</span><button type="button" class="btn ghost" id="e-iunlink">Unlink</button>`;
+    $("#e-iunlink").onclick=()=>{editing.ideaRef="";inspIdeaUI()}}
+  setInspTab(idea?"link":inspTab);
+}
+function setInspTab(t){inspTab=t;document.querySelectorAll("#e-itabs [data-it]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.it===t));
+  $("#e-ilink").hidden=t!=="link";$("#e-ipick").hidden=t!=="pick";if(t==="pick"){renderIdeaPick();if(!TOUCH)setTimeout(()=>$("#e-iq").focus(),20)}}
+function renderIdeaPick(){
+  const r=searchIdeas($("#e-iq").value,12),box=$("#e-ires");
+  box.innerHTML=r.list.length?r.list.map(it=>{const t=topicById(ideaTopic(it));
+    return `<button type="button" data-ipick="${it.id}" style="--c:${esc(t?t.color:"#9AA0C8")}"><span class="dot"></span><span>${hiLite(it.title||"Untitled",r.words)}</span><small>${vidInfo(it.insp)?"&#9654; ":""}${esc(t?t.name:kindById(ideaKind(it)).name)}${r.pm[it.id]?" · already used":""}</small></button>`}).join("")
+    +(r.total>r.list.length?`<p class="hint" style="margin:4px 2px 0">${r.total-r.list.length} more. Type more letters to narrow it down.</p>`:"")
+    :`<p class="hint" style="margin:4px 2px">No idea title has “${esc($("#e-iq").value)}” in it.</p>`;
+  box.querySelectorAll("[data-ipick]").forEach(b=>b.onclick=()=>{const it=items[b.dataset.ipick];if(!it||!editing)return;
+    editing.ideaRef=it.id;if(!$("#e-insp").value.trim()&&it.insp)$("#e-insp").value=it.insp;
+    syncModalBits();inspPlayUI();inspIdeaUI();toast("Linked. Save the post and the idea moves to Posted ideas")});
+}
+function inspPlayUI(){const el=$("#e-insp-play");if(!el)return;const u=$("#e-insp").value.trim();if(el.dataset.u===u)return;el.dataset.u=u;el.innerHTML=vembHTML(u)}
+
+/* Ideas › Posted ideas */
+let postedQ="";
+function renderPostedIdeas(){
+  const board=$("#board");board.classList.add("posted");$("#view-ideas").classList.add("posted-mode");
+  $("#ideahint").textContent="Ideas that are now posts. An idea moves here on its own once a post on the calendar is linked to it (post › Inspiration › Pick an idea) or it's put on the calendar.";
+  const words=normS(postedQ).split(/\s+/).filter(Boolean);
+  const all=postedEntries(),l=all.filter(e=>{const t=normS(e.idea.title)+" "+e.posts.map(p=>normS(p.title)).join(" ");return words.every(w=>t.includes(w))});
+  board.innerHTML=`<div class="posted-tools"><input type="search" id="postedq" placeholder="Search posted ideas, e.g. dunk, u18" value="${esc(postedQ)}" aria-label="Search posted ideas"><span class="hint">${l.length} of ${all.length}</span></div>`
+    +(l.length?l.map(e=>{const it=e.idea,t=topicById(ideaTopic(it));
+      return `<div class="pidea" style="--c:${esc(t?t.color:"#9AA0C8")}"><h4>${hiLite(it.title||"Untitled",words)}</h4>
+        <p class="pm">${[t&&t.name,personById(ideaBy(it))&&"Idea by "+personById(ideaBy(it)).name].filter(Boolean).map(esc).join(" · ")}</p>
+        <div class="pposts">${e.posts.map(p=>`<button type="button" data-popen="${p.id}">&#128197; ${esc(shortDate(p.date))} · ${esc(p.title||"Untitled")}${stById(p.status)?" · "+esc(stById(p.status).name):""}</button>`).join("")}</div>
+        ${vembHTML(it.insp||(e.posts.find(p=>p.insp)||{}).insp,"The inspiration video")}
+        ${e.self?"":`<button type="button" class="btn ghost" data-iopen="${it.id}">Open idea</button>`}</div>`}).join("")
+      :`<p class="hint">${all.length?"Nothing matches that search.":"No posted ideas yet. Link a post to an idea in the post's Inspiration box (Pick an idea) and it shows up here."}</p>`);
+  const q=$("#postedq");q.oninput=()=>{postedQ=q.value;const pos=q.selectionStart;renderPostedIdeas();const n=$("#postedq");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  board.querySelectorAll("[data-popen]").forEach(b=>b.onclick=()=>openEditor(items[b.dataset.popen],null,true));
+  board.querySelectorAll("[data-iopen]").forEach(b=>b.onclick=()=>openIdea(items[b.dataset.iopen]));
+}
+
 function ideaCardHTML(it){
   const k=ideaKind(it),t=topicById(ideaTopic(it)),st=k==="music"?null:stById(it.status);
   const fields=(it.fields||[]).filter(f=>f&&(f.label||(f.value||"").trim()));
@@ -2760,6 +2884,7 @@ function ideaCardHTML(it){
     ${it.notes?`<span class="inote">${esc(it.notes)}</span>`:""}
     <span class="m">${stagePill(st)}${it.filmDate&&k!=="music"?`<span class="filmmark">&#127916; ${esc(shortDate(it.filmDate))}</span>`:""}${safe?`<a class="insplink" href="${esc(it.insp)}" target="_blank" rel="noopener">${k==="music"?"&#9835;":"&#9654;"} ${esc(linkLabel(it.insp))}</a>`:""}${fields.length?`<span class="xcount">+${fields.length} section${fields.length>1?"s":""}</span>`:""}${by?`<span class="bymark">by ${esc(by.name)}</span>`:""}${favPeople(it).length?`<span class="favby" title="Favourited by ${esc(favPeople(it).map(x=>x.name).join(", "))}">&#9733; ${favPeople(it).length}</span>`:""}${whoHTML(it)}</span>
     <div class="idetail" data-own>
+      ${vembHTML(it.insp)}
       ${favPeople(it).length?`<p class="favnames">&#9733; Favourited by ${esc(favPeople(it).map(x=>x.name).join(", "))}</p>`:""}
       ${it.notes?`<p class="full-notes">${esc(it.notes)}</p>`:""}
       ${fields.length?`<div class="isecs">${fields.map(f=>`<details class="isec"><summary>${esc(f.label||"Notes")}</summary><div class="isecv">${esc(f.value||"")}</div></details>`).join("")}</div>`:""}
@@ -2778,10 +2903,12 @@ function wireIdeaControls(root){
   root.querySelectorAll("[data-film]").forEach(i=>{i.addEventListener("click",e=>e.stopPropagation());i.addEventListener("change",()=>setFilmDate(i.dataset.film,i.value))});
 }
 function renderBoard(){
-  const board=$("#board"),all=Object.values(items).filter(it=>!it.date&&!it.draft);
+  const board=$("#board"),_pm=postedMap(),all=Object.values(items).filter(it=>!it.date&&!it.draft&&!_pm[it.id]);
   const counts={};KIND_IDS.forEach(k=>counts[k]=0);all.forEach(it=>counts[ideaKind(it)]++);
-  $("#ideakind").innerHTML=IDEA_KINDS.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="${k.id===ideaView}">${esc(k.name)}<span class="kc">${counts[k.id]}</span></button>`).join("");
+  $("#ideakind").innerHTML=IDEA_KINDS.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="${k.id===ideaView}">${esc(k.name)}<span class="kc">${counts[k.id]}</span></button>`).join("")+`<button type="button" data-k="posted" aria-pressed="${ideaView==="posted"}">&#10003; Posted ideas<span class="kc">${postedEntries().length}</span></button>`;
   $("#ideakind").querySelectorAll("button").forEach(b=>b.onclick=()=>setIdeaView(b.dataset.k));
+  if(ideaView==="posted"){renderPostedIdeas();return}
+  board.classList.remove("posted");$("#view-ideas").classList.remove("posted-mode");
   $("#ideahint").textContent=kindById(ideaView).hint;
   $("#newidea").lastChild.textContent=ideaView==="music"?"Add song":"New idea";
   const inKind=all.filter(it=>ideaKind(it)===ideaView);
@@ -2922,7 +3049,7 @@ $("#i-insp").oninput=syncIdeaLink;
 $("#i-addfield").onclick=()=>{addFieldRow(null,true);renderFieldChips()};
 $("#i-save").onclick=()=>{if(!ideaEditing)return;const it=readIdea(),wasNew=it._new;delete it._new;persistItem(it);closeIdea();renderAll();
   toast(wasNew?(it.ideaKind==="music"?"Song added":"Idea added"):"Changes saved")};
-$("#i-calendar").onclick=()=>{if(!ideaEditing)return;const it=readIdea();delete it._new;persistItem(it);closeIdea();renderAll();openEditor(items[it.id],null,true);toast("Pick a date to put it on the calendar")};
+$("#i-calendar").onclick=()=>{if(!ideaEditing)return;const it=readIdea();delete it._new;it.fromIdea=true;persistItem(it);closeIdea();renderAll();openEditor(items[it.id],null,true);toast("Pick a date to put it on the calendar")};
 $("#i-delete").onclick=async()=>{if(!ideaEditing)return;const id=ideaEditing.id;
   if(!await askConfirm(`"${ideaEditing.title||"Untitled"}" will be deleted for good.`))return;
   removeItem(id);closeIdea();renderAll();toast("Deleted")};
@@ -4158,7 +4285,7 @@ function openEditor(it,defaults,full){
   if(hasLegacy(editing)){lg.hidden=false;lg.innerHTML=`<strong>Earlier combined total:</strong> ${METRICS.map(k=>`${fmt(num(editing[k])||0)} ${METRIC_NAMES[k].toLowerCase()}`).join(" · ")}. Once you add platform numbers below, they replace this.`}
   else lg.hidden=true;
   $("#e-delete").style.display=isNew?"none":"";$("#e-dup").style.display=isNew?"none":"";
-  syncModalBits();renderFileBox();ytBackLink();
+  syncModalBits();inspPlayUI();inspTab="link";$("#e-iq").value="";inspIdeaUI();renderFileBox();ytBackLink();
   $("#scrim").classList.add("open");$("#scrim").setAttribute("aria-hidden","false");
   if(!TOUCH)setTimeout(()=>$(full?"#e-date":"#e-title").focus(),30);
 }
@@ -4169,7 +4296,8 @@ function syncModalBits(){
     if(/^https?:\/\//i.test(url)){a.href=url;a.style.opacity="";a.style.pointerEvents=""}else{a.removeAttribute("href");a.style.opacity=".45";a.style.pointerEvents="none"}
   });
 }
-$("#e-cat").onchange=syncModalBits;$("#e-link").oninput=syncModalBits;$("#e-insp").oninput=syncModalBits;
+$("#e-cat").onchange=syncModalBits;$("#e-link").oninput=syncModalBits;$("#e-insp").oninput=()=>{syncModalBits();inspPlayUI()};
+document.querySelectorAll("#e-itabs [data-it]").forEach(b=>b.onclick=()=>setInspTab(b.dataset.it));$("#e-iq").oninput=renderIdeaPick;
 document.querySelectorAll("[data-shift]").forEach(b=>b.onclick=()=>{
   const base=$("#e-date").value?parseYmd($("#e-date").value):startOfDay(new Date());$("#e-date").value=ymd(addDays(base,+b.dataset.shift));
 });
