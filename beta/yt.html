@@ -503,6 +503,26 @@ a.thx,a.thx:hover{text-decoration:none;color:inherit}a.thx:hover{border-color:rg
 .tpk img{display:block;width:100%;border-radius:7px}.tpk img.y{aspect-ratio:16/9;object-fit:cover}.tpk img.s{aspect-ratio:9/16;object-fit:cover}
 .tpk .tpkn{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px}.tpk .tpkb{display:flex;gap:5px;flex-wrap:wrap}
 
+.tpk .tpkf{display:flex;gap:4px;align-items:center;margin-top:6px}.tpk .tpkf input{flex:1;min-width:0;font-size:12.5px;padding:6px 8px}
+.fb{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:14px;cursor:pointer;color:inherit}.fb.on{background:rgba(255,122,48,.3);border-color:#FF7A30}
+.tsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tsc{display:flex;flex-direction:column;gap:4px;text-align:left;background:rgba(255,255,255,.05);border:2px solid transparent;border-radius:10px;padding:6px;cursor:pointer;color:inherit;font:inherit}
+.tsc.on{border-color:#FF7A30;background:rgba(255,122,48,.14)}.tsc img,.tsc .tsx{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.tsc .tsx{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1c1b60,#0c0b26);font-family:Anton,Impact,sans-serif;font-size:19px;color:#FFE11A;text-align:center;padding:6px;line-height:1.05}
+.tsc b{font-size:13px}.tsc small{font-size:11px;color:var(--muted)}
+.mk .mkr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.mk .mkr .fl{margin:0;min-width:60px}.mk select,.mk input,.mk textarea{max-width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.mkph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0}
+.mkp{position:relative;display:flex;flex-direction:column;gap:4px;font-size:12px}.mkp img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}.mkp .xb{position:absolute;top:4px;right:4px}.mkp input[type=text],.mkp input:not([type]){font-size:12px;padding:5px 7px}
+.mkadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:5px;max-height:420px;overflow:auto;padding:4px;border-radius:10px;background:rgba(0,0,0,.18)}
+.mkgrid button{padding:0;border:3px solid transparent;border-radius:7px;background:none;cursor:pointer}.mkgrid button.on{border-color:#FF7A30}.mkgrid img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:4px}
+.mkr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:700px){.mkr2{grid-template-columns:1fr}}
+.mk textarea{width:100%}
+.mkq{position:relative;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.mkq .xb{position:absolute;top:8px;right:8px}.mkqp{display:flex;gap:5px;flex-wrap:wrap}.mkqp img{height:54px;border-radius:5px}
+.mkfb{display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.tsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.tsl img,.tsl .tsx{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}.tsl .tsx{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1c1b60,#0c0b26);font-family:Anton,Impact,sans-serif;font-size:26px;color:#FFE11A;text-align:center;padding:10px;line-height:1.05}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -580,7 +600,7 @@ import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, update
    {…normal post fields, category "cat-youtube", ytvid:<id>, ytSync:{title,date,status,link} = what this page last wrote}.
    A field that differs from ytSync was changed on the calendar and is copied back to the video. */
 
-const KINDS=["ytvid","ytgoal","ytstat","ytchan","ytconf"];
+const KINDS=["ytvid","ytgoal","ytstat","ytchan","ytconf","ytthumb","ytfb"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PH=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -604,13 +624,13 @@ const TIERS=[{k:"mem",name:"Memberships",color:"#7FA8FF",subs:500,hours:3000,sho
 const CHECKS=[["chapters","Chapters checked"],["endscreen","End screen + cards"],["playlist","Added to the series playlist"],["shorts","Shorts cut from it"]];
 const PODCHECK=[["guests","Guests booked"],["runsheet","Run sheet written"],["recorded","Recorded"],["audio","Audio-only version out (Spotify)"],["clips","3–5 clips cut as Shorts"]];
 
-let D={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{}}, people=[], me=null, store=null, auth=null, P={}, S=null, loaded={v:false,p:false,s:false};
+let D={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{},ytthumb:{},ytfb:{}}, people=[], me=null, store=null, auth=null, P={}, S=null, loaded={v:false,p:false,s:false};
 let st={view:"overview", open:null, series:"", sort:"stars", gsort:"views"};
 
 /* ---------- storage ---------- */
 function fsStore(fdb){
   onSnapshot(query(collection(fdb,"items"),where("kind","in",KINDS)),s=>{
-    const d={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{}};
+    const d={ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{},ytthumb:{},ytfb:{}};
     s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(d[v.kind])d[v.kind][id]={...v,id}});D=d;loaded.v=true;note("");render();calSoon();
   },e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"The YouTube space couldn't load. Reload the page to try again."));
   onSnapshot(doc(fdb,"config","settings"),d=>{S=d.data()||{};people=S.people||[];loaded.s=true;render();calSoon()},()=>{});
@@ -825,7 +845,7 @@ function vPage(v){
     <div class="snips">${(v.snips||[]).map((x,j)=>`<span class="tb v"><video controls preload="metadata" playsinline src="${esc(x.url)}"></video><a class="xb dl" href="${esc(x.url)}" download target="_blank" rel="noopener" title="Download">⬇</a><button class="xb" data-sniprm="${j}">✕</button></span>`).join("")}<label class="tb v add">＋ Snippet<input type="file" accept="video/*" id="snin" hidden></label></div>
     <div class="fl">Social covers · thumbnails for the snippets</div>
     <div class="snips">${(v.covers||[]).map((u,j)=>`<span class="tb v"><a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt=""></a><button class="xb" data-covrm="${j}">✕</button></span>`).join("")}<label class="tb v add">＋ Cover<input type="file" accept="image/*" id="covin" hidden></label></div>
-    <p class="fine" style="margin:8px 0 0">The YouTube thumbnail goes under Packaging → Thumbnails.</p>${(v.thumbOpts||[]).length?`<div class="fl">Thumbnail options · tap Use this on the one you want (YouTube + socials together)</div><div class="tpkg">${v.thumbOpts.map((o,j)=>`<div class="tpk ${v.thumbPick===o.n?"on":""}"><div class="tpkp"><a href="${esc(o.yt)}" target="_blank" rel="noopener"><img class="y" src="${esc(o.yt)}" alt="" loading="lazy"></a><a href="${esc(o.so)}" target="_blank" rel="noopener"><img class="s" src="${esc(o.so)}" alt="" loading="lazy"></a></div><div class="tpkn"><b>${o.n}. ${esc(o.name)}</b>${v.thumbPick===o.n?'<span class="pill">✓ In use</span>':""}</div><div class="tpkb"><button class="btn small ${v.thumbPick===o.n?"ghost":""}" data-tuse="${j}">${v.thumbPick===o.n?"✓ Using this":"Use this"}</button><button class="btn small ghost" data-tdl="${esc(o.yt)}" data-tfn="${esc(o.n+" "+o.name+" - YouTube.jpg")}">⬇ YouTube</button><button class="btn small ghost" data-tdl="${esc(o.so)}" data-tfn="${esc(o.n+" "+o.name+" - Socials.jpg")}">⬇ Socials</button></div></div>`).join("")}</div>`:""}</div>
+    <p class="fine" style="margin:8px 0 0">The YouTube thumbnail goes under Packaging → Thumbnails.</p>${(v.thumbOpts||[]).length?`<div class="fl">Thumbnail options · tap Use this on the one you want (YouTube + socials together)</div>${(v.thumbOpts||[]).some(o=>o.gone)?`<small class="sl">${v.thumbOpts.filter(o=>o.gone).length} removed · <a href="#" data-tback>bring them back</a></small>`:""}<div class="tpkg">${v.thumbOpts.map((o,j)=>o.gone?"":`<div class="tpk ${v.thumbPick===o.n?"on":""}"><div class="tpkp"><a href="${esc(o.yt)}" target="_blank" rel="noopener"><img class="y" src="${esc(o.yt)}" alt="" loading="lazy"></a><a href="${esc(o.so)}" target="_blank" rel="noopener"><img class="s" src="${esc(o.so)}" alt="" loading="lazy"></a></div><div class="tpkn"><b>${o.n}. ${esc(o.name)}</b>${v.thumbPick===o.n?'<span class="pill">✓ In use</span>':""}</div><div class="tpkb"><button class="btn small ${v.thumbPick===o.n?"ghost":""}" data-tuse="${j}">${v.thumbPick===o.n?"✓ Using this":"Use this"}</button><button class="btn small ghost" data-tdl="${esc(o.yt)}" data-tfn="${esc(o.n+" "+o.name+" - YouTube.jpg")}">⬇ YouTube</button><button class="btn small ghost" data-tdl="${esc(o.so)}" data-tfn="${esc(o.n+" "+o.name+" - Socials.jpg")}">⬇ Socials</button></div><div class="tpkf"><button class="fb ${o.vote==="up"?"on":""}" data-tvote="${j}" data-vv="up" title="I like this">👍</button><button class="fb ${o.vote==="down"?"on":""}" data-tvote="${j}" data-vv="down" title="Not for me">👎</button><input class="inp" placeholder="What you like / don't like" value="${esc(o.note||"")}" data-tnote="${j}"><button class="fb" data-tgone="${j}" title="Remove this option">✕</button></div></div>`).join("")}</div>`:""}</div>
    <div class="card"><div class="lab">YouTube</div>${i?`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${i}" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>${s?`<div class="nums inl"><span><i>Views</i>${fmtN(s.views)}</span><span><i>Likes</i>${fmtN(s.likes)}</span><span><i>Comments</i>${fmtN(s.comments)}</span><span><i>Status</i>${esc(s.privacy||"")}</span></div>`:""}`:""}
     <div class="form"><input class="inp" id="vlink" value="${esc(v.link||"")}" placeholder="Paste the YouTube link (Unlisted while reviewing, same link once public)"><button class="btn small ghost" id="vlinksave">Save</button></div></div>
    <div class="card"><div class="lab">Notes <span class="r">anyone can add</span></div><div id="nlist">${(v.notes||[]).map(n=>noteHTML(n)).join("")||'<div class="empty" style="padding:6px 0">No notes yet.</div>'}</div>
@@ -948,6 +968,10 @@ function _renderModal(){
   sc.querySelectorAll("[data-sniprm]").forEach(b=>b.onclick=()=>{const a=[...(v.snips||[])];a.splice(+b.dataset.sniprm,1);save(v.id,{snips:a})});
   $("#covin").onchange=async e=>{const f=e.target.files[0];if(!f)return;toast("Uploading cover…");try{const url=await upload(await shrink(f,1920),f.name.replace(/\.\w+$/,"")+".jpg");await save(v.id,{covers:[...(v.covers||[]),url]})}catch{toast("Upload failed")}};
   sc.querySelectorAll("[data-tuse]").forEach(b=>b.onclick=()=>{const o=v.thumbOpts[+b.dataset.tuse];save(v.id,{thumbPick:o.n,thumbs:[o.yt,...(v.thumbs||[]).filter(u=>u!==o.yt&&!(v.thumbOpts||[]).some(x=>x.yt===u))],covers:[o.so,...(v.covers||[]).filter(u=>u!==o.so&&!(v.thumbOpts||[]).some(x=>x.so===u))]}).then(()=>toast(o.name+" is now the thumbnail"))});
+  sc.querySelectorAll("[data-tvote]").forEach(b=>b.onclick=()=>{const j=+b.dataset.tvote,o=v.thumbOpts[j];optFb(v,j,{vote:o.vote===b.dataset.vv?"":b.dataset.vv});toast(b.dataset.vv==="up"?"Noted: you like "+o.name:"Noted: not "+o.name)});
+  sc.querySelectorAll("[data-tnote]").forEach(b=>b.onchange=()=>{optFb(v,+b.dataset.tnote,{note:b.value.trim()});toast("Note saved")});
+  sc.querySelectorAll("[data-tgone]").forEach(b=>b.onclick=()=>{const j=+b.dataset.tgone,o=v.thumbOpts[j];optFb(v,j,{gone:Date.now(),vote:o.vote||"down"});toast(o.name+" removed")});
+  sc.querySelectorAll("[data-tback]").forEach(b=>b.onclick=e=>{e.preventDefault();save(v.id,{thumbOpts:v.thumbOpts.map(o=>{const x={...o};delete x.gone;return x})})});
   sc.querySelectorAll("[data-tdl]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await fetch(b.dataset.tdl);const bl=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=b.dataset.tfn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){open(b.dataset.tdl,"_blank")}b.disabled=false});
   sc.querySelectorAll("[data-covrm]").forEach(b=>b.onclick=()=>{const a=[...(v.covers||[])];a.splice(+b.dataset.covrm,1);save(v.id,{covers:a})});
   $("#dsave").onclick=()=>save(v.id,{desc:$("#vdesc").value}).then(()=>toast("Saved"));
@@ -972,7 +996,7 @@ function goalForm(){
 }
 
 /* ---------- render ---------- */
-const VIEWS=[["overview","Overview","▦"],["ideas","Ideas","💡"],["pipeline","Video pipeline","☰"],["podcast","Podcast","🎙"],["series","Series","▤"],...(typeof vStructure==="function"?[["structure","Structure","🧱"],["graphics","Graphics & motion","✨"],["thumbs","Thumbnails","🖼"]]:[]),["schedule","Upload schedule","🗓"],["goals","Goals & stats","🎯"],["settings","Settings","⚙"]];
+const VIEWS=[["overview","Overview","▦"],["ideas","Ideas","💡"],["pipeline","Video pipeline","☰"],["podcast","Podcast","🎙"],["series","Series","▤"],...(typeof vStructure==="function"?[["structure","Structure","🧱"],["graphics","Graphics & motion","✨"],["thumbs","Thumbnails","🖼"],["maker","Thumbnail maker","🎨"]]:[]),["schedule","Upload schedule","🗓"],["goals","Goals & stats","🎯"],["settings","Settings","⚙"]];
 function renderNav(){
   const ideas=vids().filter(v=>v.stage==="idea").length,wip=vids().filter(v=>v.stage!=="idea"&&v.stage!=="live").length;
   $("#nav").innerHTML=VIEWS.map(([k,l,i])=>`<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><span class="ti">${i}</span>${l}${k==="ideas"&&ideas?`<em class="q">${ideas}</em>`:k==="pipeline"&&wip?`<em class="q">${wip}</em>`:""}</button>`).join("");
@@ -982,8 +1006,10 @@ function renderNav(){
 function go(view){st.view=view;history.replaceState(null,"","#"+view);render();scrollTo(0,0)}
 function render(){
   renderNav();const v=$("#view");
-  v.innerHTML={overview:vOverview,ideas:vIdeas,pipeline:vPipeline,podcast:vPodcast,series:vSeries,structure:typeof vStructure==="function"?vStructure:vOverview,graphics:typeof vGraphics==="function"?vGraphics:vOverview,thumbs:typeof vThumbs==="function"?vThumbs:vOverview,schedule:vSchedule,goals:vGoals,settings:vSettings}[st.view]();
+  v.innerHTML={overview:vOverview,ideas:vIdeas,pipeline:vPipeline,podcast:vPodcast,series:vSeries,structure:typeof vStructure==="function"?vStructure:vOverview,graphics:typeof vGraphics==="function"?vGraphics:vOverview,thumbs:typeof vThumbs==="function"?vThumbs:vOverview,maker:typeof vMaker==="function"?vMaker:vOverview,schedule:vSchedule,goals:vGoals,settings:vSettings}[st.view]();
   const open=id=>{st.open=id;renderModal()};
+  if(st.view==="maker"&&typeof bindMaker==="function")bindMaker(v);
+  const tsf=v.querySelector("#ts_f");if(tsf)tsf.onchange=()=>{st.tsf=tsf.value;render()};
   v.querySelectorAll("[data-open]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-star],[data-start],[data-topod]"))return;open(b.dataset.open)});
   v.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   v.querySelectorAll("[data-new]").forEach(b=>b.onclick=async()=>{const id=await newVideo({stage:"notes",series:st.series||"other",title:"New video"});open(id)});
@@ -1200,11 +1226,117 @@ function vThumbs(){
   return top("Thumbnails","The thumbnail and title decide if anyone sees the video. Make them first.")+
   `<div class="sh"><h3>Six rules</h3><span>From vidIQ, sports thumbnail guides and YouTube's own Test & Compare</span></div><div class="vt3">${TH_RULES.map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join("")}</div>`+
   `<div class="sh" style="margin-top:18px"><h3>Four templates</h3><span>One per format, built in the Éanna colours. The words are examples.</span></div><div class="thg">${TH_EX.map(([n,w,t],i)=>`<div class="card"><img src="ytx/thumb-${i+1}.jpg" alt="${esc(n)} thumbnail example"><div class="lab" style="margin-top:10px">${n}</div><p class="fine">${w}</p><small class="sl">For: ${esc(t)}</small></div>`).join("")}</div>`+
+  `<div class="sh" style="margin-top:18px"><h3>Style library</h3><span>${TS.length} looks from the references you liked, what they're for and how they're built. Pick any of them in the Thumbnail maker.</span></div>`+
+  `<div style="margin-bottom:8px"><select class="inp sel small" id="ts_f"><option value="">All series</option>${Object.entries(TS_SER).map(([k,l])=>`<option value="${k}" ${st.tsf===k?"selected":""}>${l}</option>`).join("")}</select> <button class="btn small" data-go="maker">🎨 Open the Thumbnail maker</button></div>`+
+  `<div class="tsl">${TS.filter(s=>!st.tsf||s[3].includes(st.tsf)).map(s=>{const sc=tsScore(s[0]);return `<div class="card">${s[5]?`<img src="${TS_IMG(...s[5])}" alt="" loading="lazy">`:`<div class="tsx">${esc(s[4])}</div>`}<div class="lab" style="margin-top:8px">${esc(s[1])}${sc>0?` <span class="pill">♥ ${sc}</span>`:sc<0?` <span class="pill">👎 ${-sc}</span>`:""}</div><p class="fine">${esc(s[2])}</p><small class="sl">Best for: ${s[3].map(x=>TS_SER[x]).join(", ")} · e.g. “${esc(s[4])}”</small></div>`}).join("")}</div>`+
   `<div class="sh" style="margin-top:18px"><h3>Real examples from the research</h3><span>Big basketball and essay channels. Reference only: never reuse their images.</span></div>`+
   ["Debate","Investigation","Story","Ranking"].map(f=>`<div class="lab" style="margin:12px 0 8px">${f}</div><div class="thr">${TH_REAL.filter(x=>x[0]===f).map(([,id,ch,t,v,w])=>`<a class="card thx" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><b>${esc(t)}</b><small class="sl">${esc(ch)} · ${v} views</small><p class="fine">${w}</p></a>`).join("")}</div>`).join("")+
   `<div style="height:14px"></div>`+card("What they have in common",`<ul class="sxl">${TH_LESSONS.map(x=>`<li>${x}</li>`).join("")}</ul>`)+
   `<div class="g2 wide" style="margin-top:14px">${card("How to make one",`<ol class="sxl"><li><b>Write the title first,</b> then decide what the picture adds.</li><li><b>Pick the photo:</b> real photos first (Kodak › Photos), clean video frames second. Claude scores them for sharpness and light.</li><li><b>Cut out the player</b> if the background is busy (the lift tool, on your Mac).</li><li><b>Drop it in the template</b> for that format (Canva or the HTML templates), change the words.</li><li><b>Make three versions:</b> different photo, different words, or different colour. Only one change each.</li><li><b>Check it small:</b> look at it at phone size next to other sports thumbnails. If you can't read it in a second, cut words.</li><li><b>Upload all three to Test & Compare</b> and leave it to finish.</li></ol>`)}
    ${card("Never",`<ul class="sxl"><li>Frames with captions or graphics already on them</li><li>Soft or dark photos; drop the shot instead</li><li>More than 5 words, or words that repeat the title</li><li>Promising something the video doesn't deliver: viewers leave in the first 30 seconds and YouTube stops showing it</li><li>Under-18 players on a thumbnail without the club's OK</li></ul>`)}</div>`;
+}
+
+/* ---------- Thumbnail style library + Thumbnail maker (2026-12-10) ---------- */
+/* Styles learned from sports thumbnail references Milo shared (Behance, Fox, NBA, Gametime). Reference only: we rebuild the look with Éanna photos. */
+const TS_SER={hl:"Highlights",iv:"Interviews",mic:"Mic'd up",deb:"Debate",rank:"Rankings",story:"Story",pod:"Podcast"};
+const TS_IMG=(n,name)=>{const b={1:"dznj0u1e",2:"dznj0u1e",3:"dznj0u1e",4:"dznj0u1e",5:"dznj0u1e",6:"dznj0u1e",7:"dznj0u1e",8:"9gl7uc0v",9:"kr7vwdhl",10:"kr7vwdhl",11:"kr7vwdhl",12:"kr7vwdhl",13:"5ooengcq",14:"5ooengcq",15:"5ooengcq",16:"5ooengcq"}[n];return b?`https://pub-4f4b4e629e8546c5bbf67d6ca3aac10f.r2.dev/lib/u/20261210-${b}/${n}-${name.replace(/ /g,"-")}---YouTube.jpg`:""};
+/* [key, name, how it's made, best for (series keys), example words for Éanna, Tralee option number + name if we made one] */
+const TS=[
+ ["bigwords","Big words","2–3 giant stacked words in yellow (white for the small line), with ?! if it's a question. One player cut out on the other side with a white halo. Team-colour background with light streaks.",["deb","rank","story","hl"],"BEST IRISH PG?!",[13,"Big words"]],
+ ["mustwatch","Must watch (torn)","Two punchy shots split by a rough black torn edge, white glow round the players, words in black boxes: yellow line + white line.",["hl","story"],"A MUST WATCH !!",[8,"Must watch"]],
+ ["vsnight","VS night","Smoky black background, one player from each team facing in, team names in neon outline type with a script 'vs', date underneath.",["hl","deb"],"ÉANNA vs TRALEE",[9,"VS night"]],
+ ["broadcast","Broadcast","TV look: sticker/logo pattern border, action photo, the two teams as colour blocks with crests, a club badge box + HIGHLIGHTS bar.",["hl"],"HIGHLIGHTS",[10,"Broadcast"]],
+ ["faceoff","Face-off","Two faces (one per team) either side, centre column with stripes, crests top and bottom, the words in a black box in the middle.",["hl","deb"],"FULL GAME HIGHLIGHTS",[11,"Face-off"]],
+ ["showcase","Showcase","Player panels left and right in team colours, a centre column with small badge, competition name, white words with a thick coloured edge, crests with VS.",["hl"],"ÉANNA HIGHLIGHTS",[12,"Showcase"]],
+ ["split","Split tint","One face in full colour in the middle; left half tinted one team's colour, right half the other's. Made for comparisons.",["deb","rank","hl"],"BETTER THAN …?",[14,"Split tint"]],
+ ["clips","Headline clippings","Player cut-out over newspaper / quote cut-outs (our own words or real quotes only), yellow + white headline, maybe one emoji.",["deb","story","pod"],"SEAN'S BACK?!",[15,"Clippings"]],
+ ["target","Target rings","Red rings radiating from behind the player, hand-drawn red arrow from the words or number to the player. 'Players to watch', picks.",["rank","hl","deb"],"PLAYERS TO WATCH",[16,"Target"]],
+ ["sketch","Sketch legends","Older players as black and white engraved sketches, today's player in colour, a red arrow to him, yellow headline. All-time talk.",["story","rank","deb"],"BEST ÉANNA TEAM EVER?!",null],
+ ["crossed","Crossed out","Big red painted X over the players who missed out, flag or club colours behind. Snubs and selections.",["rank","deb"],"LEFT OUT?",null],
+ ["arrow","Arrow to","Two-colour gradient, red hand-drawn arrow from the words to a player or logo. Predictions, moves, records.",["deb","story"],"GOING 10–0?",null],
+ ["host","Host reacts","The presenter's reaction face big on one side, the subject on the other. Reaction, podcast, opinion.",["pod","deb","mic"],"YOU NEED TO CALM DOWN",null],
+ ["odd","Odd pairing","Two things that don't belong together (an oil painting and a player) with a playful question. Off-court, characters.",["mic","iv","story"],"KIKI LISTENS TO …?",null],
+ ["makebreak","Make or break","Two words stacked in green and red with a small OR between (or metallic money text for 'cash or rings'), faces either side.",["deb","story","hl"],"MAKE OR BREAK?!",null],
+ ["drama","Dark drama","Dark smoky colour, skeletons/ghosts or shadows around a calm player, a mystery question. Stories, Halloween.",["story"],"WHAT HAPPENED?",null],
+ ["grid","Roster grid","Headshots on coloured tiles in a grid, a huge two-colour title over the middle. Squad reveal, season preview.",["rank","iv","hl"],"THE 2026 SQUAD",null],
+ ["hottake","Torn hot take","Two photos torn apart, a white paper label with black words over the tear. Hot takes.",["deb"],"NOT A LEGEND?!",null],
+ ["sheet","Rankings sheet","Off-white paper with a grid, black banner title, hand-drawn arrows, players lined up in a row.",["rank"],"SL POINT GUARD RANKINGS",null],
+ ["pills","Winners & losers","Faces on top, a title bar and team names in coloured pill banners underneath.",["rank","deb"],"WINNERS & LOSERS",null],
+ ["logos","Logo column","A column of team crests on the left with an arrow, a trophy and a big red '?'. Who wins the league, where will he go.",["deb","rank"],"WHO WINS THE LEAGUE?",null],
+ ["updown","Up & down","Green up arrow above, red down arrow below the title. Weekly power rankings.",["rank"],"POWER RANKINGS",null],
+ ["greater","Greater than","A giant yellow '>' between two players and one word. Comparisons.",["deb"],"GOAT >",null],
+ ["orbust","… or bust","One huge yellow word over a player, small white OR. Season stakes.",["story","deb"],"CUP OR BUST",null],
+ ["height","Height chart","A police-lineup height chart behind the players. Fun, off-court.",["mic"],"SHORT KINGS",null],
+ ["tv","Retro TV","An old CRT screen frame with green pixel words. Simulations, what-ifs.",["deb","rank"],"SEASON SIMULATION",null],
+ ["social","Social media","Floating hearts / likes / phone screens around the players. Off-court and social stuff.",["mic","iv"],"SOCIAL MEDIA PLAYERS",null],
+ ["biglogo","Big logo behind","A huge club or league logo split behind the player, the words at the bottom. Journey stories.",["story","iv"],"ROAD TO SUCCESS",null],
+ ["thennow","Then and now","Two photos side by side with year tags at the bottom (2019 / 2026). Growth stories, comebacks.",["story","iv"],"2019 → 2026",null],
+ ["seriestag","Series tag","A small coloured tag in the top-left corner (DAY 1, PART 2, GAME 3 RECAP) so a series lines up in the feed.",["hl","mic","story"],"GAME 3 RECAP",null],
+ ["record","Record boxes","WON / LOST stat boxes or one huge number beside the face. Records, numbers stories.",["story","hl"],"WON 9 · LOST 1",null],
+ ["stamp","Stamp label","A red stamp word: MISSING, RELEASED, RUINED, HALL OF FAME / BUST under two faces.",["story","deb"],"RUINED?",null],
+ ["fire","Fire","Flames behind a fired-up face. Rivalries, hype.",["hl","deb"],"RIVALRY GAME",null],
+ ["quote","Quote bubble","A real quote in a speech bubble or quote marks beside the person who said it. Interviews, podcast.",["iv","pod"],"“WE'RE NOT DONE”",null],
+ ["chart","Stock chart","A red arrow crashing down (or green up) across the photo. Rise and fall stories.",["story"],"HOW BAD?",null]];
+function tsFb(){return Object.values(D.ytfb||{})}
+function tsScore(k){let s=0;tsFb().forEach(f=>{if(f.style===k)s+=f.vote==="up"?1:f.vote==="down"?-1:0});return s}
+
+function vMaker(){
+  const m=st.mk||(st.mk={vid:"",shape:"both",photos:[],styles:[],words:"",line:"",notes:"",game:""});
+  const vs=vids().filter(v=>!v.removed).sort((a,b)=>(a.title||"").localeCompare(b.title||""));
+  const reqs=Object.values(D.ytthumb||{}).filter(r=>!r.removed).sort((a,b)=>(b.at||0)-(a.at||0));
+  const ph=st.libph;if(!ph&&!st.libphLoading){st.libphLoading=1;fetch("lib/photos.json").then(r=>r.json()).then(d=>{st.libph={games:d.games.map(g=>g[0]),rows:d.rows.filter(r=>r[2]!==1)};render()}).catch(()=>{st.libph={games:[],rows:[]};render()})}
+  const PBX="https://pub-4f4b4e629e8546c5bbf67d6ca3aac10f.r2.dev/lib";
+  const games=ph?ph.games:[];const gi=m.game===""?-1:+m.game;
+  const grid=ph&&gi>=0?ph.rows.filter(r=>r[1]===gi).slice(0,400):[];
+  const styleCards=[...TS].sort((a,b)=>tsScore(b[0])-tsScore(a[0])).map(s=>{const on=m.styles.includes(s[0]),sc=tsScore(s[0]);return `<button class="tsc ${on?"on":""}" data-mst="${s[0]}">${s[5]?`<img src="${TS_IMG(...s[5])}" alt="" loading="lazy">`:`<div class="tsx">${esc(s[4])}</div>`}<b>${esc(s[1])}${sc>0?` <span class="pill">♥ ${sc}</span>`:sc<0?` <span class="pill">👎</span>`:""}</b><small>${s[3].map(x=>TS_SER[x]).join(" · ")}</small></button>`}).join("");
+  return top("Thumbnail maker","Pick the photos, a style and the words. Send it and the thumbnails come back on the video as options you can use, rate or remove.")+
+  `<div class="card mk">
+   <div class="mkr"><label class="fl">Video</label><select class="inp sel" id="mk_vid"><option value="">No video yet</option>${vs.map(v=>`<option value="${v.id}" ${m.vid===v.id?"selected":""}>${esc(v.title||"Untitled")}</option>`).join("")}</select></div>
+   <div class="mkr"><label class="fl">Shape</label><div class="seg">${[["both","Both"],["land","Landscape (YouTube 16:9)"],["vert","Vertical (socials 9:16)"]].map(([k,l])=>`<button class="btn small ${m.shape===k?"":"ghost"}" data-msh="${k}">${l}</button>`).join("")}</div></div>
+   <div class="fl" style="margin-top:14px">1 · Photos</div>
+   <div class="mkph">${m.photos.map((p,i)=>`<div class="mkp"><img src="${esc(p.thumb||p.url)}" alt=""><label><input type="checkbox" data-mcut="${i}" ${p.cut!==false?"checked":""}> Cut out</label><input class="inp" placeholder="Who to keep, e.g. #11 only" value="${esc(p.who||"")}" data-mwho="${i}"><button class="xb" data-mprm="${i}">✕</button></div>`).join("")||'<p class="fine" style="grid-column:1/-1">No photos yet. Pick from the Library or upload your own.</p>'}</div>
+   <div class="mkadd"><select class="inp sel" id="mk_game"><option value="">Library photos: pick a game…</option>${games.map((g,i)=>`<option value="${i}" ${gi===i?"selected":""}>${esc(g)}</option>`).join("")}</select><label class="btn small ghost">⬆ Upload photos<input type="file" id="mk_up" accept="image/*" multiple hidden></label></div>
+   ${gi>=0?`<div class="mkgrid">${grid.map(r=>{const k=r[4]||r[0],th=`${PBX}/p/t/${k}.jpg`;const on=m.photos.some(p=>p.id===r[0]);return `<button class="${on?"on":""}" data-mpick="${r[0]}" data-th="${th}" data-web="${PBX}/p/w/${k}.jpg" data-file="${esc(r[3])}" data-rel="${esc(r[5])}"><img src="${th}" alt="" loading="lazy"></button>`}).join("")||'<p class="fine">No photos for this game.</p>'}</div>`:""}
+   <p class="fine">Cut-outs are made when the thumbnail is built, with Apple's subject cut-out on the full-size photo, so edges stay clean. Say who to keep if there's more than one person.</p>
+   <div class="fl" style="margin-top:14px">2 · Style <small>(pick up to 3; the ones you've liked float to the top)</small></div>
+   <div class="tsg">${styleCards}</div>
+   <div class="fl" style="margin-top:14px">3 · Words</div>
+   <div class="mkr2"><input class="inp" id="mk_words" placeholder="Big words, e.g. WON BY 2!" value="${esc(m.words)}"><input class="inp" id="mk_line" placeholder="Small line, e.g. 77–75 vs Tralee" value="${esc(m.line)}"></div>
+   <div class="fl" style="margin-top:14px">4 · Notes</div>
+   <textarea class="inp" id="mk_notes" rows="3" placeholder="Anything you want: colours, what to avoid, which photo is the hero…">${esc(m.notes)}</textarea>
+   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="mk_send">Send to be made</button><button class="btn ghost" id="mk_clear">Clear</button></div>
+  </div>`+
+  `<div class="sh" style="margin-top:18px"><h3>Requests</h3><span>${reqs.length}</span></div>`+
+  (reqs.map(r=>{const v=D.ytvid[r.vid];return `<div class="card mkq"><div><b>${esc(v?.title||"No video")}</b> <span class="pill">${r.status==="done"?"✓ Made":r.status==="sent"?"Sent":"Waiting"}</span><small class="sl"> ${esc(r.by||"")} · ${new Date(r.at).toLocaleDateString("en-IE",{day:"numeric",month:"short"})} · ${{both:"Both shapes",land:"Landscape",vert:"Vertical"}[r.shape]}</small></div><div class="mkqp">${(r.photos||[]).map(p=>`<img src="${esc(p.thumb||p.url)}" alt="">`).join("")}</div><small>${(r.styles||[]).map(k=>(TS.find(s=>s[0]===k)||[,k])[1]).join(", ")}${r.words?` · “${esc(r.words)}”`:""}${r.notes?` · ${esc(r.notes)}`:""}</small>${r.vid&&r.status==="done"?`<button class="btn small ghost" data-open="${r.vid}">Open the video to pick</button>`:""}<button class="xb" data-mqrm="${r.id}">✕</button></div>`}).join("")||'<p class="fine">Nothing sent yet.</p>')+
+  `<div class="sh" style="margin-top:18px"><h3>What you've liked and disliked</h3><span>Kept so every new set leans your way</span></div>`+
+  (tsFb().length?`<div class="mkfb">${tsFb().sort((a,b)=>(b.at||0)-(a.at||0)).map(f=>`<div>${f.vote==="up"?"👍":f.vote==="down"?"👎":"📝"} <b>${esc(f.name||f.style||"")}</b>${f.note?` · ${esc(f.note)}`:""}<small class="sl"> ${esc(f.by||"")}</small></div>`).join("")}</div>`:'<p class="fine">Rate options on a video (👍 / 👎 + a note) and they show up here.</p>');
+}
+function bindMaker(v){
+  const m=st.mk;if(!m)return;const keep=()=>{m.words=$("#mk_words")?.value||m.words;m.line=$("#mk_line")?.value||m.line;m.notes=$("#mk_notes")?.value||m.notes};
+  const re=()=>{keep();render()};
+  const q=(s,f)=>v.querySelectorAll(s).forEach(f);
+  $("#mk_vid")&&($("#mk_vid").onchange=e=>{m.vid=e.target.value});
+  q("[data-msh]",b=>b.onclick=()=>{m.shape=b.dataset.msh;re()});
+  $("#mk_game")&&($("#mk_game").onchange=e=>{m.game=e.target.value;re()});
+  q("[data-mpick]",b=>b.onclick=()=>{const id=b.dataset.mpick,i=m.photos.findIndex(p=>p.id===id);if(i>=0)m.photos.splice(i,1);else m.photos.push({id,thumb:b.dataset.th,url:b.dataset.web,file:b.dataset.file,rel:b.dataset.rel,cut:true,who:""});re()});
+  q("[data-mcut]",b=>b.onchange=()=>{m.photos[+b.dataset.mcut].cut=b.checked});
+  q("[data-mwho]",b=>b.oninput=()=>{m.photos[+b.dataset.mwho].who=b.value});
+  q("[data-mprm]",b=>b.onclick=()=>{m.photos.splice(+b.dataset.mprm,1);re()});
+  q("[data-mst]",b=>b.onclick=()=>{const k=b.dataset.mst,i=m.styles.indexOf(k);if(i>=0)m.styles.splice(i,1);else{if(m.styles.length>=3)return toast("Up to 3 styles");m.styles.push(k)}re()});
+  const up=$("#mk_up");if(up)up.onchange=async()=>{const fs=[...up.files];if(!fs.length)return;toast("Uploading…");for(const f of fs){try{const url=await upload(f,f.name);m.photos.push({id:"u"+rid(),url,thumb:url,file:f.name,cut:true,who:""})}catch(e){errT(e)}}re()};
+  $("#mk_clear")&&($("#mk_clear").onclick=()=>{st.mk=null;render()});
+  $("#mk_send")&&($("#mk_send").onclick=async()=>{keep();if(!m.photos.length)return toast("Add at least one photo");if(!m.styles.length)return toast("Pick a style");
+    const id=rid(),vt=m.vid?D.ytvid[m.vid]?.title||"":"";const o={vid:m.vid,shape:m.shape,photos:m.photos,styles:m.styles,words:m.words,line:m.line,notes:m.notes,status:"open",by:me?.name||"",at:Date.now()};
+    await store.set("ytthumb",id,o).catch(errT);
+    try{window.editReq&&await window.editReq.add({ref:"ytthumb_"+id,label:"Thumbnail"+(vt?": "+vt:""),text:`Make thumbnails (${{both:"landscape + vertical",land:"landscape",vert:"vertical"}[m.shape]}) in ${m.styles.map(k=>(TS.find(s=>s[0]===k)||[,k])[1]).join(" / ")}, ${m.photos.length} photo${m.photos.length>1?"s":""}${m.words?`, words “${m.words}”`:""}${m.line?` / “${m.line}”`:""}${m.notes?`. Notes: ${m.notes}`:""}`,type:"thumb",data:{req:id},link:"beta/yt.html#maker"})}catch(e){}
+    st.mk=null;toast("Sent. It's in Edit notes too.");render()});
+  q("[data-mqrm]",b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}store.update("ytthumb",b.dataset.mqrm,{removed:Date.now()})});
+}
+/* option feedback on a video: 👍/👎 + note + remove (kept in ytfb so styles learn) */
+function optFb(v,j,patch){
+  const opts=[...(v.thumbOpts||[])],o={...opts[j],...patch};opts[j]=o;save(v.id,{thumbOpts:opts});
+  const fid=v.id+"_"+o.n;const st0=(TS.find(s=>s[1]===o.name)||[])[0]||o.style||"";
+  store.set("ytfb",fid,{vid:v.id,n:o.n,name:o.name,style:st0,vote:o.vote||"",note:o.note||"",removed:!!o.gone,by:me?.name||"",at:Date.now()}).catch(errT);
 }
 
 /* ---------- boot ---------- */
