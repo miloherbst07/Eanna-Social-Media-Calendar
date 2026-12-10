@@ -1276,4 +1276,131 @@ render();
 })();
 </script>
 <div style="position:fixed;left:10px;bottom:10px;z-index:9999;background:#FF5A00;color:#fff;font:800 11px/1 system-ui;letter-spacing:.12em;padding:6px 9px;border-radius:8px;pointer-events:none;opacity:.9">BETA</div>
+<script type="module">
+/* Edit notes (2026-12-10): one pile of edit requests across every space of the site.
+   Anyone adds a note ("add 2 s at the end", "swap the music"...), from the ✎ button or a page's own buttons
+   (Highlights: Add time at start / end). When ready, "Copy all to send" copies the open notes as one message
+   and marks them Sent; Done when finished. Stored in Firestore items, kind "editreq". ?demo = localStorage. */
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const PAGE = (location.pathname.split("/").pop() || "index.html");
+const SECTION = { "highlights.html": "Highlights", "library.html": "Library", "yt.html": "YouTube", "aad.html": "Action a Day" }[PAGE] || "Calendar";
+const DEMO = /[?&]demo\b/.test(location.search);
+let rows = {}, db = null, user = null, open = false, tab = "open", listeners = [];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rid = () => "editreq_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const who = () => (user?.displayName || "").split(" ")[0] || (DEMO ? "Milo" : "Someone");
+const changed = () => { draw(); listeners.forEach(f => { try { f(rows) } catch (e) {} }) };
+
+/* ---------- storage ---------- */
+const local = { load() { try { rows = JSON.parse(localStorage.editreqDemo || "{}") } catch (e) { rows = {} } changed() }, save() { localStorage.editreqDemo = JSON.stringify(rows); changed() } };
+async function put(id, o) { if (DEMO) { rows[id] = { ...(rows[id] || {}), ...o, id }; local.save(); return } await setDoc(doc(db, "items", id), { kind: "editreq", ...o }, { merge: true }) }
+async function upd(id, o) { if (DEMO) { rows[id] = { ...rows[id], ...o }; local.save(); return } await updateDoc(doc(db, "items", id), o) }
+async function del(id) { if (DEMO) { delete rows[id]; local.save(); return } await deleteDoc(doc(db, "items", id)) }
+
+function start() {
+  if (DEMO) return local.load();
+  const app = getApps()[0]; if (!app) return setTimeout(start, 400);
+  db = getFirestore(app);
+  onAuthStateChanged(getAuth(app), u => {
+    user = u; if (!u) return;
+    onSnapshot(query(collection(db, "items"), where("kind", "==", "editreq")), s => { rows = {}; s.forEach(d => rows[d.id] = { id: d.id, ...d.data() }); changed() }, () => {});
+  });
+}
+
+/* ---------- public API (pages add their own buttons) ---------- */
+window.editReq = {
+  section: SECTION,
+  /* {text, ref, label, link, type, data} */
+  async add(o) {
+    const id = rid();
+    await put(id, { section: o.section || SECTION, text: o.text || "", ref: o.ref || "", label: o.label || "", link: o.link || location.href.split("#")[0].replace(/[?&]demo\b/, "") + (location.hash || ""), type: o.type || "note", data: o.data || null, status: "open", by: who(), at: Date.now() });
+    return id;
+  },
+  list: (f = {}) => Object.values(rows).filter(r => (!f.status || r.status === f.status) && (!f.ref || r.ref === f.ref)).sort((a, b) => a.at - b.at),
+  done: id => upd(id, { status: "done", doneAt: Date.now(), doneBy: who() }),
+  remove: id => del(id),
+  onChange(f) { listeners.push(f) },
+  open(o) { open = true; if (o?.prefill) pre = o.prefill; draw() },
+};
+let pre = null;
+
+/* ---------- message to send ---------- */
+function message(list) {
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  return "Edit notes (" + list.length + ")\n" + Object.entries(by).map(([s, l]) => "\n" + s + "\n" + l.map((r, i) =>
+    `${i + 1}. ${r.label ? r.label + " — " : ""}${r.text}${r.ref ? " [" + r.ref + "]" : ""} (${r.by}, ${new Date(r.at).toLocaleDateString("en-IE", { day: "numeric", month: "short" })})`).join("\n")).join("\n");
+}
+
+/* ---------- UI ---------- */
+const css = `
+#erBtn{position:fixed;left:70px;bottom:8px;z-index:9998;background:#1B1E5E;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;font:700 12px/1 system-ui;padding:7px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#erBtn b{background:#FF5A00;border-radius:999px;padding:2px 6px;margin-left:5px;font-size:11px}
+#erPane{position:fixed;left:10px;bottom:46px;z-index:9999;width:min(420px,calc(100vw - 20px));max-height:min(620px,calc(100vh - 70px));display:flex;flex-direction:column;background:#14164A;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);font:14px/1.4 system-ui}
+#erPane header{padding:12px 14px 8px;display:flex;align-items:center;gap:8px}#erPane header h4{margin:0;font-size:15px;flex:1}
+#erPane .x{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#erPane .tabs{display:flex;gap:4px;padding:0 14px 8px}#erPane .tabs button{background:rgba(255,255,255,.08);border:0;color:#cfd2ff;border-radius:999px;padding:5px 10px;font:600 12px system-ui;cursor:pointer}#erPane .tabs button.on{background:#FF5A00;color:#fff}
+#erPane .list{overflow:auto;padding:0 14px;flex:1}
+#erPane .it{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+#erPane .it .t{font-weight:600}#erPane .it small{color:#aab0e8;display:block;margin-top:2px}
+#erPane .it .a{display:flex;gap:6px;margin-top:6px}#erPane .it .a button,#erPane .it .a a{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;padding:3px 8px;font:600 11px system-ui;cursor:pointer;text-decoration:none}
+#erPane .sec{font:800 10px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C;margin:8px 0 4px}
+#erPane form{padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
+#erPane textarea{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px;font:14px system-ui;min-height:54px;resize:vertical}
+#erPane .row{display:flex;gap:6px;align-items:center}#erPane .row .grow{flex:1;color:#aab0e8;font-size:12px}
+#erPane .go{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+#erPane .ghost{background:rgba(255,255,255,.1)}
+#erPane .empty{color:#aab0e8;text-align:center;padding:16px 0}
+@media (max-width:700px){#erBtn{left:auto;right:10px;bottom:10px}#erPane{left:10px;bottom:52px}}`;
+
+function ctx() { try { return (window.__editCtx && window.__editCtx()) || null } catch (e) { return null } }
+
+function draw() {
+  let b = document.getElementById("erBtn"); if (!b) return;
+  const openN = window.editReq.list({ status: "open" }).length;
+  b.innerHTML = `✎ Edit notes${openN ? `<b>${openN}</b>` : ""}`;
+  let p = document.getElementById("erPane");
+  if (!open) { if (p) p.remove(); return }
+  const keep = p?.querySelector("textarea")?.value || "";
+  if (!p) { p = document.createElement("div"); p.id = "erPane"; document.body.appendChild(p) }
+  const list = window.editReq.list({ status: tab });
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  const c = ctx();
+  p.innerHTML = `<header><h4>✎ Edit notes</h4><button class="x" data-x aria-label="Close">✕</button></header>
+  <div class="tabs">${[["open", "To send"], ["sent", "Sent"], ["done", "Done"]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l} ${window.editReq.list({ status: k }).length}</button>`).join("")}</div>
+  <div class="list">${list.length ? Object.entries(by).map(([s, l]) => `<div class="sec">${esc(s)}</div>` + l.map(r => `<div class="it"><div class="t">${r.label ? esc(r.label) + " — " : ""}${esc(r.text)}</div><small>${esc(r.by)} · ${new Date(r.at).toLocaleString("en-IE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${r.status === "done" && r.doneBy ? " · done by " + esc(r.doneBy) : ""}</small>
+    <div class="a">${r.link ? `<a href="${esc(r.link)}">Open</a>` : ""}${r.status !== "done" ? `<button data-done="${r.id}">✓ Done</button>` : `<button data-reopen="${r.id}">↺ Reopen</button>`}<button data-rm="${r.id}">Remove</button></div></div>`).join("")).join("")
+      : `<p class="empty">${tab === "open" ? "Nothing waiting. Add a note below, or use Add time on a clip." : "Nothing here."}</p>`}</div>
+  ${tab === "open" ? `<form id="erForm"><textarea placeholder="What needs changing?${c ? "" : " (says which page you're on)"}">${esc(keep || pre || "")}</textarea>
+   <div class="row"><span class="grow">${c ? "About: <b>" + esc(c.label) + "</b>" : "Section: " + esc(SECTION)}</span><button class="go ghost" type="button" data-copy ${list.length ? "" : "disabled"}>Copy all to send</button><button class="go" type="submit">Add</button></div></form>` : ""}`;
+  pre = null;
+  p.querySelector("[data-x]").onclick = () => { open = false; draw() };
+  p.querySelectorAll("[data-tab]").forEach(x => x.onclick = () => { tab = x.dataset.tab; draw() });
+  p.querySelectorAll("[data-done]").forEach(x => x.onclick = () => window.editReq.done(x.dataset.done));
+  p.querySelectorAll("[data-reopen]").forEach(x => x.onclick = () => upd(x.dataset.reopen, { status: "open" }));
+  p.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = "Sure?"; return } del(x.dataset.rm) });
+  const f = p.querySelector("#erForm");
+  if (f) {
+    f.onsubmit = async e => { e.preventDefault(); const t = f.querySelector("textarea").value.trim(); if (!t) return; f.querySelector("textarea").value = ""; const c2 = ctx(); await window.editReq.add({ text: t, ref: c2?.ref, label: c2?.label, link: c2?.link }) };
+    const cp = p.querySelector("[data-copy]");
+    cp.onclick = async () => {
+      const l = window.editReq.list({ status: "open" }); if (!l.length) return;
+      const m = message(l);
+      try { await navigator.clipboard.writeText(m) } catch (e) { const ta = document.createElement("textarea"); ta.value = m; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove() }
+      for (const r of l) await upd(r.id, { status: "sent", sentAt: Date.now() });
+      cp.textContent = "Copied ✓ — paste it to send"; tab = "sent"; setTimeout(draw, 1600);
+    };
+  }
+}
+
+function mount() {
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  const b = document.createElement("button"); b.id = "erBtn"; b.type = "button"; b.onclick = () => { open = !open; draw() };
+  document.body.appendChild(b); draw(); start();
+}
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", mount); else mount();
+
+</script>
 </body></html>

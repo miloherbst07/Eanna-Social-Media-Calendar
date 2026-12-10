@@ -707,6 +707,7 @@ function _renderModal(){
    <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web||c.streamWeb?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.streamWeb?`<label class="verdd"><span>Version</span><select id="mVer" aria-label="Clip version"><option value="" ${st.mver!=="s"?"selected":""}>Camera</option><option value="s" ${st.mver==="s"?"selected":""}>Home stream</option></select></label>`:""}${c.web||c.streamWeb?`<video src="${esc(st.mver==="s"&&c.streamWeb?c.streamWeb:c.web)}" ${(st.mver==="s"?c.streamThumb:c.thumb)?`poster="${esc(st.mver==="s"?c.streamThumb:c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
    <div class="side2">
     ${c.web||c.streamWeb?`<div class="trimbox" id="trimBox"><div class="lab">✂ Trim <span class="tst" id="tSt" style="text-transform:none;letter-spacing:0;font-weight:600"></span></div><div class="tbar" id="tBar" aria-label="Trim: drag either end"><div class="tsel" id="tSel"></div><div class="tph" id="tPh"></div><button class="thd" id="tH0" aria-label="Trim start (arrow keys nudge)"></button><button class="thd" id="tH1" aria-label="Trim end (arrow keys nudge)"></button></div><div class="trow"><span class="nud"><button data-tn="s" data-d="-0.5">−½</button><button data-tn="s" data-d="0.5">+½</button></span><button class="btn ghost small" id="tSet0" title="Start the clip where the video is now">⟵ Start here</button><span class="grow" id="tTxt"></span><button class="btn ghost small" id="tSet1" title="End the clip where the video is now">End here ⟶</button><span class="nud"><button data-tn="e" data-d="-0.5">−½</button><button data-tn="e" data-d="0.5">+½</button></span></div><div class="trow" style="margin-top:6px"><span style="font-size:12px;color:var(--muted);flex:1">Drag the orange ends, or play to the spot and tap Start here / End here. Saves by itself, and a trimmed copy for Download is made within about 10 minutes.</span><button class="btn ghost small" id="tReset">Reset</button></div></div>`:""}
+    ${c.web||c.streamWeb?`<div class="trimbox" id="extBox"><div class="lab">⇔ Needs more time? <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">${c.ext&&(c.ext.s||c.ext.e)?"already "+[c.ext.s?"+"+c.ext.s+" s at start":"",c.ext.e?"+"+c.ext.e+" s at end":""].filter(Boolean).join(", "):""}</span></div><div class="trow"><span style="font-size:12px;color:var(--muted)">At start</span><span class="nud">${[1,2,3,5].map(n=>`<button data-ext="s" data-n="${n}">+${n}</button>`).join("")}</span><span class="grow"></span><span style="font-size:12px;color:var(--muted)">At end</span><span class="nud">${[1,2,3,5].map(n=>`<button data-ext="e" data-n="${n}">+${n}</button>`).join("")}</span></div><div id="extList" style="font-size:12px;color:var(--muted);margin-top:6px"></div></div>`:""}
     <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(clipLen(c))}${trimOf(c)?" (trimmed)":""}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
     <div class="techbox"><div class="lab">Tech issues</div><label class="stick inm${c.tech?" on":""}"><input type="checkbox" id="mTech" ${c.tech?"checked":""}> ${c.tech?"⚠ Has tech issues":"Has tech issues"}</label>${c.tech?`<div class="pls">${TECH.map(([k,l])=>`<button data-tech="${k}" aria-pressed="${(c.techList||[]).includes(k)}">${l}</button>`).join("")}</div>`:""}</div>
@@ -728,6 +729,13 @@ function _renderModal(){
    </div></div></div>`;
   const close=()=>{st.open=null;renderModal()};
   $("#mx").onclick=close;
+  /* add time at start / end -> Edit notes pile (2026-12-10) */
+  {const box=host.querySelector("#extBox");
+   const show=()=>{const l=host.querySelector("#extList");if(!l)return;const R=window.editReq?window.editReq.list({ref:c.id}).filter(r=>r.status!=="done"):[];
+     l.innerHTML=R.length?R.map(r=>`⏳ ${esc(r.text)} · ${r.status==="sent"?"sent":"in Edit notes"}`).join("<br>"):"Tap one: it goes into ✎ Edit notes, to send with the rest when you're ready."};
+   if(box){show();window.editReq&&window.editReq.onChange(()=>{if(host.contains(box))show()});
+    box.querySelectorAll("[data-ext]").forEach(b=>b.onclick=async()=>{if(!window.editReq){toast("Edit notes still loading");return}const at=b.dataset.ext==="s"?"start":"end";
+      await window.editReq.add({ref:c.id,label:c.title,text:`Add ${b.dataset.n} s at the ${at}`,type:"extend",data:{clip:c.id,[b.dataset.ext]:+b.dataset.n},link:location.href.split("#")[0]+"#clip="+c.id});toast(`Asked: +${b.dataset.n} s at the ${at}`);show()})}}
   /* trim (2026-12-10) */
   {const v=host.querySelector(".player video"),box=host.querySelector("#trimBox");
    if(v){const ver=st.mver==="s"&&c.streamWeb?"s":"",fld=ver?"streamTrim":"trim";
@@ -851,6 +859,7 @@ function selDecorate(v){
     st.sel.clear();toast(`Moved ${n} to Removed. You can restore them for 30 days.`)};
 }
 function render(){
+  {const m=!st._hashDone&&location.hash.match(/^#clip=(.+)$/);if(m&&data.hlclip[decodeURIComponent(m[1])]){st._hashDone=1;st.open=decodeURIComponent(m[1])}}
   renderNav();const t=curTeam();const v=$("#view");renderFilt();
   if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;selDecorate(v);return}
   const act=document.activeElement&&document.activeElement.id==="q";
@@ -897,6 +906,7 @@ function render(){
 addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;renderModal()}else if(e.key==="Escape"&&st.selOn){st.selOn=false;st.sel.clear();render()}});
 
 /* ---------- import (used by Claude from the signed-in page: window.hl) ---------- */
+window.__editCtx=()=>{const c=st.open&&data.hlclip[st.open];return c?{ref:c.id,label:c.title,link:location.href.split("#")[0]+"#clip="+c.id}:null};
 window.hl={
   async migrateTech(){const ids=Object.values(data.hlclip).filter(c=>c.techOld).map(c=>c.id);for(const id of ids)await store.update("hlclip",id,{tier:"C",tech:true,updated:Date.now(),updatedBy:me?.name||""});return {moved:ids.length}},
   players:()=>Object.entries(data.hlplayer).map(([id,p])=>({id,name:p.name,team:p.team,photo:p.photo||""})),
@@ -1008,4 +1018,131 @@ render();
 })();
 </script>
 <div style="position:fixed;left:10px;bottom:10px;z-index:9999;background:#FF5A00;color:#fff;font:800 11px/1 system-ui;letter-spacing:.12em;padding:6px 9px;border-radius:8px;pointer-events:none;opacity:.9">BETA</div>
+<script type="module">
+/* Edit notes (2026-12-10): one pile of edit requests across every space of the site.
+   Anyone adds a note ("add 2 s at the end", "swap the music"...), from the ✎ button or a page's own buttons
+   (Highlights: Add time at start / end). When ready, "Copy all to send" copies the open notes as one message
+   and marks them Sent; Done when finished. Stored in Firestore items, kind "editreq". ?demo = localStorage. */
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const PAGE = (location.pathname.split("/").pop() || "index.html");
+const SECTION = { "highlights.html": "Highlights", "library.html": "Library", "yt.html": "YouTube", "aad.html": "Action a Day" }[PAGE] || "Calendar";
+const DEMO = /[?&]demo\b/.test(location.search);
+let rows = {}, db = null, user = null, open = false, tab = "open", listeners = [];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rid = () => "editreq_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const who = () => (user?.displayName || "").split(" ")[0] || (DEMO ? "Milo" : "Someone");
+const changed = () => { draw(); listeners.forEach(f => { try { f(rows) } catch (e) {} }) };
+
+/* ---------- storage ---------- */
+const local = { load() { try { rows = JSON.parse(localStorage.editreqDemo || "{}") } catch (e) { rows = {} } changed() }, save() { localStorage.editreqDemo = JSON.stringify(rows); changed() } };
+async function put(id, o) { if (DEMO) { rows[id] = { ...(rows[id] || {}), ...o, id }; local.save(); return } await setDoc(doc(db, "items", id), { kind: "editreq", ...o }, { merge: true }) }
+async function upd(id, o) { if (DEMO) { rows[id] = { ...rows[id], ...o }; local.save(); return } await updateDoc(doc(db, "items", id), o) }
+async function del(id) { if (DEMO) { delete rows[id]; local.save(); return } await deleteDoc(doc(db, "items", id)) }
+
+function start() {
+  if (DEMO) return local.load();
+  const app = getApps()[0]; if (!app) return setTimeout(start, 400);
+  db = getFirestore(app);
+  onAuthStateChanged(getAuth(app), u => {
+    user = u; if (!u) return;
+    onSnapshot(query(collection(db, "items"), where("kind", "==", "editreq")), s => { rows = {}; s.forEach(d => rows[d.id] = { id: d.id, ...d.data() }); changed() }, () => {});
+  });
+}
+
+/* ---------- public API (pages add their own buttons) ---------- */
+window.editReq = {
+  section: SECTION,
+  /* {text, ref, label, link, type, data} */
+  async add(o) {
+    const id = rid();
+    await put(id, { section: o.section || SECTION, text: o.text || "", ref: o.ref || "", label: o.label || "", link: o.link || location.href.split("#")[0].replace(/[?&]demo\b/, "") + (location.hash || ""), type: o.type || "note", data: o.data || null, status: "open", by: who(), at: Date.now() });
+    return id;
+  },
+  list: (f = {}) => Object.values(rows).filter(r => (!f.status || r.status === f.status) && (!f.ref || r.ref === f.ref)).sort((a, b) => a.at - b.at),
+  done: id => upd(id, { status: "done", doneAt: Date.now(), doneBy: who() }),
+  remove: id => del(id),
+  onChange(f) { listeners.push(f) },
+  open(o) { open = true; if (o?.prefill) pre = o.prefill; draw() },
+};
+let pre = null;
+
+/* ---------- message to send ---------- */
+function message(list) {
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  return "Edit notes (" + list.length + ")\n" + Object.entries(by).map(([s, l]) => "\n" + s + "\n" + l.map((r, i) =>
+    `${i + 1}. ${r.label ? r.label + " — " : ""}${r.text}${r.ref ? " [" + r.ref + "]" : ""} (${r.by}, ${new Date(r.at).toLocaleDateString("en-IE", { day: "numeric", month: "short" })})`).join("\n")).join("\n");
+}
+
+/* ---------- UI ---------- */
+const css = `
+#erBtn{position:fixed;left:70px;bottom:8px;z-index:9998;background:#1B1E5E;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;font:700 12px/1 system-ui;padding:7px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#erBtn b{background:#FF5A00;border-radius:999px;padding:2px 6px;margin-left:5px;font-size:11px}
+#erPane{position:fixed;left:10px;bottom:46px;z-index:9999;width:min(420px,calc(100vw - 20px));max-height:min(620px,calc(100vh - 70px));display:flex;flex-direction:column;background:#14164A;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);font:14px/1.4 system-ui}
+#erPane header{padding:12px 14px 8px;display:flex;align-items:center;gap:8px}#erPane header h4{margin:0;font-size:15px;flex:1}
+#erPane .x{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#erPane .tabs{display:flex;gap:4px;padding:0 14px 8px}#erPane .tabs button{background:rgba(255,255,255,.08);border:0;color:#cfd2ff;border-radius:999px;padding:5px 10px;font:600 12px system-ui;cursor:pointer}#erPane .tabs button.on{background:#FF5A00;color:#fff}
+#erPane .list{overflow:auto;padding:0 14px;flex:1}
+#erPane .it{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+#erPane .it .t{font-weight:600}#erPane .it small{color:#aab0e8;display:block;margin-top:2px}
+#erPane .it .a{display:flex;gap:6px;margin-top:6px}#erPane .it .a button,#erPane .it .a a{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;padding:3px 8px;font:600 11px system-ui;cursor:pointer;text-decoration:none}
+#erPane .sec{font:800 10px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C;margin:8px 0 4px}
+#erPane form{padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
+#erPane textarea{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px;font:14px system-ui;min-height:54px;resize:vertical}
+#erPane .row{display:flex;gap:6px;align-items:center}#erPane .row .grow{flex:1;color:#aab0e8;font-size:12px}
+#erPane .go{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+#erPane .ghost{background:rgba(255,255,255,.1)}
+#erPane .empty{color:#aab0e8;text-align:center;padding:16px 0}
+@media (max-width:700px){#erBtn{left:auto;right:10px;bottom:10px}#erPane{left:10px;bottom:52px}}`;
+
+function ctx() { try { return (window.__editCtx && window.__editCtx()) || null } catch (e) { return null } }
+
+function draw() {
+  let b = document.getElementById("erBtn"); if (!b) return;
+  const openN = window.editReq.list({ status: "open" }).length;
+  b.innerHTML = `✎ Edit notes${openN ? `<b>${openN}</b>` : ""}`;
+  let p = document.getElementById("erPane");
+  if (!open) { if (p) p.remove(); return }
+  const keep = p?.querySelector("textarea")?.value || "";
+  if (!p) { p = document.createElement("div"); p.id = "erPane"; document.body.appendChild(p) }
+  const list = window.editReq.list({ status: tab });
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  const c = ctx();
+  p.innerHTML = `<header><h4>✎ Edit notes</h4><button class="x" data-x aria-label="Close">✕</button></header>
+  <div class="tabs">${[["open", "To send"], ["sent", "Sent"], ["done", "Done"]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l} ${window.editReq.list({ status: k }).length}</button>`).join("")}</div>
+  <div class="list">${list.length ? Object.entries(by).map(([s, l]) => `<div class="sec">${esc(s)}</div>` + l.map(r => `<div class="it"><div class="t">${r.label ? esc(r.label) + " — " : ""}${esc(r.text)}</div><small>${esc(r.by)} · ${new Date(r.at).toLocaleString("en-IE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${r.status === "done" && r.doneBy ? " · done by " + esc(r.doneBy) : ""}</small>
+    <div class="a">${r.link ? `<a href="${esc(r.link)}">Open</a>` : ""}${r.status !== "done" ? `<button data-done="${r.id}">✓ Done</button>` : `<button data-reopen="${r.id}">↺ Reopen</button>`}<button data-rm="${r.id}">Remove</button></div></div>`).join("")).join("")
+      : `<p class="empty">${tab === "open" ? "Nothing waiting. Add a note below, or use Add time on a clip." : "Nothing here."}</p>`}</div>
+  ${tab === "open" ? `<form id="erForm"><textarea placeholder="What needs changing?${c ? "" : " (says which page you're on)"}">${esc(keep || pre || "")}</textarea>
+   <div class="row"><span class="grow">${c ? "About: <b>" + esc(c.label) + "</b>" : "Section: " + esc(SECTION)}</span><button class="go ghost" type="button" data-copy ${list.length ? "" : "disabled"}>Copy all to send</button><button class="go" type="submit">Add</button></div></form>` : ""}`;
+  pre = null;
+  p.querySelector("[data-x]").onclick = () => { open = false; draw() };
+  p.querySelectorAll("[data-tab]").forEach(x => x.onclick = () => { tab = x.dataset.tab; draw() });
+  p.querySelectorAll("[data-done]").forEach(x => x.onclick = () => window.editReq.done(x.dataset.done));
+  p.querySelectorAll("[data-reopen]").forEach(x => x.onclick = () => upd(x.dataset.reopen, { status: "open" }));
+  p.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = "Sure?"; return } del(x.dataset.rm) });
+  const f = p.querySelector("#erForm");
+  if (f) {
+    f.onsubmit = async e => { e.preventDefault(); const t = f.querySelector("textarea").value.trim(); if (!t) return; f.querySelector("textarea").value = ""; const c2 = ctx(); await window.editReq.add({ text: t, ref: c2?.ref, label: c2?.label, link: c2?.link }) };
+    const cp = p.querySelector("[data-copy]");
+    cp.onclick = async () => {
+      const l = window.editReq.list({ status: "open" }); if (!l.length) return;
+      const m = message(l);
+      try { await navigator.clipboard.writeText(m) } catch (e) { const ta = document.createElement("textarea"); ta.value = m; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove() }
+      for (const r of l) await upd(r.id, { status: "sent", sentAt: Date.now() });
+      cp.textContent = "Copied ✓ — paste it to send"; tab = "sent"; setTimeout(draw, 1600);
+    };
+  }
+}
+
+function mount() {
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  const b = document.createElement("button"); b.id = "erBtn"; b.type = "button"; b.onclick = () => { open = !open; draw() };
+  document.body.appendChild(b); draw(); start();
+}
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", mount); else mount();
+
+</script>
 </body></html>
