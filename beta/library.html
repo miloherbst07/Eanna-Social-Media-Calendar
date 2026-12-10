@@ -448,6 +448,8 @@ textarea.inp{min-height:70px;resize:vertical}
 .ptgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptgrid[hidden]{display:none}
 .ptgrid button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;color:inherit}
 .ptgrid button[aria-pressed="true"]{border-color:var(--gold);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--gold)}
+
+.srow{flex-wrap:wrap}.sprev{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin:2px 0 8px}.sprev iframe{width:100%;height:90px;border:0;border-radius:12px;background:#000}.sprev a{font-size:12px;color:var(--muted)}.sicon.on{background:var(--gold);color:#111}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -756,8 +758,9 @@ function vBrand(){
 const gdl=id=>`https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
 const gview=id=>`https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
 const gfold=id=>`https://drive.google.com/drive/folders/${encodeURIComponent(id)}`;
-const soundRow=(x,line)=>`<div class="srow"><a class="sicon" href="${gview(x.id)}" target="_blank" rel="noopener" title="Play in Google Drive" aria-label="Play ${esc(x.t)}">▶</a><div class="grow"><b>${esc(x.t)}</b><small>${line}</small></div><a class="sdl" href="${gdl(x.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(x.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></div>`;
-const soundNote=`<div class="snote">Files open from the team's Google Drive folder. Be signed in to Google with the account it's shared with. For Éanna videos only: please don't pass the files on.</div>`;
+const soundRow=(x,line)=>`<div class="srow"><button class="sicon${sOpen===x.id?" on":""}" data-splay="${esc(x.id)}" title="Play here" aria-label="Play ${esc(x.t)}">${sOpen===x.id?"■":"▶"}</button><div class="grow"><b>${esc(x.t)}</b><small>${line}</small></div><a class="sdl" href="${gdl(x.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(x.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></div>${sOpen===x.id?`<div class="sprev"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(x.id)}/preview" allow="autoplay" title="Player"></iframe><a href="${gview(x.id)}" target="_blank" rel="noopener">Not playing? Open in Drive ↗</a></div>`:""}`;
+let sOpen="";
+const soundNote=`<div class="snote">Press ▶ to play here. The player is Google Drive's, so be signed in to Google with the account the folder is shared with. For Éanna videos only: please don't pass the files on.</div>`;
 function vMusic(){
   const S=base.sounds;if(!S)return top("Music","Loading…");
   const pls=S.playlists;if(!st.pl||!pls.find(p=>p.name===st.pl))st.pl=pls[0]?.name||"";
@@ -919,6 +922,7 @@ function render(){
   v.querySelectorAll("[data-cg]").forEach(b=>b.onclick=()=>{st.cg=b.dataset.cg;render()});
   v.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>{st.chk=!!b.dataset.chk;render()});
   v.querySelectorAll("[data-cplay]").forEach(b=>b.onclick=()=>cPlay(b));
+  v.querySelectorAll("[data-splay]").forEach(b=>b.onclick=()=>{const y=scrollY;sOpen=sOpen===b.dataset.splay?"":b.dataset.splay;render();scrollTo(0,y)});
   v.querySelectorAll("[data-ccopy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.ccopy).then(()=>toast("Line copied")).catch(()=>toast("Couldn't copy")));
   v.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{st.src=b.dataset.src;render()});
   v.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{st.game=b.dataset.pg;st.sel.clear();st.showAll=false;render()});
