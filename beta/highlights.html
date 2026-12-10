@@ -301,6 +301,22 @@ textarea.inp{min-height:70px;resize:vertical}
 @media (max-width:860px) and (display-mode:standalone){.scrim{padding-top:max(calc(env(safe-area-inset-top,0px) + 10px),54px)}}
 @media (prefers-reduced-motion:no-preference){.clip .th,.gi,.tab{transition:box-shadow .15s,background .15s}}
 
+/* trim (2026-12-10) */
+.trimbox .tbar{position:relative;height:44px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.trimbox .tsel{position:absolute;top:0;bottom:0;background:rgba(255,90,0,.22);border-top:3px solid var(--orange,#FF5A00);border-bottom:3px solid var(--orange,#FF5A00)}
+.trimbox .tph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none;transform:translateX(-1px)}
+.trimbox .thd{position:absolute;top:-3px;bottom:-3px;width:18px;margin-left:-9px;border-radius:6px;background:var(--orange,#FF5A00);border:0;padding:0;cursor:ew-resize;display:flex;align-items:center;justify-content:center}
+.trimbox .thd::after{content:"";width:2px;height:16px;border-left:2px solid rgba(255,255,255,.85);border-right:2px solid rgba(255,255,255,.85);box-sizing:content-box;width:2px}
+.trimbox .thd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.trimbox .trow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.trimbox .trow .grow{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:120px}
+.trimbox .trow .grow b{color:var(--ink);font-variant-numeric:tabular-nums}
+.trimbox .nud{display:inline-flex;gap:2px}
+.trimbox .nud button{background:rgba(255,255,255,.08);border:1px solid var(--line-strong);color:var(--ink);border-radius:7px;font:inherit;font-size:12px;font-weight:700;padding:5px 7px;cursor:pointer;min-width:34px}
+.trimbox .nud button:hover{border-color:rgba(255,255,255,.35)}
+.trimbox.on .lab .tst{color:var(--orange,#FF5A00)}
+.th .trimb{position:absolute;right:6px;bottom:28px;font-size:10.5px;font-weight:800;background:var(--orange,#FF5A00);color:#fff;padding:1px 5px;border-radius:5px}
+
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
 .fddrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 14px}
@@ -385,6 +401,9 @@ const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)",T:"#D9465F"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDur=s=>{s=Math.round(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const fmtT=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1)};
+const trimOf=(c,ver)=>{const t=ver==="s"?c.streamTrim:c.trim;return t&&(t.s>0||t.e>0)?{s:+t.s||0,e:+t.e||0}:null};
+const clipLen=c=>{const t=trimOf(c);return t&&t.e?Math.max(0,t.e-t.s):Math.max(0,(c.dur||0)-(t?t.s:0))};
 const PH=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const DEMO=PH&&new URLSearchParams(location.search).has("demo");
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
@@ -459,7 +478,7 @@ const markSeen=t=>{localStorage.setItem("hl.seen."+t,Date.now());render()};
 const matchQ=(c,q)=>(c.title+" "+(c.players||[]).join(" ")+" "+(data.hlgame[c.game]?.name||"")+" "+(data.hlgame[c.game]?.opp||"")+" "+playsOf(c).map(k=>PL[k]).join(" ")+" "+(SHOTN[shotOf(c).type]||"")+" "+(shotOf(c).sub||"")+" "+(c.notes||"")).toLowerCase().includes(q);
 async function dl(c){
   if(!c.web){if(c.driveUrl){open(c.driveUrl,"_blank");return}toast("The web copy isn't up yet. The original is on Google Drive.");return}
-  const name=(c.title||"clip").replace(/[\\/:*?"<>|]+/g,"").trim()+".mp4";toast("Downloading "+name+"…");
+  const name=(c.title||"clip").replace(/[\\/:*?"<>|]+/g,"").trim()+".mp4";{const t=trimOf(c);toast(t?`Downloading the full clip. Trim: use ${fmtT(t.s)} to ${fmtT(t.e)}`:"Downloading "+name+"…")}
   try{const r=await fetch(c.web);if(!r.ok)throw 0;const b=await r.blob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
   catch(e){open(c.web,"_blank")}
 }
@@ -473,7 +492,7 @@ const initials=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
 function av(n,s=24){const f=pRec(n)?.photo;return `<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px" title="${esc(n)}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(initials(n)||"?")}</span>`}
 function pcard(p,n,on){return `<button class="pcard${p.note?" out":""}" data-fddt="${esc(p.name+(p.num!=null&&p.num!==""?" #"+p.num:""))}" data-fddn="${p.note?"":n}" data-player="${esc(p.name)}" aria-pressed="${on}"><span class="pimg">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:`<i>${esc(initials(p.name))}</i>`}</span>${p.num!=null&&p.num!==""?`<span class="pnum">${esc(String(p.num))}</span>`:""}<span class="pname">${esc(p.name)}</span><small>${p.note?esc(p.note):n+" clip"+(n===1?"":"s")}</small></button>`}
 function th(c,o={}){const top=o.rank?"":"";return `<span class="th">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:`<span class="ph">No preview</span>`}
-  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}${!c.web?'<span class="nw">web copy soon</span>':""}${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}<span class="dur">${fmtDur(c.dur)}</span></span>`}
+  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}${!c.web?'<span class="nw">web copy soon</span>':""}${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}${trimOf(c)?'<span class="trimb" title="Trimmed">✂</span>':""}<span class="dur">${fmtDur(clipLen(c))}</span></span>`}
 function clipCard(c,o={}){const ps=c.players||[];return `<button class="clip" data-clip="${esc(c.id)}">${th(c,o)}<span class="t">${o.prefix||""}${esc(c.title)}</span>
   <span class="m">${ps.length?`<span class="avs">${ps.slice(0,3).map(p=>av(p,22)).join("")}</span><span class="names">${esc(ps.join(", "))}</span>`:""}${(c.unsure||[]).length?`<span class="uq">? ${esc(c.unsure.join(", "))}</span>`:""}${(c.sounds||[]).length?`<span class="sn">♫ ${c.sounds.length}</span>`:""}</span></button>`}
 const teamDot=t=>`<span class="dot" style="background:${esc(t.color||"#FF5A00")}">${esc(t.short||t.name.slice(0,2))}</span>`;
@@ -559,9 +578,9 @@ function reelDefault(t,mine){const gs=games(t.id).slice().reverse(),rank=c=>{con
   return mine.filter(c=>c.tier==="S"||c.tier==="A"||(data.hlgame[c.game]?.top5||[]).includes(c.id)).sort((a,b)=>gs.findIndex(g=>g.id===a.game)-gs.findIndex(g=>g.id===b.game)||rank(a)-rank(b)||"SA".indexOf(a.tier)-"SA".indexOf(b.tier)).map(c=>c.id)}
 function reelPanel(t,pr,mine){
   const ids=(pr.reel&&pr.reel.length?pr.reel:reelDefault(t,mine)).filter(id=>data.hlclip[id]&&live(data.hlclip[id]));st.reelIds=ids;
-  const cs=ids.map(id=>data.hlclip[id]),tot=cs.reduce((n,c)=>n+(c.dur||0),0),rest=mine.filter(c=>!ids.includes(c.id));
+  const cs=ids.map(id=>data.hlclip[id]),tot=cs.reduce((n,c)=>n+clipLen(c),0),rest=mine.filter(c=>!ids.includes(c.id));
   return `<div class="reel"><div class="ph2" style="margin-bottom:4px">🎬 ${esc(pr.name||st.player)} · season reel <small>${cs.length} clips · ${fmtDur(tot)} of footage${pr.reel&&pr.reel.length?" · saved order":" · suggested: Top 5s, Elite and Great, oldest game first"}</small></div>
-   ${cs.map((c,i)=>`<div class="rr"><span class="no">${i+1}</span><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · ${c.tier||"no tier"} · ${fmtDur(c.dur)}</small></div><div class="ra"><button data-rmv="${i}" data-d="-1" aria-label="Move up">↑</button><button data-rmv="${i}" data-d="1" aria-label="Move down">↓</button><button data-rdel="${i}" aria-label="Take out" style="color:#FF9C9C">✕</button></div></div>`).join("")||'<p class="empty">No Elite, Great or Top 5 clips yet. Tier some clips, or add any clip below.</p>'}
+   ${cs.map((c,i)=>`<div class="rr"><span class="no">${i+1}</span><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · ${c.tier||"no tier"} · ${fmtDur(clipLen(c))}${trimOf(c)?" ✂":""}</small></div><div class="ra"><button data-rmv="${i}" data-d="-1" aria-label="Move up">↑</button><button data-rmv="${i}" data-d="1" aria-label="Move down">↓</button><button data-rdel="${i}" aria-label="Take out" style="color:#FF9C9C">✕</button></div></div>`).join("")||'<p class="empty">No Elite, Great or Top 5 clips yet. Tier some clips, or add any clip below.</p>'}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn small" id="reelCopy">Copy file list</button>${pr.reel&&pr.reel.length?`<button class="btn ghost small" id="reelReset">Reset to suggested</button>`:""}</div>
    ${rest.length?`<details style="margin-top:12px"><summary class="chip" style="cursor:pointer">＋ Add another of ${esc((pr.name||st.player).split(" ")[0])}'s clips (${rest.length})</summary><div class="pchips" style="margin-top:8px">${rest.map(c=>`<button class="pchip" data-radd="${esc(c.id)}">${esc(c.title)} <small style="color:var(--muted)">${esc(data.hlgame[c.game]?.opp||"")}</small></button>`).join("")}</div></details>`:""}</div>`;
 }
@@ -637,6 +656,7 @@ function vBin(){
 function openClip(id){if(st.open!==id)st.mver="";st.open=id;renderModal()}
 function renderModal(){
   const c=st.open&&data.hlclip[st.open];const host=$("#modalHost");
+  {const ov=host.querySelector(".player video"),key=(c&&c.id)+"|"+(st.mver||"");st.vkeep=ov&&st.vkey===key&&ov.readyState>0?{t:ov.currentTime,p:ov.paused}:null;st.vkey=key;if(ov)ov.pause()}
   if(!c){host.innerHTML="";document.body.style.overflow="";return}
   document.body.style.overflow="hidden";
   const g=data.hlgame[c.game]||{},ro=roster(c.team),rank=(g.top5||[]).indexOf(c.id),tm=data.hlteam[c.team]||{},srank=(tm.top5||[]).indexOf(c.id);
@@ -645,7 +665,8 @@ function renderModal(){
   host.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
    <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.streamWeb?`<div class="verseg" role="group" aria-label="Version"><button data-mver="" aria-pressed="${st.mver!=="s"}">Camera</button><button data-mver="s" aria-pressed="${st.mver==="s"}">Stream</button></div>`:""}${c.web||c.streamWeb?`<video src="${esc(st.mver==="s"&&c.streamWeb?c.streamWeb:c.web)}" ${(st.mver==="s"?c.streamThumb:c.thumb)?`poster="${esc(st.mver==="s"?c.streamThumb:c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
    <div class="side2">
-    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
+    ${c.web||c.streamWeb?`<div class="trimbox" id="trimBox"><div class="lab">✂ Trim <span class="tst" id="tSt" style="text-transform:none;letter-spacing:0;font-weight:600"></span></div><div class="tbar" id="tBar" aria-label="Trim: drag either end"><div class="tsel" id="tSel"></div><div class="tph" id="tPh"></div><button class="thd" id="tH0" aria-label="Trim start (arrow keys nudge)"></button><button class="thd" id="tH1" aria-label="Trim end (arrow keys nudge)"></button></div><div class="trow"><span class="nud"><button data-tn="s" data-d="-0.5">−½</button><button data-tn="s" data-d="0.5">+½</button></span><button class="btn ghost small" id="tSet0" title="Start the clip where the video is now">⟵ Start here</button><span class="grow" id="tTxt"></span><button class="btn ghost small" id="tSet1" title="End the clip where the video is now">End here ⟶</button><span class="nud"><button data-tn="e" data-d="-0.5">−½</button><button data-tn="e" data-d="0.5">+½</button></span></div><div class="trow" style="margin-top:6px"><span style="font-size:12px;color:var(--muted);flex:1">Drag the orange ends, or play to the spot and tap Start here / End here. Saves by itself.</span><button class="btn ghost small" id="tReset">Reset</button></div></div>`:""}
+    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(clipLen(c))}${trimOf(c)?" (trimmed)":""}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
     <div><div class="lab">Top 5 for ${esc(g.name||"this game")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-rank="${n}" aria-pressed="${rank===n-1}">${n}</button>`).join("")}${rank>=0?`<button data-rank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${rank>=0?"Picking a number moves the others down":"Pick a spot"}</span></div></div>
     <div><div class="lab">🏆 Season Top 5 · ${esc(tm.name||"")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-srank="${n}" aria-pressed="${srank===n-1}">${n}</button>`).join("")}${srank>=0?`<button data-srank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${srank>=0?"Picking a number moves the others down":"The best five of the whole season"}</span></div></div>
@@ -665,6 +686,36 @@ function renderModal(){
    </div></div></div>`;
   const close=()=>{st.open=null;renderModal()};
   $("#mx").onclick=close;
+  /* trim (2026-12-10) */
+  {const v=host.querySelector(".player video"),box=host.querySelector("#trimBox");
+   if(v){const ver=st.mver==="s"&&c.streamWeb?"s":"",fld=ver?"streamTrim":"trim";
+    let D=ver?0:(c.dur||0),T=trimOf(c,ver)||{s:0,e:0},drag=null,raf=0;
+    const E=()=>T.e&&T.e<=D?T.e:D,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),r1=x=>Math.round(x*10)/10;
+    const q=id=>host.querySelector(id);
+    const draw=()=>{if(!box)return;const d=D||1,a=T.s/d*100,b=E()/d*100;q("#tSel").style.left=a+"%";q("#tSel").style.width=Math.max(0,b-a)+"%";q("#tH0").style.left=a+"%";q("#tH1").style.left=b+"%";q("#tPh").style.left=(v.currentTime/d*100)+"%";
+      const on=T.s>0.05||(D&&E()<D-0.05);box.classList.toggle("on",on);q("#tTxt").innerHTML=D?`<b>${fmtT(T.s)}</b> → <b>${fmtT(E())}</b> · ${(E()-T.s).toFixed(1)} s of ${D.toFixed(1)} s`:"Loading…";q("#tSt").textContent=on?"· trimmed":"· full clip"};
+    const commit=()=>{const e=E(),full=T.s<=0.05&&(!D||e>=D-0.05);const val=full?null:{s:r1(T.s),e:r1(e)};const cur=trimOf(c,ver);
+      if(JSON.stringify(cur)===JSON.stringify(val))return;save("hlclip",c.id,{[fld]:val,trimBy:me?.name||"",trimAt:Date.now()});toast(full?"Trim taken off":"Trim saved")};
+    const setS=x=>{T.s=r1(clamp(x,0,E()-0.5))},setE=x=>{T.e=r1(clamp(x,T.s+0.5,D))};
+    const guard=()=>{if(drag||!D)return;const e=E();if(!v.paused&&v.currentTime>=e-0.04){v.pause();v.currentTime=e}else if(v.currentTime<T.s-0.08)v.currentTime=T.s;else if(v.currentTime>e+0.08)v.currentTime=e};
+    const loop=()=>{guard();draw();raf=v.paused?0:requestAnimationFrame(loop)};
+    v.addEventListener("loadedmetadata",()=>{D=v.duration||D;if(T.e>D)T.e=D;const k=st.vkeep;st.vkeep=null;
+      if(k){v.currentTime=clamp(k.t,T.s,E());if(k.p)v.pause()}else if(T.s>0)v.currentTime=T.s;draw()});
+    v.addEventListener("play",()=>{if(D&&v.currentTime>=E()-0.06)v.currentTime=T.s;if(!raf)raf=requestAnimationFrame(loop)});
+    v.addEventListener("seeked",()=>{guard();draw()});v.addEventListener("timeupdate",()=>{guard();draw()});
+    if(box){const bar=q("#tBar");
+     const at=e=>{const r=bar.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)*D};
+     bar.addEventListener("pointerdown",e=>{if(!D)return;e.preventDefault();const x=at(e);drag=e.target.id==="tH0"?"s":e.target.id==="tH1"?"e":(Math.abs(x-T.s)<=Math.abs(x-E())?"s":"e");bar.setPointerCapture(e.pointerId);v.pause();(drag==="s"?setS:setE)(x);v.currentTime=drag==="s"?T.s:E();draw()});
+     bar.addEventListener("pointermove",e=>{if(!drag)return;(drag==="s"?setS:setE)(at(e));v.currentTime=drag==="s"?T.s:E();draw()});
+     const up=()=>{if(!drag)return;const w=drag;drag=null;if(w==="s")v.currentTime=T.s;draw();commit()};
+     bar.addEventListener("pointerup",up);bar.addEventListener("pointercancel",up);
+     [["#tH0","s"],["#tH1","e"]].forEach(([id,w])=>q(id).addEventListener("keydown",e=>{const d=e.key==="ArrowLeft"?-0.1:e.key==="ArrowRight"?0.1:0;if(!d||!D)return;e.preventDefault();if(w==="s"){setS(T.s+d*(e.shiftKey?10:1));v.currentTime=T.s}else{setE(E()+d*(e.shiftKey?10:1));v.currentTime=E()}draw();clearTimeout(st.tTo);st.tTo=setTimeout(commit,700)}));
+     q("#tSet0").onclick=()=>{if(!D)return;setS(v.currentTime);draw();commit()};
+     q("#tSet1").onclick=()=>{if(!D)return;setE(v.currentTime);v.pause();draw();commit()};
+     host.querySelectorAll("[data-tn]").forEach(b=>b.onclick=()=>{if(!D)return;const d=+b.dataset.d;if(b.dataset.tn==="s"){setS(T.s+d);v.currentTime=T.s}else{setE(E()+d);v.currentTime=E();v.pause()}draw();clearTimeout(st.tTo);st.tTo=setTimeout(commit,700)});
+     q("#tReset").onclick=()=>{T={s:0,e:0};draw();commit()};}
+    draw()}}
+
   {const v=host.querySelector(".player video"),fb=$("#mfs");if(fb&&v)fb.onclick=()=>{try{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen()}catch(e){}};
    const md=host.querySelector(".modal");if(md)md.scrollTop=0;}
 $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
@@ -728,7 +779,7 @@ function render(){
   v.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{const a=[...st.reelIds];a.splice(+b.dataset.rdel,1);setReel(a)});
   v.querySelectorAll("[data-radd]").forEach(b=>b.onclick=()=>setReel([...st.reelIds,b.dataset.radd]));
   const rr=$("#reelReset");if(rr)rr.onclick=()=>setReel([]);
-  const rc=$("#reelCopy");if(rc)rc.onclick=()=>{const txt=st.reelIds.map((id,i)=>{const c=data.hlclip[id];return `${i+1}. ${c.title} (${data.hlgame[c.game]?.name||""}, ${fmtDur(c.dur)}) · ${c.rel||c.file||""}`}).join("\n");navigator.clipboard.writeText(txt).then(()=>toast("File list copied"),()=>{prompt("Copy the list",txt)})};
+  const rc=$("#reelCopy");if(rc)rc.onclick=()=>{const txt=st.reelIds.map((id,i)=>{const c=data.hlclip[id];const t=trimOf(c);return `${i+1}. ${c.title} (${data.hlgame[c.game]?.name||""}, ${fmtDur(clipLen(c))}${t?`, use ${fmtT(t.s)} to ${t.e?fmtT(t.e):"end"}`:""}) · ${c.rel||c.file||""}`}).join("\n");navigator.clipboard.writeText(txt).then(()=>toast("File list copied"),()=>{prompt("Copy the list",txt)})};
   v.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>{st.game=b.dataset.game;st.showAll=false;if(b.dataset.go)st.view=b.dataset.go;render()});
   v.querySelectorAll("[data-player]").forEach(b=>b.onclick=()=>{st.player=b.dataset.player;st.pgame="";st.play="";render()});
   v.querySelectorAll("[data-pgame]").forEach(b=>b.onclick=()=>{st.pgame=b.dataset.pgame;render()});
