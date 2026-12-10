@@ -2467,7 +2467,10 @@ function wireWeek(){
 
 /* ================= Share to Ideas (iPhone Shortcut / any link) =================
    add.html?u=<shared text or link> → beta/?addidea=<...>. Opens a quick "New idea" card. */
+/* keep the shared link through a sign-in round trip (Google sends you back without it) */
 let addIdeaRaw=new URLSearchParams(location.search).get("addidea");
+try{if(addIdeaRaw){localStorage.setItem("eanna-addidea",JSON.stringify({raw:addIdeaRaw,at:Date.now()}));history.replaceState(null,"",location.pathname+location.hash)}
+  else{const k=JSON.parse(localStorage.getItem("eanna-addidea")||"null");if(k&&Date.now()-k.at<15*60e3)addIdeaRaw=k.raw;else localStorage.removeItem("eanna-addidea")}}catch(e){}
 const firstUrl=s=>((s||"").match(/https?:\/\/[^\s"'<>]+/)||[])[0]||"";
 const normUrl=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\.|^m\./,"")+x.pathname).replace(/\/+$/,"").toLowerCase()}catch(e){return (u||"").toLowerCase()}};
 let qiState=null;
@@ -2511,7 +2514,7 @@ function wireQuickIdea(){
 function extrasOnData(){
   try{wireCaptionHelper()}catch(e){}
   fxSync();
-  if(addIdeaRaw&&Object.keys(items).length){const raw=addIdeaRaw;addIdeaRaw=null;history.replaceState(null,"",location.pathname+location.hash);
+  if(addIdeaRaw&&Object.keys(items).length){const raw=addIdeaRaw;addIdeaRaw=null;try{localStorage.removeItem("eanna-addidea")}catch(e){}
     homeDone=true;enterContent();const t=document.querySelector('.tab[data-tab="ideas"]');if(t)t.click();setTimeout(()=>openQuickIdea(raw),120)}
   const tb=new URLSearchParams(location.search).get("tab");
   if(tb&&!extrasOnData.tabbed){extrasOnData.tabbed=1;const t=document.querySelector(`.tab[data-tab="${tb}"]`);if(t){homeDone=true;enterContent();t.click()}}
