@@ -437,6 +437,12 @@ textarea.inp{min-height:70px;resize:vertical}
 .rvbtn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13.5px}
 .rvbtn.pri{background:var(--orange);border-color:var(--orange);color:#fff}.rvbtn.ok{background:#1FA463;border-color:#1FA463;color:#fff}
 
+
+/* favourites (2026-12-10) */
+.lth .lfav{position:absolute;right:7px;bottom:7px;min-width:26px;height:24px;padding:0 6px;border-radius:7px;display:flex;gap:3px;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:14px;cursor:pointer;z-index:2}
+.lth .lfav.on{background:#FFC21A;color:#141650}.lth .lfav i{font-style:normal;font-size:10px;font-weight:800}
+.lfavbig{font-size:20px;line-height:1;padding:2px 8px;border-radius:8px;background:var(--surface-2,rgba(255,255,255,.08));color:#fff;vertical-align:middle;border:1px solid var(--line,rgba(255,255,255,.15))}
+.lfavbig.on{background:#FFC21A;color:#141650}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -512,7 +518,7 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let posts={}, libx={}, settings={categories:[],stages:[],people:[]}, me=null, store=null, auth=null;
 let base={photos:[],pgames:[],videos:[],brand:[],sounds:null,comm:null};
-let st={view:"reels", cat:"", show:"posted", sort:"new", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
+let st={view:"reels", cat:"", show:"posted", sort:"new", who:"", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
 
 /* ---------- storage ---------- */
 function fsStore(fdb){
@@ -560,6 +566,16 @@ function libPosts(kind){/* kind: "reel" | "post" */
   const want=kind==="post"?postCats().map(c=>c.id):reelCats().map(c=>c.id);
   return Object.values(posts).filter(p=>!p.libHidden&&!p.ytvid&&(want.includes(p.category)||(kind==="reel"&&!cats().some(c=>c.id===p.category))));
 }
+/* people + favourites (favBy = person ids, same field the calendar uses) */
+const people=()=>settings.people||[];
+const pName=id=>people().find(x=>x.id===id)?.name||"";
+const myPid=()=>{const n=(me?.name||"").toLowerCase();return people().find(x=>(x.name||"").toLowerCase()===n)?.id||""};
+const isFav=p=>!!myPid()&&(p.favBy||[]).includes(myPid());
+const teamOf=p=>[p.doneBy,...(p.doneByMore||[]),p.editedBy,...(p.editedByMore||[]),p.workingOn,...(p.workingOnMore||[])].filter(Boolean).map(pName).filter(Boolean);
+const playersOf=p=>String(p.players||"").split(/[,&\/]| and /i).map(x=>x.trim()).filter(Boolean);
+function toggleFav(p){const m=myPid();if(!m){toast("Your name isn't in the calendar's people list yet.");return}
+  const l=(p.favBy||[]).filter(x=>x!==m),on=!(p.favBy||[]).includes(m);if(on)l.push(m);savePost(p.id,{favBy:l}).then(()=>toast(on?"★ Added to your favourites":"Taken out of your favourites"))}
+const SORTS=[["new","Newest first"],["old","Oldest first"],["views","Most views"],["saves","Most saves"],["shares","Most shares"],["follows","Most follows"],["favs","Most favourited"]];
 function filterPosts(list){
   let a=list;
   if(st.cat)a=a.filter(p=>p.category===st.cat);
@@ -567,8 +583,13 @@ function filterPosts(list){
   if(st.show==="nofile")a=a.filter(p=>isPosted(p)&&!(p.libFiles||[]).length);
   if(st.show==="music")a=a.filter(p=>p.libMusic===true);
   if(st.show==="nomusicset")a=a.filter(p=>isPosted(p)&&p.libMusic==null);
+  if(st.show==="fav")a=a.filter(isFav);
+  if(st.show==="favany")a=a.filter(p=>(p.favBy||[]).length);
+  if(st.who){const [t,n]=st.who.split(":");a=a.filter(p=>t==="t"?teamOf(p).includes(n):t==="f"?(p.favBy||[]).map(pName).includes(n):playersOf(p).includes(n))}
   const q=(st.q||"").toLowerCase();if(q)a=a.filter(p=>((p.title||"")+" "+(p.caption||"")+" "+catOf(p).name).toLowerCase().includes(q));
-  return a.sort(st.sort==="views"?(x,y)=>(statsOf(y)?.views||0)-(statsOf(x)?.views||0):(x,y)=>(y.date||"").localeCompare(x.date||""));
+  const k=st.sort,byDate=(x,y)=>(y.date||"").localeCompare(x.date||"");
+  return a.sort(k==="old"?(x,y)=>(x.date||"").localeCompare(y.date||""):k==="favs"?(x,y)=>(y.favBy||[]).length-(x.favBy||[]).length||byDate(x,y)
+    :["views","saves","shares","follows"].includes(k)?(x,y)=>(statsOf(y)?.[k]||0)-(statsOf(x)?.[k]||0)||byDate(x,y):byDate);
 }
 const coverOf=p=>{const f=(p.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?f.url:"")):""};
 
@@ -659,18 +680,23 @@ const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${p
 function postCard(p,shape){const c=catOf(p),s=statsOf(p),cv=coverOf(p),n=(p.libFiles||[]).length;
   return `<button class="lcard" data-post="${esc(p.id)}"><span class="lth ${shape}" style="--c:${esc(c.color)}">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span class="ph">${esc(p.title)}<small>${esc(c.name)}</small></span>`}
     <span class="bd">${p.libMusic?'<span class="mus">♫ TRENDING</span>':""}${p.libMusic&&p.libMuted?'<span class="mus">🔇 MUTED</span>':""}${isPosted(p)&&!n?'<span class="nofile">NO FILE YET</span>':""}${!isPosted(p)?`<span>${esc(stageName(p.status)||"Upcoming").toUpperCase()}</span>`:""}${n>1?`<span class="cnt">1/${n}</span>`:""}</span>
-    ${s&&s.views?`<span class="vw">${fmtN(s.views)}</span>`:""}</span><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · ${esc(c.name)}</small></button>`}
+    ${(()=>{const k=["saves","shares","follows"].includes(st.sort)?st.sort:"views";return s&&s[k]?`<span class="vw">${fmtN(s[k])}${k!=="views"?" "+k:""}</span>`:""})()}<span class="lfav${isFav(p)?" on":""}" role="button" data-lfav="${esc(p.id)}" title="${isFav(p)?"Take out of your favourites":"Add to your favourites"}">★${(p.favBy||[]).length?`<i>${(p.favBy||[]).length}</i>`:""}</span></span><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · ${esc(c.name)}</small></button>`}
+function personOpts(all){const team=new Map(),pl=new Map(),fv=new Map();
+  all.forEach(p=>{teamOf(p).forEach(n=>team.set(n,(team.get(n)||0)+1));playersOf(p).forEach(n=>pl.set(n,(pl.get(n)||0)+1));(p.favBy||[]).map(pName).filter(Boolean).forEach(n=>fv.set(n,(fv.get(n)||0)+1))});
+  const o=(m,t,lab)=>[...m].sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<button data-who="${t}:${esc(n)}" aria-pressed="${st.who===t+":"+n}" data-fddt="${esc(lab(n))}" data-fddn="${c}">${esc(lab(n))} <small>${c}</small></button>`).join("");
+  return o(team,"t",n=>n+" (made it)")+o(fv,"f",n=>n+"'s ★")+o(pl,"p",n=>n+" (in it)")}
 function postFilters(kind){
   const cs=kind==="post"?postCats():reelCats(),all=libPosts(kind);
   return `<div class="fddwrap" data-fdd="Category"><button data-cat="" aria-pressed="${!st.cat}">All <small>${all.filter(isPosted).length}</small></button>${cs.map(c=>`<button data-cat="${c.id}" aria-pressed="${st.cat===c.id}">${esc(c.name)} <small>${all.filter(p=>p.category===c.id&&isPosted(p)).length}</small></button>`).join("")}
-   <span class="wlab">Show</span>${[["posted","Posted"],["all","Everything, incl. upcoming"],["nofile","No final file yet"],["music","Trending music"],["nomusicset","Music not marked yet"]].map(([k,l])=>`<button data-show="${k}" aria-pressed="${st.show===k}">${l}</button>`).join("")}
-   <span class="wlab">Sort</span><button data-sort="new" aria-pressed="${st.sort==="new"}">Newest first</button><button data-sort="views" aria-pressed="${st.sort==="views"}">Most views</button></div>`;
+   <span class="wlab">Show</span>${[["posted","Posted"],["all","Everything, incl. upcoming"],["fav","★ My favourites"],["favany","★ Anyone's favourites"],["nofile","No final file yet"],["music","Trending music"],["nomusicset","Music not marked yet"]].map(([k,l])=>`<button data-show="${k}" aria-pressed="${st.show===k}">${l}</button>`).join("")}
+   <span class="wlab">Person</span><button data-who="" aria-pressed="${!st.who}">Everyone</button>${personOpts(all)}
+   <span class="wlab">Sort</span>${SORTS.map(([k,l])=>`<button data-sort="${k}" aria-pressed="${st.sort===k}">${l}</button>`).join("")}</div>`;
 }
 function vReels(){
   const list=filterPosts(libPosts("reel"));
-  const groups=st.cat?[[catOf({category:st.cat}),list]]:reelCats().map(c=>[c,list.filter(p=>p.category===c.id)]).concat([[{name:"Other",color:"#5B4799"},list.filter(p=>!cats().some(c=>c.id===p.category))]]).filter(x=>x[1].length);
-  return top("Reels",`Every video from the calendar · ${list.length} shown`,searchBox("Search reels…"))+postFilters("reel")
-    +(groups.map(([c,ps])=>`<section class="lsec" style="--c:${esc(c.color)}"><h3><i></i>${esc(c.name)} <small>${ps.length}</small>${driveBtn(c.name)}</h3><div class="lgrid">${ps.map(p=>postCard(p,"")).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
+  const c=st.cat?catOf({category:st.cat}):null;
+  return top("Reels",`Every video from the calendar · ${list.length} shown`,(c?driveBtn(c.name):"")+searchBox("Search reels…"))+postFilters("reel")
+    +(list.length?`<div class="lgrid">${list.map(p=>postCard(p,"")).join("")}</div>`:'<p class="empty">Nothing matches.</p>');
 }
 function vPosts(){
   const list=filterPosts(libPosts("post"));
@@ -798,7 +824,9 @@ function renderModal(){
     const c=catOf(p),s=statsOf(p),fs=p.libFiles||[],f=fs[st.idx]||fs[0];
     stage=f?(f.t==="video"?`<video src="${esc(f.url)}" ${f.thumb?`poster="${esc(f.thumb)}"`:""} controls playsinline autoplay></video>`:`<img src="${esc(f.web||f.url)}" alt="">`)+(fs.length>1?`<button class="nav l" data-step="-1">‹</button><button class="nav r" data-step="1">›</button><span class="ct">${st.idx+1} / ${fs.length}</span>`:"")
       :`<div class="ph" style="padding:30px;text-align:center;color:var(--muted)"><b style="font:italic 800 26px var(--display);color:#fff">No final file yet</b><br>Add the video or carousel that went out, on the right.</div>`;
-    info=`<div class="meta"><span class="catc" style="--c:${esc(c.color)}">${esc(c.name)}</span>${fmtDate(p.date)}${p.time?" · "+esc(p.time):""} · ${esc(stageName(p.status)||"")}</div><h3>${esc(p.title)}</h3>
+    info=`<div class="meta"><span class="catc" style="--c:${esc(c.color)}">${esc(c.name)}</span>${fmtDate(p.date)}${p.time?" · "+esc(p.time):""} · ${esc(stageName(p.status)||"")}</div><h3>${esc(p.title)} <button class="lfavbig${isFav(p)?" on":""}" id="mfav" title="Favourite">★</button></h3>
+      ${(p.favBy||[]).length?`<small style="color:var(--muted)">★ ${(p.favBy||[]).map(pName).filter(Boolean).join(", ")}</small>`:""}
+      ${teamOf(p).length||playersOf(p).length?`<small style="color:var(--muted)">${teamOf(p).length?"Made by "+esc([...new Set(teamOf(p))].join(", ")):""}${playersOf(p).length?(teamOf(p).length?" · ":"")+"With "+esc(playersOf(p).join(", ")):""}</small>`:""}
       ${s?`<div class="stats4">${[["views","Views"],["saves","Saves"],["shares","Shares"],["follows","Follows"]].map(([k,l])=>`<div><b>${fmtN(s[k])}</b><small>${l}</small></div>`).join("")}</div>`:'<small style="color:var(--muted)">No stats logged on the calendar yet.</small>'}
       <div><div class="lbl">Trending music in it?</div><div class="seg2"><button class="mus" data-music="1" aria-pressed="${p.libMusic===true}">♫ Yes</button><button data-music="0" aria-pressed="${p.libMusic===false}">No</button></div> <small style="color:var(--muted);margin-left:6px">${p.libMusic===true?(p.libMuted===true?"The file here is muted. Add a sound before reposting.":"Swap the sound before reposting."):p.libMusic===false?"Safe to repost as is.":"Not marked yet."}</small></div>
       ${p.libMusic===true?`<div style="margin-top:10px"><div class="lbl">Is the file in the Library muted?</div><div class="seg2"><button class="mus" data-muted="1" aria-pressed="${p.libMuted===true}">🔇 Yes, muted</button><button data-muted="0" aria-pressed="${p.libMuted===false}">No, has sound</button></div></div>`:""}
@@ -831,6 +859,7 @@ function renderModal(){
     host.querySelectorAll("[data-fup]").forEach(b=>b.onclick=()=>{const a=[...(p.libFiles||[])],i=+b.dataset.fup;[a[i-1],a[i]]=[a[i],a[i-1]];savePost(p.id,{libFiles:a})});
     host.querySelectorAll("[data-fdl]").forEach(b=>b.onclick=()=>{const f=p.libFiles[+b.dataset.fdl];dl(f.url,f.name)});
     bindDrop("dropPost",out=>savePost(p.id,{libFiles:[...(p.libFiles||[]),...out]}));
+    const mf=$("#mfav");if(mf)mf.onclick=()=>toggleFav(p);
     const h=$("#mhide");if(h)h.onclick=()=>{if(!h.dataset.sure){h.dataset.sure=1;h.textContent="Sure? It stays on the calendar";return}savePost(p.id,{libHidden:true});close();toast("Taken out of the Library")};
   }
   if(o.t==="photo"){const p=photosAll().find(x=>x.id===o.id);
@@ -852,7 +881,8 @@ function render(){
   const keepV=document.getElementById("rvVideo"),keepT=document.getElementById("rvText"),tVal=keepT?keepT.value:"",tFoc=!!keepT&&document.activeElement===keepT;
   v.innerHTML={reviews:vReviews,reels:vReels,posts:vPosts,photos:vPhotos,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,music:vMusic,sfx:vSfx,commentary:vComm,bin:vBin}[st.view]();
   rvAfter(keepV,tVal,tFoc);
-  v.querySelectorAll("[data-post]").forEach(b=>b.onclick=()=>openPost(b.dataset.post));
+  v.querySelectorAll("[data-post]").forEach(b=>b.onclick=e=>{const f=e.target.closest("[data-lfav]");if(f){e.stopPropagation();const p=posts[f.dataset.lfav];if(p)toggleFav(p);return}openPost(b.dataset.post)});
+  v.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{st.who=b.dataset.who;render()});
   v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
   v.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{st.show=b.dataset.show;render()});
   v.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{st.sort=b.dataset.sort;render()});
