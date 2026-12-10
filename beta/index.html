@@ -2476,14 +2476,16 @@ try{if(addIdeaRaw){localStorage.setItem("eanna-addidea",JSON.stringify({raw:addI
 const firstUrl=s=>((s||"").match(/https?:\/\/[^\s"'<>]+/)||[])[0]||"";
 const normUrl=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\.|^m\./,"")+x.pathname).replace(/\/+$/,"").toLowerCase()}catch(e){return (u||"").toLowerCase()}};
 let qiState=null;
+function qiFindDup(url){return Object.values(items).find(it=>it.insp&&!it.kind&&normUrl(it.insp)===normUrl(url))}
+function qiShowDup(dup){$("#qi-dup").hidden=!dup;if(dup){const by=personById(ideaBy(dup));$("#qi-dup").innerHTML=`Already in ${dup.date?"the calendar":"Ideas"}: <b>${esc(dup.title||"Untitled")}</b>${by?`, added by ${esc(by.name)}`:""}. <button type="button" class="btn" id="qi-opendup">Open it</button>`;$("#qi-opendup").onclick=()=>{closeQuickIdea();openEditor(dup)}}}
 function openQuickIdea(raw){
   const url=firstUrl(raw);let txt=(raw||"").replace(url,"").replace(/\s+/g," ").trim();if(/check (this|out)|on tiktok|on instagram|shared|watch this|^see /i.test(txt)||txt.length<4)txt="";
   if(!url){toast("That share didn't include a link");return}
-  const dup=Object.values(items).find(it=>it.insp&&!it.kind&&normUrl(it.insp)===normUrl(url));
+  const dup=qiFindDup(url);
   const last=JSON.parse(localStorage.getItem("eanna-qi-last")||"{}");
   qiState={url,kind:last.kind||"media",topic:last.topic||"",fav:false,dup};
   $("#qi-title").value=txt.slice(0,90);$("#qi-note").value="";$("#qi-url").textContent=url;$("#qi-url").href=url;
-  $("#qi-dup").hidden=!dup;if(dup){const by=personById(ideaBy(dup));$("#qi-dup").innerHTML=`Already in ${dup.date?"the calendar":"Ideas"}: <b>${esc(dup.title||"Untitled")}</b>${by?`, added by ${esc(by.name)}`:""}. <button type="button" class="btn" id="qi-opendup">Open it</button>`;$("#qi-opendup").onclick=()=>{closeQuickIdea();openEditor(dup)}}
+  qiShowDup(dup);
   $("#qi-play").innerHTML=vembHTML(url);qiRender();
   $("#qiscrim").classList.add("open");$("#qiscrim").setAttribute("aria-hidden","false");
   const ig=/instagram\.com\/([\w.]+)\/(?:p|reels?)\//i.exec(url);$("#qi-from").textContent=ig?"From @"+ig[1]:"";
@@ -2516,12 +2518,20 @@ function wireQuickIdea(){
 function extrasOnData(){
   try{wireCaptionHelper()}catch(e){}
   fxSync();
-  if(addIdeaRaw&&Object.keys(items).length){const raw=addIdeaRaw;addIdeaRaw=null;try{localStorage.removeItem("eanna-addidea")}catch(e){}
-    homeDone=true;enterContent();const t=document.querySelector('.tab[data-tab="ideas"]');if(t)t.click();setTimeout(()=>openQuickIdea(raw),120)}
+  addIdeaGo();
+  if(qiState&&$("#qiscrim").classList.contains("open")&&!qiState.dup){const d=qiFindDup(qiState.url);if(d){qiState.dup=d;qiShowDup(d)}}
   const tb=new URLSearchParams(location.search).get("tab");
   if(tb&&!extrasOnData.tabbed){extrasOnData.tabbed=1;const t=document.querySelector(`.tab[data-tab="${tb}"]`);if(t){homeDone=true;enterContent();t.click()}}
 }
 try{wireWeek();wireQuickIdea();wireCaptionHelper()}catch(e){console.error(e)}
+/* shared link (iPhone Shortcut → add.html → ?addidea=): open the New idea card as soon as the person is signed in */
+function addIdeaGo(){
+  if(!addIdeaRaw)return true;
+  const g=document.getElementById("gate");if(g&&!g.hidden&&getComputedStyle(g).display!=="none")return false;
+  const raw=addIdeaRaw;addIdeaRaw=null;try{localStorage.removeItem("eanna-addidea")}catch(e){}
+  try{homeDone=true}catch(e){}enterContent();const t=document.querySelector('.tab[data-tab="ideas"]');if(t)t.click();setTimeout(()=>openQuickIdea(raw),150);return true;
+}
+if(addIdeaRaw){let n=0;const iv=setInterval(()=>{if(addIdeaGo()||++n>200)clearInterval(iv)},300)}
 window.extrasOnData=extrasOnData;window.openQuickIdea=openQuickIdea;
 
 /* ---------- Tabs ---------- */
