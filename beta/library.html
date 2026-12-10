@@ -443,6 +443,11 @@ textarea.inp{min-height:70px;resize:vertical}
 .lth .lfav.on{background:#FFC21A;color:#141650}.lth .lfav i{font-style:normal;font-size:10px;font-weight:800}
 .lfavbig{font-size:20px;line-height:1;padding:2px 8px;border-radius:8px;background:var(--surface-2,rgba(255,255,255,.08));color:#fff;vertical-align:middle;border:1px solid var(--line,rgba(255,255,255,.15))}
 .lfavbig.on{background:#FFC21A;color:#141650}
+
+.ptags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.ptags .chip{cursor:pointer}
+.ptgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptgrid[hidden]{display:none}
+.ptgrid button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;color:inherit}
+.ptgrid button[aria-pressed="true"]{border-color:var(--gold);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--gold)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -517,8 +522,8 @@ function note(t){const n=$("#notice");n.textContent=t||"";n.hidden=!t}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let posts={}, libx={}, settings={categories:[],stages:[],people:[]}, me=null, store=null, auth=null;
-let base={photos:[],pgames:[],videos:[],brand:[],sounds:null,comm:null};
-let st={view:"reels", cat:"", show:"posted", sort:"new", who:"", layout:"cat", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
+let base={ptags:null,photos:[],pgames:[],videos:[],brand:[],sounds:null,comm:null};
+let st={pp:"",view:"reels", cat:"", show:"posted", sort:"new", who:"", layout:"cat", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
 
 /* ---------- storage ---------- */
 function fsStore(fdb){
@@ -598,6 +603,11 @@ function photosAll(){
   const added=Object.values(libx).filter(x=>x.section==="photo"&&!x.removed).map(x=>({id:x.id,game:x.game,set:x.set||"jpeg",file:x.file||"",thumb:x.thumb||x.web||x.url,web:x.web||x.url,orig:x.url,added:true}));
   return base.photos.filter(p=>!removed(p.id)).concat(added);
 }
+/* players in photos: lib/photo-players.json (Claude's scan) + changes saved as libx pt_<photoId> */
+const PL=()=>base.ptags?.players||[];
+function tagsOf(p){const k=p.src||p.id,x=libx["pt_"+k];if(x&&Array.isArray(x.players))return x.players;return base.ptags?.tags[k]||[]}
+function curPh(){let a=photosAll();if(st.pp)a=a.filter(p=>tagsOf(p).includes(st.pp));return a.filter(p=>(st.game==="*"||p.game===st.game)&&p.set===st.set)}
+const plLabel=x=>(x.num!==""&&x.num!=null?"#"+x.num+" ":"")+x.name;
 function pgames(){const s=new Map();for(const g of base.pgames)s.set(g.name,{...g});
   Object.values(libx).filter(x=>x.section==="pgame"&&!x.removed).forEach(x=>s.set(x.name,{name:x.name,team:x.team||"",id:x.id}));
   return [...s.values()]}
@@ -709,21 +719,26 @@ function vPosts(){
 }
 const SETS=[["jpeg","JPEG"],["raw","RAW"],["edited","Edited"]];
 function vPhotos(){
-  const all=photosAll(),gs=pgames().map(g=>({...g,n:all.filter(p=>p.game===g.name).length}));
+  const every=photosAll(),pls=PL();if(st.pp&&!pls.find(x=>x.id===st.pp))st.pp="";
+  const all=st.pp?every.filter(p=>tagsOf(p).includes(st.pp)):every;
+  const gs=pgames().map(g=>({...g,n:all.filter(p=>p.game===g.name).length})).filter(g=>!st.pp||g.n);
+  if(st.pp)gs.unshift({name:"*",label:"All games",n:all.length});
   if(!st.game||!gs.find(g=>g.name===st.game))st.game=gs[0]?.name||"";
-  const inG=all.filter(p=>p.game===st.game),cnt=k=>inG.filter(p=>p.set===k).length;
+  const inG=st.game==="*"?all:all.filter(p=>p.game===st.game),cnt=k=>inG.filter(p=>p.set===k).length;
+  const pcount=id=>every.filter(p=>p.set!=="raw"&&tagsOf(p).includes(id)).length;
+  const ppick=pls.length?`<div class="fddwrap" data-fdd="Player"><button data-pp="" aria-pressed="${!st.pp}">Everyone</button>${pls.map(x=>`<button data-pp="${esc(x.id)}" aria-pressed="${st.pp===x.id}">${esc(plLabel(x))} <small>${pcount(x.id)}</small></button>`).join("")}</div>`:"";
   if(!cnt(st.set)){const f=SETS.find(([k])=>cnt(k));if(f)st.set=f[0]}
   const ph=inG.filter(p=>p.set===st.set);
   const lim=st.showAll?ph.length:240;
-  const list=`<div class="glist2" data-fdd="Game">${gs.map(g=>`<button data-pg="${esc(g.name)}" aria-current="${g.name===st.game}"><b>${esc(g.name)}</b><small>${g.n} photos</small></button>`).join("")}</div>`;
+  const list=`<div class="glist2" data-fdd="Game">${gs.map(g=>`<button data-pg="${esc(g.name)}" aria-current="${g.name===st.game}"><b>${esc(g.label||g.name)}</b><small>${g.n} photos</small></button>`).join("")}</div>`;
   const selbar=st.selMode?`<div class="selbar"><b>${st.sel.size} selected</b><button class="btn ghost small" id="selAll">Select all ${ph.length}</button><button class="btn ghost small" id="selDl" ${st.sel.size?"":"disabled"}>⤓ Download</button><button class="btn small" id="selRm" style="background:#C0392B" ${st.sel.size?"":"disabled"}>🗑 Remove ${st.sel.size||""}</button><button class="btn ghost small" id="selDone">Done</button></div>`:"";
-  return top("Photos",`${all.length.toLocaleString()} photos · every game split into JPEG, RAW and Edited`)+`<div class="lone">${list}<div>
-    <div class="fddwrap" data-fdd="Type">${SETS.map(([k,l])=>`<button data-set="${k}" aria-pressed="${st.set===k}">${l} <small>${cnt(k)}</small></button>`).join("")}</div>
+  return top("Photos",`${all.length.toLocaleString()} photos · every game split into JPEG, RAW and Edited · pick a player to see only their photos`)+`<div class="lone">${list}<div>
+    ${ppick}<div class="fddwrap" data-fdd="Type">${SETS.map(([k,l])=>`<button data-set="${k}" aria-pressed="${st.set===k}">${l} <small>${cnt(k)}</small></button>`).join("")}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px"><button class="btn ghost small" id="selMode">${st.selMode?"Selecting…":"☑ Select to remove"}</button><button class="btn ghost small" data-addgame>+ Add a game or event</button>${st.set==="raw"?'<span class="chip">RAW files show their JPEG twin here. Download gets the photo; the RAW itself is on the Kodak drive.</span>':""}</div>
     ${selbar}<div class="lgrid sq">${ph.slice(0,lim).map(p=>`<button class="lcard" data-photo="${esc(p.id)}"><span class="lth sq${st.sel.has(p.id)?" picked":""}">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy">`:`<span class="ph"><small>${esc(p.file)}</small></span>`}${st.selMode?'<span class="sel"></span>':""}</span></button>`).join("")}</div>
     ${ph.length>lim?`<p style="text-align:center;margin:18px 0"><button class="btn ghost" id="showAll">Show all ${ph.length}</button></p>`:""}
     ${!ph.length?'<p class="empty">No photos here yet.</p>':""}
-    <div style="margin-top:18px">${dropZone("dropPh",`Add photos to ${esc(st.game)} · ${SETS.find(s=>s[0]===st.set)[1]}`,"image/*")}</div></div></div>`;
+    <div style="margin-top:18px">${st.game==="*"?"":dropZone("dropPh",`Add photos to ${esc(st.game)} · ${SETS.find(s=>s[0]===st.set)[1]}`,"image/*")}</div></div></div>`;
 }
 function vVids(sec,title,sub){
   const vs=vids(sec),gs=[...new Set(vs.map(v=>v.game||"Other"))];
@@ -839,11 +854,14 @@ function renderModal(){
       <div style="margin-top:8px">${dropZone("dropPost",fs.length?"Add more (e.g. carousel slides)":"Add the final video or carousel","video/*,image/*")}</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${p.link?`<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}${p.insp?`<a class="btn ghost small" href="${esc(p.insp)}" target="_blank" rel="noopener">Inspiration ↗</a>`:""}<a class="btn ghost small" href="beta/?post=${encodeURIComponent(p.id)}">📅 Open calendar post</a><button class="btn ghost small" id="mhide" style="color:#FF9C9C">🗑 Take out of the Library</button></div>`;
   }else if(o.t==="photo"){
-    const ph=photosAll().filter(p=>p.game===st.game&&p.set===st.set),i=Math.max(0,ph.findIndex(p=>p.id===o.id)),p=ph[i];
+    const ph=curPh(),i=Math.max(0,ph.findIndex(p=>p.id===o.id)),p=ph[i];
     if(!p){st.open=null;return renderModal()}st.idx=i;
     stage=`<img src="${esc(p.web||p.thumb)}" alt=""><button class="nav l" data-pstep="-1">‹</button><button class="nav r" data-pstep="1">›</button><span class="ct">${i+1} / ${ph.length}</span>`;
     info=`<div class="meta">${esc(p.game)} · ${esc((SETS.find(s=>s[0]===p.set)||[])[1]||"")}</div><h3 style="font-size:22px;word-break:break-all">${esc(p.file||"Photo")}</h3>
       ${p.rel?`<div class="file" style="font-size:11.5px;color:var(--muted)">Kodak: ${esc(p.rel)}</div>`:""}
+      ${(()=>{const tg=tagsOf(p),team=(pgames().find(g=>g.name===p.game)||{}).team,opts=[...PL().filter(x=>!team||x.team===team),...PL().filter(x=>team&&x.team!==team)];
+        return `<div><div class="lbl">Who's in it</div><div class="ptags">${tg.length?tg.map(id=>{const x=PL().find(y=>y.id===id);return `<button class="chip" data-ppick="${esc(id)}" title="See all their photos">${esc(x?plLabel(x):id)}</button>`}).join(""):'<small style="color:var(--muted)">Nobody tagged.</small>'}<button class="btn ghost small" id="ptedit">✎ Change</button></div>
+        <div class="ptgrid" id="ptbox" hidden>${opts.map(x=>`<button data-pt="${esc(x.id)}" aria-pressed="${tg.includes(x.id)}">${esc(plLabel(x))}</button>`).join("")}</div></div>`})()}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="pdl">⤓ Download</button><button class="btn ghost small" id="prm" style="color:#FF9C9C">🗑 Remove</button></div>`;
   }else if(o.t==="vid"){
     const v=[...vids("interview"),...vids("walkout")].find(x=>x.id===o.id);if(!v){st.open=null;return renderModal()}
@@ -867,13 +885,17 @@ function renderModal(){
     const h=$("#mhide");if(h)h.onclick=()=>{if(!h.dataset.sure){h.dataset.sure=1;h.textContent="Sure? It stays on the calendar";return}savePost(p.id,{libHidden:true});close();toast("Taken out of the Library")};
   }
   if(o.t==="photo"){const p=photosAll().find(x=>x.id===o.id);
+    const pe=$("#ptedit");if(pe)pe.onclick=()=>{const b=$("#ptbox");b.hidden=!b.hidden};
+    host.querySelectorAll("[data-ppick]").forEach(b=>b.onclick=()=>{st.pp=b.dataset.ppick;st.game="*";st.open=null;st.showAll=false;renderModal();render()});
+    host.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const k=p.src||p.id,t=new Set(tagsOf(p)),id=b.dataset.pt;t.has(id)?t.delete(id):t.add(id);
+      libx["pt_"+k]={...(libx["pt_"+k]||{}),players:[...t]};saveX("pt_"+k,{section:"ptag",ref:k,players:[...t]});renderModal();$("#ptbox").hidden=false});
     $("#pdl").onclick=()=>dl(p.orig||p.web,p.file?p.file.replace(/\.(nef|arw|cr3|dng)$/i,".jpg"):"photo.jpg");
     $("#prm").onclick=()=>{saveX(p.id,{removed:true,ref:p.id,section:"photo",game:p.game,file:p.file});toast("Removed · restore it from Removed");stepPhoto(1,true)};}
   if(o.t==="vid"){const v=[...vids("interview"),...vids("walkout")].find(x=>x.id===o.id);
     const d=$("#vdl");if(d)d.onclick=()=>dl(v.web||v.url,(v.title||"video")+".mp4");
     $("#vrm").onclick=()=>{saveX(v.id,{removed:true,ref:v.id,section:v.section,title:v.title});close();toast("Removed · restore it from Removed")};}
 }
-function stepPhoto(d,afterRemove){const ph=photosAll().filter(p=>p.game===st.game&&p.set===st.set);if(!ph.length){st.open=null;return renderModal()}
+function stepPhoto(d,afterRemove){const ph=curPh();if(!ph.length){st.open=null;return renderModal()}
   let i=st.idx+(afterRemove?0:d);i=(i+ph.length)%ph.length;st.open={t:"photo",id:ph[i].id};renderModal()}
 addEventListener("keydown",e=>{if(!st.open)return;if(e.key==="Escape"){st.open=null;renderModal()}
   if(st.open?.t==="photo"&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))stepPhoto(e.key==="ArrowRight"?1:-1);
@@ -900,6 +922,7 @@ function render(){
   v.querySelectorAll("[data-ccopy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.ccopy).then(()=>toast("Line copied")).catch(()=>toast("Couldn't copy")));
   v.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{st.src=b.dataset.src;render()});
   v.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{st.game=b.dataset.pg;st.sel.clear();st.showAll=false;render()});
+  v.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{st.pp=b.dataset.pp;st.game=st.pp?"*":"";st.sel.clear();st.showAll=false;render()});
   v.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{st.set=b.dataset.set;st.sel.clear();st.showAll=false;render()});
   v.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>{const id=b.dataset.photo;if(st.selMode){st.sel.has(id)?st.sel.delete(id):st.sel.add(id);render()}else{st.open={t:"photo",id};renderModal()}});
   v.querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>{st.open={t:"vid",id:b.dataset.vid};renderModal()});
@@ -910,7 +933,7 @@ function render(){
   const ra=$("#restoreAll");if(ra)ra.onclick=()=>{if(!ra.dataset.sure){ra.dataset.sure=1;ra.textContent="Sure?";return}store.xMany(Object.values(libx).filter(x=>x.removed).map(x=>[x.id,{removed:null}])).then(()=>toast("All restored"))};
   const sm=$("#selMode");if(sm)sm.onclick=()=>{st.selMode=!st.selMode;st.sel.clear();render()};
   const sd=$("#selDone");if(sd)sd.onclick=()=>{st.selMode=false;st.sel.clear();render()};
-  const sa=$("#selAll");if(sa)sa.onclick=()=>{photosAll().filter(p=>p.game===st.game&&p.set===st.set).forEach(p=>st.sel.add(p.id));render()};
+  const sa=$("#selAll");if(sa)sa.onclick=()=>{curPh().forEach(p=>st.sel.add(p.id));render()};
   const sr=$("#selRm");if(sr)sr.onclick=()=>{if(!sr.dataset.sure){sr.dataset.sure=1;sr.textContent=`Sure? Remove ${st.sel.size}`;return}
     const all=photosAll();store.xMany([...st.sel].map(id=>{const p=all.find(x=>x.id===id)||{};return [id,{removed:true,ref:id,section:"photo",game:p.game||"",file:p.file||"",...by()}]})).then(()=>{toast(`${st.sel.size} removed · restore from Removed`);st.sel.clear();st.selMode=false;render()})};
   const sdl=$("#selDl");if(sdl)sdl.onclick=async()=>{const all=photosAll();for(const id of st.sel){const p=all.find(x=>x.id===id);if(p)await dl(p.orig||p.web,(p.file||"photo").replace(/\.(nef|arw|cr3|dng)$/i,".jpg"))}};
@@ -1011,10 +1034,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* ---------- boot ---------- */
 async function loadBase(){
-  const [ph,vi,br,so,cm]=await Promise.all(["lib/photos.json","lib/videos.json","lib/brand.json","lib/sounds.json","lib/commentary.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
+  const [ph,vi,br,so,cm,pt]=await Promise.all(["lib/photos.json","lib/videos.json","lib/brand.json","lib/sounds.json","lib/commentary.json","lib/photo-players.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
   if(ph){base.pgames=ph.games.map(([name,team])=>({name,team}));const S=["jpeg","raw","edited"];
-    base.photos=ph.rows.map(([id,gi,si,file,src,rel])=>({id,game:ph.games[gi][0],set:S[si],file,rel,thumb:`${PB}/p/t/${src||id}.jpg`,web:`${PB}/p/w/${src||id}.jpg`}))}
-  if(vi)base.videos=vi;if(br)base.brand=br;if(so)base.sounds=so;if(cm)base.comm=cm;render();
+    base.photos=ph.rows.map(([id,gi,si,file,src,rel])=>({id,src:src||"",game:ph.games[gi][0],set:S[si],file,rel,thumb:`${PB}/p/t/${src||id}.jpg`,web:`${PB}/p/w/${src||id}.jpg`}))}
+  if(pt)base.ptags=pt;if(vi)base.videos=vi;if(br)base.brand=br;if(so)base.sounds=so;if(cm)base.comm=cm;render();
 }
 const firebaseConfig={apiKey:"AIzaSyAsWri-GSXMJVGg1Q3eKVsOKC6JQtCTQl4",authDomain:"eanna-media-calendar.firebaseapp.com",projectId:"eanna-media-calendar",storageBucket:"eanna-media-calendar.firebasestorage.app",messagingSenderId:"364025776600",appId:"1:364025776600:web:474dc0ac15931bf39dcaad"};
 if(DEMO){
