@@ -1,0 +1,27 @@
+name: Cut trimmed highlight clips
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub often runs it a few minutes late)
+  workflow_dispatch:
+
+concurrency:
+  group: hl-trim
+  cancel-in-progress: false
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install firebase-admin requests boto3 imageio-ffmpeg
+      - run: python tools/hl_trim.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
