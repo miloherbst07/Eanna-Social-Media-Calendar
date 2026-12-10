@@ -690,7 +690,12 @@ function vBin(){
 
 /* ---------- clip viewer ---------- */
 function openClip(id){if(st.open!==id)st.mver="";st.open=id;renderModal()}
-function renderModal(){
+
+/* keep the scroll position when a window re-draws (2026-12-10) */
+function _keepScroll(host,fn){const sels=[".scrim",".modal",".side2",".vp"];const m={};sels.forEach(s=>{const e=host&&host.querySelector(s);if(e)m[s]=e.scrollTop});const r=fn();
+  const put=()=>sels.forEach(s=>{const e=host&&host.querySelector(s);if(e&&m[s])e.scrollTop=m[s]});put();requestAnimationFrame(put);return r}
+function renderModal(){return _keepScroll($("#modalHost"),_renderModal)}
+function _renderModal(){
   const c=st.open&&data.hlclip[st.open];const host=$("#modalHost");
   {const ov=host.querySelector(".player video"),key=(c&&c.id)+"|"+(st.mver||"");st.vkeep=ov&&st.vkey===key&&ov.readyState>0?{t:ov.currentTime,p:ov.paused}:null;st.vkey=key;if(ov)ov.pause()}
   if(!c){host.innerHTML="";document.body.style.overflow="";return}

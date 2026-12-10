@@ -893,7 +893,12 @@ Write it in sections with a rough time for each (e.g. "Hook · 0:00"). Start wit
 }
 
 /* ---------- modal + forms ---------- */
-function renderModal(){
+
+/* keep the scroll position when a window re-draws (2026-12-10) */
+function _keepScroll(host,fn){const sels=[".scrim",".modal",".side2",".vp"];const m={};sels.forEach(s=>{const e=host&&host.querySelector(s);if(e)m[s]=e.scrollTop});const r=fn();
+  const put=()=>sels.forEach(s=>{const e=host&&host.querySelector(s);if(e&&m[s])e.scrollTop=m[s]});put();requestAnimationFrame(put);return r}
+function renderModal(){return _keepScroll($("#modalHost"),_renderModal)}
+function _renderModal(){
   const host=$("#modalHost");const v=st.open&&D.ytvid[st.open];
   if(!v){host.innerHTML="";document.body.classList.remove("modal-open");return}
   const keepScroll=host.querySelector(".scrim")?.scrollTop||0;const ae=document.activeElement?.id;
