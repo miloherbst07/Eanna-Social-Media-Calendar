@@ -208,6 +208,8 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
 .side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto;max-height:calc(100dvh - 32px);overscroll-behavior:contain;min-height:0}
 .side2>*{flex:none}
+.gseg{display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;margin:4px 0 12px}.gseg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.75}.gseg button[aria-pressed="true"]{background:#FFC21A;color:#141650;opacity:1}
+.tgroup h4{display:flex;align-items:center;gap:8px}.tbadge{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;font-family:var(--display);font-weight:800;color:#141650;font-size:16px}.gopp{color:var(--muted);font-weight:600}
 .swrap{display:flex;flex-direction:column;gap:6px}.swrap .clip{width:100%}
 .stick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;line-height:1.3}
 .stick input{width:18px;height:18px;accent-color:#FFC21A;flex:none}.stick.wait{border-color:#FFC21A;color:#FFD766}.stick.ready{border-color:#3ecf8e;color:#7ff0b8}.stick.miss{border-color:#ff7a6b;color:#ffb0a6}.stick a{color:inherit}
@@ -221,7 +223,8 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .x.fs{right:56px;font-size:18px}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
 .lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.tierbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tierbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+@media(max-width:520px){.tierbtns{grid-template-columns:repeat(3,1fr)}}
 .tierbtns button{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:10px;padding:7px 0;font-family:var(--display);font-weight:800;font-size:22px;line-height:1}
 .tierbtns button small{display:block;font-family:var(--body);font-weight:600;font-size:10px;color:var(--muted)}
 .tierbtns button[aria-pressed="true"]{color:#141650}
@@ -376,8 +379,9 @@ import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, update
    Sounds = the calendar's ideas in "Sounds for Highlights" and Music › "Highlights and recaps". */
 const SOUND_TOPICS=["tp-cat-highlight","tp-music-2"];
 const KINDS=["hlteam","hlgame","hlclip","hlplayer"];
-const TIERS=[["S","Elite"],["A","Great"],["B","Good"],["C","Filler"]];
-const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)"};
+const TIERS=[["S","Elite"],["A","Great"],["B","Good"],["C","Filler"],["T","Tech issue"]];
+const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)",T:"#D9465F"};
+/* T = technical issue (focus off, not in frame, shaky...) 2026-12-10 */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDur=s=>{s=Math.round(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
@@ -441,7 +445,7 @@ const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c)&&shotOK(c));
 const roster=t=>Object.values(data.hlplayer).filter(p=>p.team===t).sort((a,b)=>((a.role==="coach")-(b.role==="coach"))||(!!a.note-!!b.note)||a.name.localeCompare(b.name));
 const isCoach=p=>p&&p.role==="coach";
 const ddInner=h=>h.replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"");
-const sortClips=a=>a.sort((x,y)=>"SABC".indexOf(x.tier||"Z")-"SABC".indexOf(y.tier||"Z")||(y.finished-x.finished)||x.title.localeCompare(y.title));
+const sortClips=a=>a.sort((x,y)=>"SABCT".indexOf(x.tier||"Z")-"SABCT".indexOf(y.tier||"Z")||(y.finished-x.finished)||x.title.localeCompare(y.title));
 const PLAYS=[["dunk","Dunk"],["three","Three"],["mid","Mid-range"],["layup","Layup / finish"],["block","Block"],["steal","Steal"],["assist","Assist"],["andone","And-one"],["defence","Defence"],["hype","Celebration"]];
 const PL=Object.fromEntries(PLAYS);
 const PGUESS=[["dunk",/dunk|slam|jam|poster/i],["three",/\b3\b|three|3pt|triple|from deep|logo/i],["mid",/middy|mid ?range|pull ?up|jumper|fadeaway/i],["layup",/lay ?up|floater|finish|reverse|euro|scoop|putback|put back/i],["block",/block|swat|reject/i],["steal",/steal|pick ?pocket/i],["assist",/assist|dime|alley|lob|\bto [A-Z]/],["andone",/and[ -]?(1|one)\b/i],["defence",/defen[cs]e|charge|lockdown/i],["hype",/celebrat|hype|bench|crowd|walk ?out/i]];
@@ -533,7 +537,7 @@ function vPlayers(t){
     const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall;
     const gchips=byGall.length?`<div class="gchips" data-fdd="Game"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${tT.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
     body=`<div class="panel"><div class="phero"><img class="phimg" src="hl/crest.png" alt="" style="height:96px;margin:0"><div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">Team</h3><div class="sub" style="color:var(--muted);font-size:14px">${esc(t.name)} · ${allT.length} clips with no one player or coach: bench, warmups, crowd, walkouts. Tag a player in a clip and it moves to them.</div></div></div>
-      ${gchips}${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
+      ${gchips}${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>clipCard(c,{raw:1,prefix:`<span class="gopp">${esc(data.hlgame[c.game]?.opp||data.hlgame[c.game]?.name||"")} · </span>`}))||'<p class="empty">No team clips.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
   }else if(st.player){
     const mineAll=sortClips(tc.filter(c=>(c.players||[]).includes(st.player)));
     const mine=st.play?mineAll.filter(c=>playsFor(c,st.player).includes(st.play)):mineAll;
@@ -547,7 +551,7 @@ function vPlayers(t){
     body=`<div class="panel"><div class="phero">${pr.photo?`<img class="phimg" src="${esc(pr.photo)}" alt="">`:av(st.player,84)}<div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">${pr.num!=null&&pr.num!==""?`<span class="hnum">#${esc(String(pr.num))}</span> `:""}${esc(st.player)}</h3><div class="sub" style="color:var(--muted);font-size:14px">${isCoach(pr)?"Coach · ":""}${esc(t.name)} · tagged in ${mine.length} clips across ${byGall.length} games${pr.note?" · "+esc(pr.note):""}</div>
       <div class="kpis"><div class="kpi"><b>${mine.length}</b><small>clips</small></div><div class="kpi"><b style="color:var(--S)">${mine.filter(c=>c.tier==="S").length}</b><small>S tier</small></div><div class="kpi"><b style="color:#FFD766">${inTop}</b><small>in a Top 5</small></div><div class="kpi"><b>${mine.filter(c=>c.finished).length}</b><small>finished</small></div></div>
       <button class="btn small" id="reelBtn" style="margin-top:6px">🎬 ${st.reel?"Hide season reel":"Season reel"}</button></div></div>
-      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
+      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>{const g=data.hlgame[c.game]||{};return clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")+`<span class="gopp">${esc(g.opp||g.name||"")} · </span>`})})||'<p class="empty">No clips tagged yet.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
   }else body=`<p class="empty">No players yet. Add the roster in Teams &amp; folders.</p>`;
   return top("By player",`${esc(t.name)} · one clip can tag several players`)+strip+body;
 }
@@ -581,6 +585,12 @@ function vAll(t){
 /* ---------- Home stream versions (2026-12-10): tick camera clips -> Claude finds the same moment in the home game stream ----------
    hlclip.wantStream (tick), streamWeb/streamThumb/streamAt (found), streamMiss (couldn't find, note) ; hlgame.noStream = no stream file yet */
 const sState=c=>c.streamWeb?"ready":c.streamMiss?"miss":c.wantStream?"wait":"";
+/* player / coach / team pages: clips grouped by tier (2026-12-10); card(c) draws one clip */
+function tierGroups(cs,card){
+  const rows=[...TIERS.map(([k,n])=>[k,n,cs.filter(c=>c.tier===k)]),["","Not ranked yet",cs.filter(c=>!c.tier||!TC[c.tier])]].filter(x=>x[2].length);
+  return rows.map(([k,n,r])=>`<div class="ggroup tgroup"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small></h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
+const gGroup=()=>st.pgroup||localStorage.getItem("hl.pgroup")||"tier";
+const groupSw=()=>`<div class="gseg" role="group" aria-label="Group clips"><button data-pgroup="tier" aria-pressed="${gGroup()==="tier"}">By tier</button><button data-pgroup="game" aria-pressed="${gGroup()==="game"}">By game</button></div>`;
 function vStream(t){
   const hg=Object.values(data.hlgame).filter(g=>g.team===t.id&&!g.away).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.name||"").localeCompare(b.name||""));
   const all=hg.flatMap(g=>clipsAll().filter(c=>c.game===g.id&&live(c)));
@@ -706,6 +716,7 @@ function render(){
   v.querySelectorAll("[data-favp]").forEach(b=>b.onclick=()=>{st.fav=b.dataset.favp;render()});
   v.querySelectorAll("[data-dl]").forEach(b=>b.onclick=e=>{e.stopPropagation();dl(data.hlclip[b.dataset.dl])});
   v.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>openClip(b.dataset.clip));
+  v.querySelectorAll("[data-pgroup]").forEach(b=>b.onclick=()=>{st.pgroup=b.dataset.pgroup;localStorage.setItem("hl.pgroup",st.pgroup);render()});
   v.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{st.sf=b.dataset.sf;render()});
   v.querySelectorAll("[data-want]").forEach(b=>b.onchange=()=>{const c=data.hlclip[b.dataset.want];save("hlclip",c.id,b.checked?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})});
   v.querySelectorAll("[data-sall]").forEach(b=>b.onclick=()=>{const on=b.dataset.on==="1";clipsAll().filter(c=>c.game===b.dataset.sall&&live(c)&&!c.streamWeb).forEach(c=>{if(!!c.wantStream!==on)save("hlclip",c.id,on?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})})});
