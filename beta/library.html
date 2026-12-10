@@ -518,7 +518,7 @@ const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let posts={}, libx={}, settings={categories:[],stages:[],people:[]}, me=null, store=null, auth=null;
 let base={photos:[],pgames:[],videos:[],brand:[],sounds:null,comm:null};
-let st={view:"reels", cat:"", show:"posted", sort:"new", who:"", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
+let st={view:"reels", cat:"", show:"posted", sort:"new", who:"", layout:"cat", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
 
 /* ---------- storage ---------- */
 function fsStore(fdb){
@@ -690,13 +690,17 @@ function postFilters(kind){
   return `<div class="fddwrap" data-fdd="Category"><button data-cat="" aria-pressed="${!st.cat}">All <small>${all.filter(isPosted).length}</small></button>${cs.map(c=>`<button data-cat="${c.id}" aria-pressed="${st.cat===c.id}">${esc(c.name)} <small>${all.filter(p=>p.category===c.id&&isPosted(p)).length}</small></button>`).join("")}
    <span class="wlab">Show</span>${[["posted","Posted"],["all","Everything, incl. upcoming"],["fav","★ My favourites"],["favany","★ Anyone's favourites"],["nofile","No final file yet"],["music","Trending music"],["nomusicset","Music not marked yet"]].map(([k,l])=>`<button data-show="${k}" aria-pressed="${st.show===k}">${l}</button>`).join("")}
    <span class="wlab">Person</span><button data-who="" aria-pressed="${!st.who}">Everyone</button>${personOpts(all)}
+   ${kind==="reel"?`<span class="wlab">Layout</span><button data-layout="cat" aria-pressed="${st.layout!=="all"}">By category</button><button data-layout="all" aria-pressed="${st.layout==="all"}">All in one list</button>`:""}
    <span class="wlab">Sort</span>${SORTS.map(([k,l])=>`<button data-sort="${k}" aria-pressed="${st.sort===k}">${l}</button>`).join("")}</div>`;
 }
 function vReels(){
   const list=filterPosts(libPosts("reel"));
   const c=st.cat?catOf({category:st.cat}):null;
-  return top("Reels",`Every video from the calendar · ${list.length} shown`,(c?driveBtn(c.name):"")+searchBox("Search reels…"))+postFilters("reel")
-    +(list.length?`<div class="lgrid">${list.map(p=>postCard(p,"")).join("")}</div>`:'<p class="empty">Nothing matches.</p>');
+  const head=top("Reels",`Every video from the calendar · ${list.length} shown`,(c&&st.layout==="all"?driveBtn(c.name):"")+searchBox("Search reels…"))+postFilters("reel");
+  if(st.layout==="all")return head+(list.length?`<div class="lgrid">${list.map(p=>postCard(p,"")).join("")}</div>`:'<p class="empty">Nothing matches.</p>');
+  /* by category: one section per content type, each sorted the way you picked */
+  const groups=st.cat?[[c,list]]:reelCats().map(x=>[x,list.filter(p=>p.category===x.id)]).concat([[{name:"Other",color:"#5B4799"},list.filter(p=>!cats().some(x=>x.id===p.category))]]).filter(x=>x[1].length);
+  return head+(groups.map(([g,ps])=>`<section class="lsec" style="--c:${esc(g.color)}"><h3><i></i>${esc(g.name)} <small>${ps.length}</small>${driveBtn(g.name)}</h3><div class="lgrid">${ps.map(p=>postCard(p,"")).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
 }
 function vPosts(){
   const list=filterPosts(libPosts("post"));
@@ -883,6 +887,7 @@ function render(){
   rvAfter(keepV,tVal,tFoc);
   v.querySelectorAll("[data-post]").forEach(b=>b.onclick=e=>{const f=e.target.closest("[data-lfav]");if(f){e.stopPropagation();const p=posts[f.dataset.lfav];if(p)toggleFav(p);return}openPost(b.dataset.post)});
   v.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{st.who=b.dataset.who;render()});
+  v.querySelectorAll("[data-layout]").forEach(b=>b.onclick=()=>{st.layout=b.dataset.layout;render()});
   v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
   v.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{st.show=b.dataset.show;render()});
   v.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{st.sort=b.dataset.sort;render()});
