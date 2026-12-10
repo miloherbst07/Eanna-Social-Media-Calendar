@@ -208,6 +208,11 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
 .side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto;max-height:calc(100dvh - 32px);overscroll-behavior:contain;min-height:0}
 .side2>*{flex:none}
+.swrap{display:flex;flex-direction:column;gap:6px}.swrap .clip{width:100%}
+.stick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;line-height:1.3}
+.stick input{width:18px;height:18px;accent-color:#FFC21A;flex:none}.stick.wait{border-color:#FFC21A;color:#FFD766}.stick.ready{border-color:#3ecf8e;color:#7ff0b8}.stick.miss{border-color:#ff7a6b;color:#ffb0a6}.stick a{color:inherit}
+.snote{font-size:13px;color:var(--muted);margin:0 0 10px}.ggroup h4 .btn{margin-left:8px;vertical-align:middle}
+.verseg{position:absolute;left:12px;top:12px;z-index:3;display:flex;border-radius:999px;background:rgba(0,0,0,.6);padding:3px}.verseg button{border:0;background:none;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer}.verseg button[aria-pressed="true"]{background:#FFC21A;color:#141650}
 .roles{display:flex;flex-direction:column;gap:10px}.rrow{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)}.rname{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.rolet{color:#FFC21A;font-weight:700}
 .ttl{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.ttl h3{flex:1 1 220px}.tedit{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer;flex:none}.tin{flex:1 1 100%;font:inherit;font-size:16px;font-weight:600;padding:9px 12px;border-radius:10px;background:#1d2068;color:#fff;border:1px solid #FFC21A}
 .shotsel{display:flex;gap:8px;flex-wrap:wrap}.shotsel select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;background:#1d2068!important;color:#fff!important;-webkit-text-fill-color:#fff;border:1px solid rgba(255,255,255,.22);color-scheme:dark;min-width:150px;flex:1 1 150px}.shotsel select option{background:#fff;color:#141650}
@@ -473,11 +478,11 @@ const unsureClips=t=>teamClips(t).filter(c=>(c.unsure||[]).length);
 const teamOnly=t=>teamClips(t).filter(c=>!(c.players||[]).length&&!(c.unsure||[]).length);
 
 /* ---------- nav ---------- */
-const VIEWS=[["games","By game","i-game"],["players","By player","i-player"],["favs","Favourites","i-heart"],["all","All clips","i-all"],["top5","Top 5s","i-star"],["sounds","Sounds","i-sound"],["manage","Teams & folders","i-folder"],["bin","Removed","i-bin"]];
+const VIEWS=[["games","By game","i-game"],["players","By player","i-player"],["favs","Favourites","i-heart"],["all","All clips","i-all"],["top5","Top 5s","i-star"],["stream","Stream versions","i-all"],["sounds","Sounds","i-sound"],["manage","Teams & folders","i-folder"],["bin","Removed","i-bin"]];
 function renderNav(){const t=curTeam();const tid=t?.id;
   const badge={games:tid?teamClips(tid).filter(isNew).length:0,all:tid?teamClips(tid).filter(c=>!c.tier).length:0,players:tid?unsureClips(tid).length:0,bin:clipsAll().filter(c=>c.removed).length};
-  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>`${n===6?'<div class="shead">MANAGE</div>':""}<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${badge[k]?`<em class="${k==="bin"?"q":""}" title="${k==="games"?"new since your last visit":k==="all"?"not tiered yet":k==="players"?"unsure players":"removed"}">${badge[k]}</em>`:""}</button>`).join("");
-  $("#ptabs").innerHTML=VIEWS.filter(v=>v[0]!=="bin"&&v[0]!=="sounds").map(([k,l,i])=>`<button data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${({games:"Games",players:"Players",favs:"Faves",all:"All clips",top5:"Top 5s",sounds:"Sounds",manage:"Folders"})[k]}</button>`).join("");
+  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>`${k==="manage"?'<div class="shead">MANAGE</div>':""}<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${badge[k]?`<em class="${k==="bin"?"q":""}" title="${k==="games"?"new since your last visit":k==="all"?"not tiered yet":k==="players"?"unsure players":"removed"}">${badge[k]}</em>`:""}</button>`).join("");
+  $("#ptabs").innerHTML=VIEWS.filter(v=>v[0]!=="bin"&&v[0]!=="sounds").map(([k,l,i])=>`<button data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${({games:"Games",players:"Players",favs:"Faves",all:"All clips",top5:"Top 5s",stream:"Stream",sounds:"Sounds",manage:"Folders"})[k]}</button>`).join("");
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{setMenu(false);st.view=b.dataset.view;st.player=st.view==="players"?st.player:"";render();scrollTo(0,0)});
   $("#teamsw").innerHTML=t?`${teamDot(t)}<span><b>${esc(t.name)}</b><small>${teamClips(t.id).length} clips · switch team</small></span><span class="car">▾</span>`:`<span><b>No teams yet</b></span>`;
   $("#teamsw").setAttribute("aria-expanded",st.teamMenu);$("#teammenu").hidden=!st.teamMenu;
@@ -573,6 +578,20 @@ function vAll(t){
   return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…"))+`<div class="fddwrap" data-fdd="Show">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}<span class="wlab">Play type</span>${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
    <div class="grid">${cs.slice(0,lim).map(c=>clipCard(c,{raw:1,prefix:`<span style="color:var(--muted)">${esc(data.hlgame[c.game]?.name||"")} · </span>`})).join("")||'<p class="empty">No clips match.</p>'}</div>${cs.length>lim?`<p><button class="btn ghost" id="showAll">Show all ${cs.length}</button></p>`:""}`;
 }
+/* ---------- Home stream versions (2026-12-10): tick camera clips -> Claude finds the same moment in the home game stream ----------
+   hlclip.wantStream (tick), streamWeb/streamThumb/streamAt (found), streamMiss (couldn't find, note) ; hlgame.noStream = no stream file yet */
+const sState=c=>c.streamWeb?"ready":c.streamMiss?"miss":c.wantStream?"wait":"";
+function vStream(t){
+  const hg=Object.values(data.hlgame).filter(g=>g.team===t.id&&!g.away).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.name||"").localeCompare(b.name||""));
+  const all=hg.flatMap(g=>clipsAll().filter(c=>c.game===g.id&&live(c)));
+  const n=k=>all.filter(c=>sState(c)===k).length,f=st.sf||"";
+  const F=[["","All home clips",all.length],["wait","Ticked, waiting",n("wait")],["ready","Stream version ready",n("ready")],["miss","Couldn’t find",n("miss")]];
+  return top("Home stream versions",`${esc(t.name)} · tick the camera clips you also want from the game stream. Claude finds the same moment, cuts it and it shows on the clip as “Stream”.`)+
+  `<div class="gchips" style="margin-bottom:14px">${F.map(([k,l,c])=>`<button class="gchip" data-sf="${k}" aria-pressed="${f===k}">${l} <small>${c}</small></button>`).join("")}</div>`+
+  hg.map(g=>{const cs=sortClips(clipsAll().filter(c=>c.game===g.id&&live(c)&&(!f||sState(c)===f)));if(!cs.length)return"";const tk=cs.filter(c=>c.wantStream).length;
+    return `<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips · ${tk} ticked</small> <button class="btn ghost small" data-sall="${esc(g.id)}" data-on="${tk<cs.length?1:0}">${tk<cs.length?"Tick all":"Untick all"}</button></h4>${g.noStream?`<p class="snote">No stream of this game yet. Ticks are kept; they get done once the stream is added.</p>`:""}
+    <div class="grid">${cs.map(c=>{const sx=sState(c);return `<div class="swrap">${clipCard(c,{raw:1})}<label class="stick ${sx}"><input type="checkbox" data-want="${esc(c.id)}" ${c.wantStream||c.streamWeb?"checked":""}> ${sx==="ready"?"✓ Stream version ready":sx==="miss"?"Couldn’t find it"+(c.streamMiss&&c.streamMiss!==true?": "+esc(c.streamMiss):""):sx==="wait"?"Ticked · Claude will find it":"Add home stream version"}</label></div>`}).join("")}</div></div>`}).join("")||'<p class="empty">Nothing here.</p>';
+}
 function vTop5(t){
   const gs=games(t.id);
   const s5=(t.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
@@ -605,7 +624,7 @@ function vBin(){
 }
 
 /* ---------- clip viewer ---------- */
-function openClip(id){st.open=id;renderModal()}
+function openClip(id){if(st.open!==id)st.mver="";st.open=id;renderModal()}
 function renderModal(){
   const c=st.open&&data.hlclip[st.open];const host=$("#modalHost");
   if(!c){host.innerHTML="";document.body.style.overflow="";return}
@@ -614,7 +633,7 @@ function renderModal(){
   const ps=c.players||[],others=ro.filter(p=>!ps.includes(p.name));
   const sl=Object.values(sounds).sort((a,b)=>((c.sounds||[]).includes(b.id))-((c.sounds||[]).includes(a.id))||a.title.localeCompare(b.title));
   host.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
-   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.web?`<video src="${esc(c.web)}" ${c.thumb?`poster="${esc(c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
+   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.streamWeb?`<div class="verseg" role="group" aria-label="Version"><button data-mver="" aria-pressed="${st.mver!=="s"}">Camera</button><button data-mver="s" aria-pressed="${st.mver==="s"}">Stream</button></div>`:""}${c.web||c.streamWeb?`<video src="${esc(st.mver==="s"&&c.streamWeb?c.streamWeb:c.web)}" ${(st.mver==="s"?c.streamThumb:c.thumb)?`poster="${esc(st.mver==="s"?c.streamThumb:c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
    <div class="side2">
     <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
@@ -625,6 +644,7 @@ function renderModal(){
       ${others.length?`<details style="margin-top:8px"><summary class="chip" style="cursor:pointer">＋ Tag player</summary><div class="pchips" style="margin-top:8px">${others.map(p=>`<button class="pchip" data-tag="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}</div></details>`:""}</div>
     ${ps.length>1?`<div><div class="lab">Who did what <span style='text-transform:none;letter-spacing:0;font-weight:500'>· tap each player's part (e.g. pass = Assist)</span></div><div class="roles">${ps.map(p=>`<div class="rrow"><span class="rname">${av(p,24)}${esc(p)}</span><div class="pls">${PLAYS.map(([k,l])=>`<button data-role-p="${esc(p)}" data-role-k="${k}" aria-pressed="${(roleOf(c,p)||[]).includes(k)}">${l}</button>`).join("")}</div></div>`).join("")}</div></div>`:""}
     <div><div class="lab">Play type ${Array.isArray(c.plays)?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed from the clip name</span>"}</div><div class="pls">${PLAYS.map(([k,l])=>`<button data-play-t="${k}" aria-pressed="${playsOf(c).includes(k)}">${l}</button>`).join("")}</div></div>
+    ${!g.away?`<div><div class="lab">Home stream version</div><label class="stick inm ${sState(c)}"><input type="checkbox" id="mWant" ${c.wantStream||c.streamWeb?"checked":""} ${c.streamWeb?"disabled":""}> ${c.streamWeb?`✓ Ready · <a href="${esc(c.streamWeb)}" download target="_blank" rel="noopener">download stream version</a>`:c.streamMiss?"Couldn’t find it"+(c.streamMiss!==true?": "+esc(c.streamMiss):""):c.wantStream?"Ticked · Claude will find it":"Add the home stream version of this clip"}</label></div>`:""}
     <div><div class="lab">Shot type ${c.shot&&c.shot.type?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed</span>"}</div><div class="shotsel"><select id="mShot">${SHOTS.map(([k,l])=>`<option value="${k}" ${shotOf(c).type===k?"selected":""}>${l}</option>`).join("")}</select><select id="mSub"><option value="">Kind…</option>${((SHOTS.find(x=>x[0]===shotOf(c).type)||[,,[]])[2]).map(x=>`<option ${shotOf(c).sub===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></div>
     <div><div class="lab">Used in a post</div><div class="postl">${(c.posts||[]).map(id=>{const p=posts[id];return `<div class="pr">📅 <span><b>${esc(p?.title||"A post")}</b><br><small>${esc(p?.date||"")}${p?.status?" · "+esc(p.status):""}</small></span><button data-unpost="${esc(id)}" aria-label="Unlink">✕</button></div>`}).join("")}
       ${Object.keys(posts).length?`<select class="inp" id="mpost"><option value="">＋ Link to a calendar post…</option>${Object.values(posts).filter(p=>!(c.posts||[]).includes(p.id)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200).map(p=>`<option value="${esc(p.id)}">${esc(p.date)} · ${esc(p.title)}</option>`).join("")}</select>`:'<span class="empty" style="padding:0">Calendar posts show here once you’re signed in.</span>'}</div></div>
@@ -645,6 +665,8 @@ $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   host.querySelectorAll("[data-role-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.roleP,k=b.dataset.roleK,r={...(c.roles||{})},cur=r[p]||[];r[p]=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k];if(!r[p].length)delete r[p];const all=playsOf(c);const o={roles:r};if(!cur.includes(k)&&!all.includes(k))o.plays=[...all,k];save("hlclip",c.id,o)});
   host.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{const s=b.dataset.snd;const cur=c.sounds||[];save("hlclip",c.id,{sounds:cur.includes(s)?cur.filter(x=>x!==s):[...cur,s]})});
   {const te=host.querySelector("#mTitleEd"),th=host.querySelector("#mTitle");if(te&&th)te.onclick=()=>{const box=th.parentElement;box.innerHTML=`<input id="mTitleIn" class="tin" value="${esc(c.title)}" aria-label="Clip title"><button class="btn small" id="mTitleOk">Save</button><button class="btn ghost small" id="mTitleNo">Cancel</button>`;const i=box.querySelector("#mTitleIn");i.focus();i.select();const done=v=>{if(v!=null&&v.trim()&&v.trim()!==c.title){save("hlclip",c.id,{title:v.trim()});toast("Title saved")}openClip(c.id)};box.querySelector("#mTitleOk").onclick=()=>done(i.value);box.querySelector("#mTitleNo").onclick=()=>done(null);i.onkeydown=e=>{if(e.key==="Enter")done(i.value);if(e.key==="Escape")done(null)}}}
+  {const mw=host.querySelector("#mWant");if(mw)mw.onchange=()=>save("hlclip",c.id,mw.checked?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false});
+   host.querySelectorAll("[data-mver]").forEach(b=>b.onclick=()=>{st.mver=b.dataset.mver;renderModal()})}
   {const ms=host.querySelector("#mShot"),mb=host.querySelector("#mSub");if(ms){ms.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:""}});mb.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:mb.value}})}}
   host.querySelectorAll("[data-play-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.playT,cur=playsOf(c);save("hlclip",c.id,{plays:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]})});
   host.querySelectorAll("[data-unpost]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{posts:(c.posts||[]).filter(x=>x!==b.dataset.unpost)}));
@@ -662,7 +684,7 @@ function bindResolve(host){host.querySelectorAll("[data-res]").forEach(b=>b.oncl
   const players=p&&!(c.players||[]).includes(p)?[...(c.players||[]),p]:(c.players||[]);save("hlclip",c.id,{players,unsure:(c.unsure||[]).filter(x=>x!==u)});if(p)toast(`Tagged ${p}`)})}
 
 /* ---------- Home / Away + shot type filter ---------- */
-function renderFilt(){const h=$("#hlfilt");if(!h)return;if(["manage","bin","sounds"].includes(st.view)){h.innerHTML="";return}
+function renderFilt(){const h=$("#hlfilt");if(!h)return;if(["manage","bin","sounds","stream"].includes(st.view)){h.innerHTML="";return}
   const subs=(SHOTS.find(x=>x[0]===st.shot)||[,,[]])[2];
   h.innerHTML=`<div class="seg" role="group" aria-label="Home or away">${[["","All games"],["home","Home"],["away","Away"]].map(([k,l])=>`<button data-venue="${k}" aria-pressed="${st.venue===k}">${l}</button>`).join("")}</div>
    <select id="fShot" aria-label="Shot type"><option value="">All shot types</option>${SHOTS.map(([k,l])=>`<option value="${k}" ${st.shot===k?"selected":""}>${l}</option>`).join("")}</select>
@@ -679,11 +701,14 @@ function render(){
   renderNav();const t=curTeam();const v=$("#view");renderFilt();
   if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;return}
   const act=document.activeElement&&document.activeElement.id==="q";
-  v.innerHTML={games:()=>vGames(t),players:()=>vPlayers(t),favs:()=>vFavs(t),all:()=>vAll(t),top5:()=>vTop5(t),sounds:()=>vSounds(t),manage:()=>vManage(t),bin:vBin}[st.view]();
+  v.innerHTML={games:()=>vGames(t),players:()=>vPlayers(t),favs:()=>vFavs(t),all:()=>vAll(t),top5:()=>vTop5(t),stream:()=>vStream(t),sounds:()=>vSounds(t),manage:()=>vManage(t),bin:vBin}[st.view]();
   v.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(data.hlclip[b.dataset.fav])});
   v.querySelectorAll("[data-favp]").forEach(b=>b.onclick=()=>{st.fav=b.dataset.favp;render()});
   v.querySelectorAll("[data-dl]").forEach(b=>b.onclick=e=>{e.stopPropagation();dl(data.hlclip[b.dataset.dl])});
   v.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>openClip(b.dataset.clip));
+  v.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{st.sf=b.dataset.sf;render()});
+  v.querySelectorAll("[data-want]").forEach(b=>b.onchange=()=>{const c=data.hlclip[b.dataset.want];save("hlclip",c.id,b.checked?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})});
+  v.querySelectorAll("[data-sall]").forEach(b=>b.onclick=()=>{const on=b.dataset.on==="1";clipsAll().filter(c=>c.game===b.dataset.sall&&live(c)&&!c.streamWeb).forEach(c=>{if(!!c.wantStream!==on)save("hlclip",c.id,on?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})})});
   v.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{st.play=b.dataset.play;st.showAll=false;render()});
   const ms=$("#markSeen");if(ms)ms.onclick=()=>markSeen(t.id);
   const rb=$("#reelBtn");if(rb)rb.onclick=()=>{st.reel=!st.reel;render()};
