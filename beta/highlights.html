@@ -223,7 +223,7 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 .x.fs{right:56px;font-size:18px}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
 .lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.tierbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.tierbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 @media(max-width:520px){.tierbtns{grid-template-columns:repeat(3,1fr)}}
 .tierbtns button{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:10px;padding:7px 0;font-family:var(--display);font-weight:800;font-size:22px;line-height:1}
 .tierbtns button small{display:block;font-family:var(--body);font-weight:600;font-size:10px;color:var(--muted)}
@@ -315,6 +315,12 @@ textarea.inp{min-height:70px;resize:vertical}
 .trimbox .nud button{background:rgba(255,255,255,.08);border:1px solid var(--line-strong);color:var(--ink);border-radius:7px;font:inherit;font-size:12px;font-weight:700;padding:5px 7px;cursor:pointer;min-width:34px}
 .trimbox .nud button:hover{border-color:rgba(255,255,255,.35)}
 .trimbox.on .lab .tst{color:var(--orange,#FF5A00)}
+.th .techb{position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:#D9465F;color:#fff;padding:2px 6px;border-radius:5px}
+.th .techb.up{bottom:28px}
+.clip.tech .th::after{content:"";position:absolute;inset:0;border:3px solid #D9465F;border-radius:inherit;pointer-events:none;z-index:2}
+.tl .tlt{font-style:normal;font-family:var(--body);font-size:10.5px;font-weight:800;background:#D9465F;color:#fff;border-radius:5px;padding:1px 5px;margin-top:5px;letter-spacing:0}
+h4 .tlt{font-size:12px;font-weight:800;color:#FF8A9C;margin-left:6px}
+.techbox .pls{margin-top:9px}.techbox .stick.on{border-color:#D9465F;background:rgba(217,70,95,.16)}
 .th .trimb{position:absolute;right:6px;bottom:28px;font-size:10.5px;font-weight:800;background:var(--orange,#FF5A00);color:#fff;padding:1px 5px;border-radius:5px}
 
 /* Option A dropdowns (2026-12-08) */
@@ -395,8 +401,10 @@ import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, update
    Sounds = the calendar's ideas in "Sounds for Highlights" and Music › "Highlights and recaps". */
 const SOUND_TOPICS=["tp-cat-highlight","tp-music-2"];
 const KINDS=["hlteam","hlgame","hlclip","hlplayer"];
-const TIERS=[["S","Elite"],["A","Great"],["B","Good"],["C","Filler"],["T","Tech issue"]];
-const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)",T:"#D9465F"};
+const TIERS=[["S","Elite"],["A","Great"],["B","Good"],["C","Filler"]];
+const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)"};
+const TECH=[["focus","Out of focus"],["shake","Shaky"],["frame","Framing / cut off"],["light","Too dark / bad light"]],TECHN=Object.fromEntries(TECH);
+const techTxt=c=>(c.techList||[]).map(k=>TECHN[k]).filter(Boolean).join(", ");
 /* T = technical issue (focus off, not in frame, shaky...) 2026-12-10 */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -418,7 +426,7 @@ function fsStore(fdb){
   const listeners=[];
   onSnapshot(query(collection(fdb,"items"),where("kind","in",KINDS)),s=>{
     const d={hlteam:{},hlgame:{},hlclip:{},hlplayer:{}};
-    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(d[v.kind])d[v.kind][id]={...v,id}});
+    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(v.kind==="hlclip"&&v.tier==="T"){v.tier="C";v.tech=true;v.techOld=true}if(d[v.kind])d[v.kind][id]={...v,id}});
     data=d;note("");render();
   },e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"Highlights couldn't load. Reload the page to try again."));
   onSnapshot(query(collection(fdb,"items"),where("topic","in",SOUND_TOPICS)),s=>{
@@ -493,8 +501,8 @@ const initials=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
 function av(n,s=24){const f=pRec(n)?.photo;return `<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px" title="${esc(n)}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(initials(n)||"?")}</span>`}
 function pcard(p,n,on){return `<button class="pcard${p.note?" out":""}" data-fddt="${esc(p.name+(p.num!=null&&p.num!==""?" #"+p.num:""))}" data-fddn="${p.note?"":n}" data-player="${esc(p.name)}" aria-pressed="${on}"><span class="pimg">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:`<i>${esc(initials(p.name))}</i>`}</span>${p.num!=null&&p.num!==""?`<span class="pnum">${esc(String(p.num))}</span>`:""}<span class="pname">${esc(p.name)}</span><small>${p.note?esc(p.note):n+" clip"+(n===1?"":"s")}</small></button>`}
 function th(c,o={}){const top=o.rank?"":"";return `<span class="th">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:`<span class="ph">No preview</span>`}
-  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}${!c.web?'<span class="nw">web copy soon</span>':""}${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}${trimOf(c)?'<span class="trimb" title="Trimmed">✂</span>':""}<span class="dur">${fmtDur(clipLen(c))}</span></span>`}
-function clipCard(c,o={}){const ps=c.players||[];return `<button class="clip" data-clip="${esc(c.id)}">${th(c,o)}<span class="t">${o.prefix||""}${esc(c.title)}</span>
+  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}${!c.web?'<span class="nw">web copy soon</span>':""}${c.tech?`<span class="techb${c.web?"":" up"}" title="${esc(techTxt(c)||"Has tech issues")}">⚠ TECH</span>`:""}${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}${trimOf(c)?'<span class="trimb" title="Trimmed">✂</span>':""}<span class="dur">${fmtDur(clipLen(c))}</span></span>`}
+function clipCard(c,o={}){const ps=c.players||[];return `<button class="clip${c.tech?" tech":""}" data-clip="${esc(c.id)}">${th(c,o)}<span class="t">${o.prefix||""}${esc(c.title)}</span>
   <span class="m">${ps.length?`<span class="avs">${ps.slice(0,3).map(p=>av(p,22)).join("")}</span><span class="names">${esc(ps.join(", "))}</span>`:""}${(c.unsure||[]).length?`<span class="uq">? ${esc(c.unsure.join(", "))}</span>`:""}${(c.sounds||[]).length?`<span class="sn">♫ ${c.sounds.length}</span>`:""}</span></button>`}
 const teamDot=t=>`<span class="dot" style="background:${esc(t.color||"#FF5A00")}">${esc(t.short||t.name.slice(0,2))}</span>`;
 const unsureClips=t=>teamClips(t).filter(c=>(c.unsure||[]).length);
@@ -532,7 +540,7 @@ function vGames(t){
     const nn=xc.filter(isNew).length;
     return `<button class="gi" data-game="${esc(x.id)}" aria-current="${x.id===g.id}">${f?`<span class="th"><img src="${esc(f.thumb)}" alt="" loading="lazy"><span class="dur">${xc.length}</span></span>`:""}<span><b>${esc(x.name)}</b><small>${esc(x.opp||"")}${x.date?" · "+esc(x.date):""}</small></span><span class="n">${nn?`<span style="color:var(--orange);font-weight:800">${nn} new</span><br>`:""}${u?`<span style="color:#FF8FA3">${u} to tier</span>`:(x.top5||[]).length?'<span style="color:var(--S)">★ Top 5</span>':""}</span></button>`}).join("");
   const fin=cs.filter(c=>c.finished).length;
-  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow"><div class="tl" style="background:${TC[k]}">${k}<small>${n}</small></div><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
+  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow"><div class="tl" style="background:${TC[k]}">${k}<small>${n}</small>${r.filter(c=>c.tech).length?`<i class="tlt" title="Clips with tech issues">⚠ ${r.filter(c=>c.tech).length}</i>`:""}</div><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
   const un=cs.filter(c=>!c.tier),lim=st.showAll?un.length:24;
   const allNew=teamClips(t.id).filter(isNew).length;
   return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist" data-fdd="Game">${list}</div><div class="panel">
@@ -608,7 +616,7 @@ const sState=c=>c.streamWeb?"ready":c.streamMiss?"miss":c.wantStream?"wait":"";
 /* player / coach / team pages: clips grouped by tier (2026-12-10); card(c) draws one clip */
 function tierGroups(cs,card){
   const rows=[...TIERS.map(([k,n])=>[k,n,cs.filter(c=>c.tier===k)]),["","Not ranked yet",cs.filter(c=>!c.tier||!TC[c.tier])]].filter(x=>x[2].length);
-  return rows.map(([k,n,r])=>`<div class="ggroup tgroup"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small></h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
+  return rows.map(([k,n,r])=>`<div class="ggroup tgroup"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small>${r.filter(c=>c.tech).length?`<span class="tlt">⚠ ${r.filter(c=>c.tech).length} with tech issues</span>`:""}</h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
 const gGroup=()=>st.pgroup||localStorage.getItem("hl.pgroup")||"tier";
 const groupSw=()=>`<div class="gseg" role="group" aria-label="Group clips"><button data-pgroup="tier" aria-pressed="${gGroup()==="tier"}">By tier</button><button data-pgroup="game" aria-pressed="${gGroup()==="game"}">By game</button></div>`;
 function vStream(t){
@@ -669,6 +677,7 @@ function renderModal(){
     ${c.web||c.streamWeb?`<div class="trimbox" id="trimBox"><div class="lab">✂ Trim <span class="tst" id="tSt" style="text-transform:none;letter-spacing:0;font-weight:600"></span></div><div class="tbar" id="tBar" aria-label="Trim: drag either end"><div class="tsel" id="tSel"></div><div class="tph" id="tPh"></div><button class="thd" id="tH0" aria-label="Trim start (arrow keys nudge)"></button><button class="thd" id="tH1" aria-label="Trim end (arrow keys nudge)"></button></div><div class="trow"><span class="nud"><button data-tn="s" data-d="-0.5">−½</button><button data-tn="s" data-d="0.5">+½</button></span><button class="btn ghost small" id="tSet0" title="Start the clip where the video is now">⟵ Start here</button><span class="grow" id="tTxt"></span><button class="btn ghost small" id="tSet1" title="End the clip where the video is now">End here ⟶</button><span class="nud"><button data-tn="e" data-d="-0.5">−½</button><button data-tn="e" data-d="0.5">+½</button></span></div><div class="trow" style="margin-top:6px"><span style="font-size:12px;color:var(--muted);flex:1">Drag the orange ends, or play to the spot and tap Start here / End here. Saves by itself, and a trimmed copy for Download is made within about 10 minutes.</span><button class="btn ghost small" id="tReset">Reset</button></div></div>`:""}
     <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(clipLen(c))}${trimOf(c)?" (trimmed)":""}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
+    <div class="techbox"><div class="lab">Tech issues</div><label class="stick inm${c.tech?" on":""}"><input type="checkbox" id="mTech" ${c.tech?"checked":""}> ${c.tech?"⚠ Has tech issues":"Has tech issues"}</label>${c.tech?`<div class="pls">${TECH.map(([k,l])=>`<button data-tech="${k}" aria-pressed="${(c.techList||[]).includes(k)}">${l}</button>`).join("")}</div>`:""}</div>
     <div><div class="lab">Top 5 for ${esc(g.name||"this game")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-rank="${n}" aria-pressed="${rank===n-1}">${n}</button>`).join("")}${rank>=0?`<button data-rank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${rank>=0?"Picking a number moves the others down":"Pick a spot"}</span></div></div>
     <div><div class="lab">🏆 Season Top 5 · ${esc(tm.name||"")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-srank="${n}" aria-pressed="${srank===n-1}">${n}</button>`).join("")}${srank>=0?`<button data-srank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${srank>=0?"Picking a number moves the others down":"The best five of the whole season"}</span></div></div>
     <div><div class="lab">Players in this clip</div><div class="pchips">${ps.map(p=>`<button class="pchip" data-tag="${esc(p)}" aria-pressed="true" title="Tap to untag">${av(p,26)}${esc(p)} ✕</button>`).join("")}
@@ -721,6 +730,8 @@ function renderModal(){
    const md=host.querySelector(".modal");if(md)md.scrollTop=0;}
 $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   host.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{tier:b.dataset.tier}));
+  {const mt=host.querySelector("#mTech");if(mt)mt.onchange=()=>save("hlclip",c.id,mt.checked?{tech:true,techList:c.techList||[],...(c.techOld?{tier:"C"}:{})}:{tech:false,techList:[],...(c.techOld?{tier:"C"}:{})});
+   host.querySelectorAll("[data-tech]").forEach(b=>b.onclick=()=>{const k=b.dataset.tech,cur=c.techList||[];save("hlclip",c.id,{tech:true,techList:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k],...(c.techOld?{tier:"C"}:{})})})}
   host.querySelectorAll("[data-rank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.rank;let t5=(g.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlgame",g.id,{top5:t5.slice(0,5)})});
   host.querySelectorAll("[data-srank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.srank;let t5=(tm.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlteam",tm.id,{top5:t5.slice(0,5)})});
   host.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const p=b.dataset.tag;const cur=c.players||[];const o={players:cur.includes(p)?cur.filter(x=>x!==p):[...cur,p]};if(cur.includes(p)&&c.roles&&c.roles[p]){const r={...c.roles};delete r[p];o.roles=r}save("hlclip",c.id,o)});
@@ -806,6 +817,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;render
 
 /* ---------- import (used by Claude from the signed-in page: window.hl) ---------- */
 window.hl={
+  async migrateTech(){const ids=Object.values(data.hlclip).filter(c=>c.techOld).map(c=>c.id);for(const id of ids)await store.update("hlclip",id,{tier:"C",tech:true,updated:Date.now(),updatedBy:me?.name||""});return {moved:ids.length}},
   players:()=>Object.entries(data.hlplayer).map(([id,p])=>({id,name:p.name,team:p.team,photo:p.photo||""})),
   setPlayer:(id,o)=>{if(!data.hlplayer[id])throw new Error("no player "+id);return save("hlplayer",id,o)},
   counts:()=>Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])),
