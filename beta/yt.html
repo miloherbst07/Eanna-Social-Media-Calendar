@@ -494,6 +494,8 @@ a.thx,a.thx:hover{text-decoration:none;color:inherit}a.thx:hover{border-color:rg
 .vc .vf .pill{font-size:10.5px;padding:2px 7px}
 @media(max-width:760px){.board.b4{grid-template-columns:repeat(4,78vw)}}
 
+.idea .ithumb{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;padding:0;border:0;background:#000;margin-bottom:8px;cursor:pointer}.idea .ithumb img{width:100%;height:100%;object-fit:cover;display:block}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -736,7 +738,7 @@ function vIdeas(){
   return top("Ideas","Every YouTube idea, sorted into series · ★ to vote · once started it stays here with its stage",
     `<div class="seg"><button data-sort="stars" class="${st.sort==="stars"?"on":""}">Most ★</button><button data-sort="new" class="${st.sort==="new"?"on":""}">Newest</button></div><button class="btn" data-newidea>＋ Add idea</button>`)+
   (groups.length?`<div class="icols">${groups.map(([s,l])=>`<div class="icol"><h3 class="disp" style="color:${s[2]}">${esc(s[1])} <small>${l.length}</small></h3>${l.map(v=>{const mine=me&&(v.stars||[]).includes(me.name);
-    return `<div class="idea"><button class="ititle" data-open="${v.id}">${esc(v.title)}</button><div class="ift">${who(v)}<small>${esc(v.by||"")}</small><button class="star ${mine?"on":""}" data-star="${v.id}" title="${esc((v.stars||[]).join(", ")||"No votes yet")}">★ ${(v.stars||[]).length}</button></div>
+    const ith=thumbOf(v);return `<div class="idea">${ith?`<button class="ithumb" data-open="${v.id}"><img src="${esc(ith)}" alt="" loading="lazy"></button>`:""}<button class="ititle" data-open="${v.id}">${esc(v.title)}</button><div class="ift">${who(v)}<small>${esc(v.by||"")}</small><button class="star ${mine?"on":""}" data-star="${v.id}" title="${esc((v.stars||[]).join(", ")||"No votes yet")}">★ ${(v.stars||[]).length}</button></div>
     <div class="ift">${v.stage==="idea"?`<button class="btn small" data-start="${v.id}">▶ Start</button>${v.series!=="pod"?`<button class="btn small ghost" data-topod="${v.id}">🎙 Podcast topic</button>`:""}`:`<span class="pill st-${v.stage}">${STAGES[SI(v.stage)][2]} ${STAGES[SI(v.stage)][1]}</span>${v.final?.url?`<span class="pill">▶ Video ready</span>`:""}`}</div></div>`}).join("")}</div>`).join("")}</div>`:`<div class="empty">No ideas yet.</div>`);
 }
 const PIPE=[["notes","Planning","📝",["notes","script"],"Notes and script"],["shot","Making it","🎥",["shot","editing"],"Filming and editing"],["edited","Ready","✅",["edited"],"Finished, waiting to go out"],["scheduled","Out","●",["scheduled","live"],"Scheduled or live on YouTube"]];
