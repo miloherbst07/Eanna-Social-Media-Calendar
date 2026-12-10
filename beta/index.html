@@ -1388,6 +1388,7 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 .qisrc{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:12px;opacity:.8}.qisrc a{word-break:break-all;color:inherit}
 .qidup{padding:10px 12px;border-radius:10px;background:rgba(255,90,0,.15);font-size:14px}
 .qimodal .vemb{margin:0}
+.autopost{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;opacity:.8;cursor:pointer}.autopost input{width:auto;margin:0}
 /* phone ☰ menu: the glass blur on the top bar trapped the fixed menu inside the bar (57px tall) */
 body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
@@ -1838,7 +1839,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
         </div>
       </div>
       <div><label class="f" for="e-cat">Category</label><select id="e-cat"></select></div>
-      <div><label class="f" for="e-status">Stage</label><select id="e-status"></select></div>
+      <div><label class="f" for="e-status">Stage</label><select id="e-status"></select><label class="autopost"><input type="checkbox" id="e-autopost" checked> Mark Posted the day after if Scheduled</label></div>
       <div>
         <label class="f" for="e-date">Date <span style="font-weight:400" id="e-datehint">(leave empty to keep as an idea)</span></label>
         <input type="date" id="e-date">
@@ -2515,9 +2516,21 @@ function wireQuickIdea(){
   $("#qi-fav").onclick=()=>{qiState.fav=!qiState.fav;qiRender()};
   $("#qi-paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(firstUrl(t))openQuickIdea(t);else toast("No link copied. Copy a reel's link first")}catch(e){const t=prompt("Paste the link");if(t)openQuickIdea(t)}};
 }
+/* Scheduled posts turn Posted the day after their date, unless the post's "Mark Posted the day after" box is unticked (keepScheduled) */
+function autoPosted(){
+  const st=n=>(settings.statuses.find(x=>x.name.toLowerCase()===n)||{}).id;
+  const sch=st("scheduled"),pos=st("posted");if(!sch||!pos)return;
+  const today=ymd(new Date());let n=0;
+  Object.values(items).forEach(it=>{
+    if(it.kind||it.ytvid||it.draft||it.keepScheduled||it.status!==sch||!it.date||it.date>=today)return;
+    const o=Object.assign({},it,{status:pos,autoPosted:Date.now(),updated:Date.now()});items[it.id]=o;fxWrite(it.id,o);n++;
+  });
+  if(n){try{renderAll()}catch(e){}console.log("auto-posted",n)}
+}
 function extrasOnData(){
   try{wireCaptionHelper()}catch(e){}
   fxSync();
+  if(!extrasOnData.ap){extrasOnData.ap=1;setTimeout(()=>{try{autoPosted()}catch(e){console.error(e)}},1500)}
   addIdeaGo();
   if(qiState&&$("#qiscrim").classList.contains("open")&&!qiState.dup){const d=qiFindDup(qiState.url);if(d){qiState.dup=d;qiShowDup(d)}}
   const tb=new URLSearchParams(location.search).get("tab");
@@ -4519,7 +4532,7 @@ function openEditor(it,defaults,full){
   $("#e-title").value=editing.title||"";
   setReadyUI(!!editing.ready);
   fillSelect($("#e-cat"),settings.categories,editing.category,"No category");
-  fillSelect($("#e-status"),settings.statuses,editing.status,null);
+  fillSelect($("#e-status"),settings.statuses,editing.status,null);try{$("#e-autopost").checked=!editing.keepScheduled}catch(e){}
   if(!$("#e-status").value&&settings.statuses[0])$("#e-status").value=settings.statuses[0].id;
   $("#e-date").value=editing.date||"";$("#e-time").value=editing.time||"";setSlotUI(editing.time?"":editing.slot||"");$("#e-link").value=editing.link||"";$("#e-insp").value=editing.insp||"";
   renderPlatToggles(editing.platforms||[]);
@@ -4563,7 +4576,7 @@ function readEditor(){
     category:$("#e-cat").value,status:$("#e-status").value,date:$("#e-date").value,time:$("#e-time").value,slot:$("#e-time").value?"":(document.querySelector('#e-slots [aria-pressed="true"]')||{dataset:{}}).dataset.slot||"",link,insp,
     platforms:[...document.querySelectorAll('#e-plats .tog[aria-pressed="true"]')].map(b=>b.dataset.p),
     workingOn:$("#e-working").value,editedBy:$("#e-edited").value,doneBy:$("#e-done").value,workingOnMore:readMorePpl("workingOn","#e-working"),editedByMore:readMorePpl("editedBy","#e-edited"),doneByMore:readMorePpl("doneBy","#e-done"),
-    players:$("#e-players").value.trim(),caption:$("#e-caption").value,notes:$("#e-notes").value,updated:Date.now()});
+    players:$("#e-players").value.trim(),caption:$("#e-caption").value,notes:$("#e-notes").value,keepScheduled:!$("#e-autopost").checked,updated:Date.now()});
   const ps={};Object.entries(readPgridAll($("#e-pgrid"))).forEach(([p,o])=>{if(o.dp||METRICS.some(k=>o[k]!==null))ps[p]=o});
   Object.entries(editing.pstats||{}).forEach(([p,o])=>{if(!(p in ps)&&!$(`#e-pgrid .prow[data-p="${p}"]`))ps[p]=o});
   out.pstats=ps;
