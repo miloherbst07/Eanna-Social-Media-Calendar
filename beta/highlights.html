@@ -250,6 +250,14 @@ textarea.inp{min-height:70px;resize:vertical}
   .top h2{font-size:34px}
   .top .right{margin-left:0;width:100%}.search{width:100%}
   .pteams{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+  .hlfilt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+  .hlfilt .seg{display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;background:rgba(255,255,255,.04)}
+  .hlfilt .seg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.75}
+  .hlfilt .seg button[aria-pressed="true"]{background:#FFC21A;color:#141650;opacity:1}
+  .hlfilt select{font:inherit;font-size:13px;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;max-width:220px}
+  .hlfilt select option{color:#141650}
+  .hlfilt .clr{font-size:12px;opacity:.7;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+  .shotsel{display:flex;gap:8px;flex-wrap:wrap}.shotsel select{font:inherit;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.14)}.shotsel select option{color:#141650}
   .gv{grid-template-columns:1fr}
   .glist{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
   .gi{flex:none;width:auto;padding:7px 12px;border-radius:99px}
@@ -335,6 +343,7 @@ textarea.inp{min-height:70px;resize:vertical}
   <main>
     <div class="notice" id="notice" hidden></div>
     <div class="pteams" id="pteams" data-fdd="Team"></div>
+    <div class="hlfilt" id="hlfilt"></div>
     <div id="view"></div>
   </main>
 </div>
@@ -367,7 +376,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeou
 function note(t){const n=$("#notice");n.textContent=t||"";n.hidden=!t}
 
 let data={hlteam:{},hlgame:{},hlclip:{},hlplayer:{}}, sounds={}, posts={}, people=[], whoami={}, me=null, store=null;
-let st={team:localStorage.getItem("hl.team")||"", view:"games", game:"", player:"", q:"", f:"all", play:"", fav:"", open:null, sound:"", teamMenu:false};
+let st={venue:localStorage.getItem("hl.venue")||"",shot:"",sub:"",team:localStorage.getItem("hl.team")||"", view:"games", game:"", player:"", q:"", f:"all", play:"", fav:"", open:null, sound:"", teamMenu:false};
 
 /* ---------- storage: Firestore, or in-memory sample data for the local preview ---------- */
 function fsStore(fdb){
@@ -406,9 +415,18 @@ const teams=()=>Object.values(data.hlteam).sort((a,b)=>(a.order??9)-(b.order??9)
 const curTeam=()=>{const t=teams();return t.find(x=>x.id===st.team)||t[0]};
 const clipsAll=()=>Object.values(data.hlclip);
 const live=c=>!c.removed;
-const teamClips=t=>clipsAll().filter(c=>c.team===t&&live(c));
-const games=t=>Object.values(data.hlgame).filter(g=>g.team===t).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
-const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c));
+/* shot types (2026-12-10): clip.shot={type,sub}; older clips are sorted from their play tags */
+const SHOTS=[["inside","Inside shot",["Layup","Driving layup","Fast-break layup","Coast-to-coast layup","Putback","Post move","Floater","Hook shot","Reverse layup","Finger roll","Euro step"]],["dunk","Dunk",["One-hand dunk","Two-hand dunk","Putback dunk","Driving dunk","Alley-oop"]],["three","3",["Catch-and-shoot 3","Pull-up 3","Corner 3","Step-back 3","Deep 3"]],["mid","Mid-range",["Jump shot","Pull-up jumper","Fadeaway","Turnaround"]],["defence","Defence",["Steal + score","Block + score","Charge taken"]],["dribble","Dribbling",["Crossover","Behind the back","Spin move","Ankle breaker"]],["other","Other",["Assist","Celebration","Buzzer beater","Other"]]];
+const SHOTN=Object.fromEntries(SHOTS.map(x=>[x[0],x[1]]));
+const shotOf=c=>{if(c.shot&&c.shot.type)return c.shot;const p=Array.isArray(c.plays)?c.plays:PGUESS.filter(([k,r])=>r.test(c.title||"")).map(x=>x[0]);
+  const t=p.includes("dunk")?"dunk":p.includes("three")?"three":p.includes("mid")?"mid":p.includes("layup")?"inside":(p.includes("steal")||p.includes("block")||p.includes("defence"))?"defence":"other";return{type:t,sub:""}};
+const isAway=g=>!!(g&&g.away);
+const venueOK=c=>!st.venue||(st.venue==="away")===isAway(data.hlgame[c.game]);
+const shotOK=c=>{if(!st.shot)return true;const s=shotOf(c);return s.type===st.shot&&(!st.sub||s.sub===st.sub)};
+const fOK=c=>venueOK(c)&&shotOK(c);
+const teamClips=t=>clipsAll().filter(c=>c.team===t&&live(c)&&fOK(c));
+const games=t=>Object.values(data.hlgame).filter(g=>g.team===t&&(!st.venue||(st.venue==="away")===isAway(g))).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c)&&shotOK(c));
 const roster=t=>Object.values(data.hlplayer).filter(p=>p.team===t).sort((a,b)=>((a.role==="coach")-(b.role==="coach"))||(!!a.note-!!b.note)||a.name.localeCompare(b.name));
 const isCoach=p=>p&&p.role==="coach";
 const ddInner=h=>h.replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"");
@@ -420,7 +438,7 @@ const playsOf=c=>Array.isArray(c.plays)?c.plays:PGUESS.filter(([k,r])=>r.test(c.
 const seenAt=t=>{const k="hl.seen."+t;let v=+localStorage.getItem(k);if(!v){v=Date.now();localStorage.setItem(k,v)}return v};
 const isNew=c=>(c.created||0)>seenAt(c.team);
 const markSeen=t=>{localStorage.setItem("hl.seen."+t,Date.now());render()};
-const matchQ=(c,q)=>(c.title+" "+(c.players||[]).join(" ")+" "+(data.hlgame[c.game]?.name||"")+" "+(data.hlgame[c.game]?.opp||"")+" "+playsOf(c).map(k=>PL[k]).join(" ")+" "+(c.notes||"")).toLowerCase().includes(q);
+const matchQ=(c,q)=>(c.title+" "+(c.players||[]).join(" ")+" "+(data.hlgame[c.game]?.name||"")+" "+(data.hlgame[c.game]?.opp||"")+" "+playsOf(c).map(k=>PL[k]).join(" ")+" "+(SHOTN[shotOf(c).type]||"")+" "+(shotOf(c).sub||"")+" "+(c.notes||"")).toLowerCase().includes(q);
 async function dl(c){
   if(!c.web){if(c.driveUrl){open(c.driveUrl,"_blank");return}toast("The web copy isn't up yet. The original is on Google Drive.");return}
   const name=(c.title||"clip").replace(/[\\/:*?"<>|]+/g,"").trim()+".mp4";toast("Downloading "+name+"…");
@@ -492,8 +510,8 @@ function vPlayers(t){
   const strip=`<div class="pstrip" data-fdd="Player">${uq.length?`<button class="pc uns" data-fddt="Unsure" data-fddn="${uq.length}" data-player="?unsure" aria-pressed="${st.player==="?unsure"}"><span class="av" style="width:64px;height:64px">?</span>Unsure<small>${uq.length} clips</small></button>`:""}<button class="pcard teamc" data-fddt="Team (nobody tagged)" data-fddn="${teamOnly(t.id).length}" data-player="?team" aria-pressed="${st.player==="?team"}"><span class="pimg"><img src="hl/crest.png" alt=""></span><span class="pname">Team</span><small>${teamOnly(t.id).length} clips</small></button>${ro.filter(p=>!isCoach(p)).map(p=>pcard(p,count(p.name),st.player===p.name)).join("")}${ro.some(isCoach)?`<span class="pdiv wlab">Coaches</span>${ro.filter(isCoach).map(p=>pcard(p,count(p.name),st.player===p.name)).join("")}`:""}</div>`;
   let body="";
   if(st.player==="?unsure"){
-    body=`<div class="panel"><div class="ph2">Unsure <small>A name in the file could be more than one player. Pick who it is.</small></div>${uq.map(c=>`<div class="urow"><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · already tagged: ${esc((c.players||[]).join(", ")||"nobody")}</small></div>
-      <div class="acts">${c.unsure.map(u=>ro.filter(p=>p.name.split(" ")[0]===u).map(p=>`<button class="btn small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("")+`<button class="btn ghost small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="">Not a player</button>`).join("")}</div></div>`).join("")||'<p class="empty">Nothing unsure.</p>'}</div>`;
+    body=`<div class="panel"><div class="ph2">Unsure <small>A name in the file could be more than one player, or (away games) the shirt number could not be read. Pick who it is.</small></div>${uq.map(c=>`<div class="urow"><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · already tagged: ${esc((c.players||[]).join(", ")||"nobody")}</small></div>
+      <div class="acts">${c.unsure.map(u=>ro.filter(p=>!isCoach(p)&&(u==="?"||p.name.split(" ")[0]===u)).map(p=>`<button class="btn small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("")+`<button class="btn ghost small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="">${u==="?"?"Can\u2019t tell":"Not a player"}</button>`).join("")}</div></div>`).join("")||'<p class="empty">Nothing unsure.</p>'}</div>`;
   }else if(st.player==="?team"){
     const allT=sortClips(teamOnly(t.id)),tT=st.play?allT.filter(c=>playsOf(c).includes(st.play)):allT;
     const byGall=games(t.id).map(g=>[g,tT.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
@@ -594,9 +612,10 @@ function renderModal(){
     <div><div class="lab">Top 5 for ${esc(g.name||"this game")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-rank="${n}" aria-pressed="${rank===n-1}">${n}</button>`).join("")}${rank>=0?`<button data-rank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${rank>=0?"Picking a number moves the others down":"Pick a spot"}</span></div></div>
     <div><div class="lab">🏆 Season Top 5 · ${esc(tm.name||"")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-srank="${n}" aria-pressed="${srank===n-1}">${n}</button>`).join("")}${srank>=0?`<button data-srank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${srank>=0?"Picking a number moves the others down":"The best five of the whole season"}</span></div></div>
     <div><div class="lab">Players in this clip</div><div class="pchips">${ps.map(p=>`<button class="pchip" data-tag="${esc(p)}" aria-pressed="true" title="Tap to untag">${av(p,26)}${esc(p)} ✕</button>`).join("")}
-      ${(c.unsure||[]).map(u=>`<span class="pchip uq">? ${esc(u)}: who is it?</span>${ro.filter(p=>p.name.split(" ")[0]===u).map(p=>`<button class="pchip" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}`).join("")}</div>
+      ${(c.unsure||[]).map(u=>`<span class="pchip uq">${u==="?"?"Who scored?":"? "+esc(u)+": who is it?"}</span>${ro.filter(p=>!isCoach(p)&&(u==="?"||p.name.split(" ")[0]===u)).map(p=>`<button class="pchip" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}`).join("")}</div>
       ${others.length?`<details style="margin-top:8px"><summary class="chip" style="cursor:pointer">＋ Tag player</summary><div class="pchips" style="margin-top:8px">${others.map(p=>`<button class="pchip" data-tag="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}</div></details>`:""}</div>
     <div><div class="lab">Play type ${Array.isArray(c.plays)?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed from the clip name</span>"}</div><div class="pls">${PLAYS.map(([k,l])=>`<button data-play-t="${k}" aria-pressed="${playsOf(c).includes(k)}">${l}</button>`).join("")}</div></div>
+    <div><div class="lab">Shot type ${c.shot&&c.shot.type?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed</span>"}</div><div class="shotsel"><select id="mShot">${SHOTS.map(([k,l])=>`<option value="${k}" ${shotOf(c).type===k?"selected":""}>${l}</option>`).join("")}</select><select id="mSub"><option value="">Kind…</option>${((SHOTS.find(x=>x[0]===shotOf(c).type)||[,,[]])[2]).map(x=>`<option ${shotOf(c).sub===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></div>
     <div><div class="lab">Used in a post</div><div class="postl">${(c.posts||[]).map(id=>{const p=posts[id];return `<div class="pr">📅 <span><b>${esc(p?.title||"A post")}</b><br><small>${esc(p?.date||"")}${p?.status?" · "+esc(p.status):""}</small></span><button data-unpost="${esc(id)}" aria-label="Unlink">✕</button></div>`}).join("")}
       ${Object.keys(posts).length?`<select class="inp" id="mpost"><option value="">＋ Link to a calendar post…</option>${Object.values(posts).filter(p=>!(c.posts||[]).includes(p.id)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200).map(p=>`<option value="${esc(p.id)}">${esc(p.date)} · ${esc(p.title)}</option>`).join("")}</select>`:'<span class="empty" style="padding:0">Calendar posts show here once you’re signed in.</span>'}</div></div>
     <div><div class="lab">Sounds · Ideas › Highlights</div><div class="snds">${sl.map(s=>`<button class="snd" data-snd="${esc(s.id)}" aria-pressed="${(c.sounds||[]).includes(s.id)}"><b>${(c.sounds||[]).includes(s.id)?"✓ ":"♫ "}${esc(s.title)}</b><small>${s.topic==="tp-music-2"?"Music":"Highlights"}</small></button>`).join("")||'<span class="empty" style="padding:0">No highlight sounds in Ideas yet.</span>'}</div></div>
@@ -614,6 +633,7 @@ $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   host.querySelectorAll("[data-srank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.srank;let t5=(tm.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlteam",tm.id,{top5:t5.slice(0,5)})});
   host.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const p=b.dataset.tag;const cur=c.players||[];save("hlclip",c.id,{players:cur.includes(p)?cur.filter(x=>x!==p):[...cur,p]})});
   host.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{const s=b.dataset.snd;const cur=c.sounds||[];save("hlclip",c.id,{sounds:cur.includes(s)?cur.filter(x=>x!==s):[...cur,s]})});
+  {const ms=host.querySelector("#mShot"),mb=host.querySelector("#mSub");if(ms){ms.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:""}});mb.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:mb.value}})}}
   host.querySelectorAll("[data-play-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.playT,cur=playsOf(c);save("hlclip",c.id,{plays:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]})});
   host.querySelectorAll("[data-unpost]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{posts:(c.posts||[]).filter(x=>x!==b.dataset.unpost)}));
   const mp=$("#mpost");if(mp)mp.onchange=()=>{if(mp.value)save("hlclip",c.id,{posts:[...(c.posts||[]),mp.value]}).then(()=>toast("Linked to the post"))};
@@ -629,9 +649,22 @@ $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
 function bindResolve(host){host.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{const c=data.hlclip[b.dataset.res];const u=b.dataset.u,p=b.dataset.p;
   const players=p&&!(c.players||[]).includes(p)?[...(c.players||[]),p]:(c.players||[]);save("hlclip",c.id,{players,unsure:(c.unsure||[]).filter(x=>x!==u)});if(p)toast(`Tagged ${p}`)})}
 
+/* ---------- Home / Away + shot type filter ---------- */
+function renderFilt(){const h=$("#hlfilt");if(!h)return;if(["manage","bin","sounds"].includes(st.view)){h.innerHTML="";return}
+  const subs=(SHOTS.find(x=>x[0]===st.shot)||[,,[]])[2];
+  h.innerHTML=`<div class="seg" role="group" aria-label="Home or away">${[["","All games"],["home","Home"],["away","Away"]].map(([k,l])=>`<button data-venue="${k}" aria-pressed="${st.venue===k}">${l}</button>`).join("")}</div>
+   <select id="fShot" aria-label="Shot type"><option value="">All shot types</option>${SHOTS.map(([k,l])=>`<option value="${k}" ${st.shot===k?"selected":""}>${l}</option>`).join("")}</select>
+   ${st.shot?`<select id="fSub" aria-label="Kind of ${esc(SHOTN[st.shot])}"><option value="">Every kind of ${esc(SHOTN[st.shot]==="3"?"3":SHOTN[st.shot].toLowerCase())}</option>${subs.map(x=>`<option ${st.sub===x?"selected":""}>${esc(x)}</option>`).join("")}</select>`:""}
+   ${st.venue||st.shot?`<button class="clr" id="fClr">Clear</button>`:""}`;
+  h.querySelectorAll("[data-venue]").forEach(b=>b.onclick=()=>{st.venue=b.dataset.venue;localStorage.setItem("hl.venue",st.venue);const g=data.hlgame[st.game];if(g&&st.venue&&(st.venue==="away")!==isAway(g))st.game="";render()});
+  const fs=$("#fShot");fs.onchange=()=>{st.shot=fs.value;st.sub="";render()};
+  const fb=$("#fSub");if(fb)fb.onchange=()=>{st.sub=fb.value;render()};
+  const fc=$("#fClr");if(fc)fc.onclick=()=>{st.venue="";st.shot="";st.sub="";localStorage.setItem("hl.venue","");render()};
+}
+
 /* ---------- render ---------- */
 function render(){
-  renderNav();const t=curTeam();const v=$("#view");
+  renderNav();const t=curTeam();const v=$("#view");renderFilt();
   if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;return}
   const act=document.activeElement&&document.activeElement.id==="q";
   v.innerHTML={games:()=>vGames(t),players:()=>vPlayers(t),favs:()=>vFavs(t),all:()=>vAll(t),top5:()=>vTop5(t),sounds:()=>vSounds(t),manage:()=>vManage(t),bin:vBin}[st.view]();
