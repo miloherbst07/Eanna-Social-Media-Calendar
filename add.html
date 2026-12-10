@@ -9,5 +9,5 @@
 var q=new URLSearchParams(location.search),u=(q.get("u")||q.get("url")||q.get("text")||"").trim();
 if(!u){document.getElementById("m").innerHTML="The shortcut didn't send a link.<br><br><span style='font-weight:400;opacity:.8'>Open the reel's Share menu, tap <b>Copy link</b>, then in the calendar go to Ideas › <b>🔗 Paste link</b>.</span><br><br><a style='color:#FF6A00' href='beta/'>Open the calendar</a>";}
 else{try{localStorage.setItem("eanna-addidea",JSON.stringify({raw:u,at:Date.now()}))}catch(e){}
-location.replace("beta/?addidea="+encodeURIComponent(u));}
+location.replace("beta/?addidea="+encodeURIComponent(u)+"&t="+Date.now());}
 </script></body></html>
