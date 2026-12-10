@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add to Éanna Ideas</title>
+<meta name="robots" content="noindex"></head>
+<body style="background:#15173D;color:#fff;font:600 16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0">
+<p>Opening Éanna Ideas…</p>
+<script>
+/* The iPhone Shortcut "Add to Eanna Ideas" sends the shared link here (?u=...). Until the reveal the new calendar lives in beta/;
+   after the reveal change "beta/" to "./". */
+var q=new URLSearchParams(location.search),u=q.get("u")||q.get("url")||q.get("text")||"";
+location.replace("beta/?addidea="+encodeURIComponent(u));
+</script></body></html>

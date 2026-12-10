@@ -400,6 +400,43 @@ textarea.inp{min-height:70px;resize:vertical}
 .fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .fddextra{align-self:center;margin-left:6px}
 @media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
+/*extras-2026-12-10*/
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.rvcard{text-align:left;border-radius:14px;overflow:hidden;background:var(--surface-2,rgba(255,255,255,.06));border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;padding:0}
+.rvcard:hover{border-color:var(--orange)}
+.rvcard .th{aspect-ratio:16/10;background:#000 center/cover no-repeat;position:relative}
+.rvcard .th b{position:absolute;left:8px;top:8px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--orange);color:#fff}
+.rvcard .th b.ok{background:#1FA463}
+.rvcard .bd{padding:10px 12px}.rvcard .bd strong{display:block;font-size:15px}.rvcard .bd small{color:var(--muted);font-size:12px}
+.rvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.rvtabs button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.rvtabs button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.rvwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.rvwrap{grid-template-columns:1fr}}
+.rvplayer{background:#000;border-radius:14px;overflow:hidden}
+.rvplayer video{display:block;width:100%;max-height:72vh;background:#000}
+.rvbar{position:relative;height:16px;margin:8px 2px 0;border-radius:9px;background:rgba(255,255,255,.1);cursor:pointer}
+.rvbar .ph{position:absolute;top:0;bottom:0;left:0;background:rgba(255,90,0,.35);border-radius:9px;pointer-events:none}
+.rvbar i{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#FFC21A;border:2px solid #1a1440}
+.rvbar i.dn{background:#1FA463}
+.rvside{display:flex;flex-direction:column;gap:10px}
+.rvcompose{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.rvcompose textarea{width:100%;min-height:64px;border-radius:10px;padding:10px;font:inherit;background:rgba(255,255,255,.06);color:inherit;border:1px solid var(--line)}
+.rvcompose .row{display:flex;gap:8px;align-items:center}
+.rvlist{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}
+.rvc{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rvc.dn{opacity:.55}.rvc.dn .tx{text-decoration:line-through}
+.rvc .tm{flex:none;font-weight:800;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:8px;background:var(--orange);color:#fff;font-size:12.5px}
+.rvc .tx{flex:1;line-height:1.4;white-space:pre-wrap}.rvc .tx small{display:block;color:var(--muted);font-size:11.5px;white-space:normal;text-decoration:none}
+.rvc .ck{flex:none;font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);font-weight:700}
+.rvc .ck.on{background:#1FA463;border-color:#1FA463;color:#fff}
+.rvc .x{flex:none;opacity:.5;font-size:12px;padding:4px}
+.rvmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.rvmeta select{max-width:280px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px}
+.rvmeta select option{color:#111}
+.rvbtn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.rvbtn.pri{background:var(--orange);border-color:var(--orange);color:#fff}.rvbtn.ok{background:#1FA463;border-color:#1FA463;color:#fff}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -414,7 +451,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
-<symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-rev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="11" rx="2"/><path d="M16 9l5-3v9l-5-3"/><path d="M7 20h6"/></symbol><symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
 <symbol id="i-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></symbol>
 <symbol id="i-post" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M19 7v12a2 2 0 0 1-2 2H7"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></symbol>
@@ -447,7 +484,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Éanna Library (2026-12-08)
    Reels + Posts & carousels = the calendar's own entries (items with a date and no kind). The Library adds to them:
@@ -484,7 +521,11 @@ function fsStore(fdb){
     e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"The Library couldn't load. Reload the page to try again."));
   onSnapshot(query(collection(fdb,"items"),where("kind","==","libx")),s=>{const o={};s.forEach(x=>{o[x.id.slice(5)]={...x.data(),id:x.id.slice(5)}});libx=o;render()},()=>{});
   onSnapshot(doc(fdb,"config","settings"),d=>{settings={...settings,...(d.data()||{})};render()},()=>{});
+  onSnapshot(query(collection(fdb,"items"),where("kind","==","rev")),s=>{const o={};s.forEach(x=>o[x.id]={...x.data(),id:x.id});revs=o;render()},()=>{});
+  onSnapshot(query(collection(fdb,"items"),where("kind","==","revc")),s=>{const o={};s.forEach(x=>o[x.id]={...x.data(),id:x.id});revcs=o;render()},()=>{});
   return{
+    rev:(id,o)=>setDoc(doc(fdb,"items",id),{...o,kind:"rev"},{merge:true}),revc:(id,o)=>setDoc(doc(fdb,"items",id),{...o,kind:"revc"},{merge:true}),
+    revDel:id=>deleteDoc(doc(fdb,"items",id)),revcDel:id=>deleteDoc(doc(fdb,"items",id)),evt:o=>setDoc(doc(fdb,"items","evt-"+rid()),{...o,kind:"evt",at:Date.now()}).catch(()=>{}),
     post:(id,o)=>updateDoc(doc(fdb,"items",id),o),
     x:(id,o)=>setDoc(doc(fdb,"items","libx_"+id),{...o,kind:"libx"},{merge:true}),
     async xMany(rows){for(let i=0;i<rows.length;i+=400){const b=writeBatch(fdb);rows.slice(i,i+400).forEach(([id,o])=>b.set(doc(fdb,"items","libx_"+id),{...o,kind:"libx"},{merge:true}));await b.commit()}}
@@ -492,7 +533,7 @@ function fsStore(fdb){
 }
 function memStore(){
   const fire=()=>setTimeout(render);
-  return{post:(id,o)=>{Object.assign(posts[id],o);fire();return Promise.resolve()},
+  return{rev:(id,o)=>{revs[id]={...(revs[id]||{}),...o,id};fire();return Promise.resolve()},revc:(id,o)=>{revcs[id]={...(revcs[id]||{}),...o,id};fire();return Promise.resolve()},revDel:id=>{delete revs[id];fire()},revcDel:id=>{delete revcs[id];fire()},evt:()=>{},post:(id,o)=>{Object.assign(posts[id],o);fire();return Promise.resolve()},
     x:(id,o)=>{libx[id]={...(libx[id]||{}),...o,id};fire();return Promise.resolve()},
     xMany:async rows=>{rows.forEach(([id,o])=>libx[id]={...(libx[id]||{}),...o,id});fire()}};
 }
@@ -602,7 +643,7 @@ function bindDrop(id,handle){
 }
 
 /* ---------- nav ---------- */
-const VIEWS=[["reels","Reels","i-reel"],["posts","Posts & carousels","i-post"],["photos","Photos","i-photo"],["interviews","Interviews","i-mic"],["walkouts","Walkouts","i-walk"],["brand","Brand & graphics","i-brand"],["music","Music","i-music"],["sfx","Sound effects","i-sfx"],["commentary","Commentary","i-comm"],["bin","Removed","i-bin"]];
+const VIEWS=[["reels","Reels","i-reel"],["posts","Posts & carousels","i-post"],["photos","Photos","i-photo"],["interviews","Interviews","i-mic"],["walkouts","Walkouts","i-walk"],["brand","Brand & graphics","i-brand"],["music","Music","i-music"],["sfx","Sound effects","i-sfx"],["commentary","Commentary","i-comm"],["reviews","Reviews","i-rev"],["bin","Removed","i-bin"]];
 function renderNav(){
   const counts={reels:libPosts("reel").filter(isPosted).length,posts:libPosts("post").filter(isPosted).length,photos:photosAll().length,interviews:vids("interview").length,walkouts:vids("walkout").length,brand:brandAll().length,music:base.sounds?.music.length||0,sfx:base.sounds?.sfx.length||0,commentary:base.comm?.clips.length||0,
     bin:Object.values(libx).filter(x=>x.removed&&x.section!=="config").length+Object.values(posts).filter(p=>p.libHidden).length};
@@ -808,7 +849,9 @@ addEventListener("keydown",e=>{if(!st.open)return;if(e.key==="Escape"){st.open=n
 /* ---------- render ---------- */
 function render(){
   renderNav();const v=$("#view");const act=document.activeElement&&document.activeElement.id==="q";
-  v.innerHTML={reels:vReels,posts:vPosts,photos:vPhotos,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,music:vMusic,sfx:vSfx,commentary:vComm,bin:vBin}[st.view]();
+  const keepV=document.getElementById("rvVideo"),keepT=document.getElementById("rvText"),tVal=keepT?keepT.value:"",tFoc=!!keepT&&document.activeElement===keepT;
+  v.innerHTML={reviews:vReviews,reels:vReels,posts:vPosts,photos:vPhotos,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,music:vMusic,sfx:vSfx,commentary:vComm,bin:vBin}[st.view]();
+  rvAfter(keepV,tVal,tFoc);
   v.querySelectorAll("[data-post]").forEach(b=>b.onclick=()=>openPost(b.dataset.post));
   v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
   v.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{st.show=b.dataset.show;render()});
@@ -845,11 +888,83 @@ function render(){
   if(st.open)renderModal();
 }
 
+
+/* ---------- Reviews: a simple Frame.io (2026-12-10) ---------- */
+let revs={},revcs={};
+const fmtT=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+String(x).padStart(2,"0")};
+const ago=t=>{const d=(Date.now()-(t||0))/6e4;return d<1?"just now":d<60?Math.round(d)+" min ago":d<1440?Math.round(d/60)+" h ago":Math.round(d/1440)+" d ago"};
+const pidByName=n=>{const p=(settings.people||[]).find(x=>(x.name||"").trim().toLowerCase()===String(n||"").trim().toLowerCase());return p?p.id:""};
+const saveRev=(id,o)=>store.rev(id,o).catch(()=>toast("Couldn't save. Try again."));
+const saveRevc=(id,o)=>store.revc(id,o).catch(()=>toast("Couldn't save. Try again."));
+function revComments(r,v){return Object.values(revcs).filter(c=>c.rev===r.id&&(v==null||(c.v||0)===v)).sort((a,b)=>(a.t||0)-(b.t||0)||(a.at||0)-(b.at||0))}
+function vReviews(){
+  const r=st.rev&&revs[st.rev];
+  if(!r){st.rev="";const f=st.rvf||"review",all=Object.values(revs).sort((a,b)=>(b.updated||b.at||0)-(a.updated||a.at||0)),list=all.filter(x=>(x.status||"review")===f);
+    return top("Reviews","Upload a cut, everyone comments at the exact second, the editor ticks each note off.")
+      +dropZone("dropRev","Upload a cut for review","video/*")
+      +`<div class="rvtabs" style="margin-top:14px"><button data-rvf="review" aria-pressed="${f==="review"}">In review · ${all.filter(x=>(x.status||"review")==="review").length}</button><button data-rvf="approved" aria-pressed="${f==="approved"}">Approved · ${all.filter(x=>x.status==="approved").length}</button></div>`
+      +(list.length?`<div class="rvgrid">${list.map(x=>{const v=(x.versions||[]).length,last=(x.versions||[])[v-1]||{},open=revComments(x).filter(c=>!c.done).length;
+        return `<button class="rvcard" data-rvopen="${x.id}"><div class="th" style="background-image:url('${esc(last.thumb||"")}')"><b class="${x.status==="approved"?"ok":""}">${x.status==="approved"?"Approved":open?open+" to fix":"In review"}</b></div><div class="bd"><strong>${esc(x.title||"Untitled cut")}</strong><small>v${v} · ${esc(last.by||x.by||"")} · ${ago(last.at||x.at)}</small></div></button>`}).join("")}</div>`
+        :`<p class="sub" style="margin-top:14px">${f==="review"?"Nothing waiting for review. Upload a cut above.":"Nothing approved yet."}</p>`);}
+  const vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1),cur=vs[vi]||{},cs=revComments(r,vi),open=cs.filter(c=>!c.done).length;
+  const postOpts=Object.values(posts).filter(p=>p.date>=new Date(Date.now()-14*864e5).toISOString().slice(0,10)).sort((a,b)=>a.date<b.date?-1:1);
+  return `<button class="rvbtn" id="rvBack" style="margin-bottom:12px">&#8249; All reviews</button>`
+    +top(esc(r.title||"Untitled cut"),`Uploaded by ${esc(cur.by||r.by||"")} · ${ago(cur.at||r.at)} · ${open} note${open===1?"":"s"} to fix`,`<button class="rvbtn" id="rvRename">Rename</button>`)
+    +`<div class="rvtabs">${vs.map((v,i)=>`<button data-rvv="${i}" aria-pressed="${i===vi}">v${i+1}${i===vs.length-1?" (latest)":""}</button>`).join("")}</div>`
+    +`<div class="rvwrap"><div><div class="rvplayer"><div id="rvSlot" data-src="${esc(cur.url||"")}"></div></div>
+      <div class="rvbar" id="rvBar" title="Comments on the timeline"><div class="ph" id="rvPh"></div>${cs.map(c=>`<i class="${c.done?"dn":""}" data-rvseek="${c.t||0}" style="left:${cur.dur?Math.min(100,(c.t||0)/cur.dur*100):0}%" title="${fmtT(c.t)} ${esc(c.text).slice(0,60)}"></i>`).join("")}</div>
+      <div class="rvmeta">${r.status==="approved"?`<button class="rvbtn" id="rvUnapp">Approved ✓ · undo</button>`:`<button class="rvbtn ok" id="rvApp">Approve this cut</button>`}
+        <select id="rvPost" aria-label="Calendar post"><option value="">Link to a calendar post…</option>${postOpts.map(p=>`<option value="${p.id}" ${r.post===p.id?"selected":""}>${esc(fmtDate(p.date))} · ${esc(p.title)}</option>`).join("")}</select>
+        ${r.post&&posts[r.post]?`<button class="rvbtn" id="rvAttach">Use v${vi+1} as the post's final file</button>`:""}
+        <a class="rvbtn" href="${esc(cur.url||"#")}" target="_blank" rel="noopener" download>Download v${vi+1}</a>
+        <button class="rvbtn" id="rvDel" style="margin-left:auto">Delete review</button></div>
+      ${dropZone("dropRevV","Upload a new version (v"+(vs.length+1)+")","video/*")}</div>
+    <div class="rvside"><div class="rvcompose"><textarea id="rvText" placeholder="Pause where something needs changing and type the note…"></textarea>
+      <div class="row"><button class="rvbtn pri" id="rvAdd">Comment at <span id="rvAt">0:00</span></button><span class="sub" style="font-size:12px">Typing pauses the video</span></div></div>
+      <div class="rvlist">${cs.length?cs.map(c=>`<div class="rvc${c.done?" dn":""}"><button class="tm" data-rvseek="${c.t||0}">${fmtT(c.t)}</button><div class="tx">${esc(c.text)}<small>${esc(c.by||"")} · ${ago(c.at)}${c.done?` · ✓ fixed by ${esc(c.doneBy||"")}`:""}</small></div><button class="ck${c.done?" on":""}" data-rvdone="${c.id}">${c.done?"✓ Fixed":"Mark fixed"}</button>${c.by===(me?.name||"")?`<button class="x" data-rvdel="${c.id}" aria-label="Delete note">&#10005;</button>`:""}</div>`).join(""):`<p class="sub">No notes on v${vi+1} yet.</p>`}</div></div></div>`;
+}
+function rvAfter(keepV,tVal,tFoc){
+  if(st.view!=="reviews")return;const v=document;
+  v.querySelectorAll("[data-rvf]").forEach(b=>b.onclick=()=>{st.rvf=b.dataset.rvf;render()});
+  v.querySelectorAll("[data-rvopen]").forEach(b=>b.onclick=()=>{st.rev=b.dataset.rvopen;st.rvv=null;render();scrollTo(0,0)});
+  bindDrop("dropRev",async out=>{for(const f of out){const id="rev_"+rid();await saveRev(id,{title:f.name.replace(/\.\w+$/,""),versions:[{url:f.url,thumb:f.thumb||"",dur:f.dur||0,name:f.name,size:f.size||0,...by()}],status:"review",post:"",...by(),updated:Date.now()});st.rev=id;st.rvv=null}render()});
+  const r=st.rev&&revs[st.rev];if(!r)return;
+  const slot=$("#rvSlot");let vid=null;
+  if(slot){if(keepV&&keepV.dataset.src===slot.dataset.src){slot.replaceWith(keepV);vid=keepV}
+    else{vid=document.createElement("video");vid.id="rvVideo";vid.controls=true;vid.playsInline=true;vid.preload="metadata";vid.dataset.src=slot.dataset.src;vid.src=slot.dataset.src;slot.replaceWith(vid)}}
+  const at=$("#rvAt"),ph=$("#rvPh"),upd=()=>{if(!vid)return;if(at)at.textContent=fmtT(vid.currentTime);if(ph&&vid.duration)ph.style.width=(vid.currentTime/vid.duration*100)+"%"};
+  if(vid){vid.ontimeupdate=upd;vid.onloadedmetadata=()=>{upd();const vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1);if(vs[vi]&&!vs[vi].dur&&vid.duration){const nv=vs.map((x,i)=>i===vi?{...x,dur:vid.duration}:x);saveRev(r.id,{versions:nv})}};upd()}
+  const seek=t=>{if(vid){vid.currentTime=+t;vid.pause();upd()}};
+  v.querySelectorAll("[data-rvseek]").forEach(b=>b.onclick=e=>{e.stopPropagation();seek(b.dataset.rvseek)});
+  const bar=$("#rvBar");if(bar)bar.onclick=e=>{if(e.target!==bar&&e.target.id!=="rvPh")return;if(vid&&vid.duration){const x=(e.clientX-bar.getBoundingClientRect().left)/bar.clientWidth;seek(x*vid.duration)}};
+  const ta=$("#rvText");if(ta){ta.value=tVal||"";if(tFoc)ta.focus();ta.onfocus=()=>{if(vid)vid.pause()};ta.oninput=()=>{if(vid&&!vid.paused)vid.pause()};
+    ta.onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();$("#rvAdd").click()}}}
+  $("#rvAdd").onclick=async()=>{const tx=(ta.value||"").trim();if(!tx){ta.focus();return}const vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1),t=vid?Math.round(vid.currentTime*10)/10:0;
+    ta.value="";await saveRevc("revc_"+rid(),{rev:r.id,v:vi,t,text:tx,done:false,...by()});saveRev(r.id,{updated:Date.now()});
+    const up=(vs[vi]||{}).by||r.by,pid=pidByName(up);if(pid&&up!==(me?.name||""))store.evt({ev:"review",only:pid,self:true,actor:"",title:`New note on “${r.title||"your cut"}”`,message:`${me?.name||"Someone"} at ${fmtT(t)}: ${tx}`});
+    toast("Note added at "+fmtT(t))};
+  v.querySelectorAll("[data-rvdone]").forEach(b=>b.onclick=()=>{const c=revcs[b.dataset.rvdone];if(!c)return;saveRevc(c.id,{done:!c.done,doneBy:!c.done?(me?.name||""):"",doneAt:!c.done?Date.now():0})});
+  v.querySelectorAll("[data-rvdel]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}store.revcDel(b.dataset.rvdel)});
+  v.querySelectorAll("[data-rvv]").forEach(b=>b.onclick=()=>{st.rvv=+b.dataset.rvv;render()});
+  $("#rvBack").onclick=()=>{st.rev="";render()};
+  $("#rvRename").onclick=()=>{const n=prompt("Name this cut",r.title||"");if(n&&n.trim())saveRev(r.id,{title:n.trim()})};
+  const ap=$("#rvApp");if(ap)ap.onclick=()=>{saveRev(r.id,{status:"approved",approvedBy:me?.name||"",approvedAt:Date.now(),updated:Date.now()});toast("Approved")};
+  const un=$("#rvUnapp");if(un)un.onclick=()=>saveRev(r.id,{status:"review",updated:Date.now()});
+  $("#rvPost").onchange=e=>saveRev(r.id,{post:e.target.value});
+  const atc=$("#rvAttach");if(atc)atc.onclick=()=>{const p=posts[r.post],vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1),c=vs[vi];if(!p||!c)return;
+    if((p.libFiles||[]).some(f=>f.url===c.url)){toast("Already the post's final file");return}
+    savePost(p.id,{libFiles:[...(p.libFiles||[]),{t:"video",url:c.url,thumb:c.thumb||"",name:c.name||"",size:c.size||0,at:Date.now()}]}).then(()=>toast("Added to the post as its final file"))};
+  $("#rvDel").onclick=()=>{const b=$("#rvDel");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure? Delete it and its notes";return}
+    revComments(r).forEach(c=>store.revcDel(c.id));store.revDel(r.id);st.rev="";render();toast("Review deleted")};
+  bindDrop("dropRevV",async out=>{const f=out[out.length-1];const nv=[...(r.versions||[]),{url:f.url,thumb:f.thumb||"",dur:f.dur||0,name:f.name,size:f.size||0,...by()}];await saveRev(r.id,{versions:nv,status:"review",updated:Date.now()});st.rvv=nv.length-1;render()});
+}
+
 /* ---------- used by Claude from the signed-in page ---------- */
 window.lib={
   counts:()=>({posts:Object.keys(posts).length,libx:Object.keys(libx).length,photos:base.photos.length}),
   posts:()=>Object.values(posts).map(p=>({id:p.id,title:p.title,date:p.date,category:catOf(p).name,status:stageName(p.status),link:p.link||"",files:(p.libFiles||[]).length})),
   attach:async(id,files,o={})=>{const p=posts[id];if(!p)throw new Error("no post "+id);await store.post(id,{libFiles:[...(p.libFiles||[]),...files],...o,updated:Date.now()});return (p.libFiles||[]).length+files.length},
+  addReview:(o)=>{const id="rev_"+rid();return store.rev(id,{status:"review",post:"",...by(),updated:Date.now(),...o}).then(()=>id)},
   setUploader:u=>store.x("_config",{section:"config",uploader:u})
 };
 

@@ -1367,6 +1367,28 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 .pidea .pposts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .pidea .pposts button{border:1px solid var(--line,rgba(127,127,160,.3));background:none;color:inherit;font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer}
 
+/*extras-2026-12-10*/
+.wsum{margin:0 0 12px;font-weight:700}.wsum .hint{display:block;font-weight:400;margin-top:4px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.wcol{border-radius:16px;padding:14px;background:var(--card,rgba(255,255,255,.06));border:1px solid var(--line,rgba(255,255,255,.12))}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.whead b{font-size:17px}.whead span{font-size:12px;opacity:.7}
+.wbar{height:5px;border-radius:9px;background:rgba(127,127,160,.25);margin:8px 0 10px;overflow:hidden}.wbar i{display:block;height:100%;background:#FF5A00;border-radius:9px;transition:width .3s}
+.wlist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.wt{display:flex;align-items:flex-start;gap:8px;padding:8px 8px 8px 10px;border-radius:10px;background:rgba(127,127,160,.12)}
+.wt input{margin-top:3px;width:18px;height:18px;accent-color:#FF5A00;flex:none}
+.wt .wtx{flex:1;line-height:1.35}.wt .wtx small{display:block;font-size:11px;opacity:.65}
+.wt.done .wtx{text-decoration:line-through;opacity:.6}.wt .btn.icon{padding:2px 6px;min-height:0;font-size:12px}
+.wadd{display:flex;gap:6px}.wadd input{flex:1;min-width:0}
+.wfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.caphelp{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.caphelp .hint{flex-basis:100%;margin:0}
+#e-capbox{margin-top:6px;font-size:12px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchip{border:1.5px solid var(--cc);background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.qchip[aria-pressed="true"]{background:var(--cc);color:#fff}
+.qisrc{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:12px;opacity:.8}.qisrc a{word-break:break-all;color:inherit}
+.qidup{padding:10px 12px;border-radius:10px;background:rgba(255,90,0,.15);font-size:14px}
+.qimodal .vemb{margin:0}
+
 </style>
 </head>
 <body class="has-side at-home">
@@ -1466,6 +1488,7 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
       <button class="tab" role="tab" data-tab="calendar" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="lbl">Calendar</span></button>
       <button class="tab" role="tab" data-tab="ideas" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0012 3z"/></svg><span class="lbl">Ideas</span></button>
       <button class="tab" role="tab" data-tab="filming" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v9l-5-3"/></svg><span class="lbl">Filming</span></button>
+      <button class="tab" role="tab" data-tab="week" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><span class="lbl">This week</span></button>
       <button class="tab" role="tab" data-tab="goals" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span class="lbl">Goals</span></button>
       <button class="tab" role="tab" data-tab="approvals" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg><span class="lbl">For approval</span></button>
       <button class="tab" role="tab" data-tab="shoots" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg><span class="lbl">Videos shot</span></button>
@@ -1520,6 +1543,7 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
       <h2>Ideas</h2>
       <div class="seg" id="ideakind" role="group" aria-label="Idea section"></div>
       <span style="flex:1"></span>
+      <button class="btn" id="qi-paste" type="button" title="Start an idea from a link you copied">&#128279; Paste link</button>
       <button class="btn" id="newtopic">+ New topic</button>
       <button class="btn primary" id="newidea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New idea</button>
     </div>
@@ -1560,6 +1584,17 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
   </section>
 
   <!-- Goals -->
+  <section class="view" id="view-week">
+    <div class="page-head">
+      <h2>This week</h2>
+      <span class="hint" id="weektitle"></span>
+      <span style="flex:1"></span>
+      <button class="btn" id="wprev" type="button" aria-label="Previous week">&#8249;</button>
+      <button class="btn" id="wtoday" type="button">This week</button>
+      <button class="btn" id="wnext" type="button" aria-label="Next week">&#8250;</button>
+    </div>
+    <div id="weekbody"></div>
+  </section>
   <section class="view" id="view-goals">
     <div class="page-head">
       <h2>Goals</h2>
@@ -1832,7 +1867,7 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
       <div><label class="f" for="e-edited">Edited by</label><select id="e-edited"></select><div class="moreppl" data-f="editedBy"></div><button type="button" class="addppl" data-f="editedBy">+ Add another name</button></div>
       <div><label class="f" for="e-done">Done by</label><select id="e-done"></select><div class="moreppl" data-f="doneBy"></div><button type="button" class="addppl" data-f="doneBy">+ Add another name</button></div>
       <div><label class="f" for="e-players">Players featured</label><input type="text" id="e-players" placeholder="Names, comma separated"></div>
-      <div class="full"><label class="f" for="e-caption">Caption</label><textarea id="e-caption" rows="3" placeholder="Draft caption and hashtags"></textarea></div>
+      <div class="full"><label class="f" for="e-caption">Caption</label><textarea id="e-caption" rows="3" placeholder="Draft caption and hashtags"></textarea><div class="caphelp"><button type="button" class="btn" id="e-capprompt">&#10024; Copy caption prompt</button><button type="button" class="btn ghost" id="e-capclaude">Open Claude with it</button><p class="hint">Copies a prompt with the club's voice, this post's type, players and notes. Paste it into Claude, then paste the caption you like above.</p></div><textarea id="e-capbox" rows="6" hidden readonly></textarea></div>
       <div class="full"><label class="f" for="e-notes">Notes</label><textarea id="e-notes" rows="3" placeholder="Shot list, music, reminders"></textarea></div>
       <div class="sec">Results <span>Add each platform's numbers once it's been up a while. Tap DP if it didn't go up on that platform.</span></div>
       <div class="legacy" id="e-legacy" hidden></div>
@@ -1845,6 +1880,32 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
       <span class="spacer"></span>
       <button class="btn" id="e-cancel">Cancel</button>
       <button class="btn primary" id="e-save">Save</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Quick idea (shared from a phone) -->
+<div class="scrim" id="qiscrim" aria-hidden="true">
+  <div class="modal qimodal" role="dialog" aria-modal="true" aria-labelledby="qi-h">
+    <div class="modal-head"><h2 id="qi-h">New idea from a link</h2>
+      <button class="btn ghost icon" id="qi-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="full qidup" id="qi-dup" hidden></div>
+      <div class="full qisrc"><a id="qi-url" target="_blank" rel="noopener"></a><span id="qi-from"></span></div>
+      <div class="full" id="qi-play"></div>
+      <div class="full"><label class="f" for="qi-title" id="qi-tlabel">Title</label><input type="text" id="qi-title" class="title-input" placeholder="A few words, e.g. Ref travel skit"></div>
+      <div class="full" id="qi-artistwrap" hidden><label class="f" for="qi-artist">Artist</label><input type="text" id="qi-artist"></div>
+      <div class="full"><label class="f">Section</label><div class="seg" id="qi-kind" role="group" aria-label="Section"></div></div>
+      <div class="full"><label class="f">Type of content</label><div class="qchips" id="qi-topics"></div></div>
+      <div class="full"><label class="f" for="qi-note">Note <span style="font-weight:400">(optional)</span></label><input type="text" id="qi-note" placeholder="e.g. do this with the U18s"></div>
+      <div class="full"><button type="button" class="btn fav" id="qi-fav">&#9734; Favourite</button></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" id="qi-more" type="button">Save + more options</button>
+      <span class="spacer"></span>
+      <button class="btn" id="qi-cancel" type="button">Cancel</button>
+      <button class="btn primary" id="qi-save" type="button">Save idea</button>
     </div>
   </div>
 </div>
@@ -2232,11 +2293,11 @@ function startListening(){
     else if(!s.metadata.fromCache){settings=clone(DEFAULT_SETTINGS);persistSettings();renderAll()}
   },listenErr));
   unsubs.push(onSnapshot(collection(fdb,"items"),s=>{
-    const n={},r={task:{},approval:{},shoot:{},msg:{},evt:{},goal:{},aad:{},aadref:{},aadblob:{},hlteam:{},hlgame:{},hlclip:{},hlplayer:{},libx:{},ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{}};
+    const n={},r={task:{},approval:{},shoot:{},msg:{},evt:{},goal:{},aad:{},aadref:{},aadblob:{},hlteam:{},hlgame:{},hlclip:{},hlplayer:{},libx:{},ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{},wtask:{},fxlog:{},rev:{},revc:{}};
     s.forEach(d=>{const v=Object.assign({},d.data(),{id:d.id});if(v.kind&&r[v.kind])r[v.kind][d.id]=v;else n[d.id]=v});
     // Waiting notifications are sent and cleared by the GitHub job; tidy any that got stuck for over 3 days
     if(!s.metadata||!s.metadata.fromCache)Object.values(r.evt).forEach(e=>{if((e.at||0)<Date.now()-3*864e5)deleteDoc(doc(fdb,"items",e.id)).catch(()=>{})});
-    items=n;recs=r;renderAll();openDeepLink();
+    items=n;recs=r;renderAll();openDeepLink();extrasOnData();
   },listenErr));
   $("#sync").textContent=me.displayName?me.displayName.split(" ")[0]:me.email;$("#sync").classList.add("shared");
   $("#modeinfo").textContent="Signed in as "+me.email+". Changes save automatically and everyone on the list sees them live.";
@@ -2305,6 +2366,159 @@ async function confirmDeleteItem(id){
       if(d.open&&typeof renderStats==="function")renderStats()});
   });
 })();
+/*extras-2026-12-10*/
+/* ================= Super League fixtures → game-day posts =================
+   Reads the Club Hub's fixtures (updated every Monday) and adds planned posts for each upcoming Men's Super League game.
+   Home games get the full set; away games just the result graphic. Each post: id fx-<gameId>-<slot>, field fx:{game,slot,home,opp}.
+   A post someone deletes is never added again (ids kept in items/fxlog__made). If a game moves, posts still at the first stage move with it. */
+const FX_URL="https://miloherbst07.github.io/Eanna-Basketball-Hub/data/eanna-fixtures.json";
+const FX_HOME=[["trend",0,"12:00","Game day trend","Anna","Game day trend · vs {o}"],["pre",0,"15:00","Interview","Anna","Pre-game interview · vs {o}"],
+  ["res",0,"22:00","Graphic","Milo","Result graphic · vs {o}"],["hl",1,"19:00","Highlights","Clyde","Highlights · vs {o}"],["photos",2,"19:00","Carousel","Anna","Photos from the game · vs {o}"]];
+const FX_AWAY=[["res",0,"22:00","Graphic","Milo","Result graphic · away at {o}"]];
+let fxRan=false;
+function fxWrite(id,o){try{setDoc(doc(fdb,"items",id),clone(o)).catch(()=>{})}catch(e){}}
+const fxCat=n=>(settings.categories.find(c=>c.name.toLowerCase()===n.toLowerCase())||settings.categories.find(c=>c.name.toLowerCase().includes(n.toLowerCase()))||{}).id||"";
+const fxPerson=n=>(settings.people.find(p=>p.name.trim().toLowerCase()===n.toLowerCase())||{}).id||"";
+async function fxSync(force){
+  if((fxRan&&!force)||!me||!settings||!settings.categories)return;fxRan=true;
+  let d;try{d=await (await fetch(FX_URL+"?t="+Date.now(),{cache:"no-store"})).json()}catch(e){return {error:"fixtures"}}
+  const today=todayStr(),made=Object.assign({},((recs.fxlog||{})["fxlog__made"]||{}).made||{}),added=[],moved=[];
+  const games=(d.games||[]).filter(g=>g.team==="Men's Super League"&&g.d&&g.d>=today);
+  for(const g of games){
+    const home=+g.h===1,list=home?FX_HOME:FX_AWAY;
+    for(const [slot,off,time,cat,who,title] of list){
+      const id="fx-"+g.id+"-"+slot,date=ymd(addDays(parseYmd(g.d),off)),cur=items[id];
+      if(cur){if(cur.date!==date&&cur.status===(settings.statuses[0]||{}).id&&cur.fx&&cur.fx.date!==g.d){const nx=Object.assign({},cur,{date,fx:Object.assign({},cur.fx,{date:g.d}),updated:Date.now()});items[id]=nx;fxWrite(id,nx);moved.push(id)}continue}
+      if(made[id])continue;
+      const it=blankItem({id,title:title.replace("{o}",g.o),date,time,category:fxCat(cat),status:(settings.statuses[0]||{}).id||"",platforms:["instagram","tiktok","facebook"],workingOn:fxPerson(who),
+        notes:`Men's Super League · ${home?"HOME":"Away"} vs ${g.o} · tip-off ${g.tm||"tbc"}${g.v?" at "+g.v:""}. Added automatically from the fixtures.`,
+        fx:{game:g.id,slot,home,opp:g.o,date:g.d,tm:g.tm||"",venue:g.v||""},created:Date.now(),updated:Date.now()});
+      it.id=id;items[id]=it;made[id]=1;added.push(id);
+      fxWrite(id,it);
+    }
+  }
+  if(added.length){const lg={id:"fxlog__made",kind:"fxlog",made,updated:Date.now()};recs.fxlog=recs.fxlog||{};recs.fxlog[lg.id]=lg;fxWrite(lg.id,lg)}
+  if(added.length||moved.length){renderAll();toast(`Added ${added.length} game-day post${added.length===1?"":"s"} from the Super League fixtures`)}
+  return {games:games.length,added:added.length,moved:moved.length};
+}
+window.fxSync=fxSync;
+
+/* ================= Caption helper: a prompt for Claude with the club's voice ================= */
+const CLUB_VOICE=`Éanna Basketball (Griffith College Éanna), a Super League club in Rathfarnham, Dublin. Voice: proud community club, warm and energetic, Irish, never corporate. Short punchy first line that works before the "... more" cut. Celebrate players and the community, hype home games and invite people down. Plain words, a little humour where it fits, emojis sparingly (0-2). Never invent scores, stats, quotes or names: if something isn't given, leave a [placeholder].`;
+function captionPrompt(){
+  const it=readEditor(),c=catById(it.category),plats=(it.platforms||[]).map(p=>(PLATFORMS.find(x=>x.id===p)||{name:p}).name||p).join(", ")||"Instagram";
+  const lines=[`Write the social caption for this Éanna Basketball post.`,"",`Club and voice: ${CLUB_VOICE}`,"",
+    `Post: ${it.title||"Untitled"}`,`Type: ${c?c.name:"Not set"}`,it.date?`Goes out: ${longDate(it.date)}${it.time?" at "+it.time:""}`:"",`Platforms: ${plats}`,
+    it.players?`Players featured: ${it.players}`:"Players featured: none named",
+    it.fx?`Game: Men's Super League, ${it.fx.home?"home":"away"} vs ${it.fx.opp}${it.fx.tm?", tip-off "+it.fx.tm:""}${it.fx.venue?" at "+it.fx.venue:""}`:"",
+    it.notes?`Notes from the team: ${it.notes}`:"",it.insp?`Inspired by: ${it.insp}`:"",it.caption?`Current draft (improve it): ${it.caption}`:"","",
+    `Give me 3 options, each: a hook line, 1-3 short lines of body, one clear ask (e.g. come to the game, tag a teammate, follow for more), then 3-5 hashtags including #EannaBasketball${it.fx?" and #SuperLeague":""}. Keep each under 60 words. No em dashes.`];
+  return lines.filter(x=>x!=="").join("\n").replace(/\n\n\n+/g,"\n\n");
+}
+function wireCaptionHelper(){
+  const b=$("#e-capprompt");if(!b||b.dataset.w)return;b.dataset.w=1;
+  b.onclick=async()=>{const p=captionPrompt();try{await navigator.clipboard.writeText(p);toast("Prompt copied. Paste it into Claude, then paste the caption you like back here")}catch(e){const t=$("#e-capbox");t.hidden=false;t.value=p;t.select();toast("Copy the prompt from the box")}};
+  $("#e-capclaude").onclick=async()=>{try{await navigator.clipboard.writeText(captionPrompt())}catch(e){}window.open("https://claude.ai/new","_blank","noopener");toast("Prompt copied. Paste it into the new Claude chat")};
+}
+
+/* ================= This week's tasks ================= */
+const WEEK_CORE=["Milo","Anna","Clyde"];
+let weekStart=wkMonday(todayStr());
+function wkMonday(ds){const d=parseYmd(ds);return ymd(addDays(d,-((d.getDay()+6)%7)))}
+function wtasks(week){return Object.values(recs.wtask||{}).filter(t=>t.week===week)}
+function weekPeople(week){
+  const ids=new Set(WEEK_CORE.map(fxPerson).filter(Boolean));wtasks(week).forEach(t=>{if(personById(t.person))ids.add(t.person)});
+  (JSON.parse(localStorage.getItem("eanna-week-extra")||"[]")).forEach(id=>{if(personById(id))ids.add(id)});
+  return settings.people.filter(p=>ids.has(p.id));
+}
+function saveWtask(t){t.updated=Date.now();recs.wtask=recs.wtask||{};persistRec(t)}
+function renderWeek(){
+  const box=$("#weekbody");if(!box||!settings||!settings.people)return;
+  const a=document.activeElement;if(box.contains(a)&&a.tagName==="INPUT"&&a.type==="text"&&a.value)return;
+  const wk=weekStart,end=ymd(addDays(parseYmd(wk),6)),list=wtasks(wk),thisWk=wkMonday(todayStr());
+  $("#weektitle").textContent=(wk===thisWk?"This week":wk>thisWk?"Next week"+(ymd(addDays(parseYmd(thisWk),7))===wk?"":" +"):"Past week")+` · ${shortDate(wk)} – ${shortDate(end)}`;
+  const ppl=weekPeople(wk),done=list.filter(t=>t.done).length;
+  const col=p=>{const ts=list.filter(t=>t.person===p.id).sort((x,y)=>(x.order||0)-(y.order||0)),dn=ts.filter(t=>t.done).length;
+    return `<div class="wcol"><div class="whead"><b>${esc(p.name)}</b><span>${ts.length?`${dn}/${ts.length} done`:"Nothing yet"}</span></div>
+      <div class="wbar"><i style="width:${ts.length?Math.round(dn/ts.length*100):0}%"></i></div>
+      <div class="wlist">${ts.map(t=>`<div class="wt${t.done?" done":""}"><input type="checkbox" data-wdone="${t.id}" ${t.done?"checked":""} aria-label="Done: ${esc(t.text)}"><span class="wtx" data-wedit="${t.id}">${esc(t.text)}${t.done&&t.doneBy?`<small>✓ ${esc(t.doneBy)}</small>`:""}</span><button class="btn ghost icon" data-wdel="${t.id}" aria-label="Delete task">&#10005;</button></div>`).join("")}</div>
+      <form class="wadd" data-wadd="${p.id}"><input type="text" placeholder="Add a task for ${esc(p.name)}…" aria-label="New task for ${esc(p.name)}"><button class="btn" type="submit">Add</button></form></div>`};
+  const others=settings.people.filter(p=>!ppl.includes(p));
+  box.innerHTML=`<div class="wsum">${list.length?`${done} of ${list.length} tasks done`:"No tasks for this week yet."} <span class="hint">Everyone with tasks gets a phone notification on Monday at 8am, and a reminder of what's left on Friday at 9am.</span></div>
+    <div class="wgrid">${ppl.map(col).join("")}</div>
+    <div class="wfoot">${others.length?`<select id="waddp"><option value="">+ Add a column for…</option>${others.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>`:""}
+    <button class="btn" id="wcopy" type="button">Copy last week's unfinished tasks here</button></div>`;
+  box.querySelectorAll("[data-wadd]").forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector("input"),tx=i.value.trim();if(!tx)return;
+    const n=list.filter(t=>t.person===f.dataset.wadd).length;saveWtask({id:uid("wt"),kind:"wtask",week:wk,person:f.dataset.wadd,text:tx,done:false,order:Date.now(),by:myName(),created:Date.now()});i.value="";renderWeek();
+    const ni=$(`#weekbody [data-wadd="${f.dataset.wadd}"] input`);if(ni)ni.focus()});
+  box.querySelectorAll("[data-wdone]").forEach(c=>c.onchange=()=>{const t=recs.wtask[c.dataset.wdone];if(!t)return;saveWtask(Object.assign({},t,{done:c.checked,doneBy:c.checked?myName():"",doneAt:c.checked?Date.now():0}));renderWeek()});
+  box.querySelectorAll("[data-wdel]").forEach(b=>b.onclick=()=>{const t=recs.wtask[b.dataset.wdel];if(!t)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}removeRec(t);renderWeek()});
+  box.querySelectorAll("[data-wedit]").forEach(s=>s.ondblclick=()=>{const t=recs.wtask[s.dataset.wedit];const v=prompt("Edit task",t.text);if(v&&v.trim()){saveWtask(Object.assign({},t,{text:v.trim()}));renderWeek()}});
+  const ap=$("#waddp");if(ap)ap.onchange=()=>{const ex=JSON.parse(localStorage.getItem("eanna-week-extra")||"[]");ex.push(ap.value);localStorage.setItem("eanna-week-extra",JSON.stringify(ex));renderWeek()};
+  $("#wcopy").onclick=()=>{const prev=ymd(addDays(parseYmd(wk),-7)),left=wtasks(prev).filter(t=>!t.done),have=new Set(list.map(t=>t.person+"|"+t.text));
+    let n=0;left.forEach(t=>{if(have.has(t.person+"|"+t.text))return;saveWtask({id:uid("wt"),kind:"wtask",week:wk,person:t.person,text:t.text,done:false,order:Date.now()+n,by:myName(),created:Date.now()});n++});
+    renderWeek();toast(n?`Copied ${n} unfinished task${n===1?"":"s"}`:"Nothing left over from last week")};
+}
+function wireWeek(){
+  $("#wprev").onclick=()=>{weekStart=ymd(addDays(parseYmd(weekStart),-7));renderWeek()};
+  $("#wnext").onclick=()=>{weekStart=ymd(addDays(parseYmd(weekStart),7));renderWeek()};
+  $("#wtoday").onclick=()=>{weekStart=wkMonday(todayStr());renderWeek()};
+}
+
+/* ================= Share to Ideas (iPhone Shortcut / any link) =================
+   add.html?u=<shared text or link> → beta/?addidea=<...>. Opens a quick "New idea" card. */
+let addIdeaRaw=new URLSearchParams(location.search).get("addidea");
+const firstUrl=s=>((s||"").match(/https?:\/\/[^\s"'<>]+/)||[])[0]||"";
+const normUrl=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\.|^m\./,"")+x.pathname).replace(/\/+$/,"").toLowerCase()}catch(e){return (u||"").toLowerCase()}};
+let qiState=null;
+function openQuickIdea(raw){
+  const url=firstUrl(raw);let txt=(raw||"").replace(url,"").replace(/\s+/g," ").trim();if(/check (this|out)|on tiktok|on instagram|shared|watch this|^see /i.test(txt)||txt.length<4)txt="";
+  if(!url){toast("That share didn't include a link");return}
+  const dup=Object.values(items).find(it=>it.insp&&!it.kind&&normUrl(it.insp)===normUrl(url));
+  const last=JSON.parse(localStorage.getItem("eanna-qi-last")||"{}");
+  qiState={url,kind:last.kind||"media",topic:last.topic||"",fav:false,dup};
+  $("#qi-title").value=txt.slice(0,90);$("#qi-note").value="";$("#qi-url").textContent=url;$("#qi-url").href=url;
+  $("#qi-dup").hidden=!dup;if(dup){const by=personById(ideaBy(dup));$("#qi-dup").innerHTML=`Already in ${dup.date?"the calendar":"Ideas"}: <b>${esc(dup.title||"Untitled")}</b>${by?`, added by ${esc(by.name)}`:""}. <button type="button" class="btn" id="qi-opendup">Open it</button>`;$("#qi-opendup").onclick=()=>{closeQuickIdea();openEditor(dup)}}
+  $("#qi-play").innerHTML=vembHTML(url);qiRender();
+  $("#qiscrim").classList.add("open");$("#qiscrim").setAttribute("aria-hidden","false");
+  const ig=/instagram\.com\/([\w.]+)\/(?:p|reels?)\//i.exec(url);$("#qi-from").textContent=ig?"From @"+ig[1]:"";
+  if(/tiktok\.com/i.test(url))fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(url)).then(r=>r.json()).then(j=>{if(!$("#qi-title").value&&j.title)$("#qi-title").value=j.title.split("\n")[0].replace(/#\S+/g,"").trim().slice(0,90);if(j.author_unique_id||j.author_name)$("#qi-from").textContent="From @"+(j.author_unique_id||j.author_name)}).catch(()=>{});
+  if(!TOUCH)setTimeout(()=>$("#qi-title").focus(),40);
+}
+function qiRender(){
+  $("#qi-kind").innerHTML=IDEA_KINDS.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="${qiState.kind===k.id}">${esc(k.name)}</button>`).join("");
+  $("#qi-kind").querySelectorAll("button").forEach(b=>b.onclick=()=>{qiState.kind=b.dataset.k;qiState.topic="";qiRender()});
+  const tops=topicsList().filter(t=>t.kind===qiState.kind);if(qiState.topic&&!tops.some(t=>t.id===qiState.topic))qiState.topic="";
+  $("#qi-topics").innerHTML=tops.map(t=>`<button type="button" class="qchip" data-t="${t.id}" aria-pressed="${qiState.topic===t.id}" style="--cc:${esc(t.color)}">${esc(t.name)}</button>`).join("")+`<button type="button" class="qchip" data-t="" aria-pressed="${!qiState.topic}" style="--cc:#8A90B8">Sort later</button>`;
+  $("#qi-topics").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{qiState.topic=b.dataset.t;qiRender()});
+  $("#qi-artistwrap").hidden=qiState.kind!=="music";$("#qi-tlabel").textContent=qiState.kind==="music"?"Song":"Title";
+  $("#qi-fav").textContent=qiState.fav?"★ Favourite":"☆ Favourite";$("#qi-fav").classList.toggle("on",qiState.fav);
+}
+function closeQuickIdea(){$("#qiscrim").classList.remove("open");$("#qiscrim").setAttribute("aria-hidden","true");qiState=null}
+function saveQuickIdea(more){
+  if(!qiState)return;const title=$("#qi-title").value.trim();if(!title&&!more){toast("Give it a few words of title first");$("#qi-title").focus();return}
+  const m=myPid(),t=topicById(qiState.topic);
+  const it=blankItem({title:title||"Untitled",ideaKind:qiState.kind,topic:qiState.topic,insp:qiState.url,notes:$("#qi-note").value.trim(),by:m||"",favBy:qiState.fav&&m?[m]:[],artist:$("#qi-artist").value.trim(),fields:[]});
+  const mm=t&&/^tp-(.+)$/.exec(t.id);if(mm&&catById(mm[1]))it.category=mm[1];
+  delete it._new;persistItem(it);localStorage.setItem("eanna-qi-last",JSON.stringify({kind:qiState.kind,topic:qiState.topic}));
+  closeQuickIdea();renderAll();toast("Saved to Ideas"+(t?" · "+t.name:""));if(more)openIdea(items[it.id]);
+}
+function wireQuickIdea(){
+  $("#qi-save").onclick=()=>saveQuickIdea(false);$("#qi-more").onclick=()=>saveQuickIdea(true);$("#qi-cancel").onclick=closeQuickIdea;$("#qi-close").onclick=closeQuickIdea;
+  $("#qi-fav").onclick=()=>{qiState.fav=!qiState.fav;qiRender()};
+  $("#qi-paste").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(firstUrl(t))openQuickIdea(t);else toast("No link copied. Copy a reel's link first")}catch(e){const t=prompt("Paste the link");if(t)openQuickIdea(t)}};
+}
+function extrasOnData(){
+  try{wireCaptionHelper()}catch(e){}
+  fxSync();
+  if(addIdeaRaw&&Object.keys(items).length){const raw=addIdeaRaw;addIdeaRaw=null;history.replaceState(null,"",location.pathname+location.hash);
+    homeDone=true;enterContent();const t=document.querySelector('.tab[data-tab="ideas"]');if(t)t.click();setTimeout(()=>openQuickIdea(raw),120)}
+  const tb=new URLSearchParams(location.search).get("tab");
+  if(tb&&!extrasOnData.tabbed){extrasOnData.tabbed=1;const t=document.querySelector(`.tab[data-tab="${tb}"]`);if(t){homeDone=true;enterContent();t.click()}}
+}
+try{wireWeek();wireQuickIdea();wireCaptionHelper()}catch(e){console.error(e)}
+window.extrasOnData=extrasOnData;window.openQuickIdea=openQuickIdea;
+
 /* ---------- Tabs ---------- */
 document.querySelectorAll(".tab[data-tab]").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===t));
@@ -2313,7 +2527,7 @@ document.querySelectorAll(".tab[data-tab]").forEach(t=>t.addEventListener("click
 }));
 
 /* ---------- Rendering ---------- */
-function renderAll(){renderGoals();renderFilters();renderCalendar();renderBoard();renderFilming();renderDrafts();renderBank();renderStats();renderTasks();renderApprovals();renderShoots();renderChat();renderSettings()}
+function renderAll(){try{renderWeek()}catch(e){console.error(e)}renderGoals();renderFilters();renderCalendar();renderBoard();renderFilming();renderDrafts();renderBank();renderStats();renderTasks();renderApprovals();renderShoots();renderChat();renderSettings()}
 function visibleDated(){return Object.values(items).filter(it=>it.date&&!hiddenCats.has(it.category||"none"))}
 function itemsOn(ds){
   return visibleDated().filter(it=>it.date===ds).sort((a,b)=>sortTime(a).localeCompare(sortTime(b))||(a.created||0)-(b.created||0));
@@ -2812,7 +3026,7 @@ function vembHTML(u,sub){const v=vidInfo(u);if(!v)return "";
 async function vembPlay(btn){
   const u=btn.dataset.vplay,box=btn.closest(".vemb");let v=vidInfo(u);if(!v||!box)return;
   if(v.k==="tts"){btn.querySelector("small").textContent="Finding the video…";
-    try{const r=await fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(u));const j=await r.json();const id=(/data-video-id="(\d+)"/.exec(j.html||"")||[])[1]||j.embed_product_id;
+    try{const r=await fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(u));const j=await r.json();const id=(/(?:data-video-id="|player\/v1\/)(\d+)/.exec(j.html||"")||[])[1]||j.embed_product_id;
       if(id)v={k:"tt",name:"TikTok",src:`https://www.tiktok.com/player/v1/${id}?autoplay=1&description=1&music_info=1&rel=0`};}catch(e){}
     if(!v.src){window.open(u,"_blank","noopener");btn.querySelector("small").textContent="Opened in TikTok (short links can't always play here; paste the full link)";return}}
   const cls=v.k==="ig"?"ig":v.k==="yt"?"h":"v";

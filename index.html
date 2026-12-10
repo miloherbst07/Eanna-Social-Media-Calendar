@@ -1016,7 +1016,7 @@ body.at-home{overflow:hidden}
         <span class="uc" aria-hidden="true">
           <span class="uc-tape"><span>COMING SOON · COMING SOON · COMING SOON · COMING SOON · COMING SOON · COMING SOON · </span></span>
           <svg class="uc-cone" viewBox="0 0 64 72"><path d="M26 6h12l16 56H10z" fill="#FF6A00"/><path d="M22.5 20h19l3 11h-25zM17.6 38h28.8l3 11H14.6z" fill="#fff"/><rect x="4" y="60" width="56" height="8" rx="3" fill="#E35500"/></svg>
-          <svg class="uc-barrier" viewBox="0 0 160 90"><defs><pattern id="ucs2" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#FFC21A"/><rect x="11" width="11" height="22" fill="#15173D"/></pattern></defs><rect x="8" y="14" width="144" height="26" rx="4" fill="url(#ucs2)"/><path d="M28 40l-14 46M132 40l14 46M28 40l14 46M132 40l-14 46" stroke="#C9CBE0" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="10" r="7" fill="#FF6A00"/><circle cx="140" cy="10" r="7" fill="#FF6A00"/></svg>
+          <svg class="uc-barrier" viewBox="0 0 160 90"><defs><pattern id="ucs-aad" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#FFC21A"/><rect x="11" width="11" height="22" fill="#15173D"/></pattern></defs><rect x="8" y="14" width="144" height="26" rx="4" fill="url(#ucs-aad)"/><path d="M28 40l-14 46M132 40l14 46M28 40l14 46M132 40l-14 46" stroke="#C9CBE0" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="10" r="7" fill="#FF6A00"/><circle cx="140" cy="10" r="7" fill="#FF6A00"/></svg>
           <span class="uc-led">COMING SOON</span>
           <span class="uc-stamp">Coming soon</span>
           <span class="uc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18a7 7 0 0114 0M12 5v3M9 8h6"/></svg>Coming soon</span>
@@ -1767,7 +1767,7 @@ function startListening(){
   },listenErr));
   unsubs.push(onSnapshot(collection(fdb,"items"),s=>{
     const n={},r={task:{},approval:{},shoot:{},msg:{},evt:{}};
-    s.forEach(d=>{const v=Object.assign({},d.data(),{id:d.id});if(v.kind&&r[v.kind])r[v.kind][d.id]=v;else if(!v.kind&&!v.ytvid)n[d.id]=v});
+    s.forEach(d=>{const v=Object.assign({},d.data(),{id:d.id});if(v.kind&&r[v.kind])r[v.kind][d.id]=v;else if(!v.kind&&!v.ytvid&&!v.fx)n[d.id]=v});
     // Waiting notifications are sent and cleared by the GitHub job; tidy any that got stuck for over 3 days
     if(!s.metadata||!s.metadata.fromCache)Object.values(r.evt).forEach(e=>{if((e.at||0)<Date.now()-3*864e5)deleteDoc(doc(fdb,"items",e.id)).catch(()=>{})});
     items=n;recs=r;renderAll();
