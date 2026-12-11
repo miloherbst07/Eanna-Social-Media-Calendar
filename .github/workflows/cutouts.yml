@@ -1,0 +1,40 @@
+name: Cut out Library photos
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"   # every 10 minutes (GitHub often runs it a few minutes late)
+  workflow_dispatch:
+
+concurrency:
+  group: cutouts
+  cancel-in-progress: false
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install firebase-admin
+      - id: check
+        run: python tools/cutouts.py --check
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      # only when someone has sent photos: install the model and cut
+      - if: steps.check.outputs.work == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-birefnet-general-sam-v1
+      - if: steps.check.outputs.work == '1'
+        run: pip install "rembg[cpu]" scipy pillow-heif requests boto3
+      - if: steps.check.outputs.work == '1'
+        run: python tools/cutouts.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
