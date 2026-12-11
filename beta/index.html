@@ -1313,6 +1313,12 @@ html.glass .gate{background:radial-gradient(120% 90% at 50% 0%,#26247A 0%,#14125
 .gvhz .gvcb{border-top:0;border-left:3px solid var(--c);padding:6px 7px}
 .gvhz .gvct{color:#C9CCEB}
 .gvcell .gvcard{flex:none}
+/* week by series: cover full width on top, text underneath (2026-12-11) */
+.gvhz{display:flex;flex-direction:column}
+.gvhz .gvth{width:100%;height:auto;aspect-ratio:9/16;align-self:stretch}
+.gvhz .gvth u{top:auto;bottom:5px;right:5px;font-size:10.5px;padding:1px 6px}
+.gvhz .gvcb{border-left:0;border-top:3px solid var(--c);padding:7px 8px 8px}
+.gvhz .gvtt{overflow-wrap:normal;word-break:normal;hyphens:auto}
 .gvdcard{grid-template-columns:100px minmax(0,1fr)}
 .gvdph{min-height:0;aspect-ratio:9/16}
 .gvdph b{bottom:auto;top:6px;background:rgba(11,13,42,.72);border-radius:6px;padding:1px 6px}
