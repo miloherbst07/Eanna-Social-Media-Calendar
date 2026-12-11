@@ -4,7 +4,7 @@ The Library page saves requests as items/libx_cut-<id> {section:"cut", src, file
 This script cuts each open photo out with BiRefNet (rembg, MIT), uploads the see-through PNGs to R2
 (bucket eanna-highlights, key lib/cut/<id>.png cropped to the subject, <id>-full.png same size as the photo,
 <id>-t.png 480 px preview) and writes status "done" + png/full/thumb back (or status "failed" + err).
-keep "point" + pt {x,y} = the player someone tapped (SAM point prompt, edges from BiRefNet), "one" = only the biggest
+keep "point" + pt {x,y} = the player someone tapped (torchvision Mask R-CNN person outline, edges from BiRefNet), "one" = only the biggest
 person/object, "all" = everything the model keeps. Requests still waiting for a tap have status "mark" and are skipped.
 
   python tools/cutouts.py --check        -> prints work=1/0 to $GITHUB_OUTPUT (cheap, no model)
@@ -37,25 +37,27 @@ def cut(data, keep, pt=None):
         im.thumbnail((4000, 4000), Image.LANCZOS)
     mask = remove(im, session=cut.s, only_mask=True)
     a = np.asarray(mask.convert("L"), dtype=np.float32)
-    if keep == "point" and pt:
-        px, py = int(float(pt["x"]) * im.width), int(float(pt["y"]) * im.height)
-        if not hasattr(cut, "sam"):
-            cut.sam = new_session("sam")
-        sm = remove(im, session=cut.sam, sam_prompt=[{"type": "point", "data": [px, py], "label": 1}], only_mask=True)
-        who = np.asarray(sm.convert("L").resize(im.size)) > 128
-        lab, n = ndimage.label(who)
-        if n > 1 and lab[py, px]:
-            who = lab == lab[py, px]
-        if who.sum() < 0.002 * who.size:  # SAM found nothing useful: take the cut-out piece nearest the tap
-            solid = a > 110
-            lab, n = ndimage.label(solid)
-            if not n:
-                raise ValueError("nothing found to cut out")
-            d, (iy, ix) = ndimage.distance_transform_edt(lab == 0, return_indices=True)
-            who = lab == lab[iy[py, px], ix[py, px]]
-        a = a * ndimage.binary_dilation(who, iterations=max(3, im.width // 250))
-        keep = "point-done"
-    if keep == "one":
+    inst = people(im)  # one mask per person (Mask R-CNN), so overlapping players stay apart
+    pick = None
+    if keep == "point" and pt and inst:
+        px, py = min(im.width - 1, int(float(pt["x"]) * im.width)), min(im.height - 1, int(float(pt["y"]) * im.height))
+        hit = [m for m in inst if m[py, px]]
+        if hit:
+            pick = min(hit, key=lambda m: m.sum())  # tapped where two overlap: the one in front is usually the smaller outline
+        else:
+            def dist(m):
+                ys, xs = np.nonzero(m[::4, ::4]); return ((xs * 4 - px) ** 2 + (ys * 4 - py) ** 2).min()
+            pick = min(inst, key=dist)
+    elif keep == "one" and inst:
+        pick = max(inst, key=lambda m: m.sum())
+    if pick is not None:
+        grow = ndimage.binary_dilation(ndimage.binary_fill_holes(pick), iterations=max(2, im.width // 600))  # Mask R-CNN outlines are coarse: grow, then
+        others = np.zeros_like(pick)
+        for m in inst:
+            if m is not pick:
+                others |= m
+        a = a * (grow & ~(others & ~pick))  # ...cut away anyone else's outline, so legs behind them don't come along
+    elif keep != "all":  # no person found: keep the biggest piece (or the one tapped)
         solid = ndimage.binary_dilation(a > 110, iterations=max(2, im.width // 400))
         lab, n = ndimage.label(solid)
         if n > 1:
@@ -70,6 +72,27 @@ def cut(data, keep, pt=None):
     pad = int(0.02 * max(im.size))
     box = (max(0, xs.min() - pad), max(0, ys.min() - pad), min(im.width, xs.max() + pad + 1), min(im.height, ys.max() + pad + 1))
     return full.crop(box), full
+
+
+def people(im):
+    """person outlines from torchvision Mask R-CNN (BSD), full-size bool masks, biggest first"""
+    import numpy as np, torch
+    from torchvision.models.detection import maskrcnn_resnet50_fpn_v2, MaskRCNN_ResNet50_FPN_V2_Weights
+    from torchvision.transforms.functional import to_tensor
+    from PIL import Image
+    if not hasattr(people, "m"):
+        people.m = maskrcnn_resnet50_fpn_v2(weights=MaskRCNN_ResNet50_FPN_V2_Weights.DEFAULT).eval()
+    sm = im.copy(); sm.thumbnail((1333, 1333))
+    with torch.no_grad():
+        o = people.m([to_tensor(sm)])[0]
+    out = []
+    for lab, sc, mk in zip(o["labels"], o["scores"], o["masks"]):
+        if int(lab) == 1 and float(sc) > 0.6:
+            m = Image.fromarray((mk[0].numpy() * 255).astype("uint8")).resize(im.size, Image.BILINEAR)
+            m = np.asarray(m) > 127
+            if m.sum() > 0.003 * m.size:
+                out.append(m)
+    return sorted(out, key=lambda m: -m.sum())
 
 
 def png(img, maxside=None):
