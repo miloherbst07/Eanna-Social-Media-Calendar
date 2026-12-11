@@ -897,6 +897,7 @@ function renderModal(){
       ${p.caption?`<div><div class="lbl">Caption</div><div class="cap">${esc(p.caption)}</div></div>`:""}
       <div><div class="lbl">Final file${fs.length>1?"s":""} ${fs.length?`· ${fs.length}`:""}</div><div class="files">${fs.map((x,i)=>`<div class="fr">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.url)}" alt="">`:""}<span>${esc(x.name||"file")}${x.size?" · "+fmtSize(x.size):""}</span>${i?`<button class="btn ghost small" data-fup="${i}" title="Move up">↑</button>`:""}<button class="btn ghost small" data-fdl="${i}">⤓</button><button class="btn ghost small" data-frm="${i}" title="Take off">✕</button></div>`).join("")}</div>
       <div style="margin-top:8px">${dropZone("dropPost",fs.length?"Add more (e.g. carousel slides)":"Add the final video or carousel","video/*,image/*")}</div></div>
+      ${window.editReq?window.editReq.fixBox({ref:p.id,label:"Reel/post: "+p.title}):""}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${p.link?`<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}${p.insp?`<a class="btn ghost small" href="${esc(p.insp)}" target="_blank" rel="noopener">Inspiration ↗</a>`:""}<a class="btn ghost small" href="beta/?post=${encodeURIComponent(p.id)}">📅 Open calendar post</a><button class="btn ghost small" id="mhide" style="color:#FF9C9C">🗑 Take out of the Library</button></div>`;
   }else if(o.t==="photo"){
     const ph=curPh(),i=Math.max(0,ph.findIndex(p=>p.id===o.id)),p=ph[i];
@@ -912,6 +913,7 @@ function renderModal(){
     const v=[...vids("interview"),...vids("walkout")].find(x=>x.id===o.id);if(!v){st.open=null;return renderModal()}
     stage=v.web?`<video src="${esc(v.web)}" ${v.thumb?`poster="${esc(v.thumb)}"`:""} controls playsinline autoplay></video>`:`<div style="padding:30px;color:var(--muted)">The web copy isn't up yet.</div>`;
     info=`<div class="meta">${esc(v.game||"")}${v.dur?" · "+fmtDur(v.dur):""}</div><h3>${esc(v.title)}</h3>${v.rel?`<div class="file" style="font-size:11.5px;color:var(--muted)">Kodak: ${esc(v.rel)}</div>`:""}
+      ${window.editReq?window.editReq.fixBox({ref:v.id,label:(v.section==="interview"?"Interview: ":"Walkout: ")+v.title}):""}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${v.web||v.url?`<button class="btn small" id="vdl">⤓ Download</button>`:""}<button class="btn ghost small" id="vrm" style="color:#FF9C9C">🗑 Remove</button></div>`;
   }
   host.innerHTML=`<div class="scrim" id="scrim"><div class="lmodal" role="dialog" aria-modal="true"><div class="stage"><button class="x" id="mx" aria-label="Close">✕</button>${stage}</div><div class="info">${info}</div></div></div>`;
@@ -987,11 +989,12 @@ function cutView(id){const x=libx[id];if(!x)return;cm=null;
   const nm=(x.file||"photo").replace(/\.\w+$/,"")+"-cutout";
   m.innerHTML=`<div class="scrim cutscrim"><div class="cutbox wide"><div class="cuthead"><b>${esc(x.file||"Cut-out")}</b><span>${x.keep==="all"?"Everyone":x.keep==="one"?"Main person":"Marked player"}${x.by?" · "+esc(x.by):""}</span><button class="x" data-cmx aria-label="Close">✕</button></div>
     <div class="cutcmp"><figure><div class="cutimg chk"><img src="${esc(x.png)}" alt="Cut-out"></div><figcaption>Cut-out</figcaption></figure><figure><div class="cutimg"><img src="${esc(x.srcWeb||x.src)}" alt="Original">${x.pt?`<i class="cutdot" style="left:${x.pt.x*100}%;top:${x.pt.y*100}%"></i>`:""}</div><figcaption>Original${x.pt?" · dot = where it was marked":""}</figcaption></figure></div>
-    <div class="cutbtns" style="justify-content:center;padding:0 14px 14px"><button class="btn small" data-vdl>⤓ Download PNG</button>${x.full?`<button class="btn ghost small" data-vdf>⤓ Full frame PNG</button>`:""}<button class="btn ghost small" data-vre>Wrong person? Mark again</button></div></div></div>`;
+    <div class="cutbtns" style="justify-content:center;padding:0 14px 14px"><button class="btn small" data-vdl>⤓ Download PNG</button>${x.full?`<button class="btn ghost small" data-vdf>⤓ Full frame PNG</button>`:""}<button class="btn ghost small" data-vre>Wrong person? Mark again</button>${window.editReq?`<button class="btn ghost small" data-vhand>Still not clean? Ask for a hand cut-out</button>`:""}</div></div></div>`;
   m.querySelector("[data-cmx]").onclick=cmClose;m.querySelector(".cutscrim").onclick=e=>{if(e.target===e.currentTarget)cmClose()};
   m.querySelector("[data-vdl]").onclick=()=>dl(x.png,nm+".png");
   const f=m.querySelector("[data-vdf]");if(f)f.onclick=()=>dl(x.full,nm+"-full.png");
   m.querySelector("[data-vre]").onclick=()=>cutMark([id]);
+  const vh=m.querySelector("[data-vhand]");if(vh)vh.onclick=()=>window.editReq.add({ref:id,label:"Cut-out: "+(x.file||""),text:"Hand cut-out needed (the automatic one isn't clean). Photo: "+(x.src||""),type:"cut"}).then(()=>{vh.textContent="Asked ✓ · it's in Edit notes";vh.disabled=true});
 }
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("cutModal"))cmClose()});
 function vCutouts(){
@@ -1301,7 +1304,19 @@ window.editReq = {
   remove: id => del(id),
   onChange(f) { listeners.push(f) },
   open(o) { open = true; if (o?.prefill) pre = o.prefill; draw() },
+  /* ⚑ Needs fixing box for one item (a clip, a video...): returns HTML; sending/removing is handled here */
+  fixBox(o) { return `<div class="erfix" data-erref="${esc(o.ref)}" data-erlabel="${esc(o.label || "")}" data-erlink="${esc(o.link || "")}"><div class="erfl">⚑ Needs fixing?</div><div class="erfr"><input type="text" placeholder="What needs fixing? e.g. sound cuts out at 0:12" aria-label="What needs fixing"><button type="button" data-erfix>Send</button></div><div class="erfls">${fixList(o.ref)}</div></div>` },
 };
+function fixList(ref) { const l = Object.values(rows).filter(r => r.ref === ref && r.status !== "done").sort((a, b) => a.at - b.at);
+  return l.map(r => `<div class="erfi"><span>${esc(r.text)} <small>${esc(r.by)} · ${r.status === "sent" ? "sent" : "waiting"}</small></span><button type="button" data-erfrm="${r.id}" title="Remove this note">✕</button></div>`).join("") }
+function fixRefresh() { document.querySelectorAll(".erfix").forEach(b => { const l = b.querySelector(".erfls"); if (l) l.innerHTML = fixList(b.dataset.erref) }) }
+async function fixSend(b) { const box = b.closest(".erfix"), inp = box.querySelector("input"), t = inp.value.trim(); if (!t) { inp.focus(); return }
+  inp.value = ""; await window.editReq.add({ ref: box.dataset.erref, label: box.dataset.erlabel, text: t, type: "fix", link: box.dataset.erlink || undefined });
+  const ok = document.createElement("small"); ok.className = "erok"; ok.textContent = "Added to Edit notes ✓"; box.querySelector(".erfl").appendChild(ok); setTimeout(() => ok.remove(), 2200) }
+document.addEventListener("click", e => { const s = e.target.closest("[data-erfix]"); if (s) { fixSend(s); return }
+  const r = e.target.closest("[data-erfrm]"); if (r) { if (!r.dataset.sure) { r.dataset.sure = 1; r.textContent = "Sure?"; return } del(r.dataset.erfrm) } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".erfix input")) { e.preventDefault(); fixSend(e.target) } });
+listeners.push(fixRefresh);
 let pre = null;
 
 /* ---------- message to send ---------- */
@@ -1330,6 +1345,9 @@ const css = `
 #erPane .go{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
 #erPane .ghost{background:rgba(255,255,255,.1)}
 #erPane .empty{color:#aab0e8;text-align:center;padding:16px 0}
+.erfix{display:flex;flex-direction:column;gap:6px;margin:4px 0}.erfl{font:800 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#FF9A5C}.erfl .erok{margin-left:8px;color:#7ff0b8;letter-spacing:0;text-transform:none;font-weight:700}
+.erfr{display:flex;gap:6px}.erfr input{flex:1;min-width:0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px;font:14px system-ui}.erfr button{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+.erfi{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:9px;padding:6px 8px;font-size:13px}.erfi span{flex:1}.erfi small{display:block;color:#aab0e8;font-size:11.5px}.erfi button{background:none;border:0;color:#ffb0a6;cursor:pointer;font:700 12px system-ui}
 @media (max-width:700px){#erBtn{left:auto;right:10px;bottom:10px}#erPane{left:10px;bottom:52px}}`;
 
 function ctx() { try { return (window.__editCtx && window.__editCtx()) || null } catch (e) { return null } }

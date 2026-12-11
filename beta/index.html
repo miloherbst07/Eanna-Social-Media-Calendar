@@ -5184,7 +5184,19 @@ window.editReq = {
   remove: id => del(id),
   onChange(f) { listeners.push(f) },
   open(o) { open = true; if (o?.prefill) pre = o.prefill; draw() },
+  /* ⚑ Needs fixing box for one item (a clip, a video...): returns HTML; sending/removing is handled here */
+  fixBox(o) { return `<div class="erfix" data-erref="${esc(o.ref)}" data-erlabel="${esc(o.label || "")}" data-erlink="${esc(o.link || "")}"><div class="erfl">⚑ Needs fixing?</div><div class="erfr"><input type="text" placeholder="What needs fixing? e.g. sound cuts out at 0:12" aria-label="What needs fixing"><button type="button" data-erfix>Send</button></div><div class="erfls">${fixList(o.ref)}</div></div>` },
 };
+function fixList(ref) { const l = Object.values(rows).filter(r => r.ref === ref && r.status !== "done").sort((a, b) => a.at - b.at);
+  return l.map(r => `<div class="erfi"><span>${esc(r.text)} <small>${esc(r.by)} · ${r.status === "sent" ? "sent" : "waiting"}</small></span><button type="button" data-erfrm="${r.id}" title="Remove this note">✕</button></div>`).join("") }
+function fixRefresh() { document.querySelectorAll(".erfix").forEach(b => { const l = b.querySelector(".erfls"); if (l) l.innerHTML = fixList(b.dataset.erref) }) }
+async function fixSend(b) { const box = b.closest(".erfix"), inp = box.querySelector("input"), t = inp.value.trim(); if (!t) { inp.focus(); return }
+  inp.value = ""; await window.editReq.add({ ref: box.dataset.erref, label: box.dataset.erlabel, text: t, type: "fix", link: box.dataset.erlink || undefined });
+  const ok = document.createElement("small"); ok.className = "erok"; ok.textContent = "Added to Edit notes ✓"; box.querySelector(".erfl").appendChild(ok); setTimeout(() => ok.remove(), 2200) }
+document.addEventListener("click", e => { const s = e.target.closest("[data-erfix]"); if (s) { fixSend(s); return }
+  const r = e.target.closest("[data-erfrm]"); if (r) { if (!r.dataset.sure) { r.dataset.sure = 1; r.textContent = "Sure?"; return } del(r.dataset.erfrm) } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".erfix input")) { e.preventDefault(); fixSend(e.target) } });
+listeners.push(fixRefresh);
 let pre = null;
 
 /* ---------- message to send ---------- */
@@ -5213,6 +5225,9 @@ const css = `
 #erPane .go{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
 #erPane .ghost{background:rgba(255,255,255,.1)}
 #erPane .empty{color:#aab0e8;text-align:center;padding:16px 0}
+.erfix{display:flex;flex-direction:column;gap:6px;margin:4px 0}.erfl{font:800 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#FF9A5C}.erfl .erok{margin-left:8px;color:#7ff0b8;letter-spacing:0;text-transform:none;font-weight:700}
+.erfr{display:flex;gap:6px}.erfr input{flex:1;min-width:0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px;font:14px system-ui}.erfr button{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+.erfi{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:9px;padding:6px 8px;font-size:13px}.erfi span{flex:1}.erfi small{display:block;color:#aab0e8;font-size:11.5px}.erfi button{background:none;border:0;color:#ffb0a6;cursor:pointer;font:700 12px system-ui}
 @media (max-width:700px){#erBtn{left:auto;right:10px;bottom:10px}#erPane{left:10px;bottom:52px}}`;
 
 function ctx() { try { return (window.__editCtx && window.__editCtx()) || null } catch (e) { return null } }
