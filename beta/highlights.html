@@ -385,6 +385,22 @@ body.selon #toast{bottom:auto;top:70px}
 .trow.tclosed .tclips{display:none}.trow.tclosed .tcnote{display:block}.trow.tclosed .tl{min-height:48px}
 .tgroup.tclosed>.grid{display:none}
 .tbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 10px}
+
+/* top 5 drag (2026-12-11) */
+.top5{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:16px 16px 18px}
+.rk{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rk .no{position:static;font-size:30px;line-height:1;text-shadow:none;pointer-events:none}
+.rk .clip{width:100%;min-width:0}
+.rk .th{width:100%}
+.rk .th .bl{display:none}
+.rk.empty .th{aspect-ratio:16/9;width:100%}
+.rk[data-slot]{border-radius:13px;transition:box-shadow .12s,transform .12s}
+.rk.t5over{box-shadow:0 0 0 3px #FFD766,0 10px 30px rgba(255,194,26,.35);transform:scale(1.03)}
+body.t5drag,body.t5drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+body.t5drag .rk[data-slot]{outline:2px dashed rgba(255,214,102,.55);outline-offset:3px}
+.t5ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);opacity:.92;box-shadow:0 18px 40px rgba(0,0,0,.6);border-radius:11px;overflow:hidden}
+.clip img{-webkit-touch-callout:none}
+@media(max-width:860px){.top5{grid-template-columns:repeat(5,minmax(170px,1fr));overflow-x:auto;overscroll-behavior-x:contain}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -570,6 +586,38 @@ function top(title,sub,right=""){return `<div class="top"><div><h2 class="disp">
 const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${ph}" value="${esc(st.q)}" aria-label="${ph}">`;
 
 /* tier drop-downs (2026-12-11): tap a tier to open/close it; remembered per device in hl.tclosed */
+/* drag clips into / around a Top 5 (2026-12-11) */
+(()=>{let d=null;
+  const box=el=>{const b=el&&el.closest("[data-t5]");if(!b)return null;const i=b.dataset.t5.indexOf(":");return{k:b.dataset.t5.slice(0,i),id:b.dataset.t5.slice(i+1)}};
+  const fits=(t,c)=>{const a=box(t);return !!a&&!!c&&(a.k==="hlgame"?c.game===a.id:c.team===a.id)};
+  const under=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest("[data-t5] [data-slot]")};
+  function start(e){const c=data.hlclip[d.id];if(!c){d=null;return}
+    const th=d.card.querySelector(".th");const g=(th||d.card).cloneNode(true);g.classList.add("t5ghost");g.style.width=Math.min((th||d.card).getBoundingClientRect().width,230)+"px";
+    document.body.appendChild(g);d.ghost=g;d.on=true;d.clip=c;document.body.classList.add("t5drag");if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}move(e)}
+  function move(e){d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";const t=under(e.clientX,e.clientY);
+    document.querySelectorAll(".rk.t5over").forEach(x=>{if(x!==t)x.classList.remove("t5over")});if(t&&fits(t,d.clip))t.classList.add("t5over")}
+  function end(e,cancel){if(!d)return;clearTimeout(d.timer);const was=d.on;
+    if(was){const t=!cancel&&under(e.clientX,e.clientY);d.ghost.remove();document.body.classList.remove("t5drag");document.querySelectorAll(".rk.t5over").forEach(x=>x.classList.remove("t5over"));
+      const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener("click",stop,true);setTimeout(()=>removeEventListener("click",stop,true),60);
+      if(t&&fits(t,d.clip))place(t,d.clip);else if(t)toast("That Top 5 is for another game")}
+    d=null}
+  function place(t,c){const a=box(t),n=+t.dataset.slot,o=(a.k==="hlgame"?data.hlgame:data.hlteam)[a.id];if(!o)return;
+    let arr=(o.top5||[]).filter(x=>data.hlclip[x]&&live(data.hlclip[x]));const i=arr.indexOf(c.id);
+    if(i===n)return;
+    if(i>=0){if(n<arr.length){[arr[i],arr[n]]=[arr[n],arr[i]]}else{arr.splice(i,1);arr.push(c.id)}}
+    else{arr.splice(Math.min(n,arr.length),0,c.id);arr=arr.slice(0,5)}
+    save(a.k,a.id,{top5:arr});toast(`${c.title} → number ${arr.indexOf(c.id)+1}`)}
+  addEventListener("pointerdown",e=>{if(e.button>0||!document.querySelector("[data-t5]"))return;const card=e.target.closest("[data-clip]");if(!card||card.closest(".modal,.sheet,#erPane"))return;
+    d={id:card.dataset.clip,card,x:e.clientX,y:e.clientY,touch:e.pointerType!=="mouse",on:false};
+    if(d.touch)d.timer=setTimeout(()=>{if(d&&!d.on)start({clientX:d.x,clientY:d.y})},350)});
+  addEventListener("pointermove",e=>{if(!d)return;if(d.on){move(e);return}const far=Math.hypot(e.clientX-d.x,e.clientY-d.y)>8;
+    if(far){if(d.touch){clearTimeout(d.timer);d=null}else start(e)}else if(d.touch){d.x=e.clientX;d.y=e.clientY}});
+  addEventListener("pointerup",e=>end(e));addEventListener("pointercancel",e=>end(e,true));
+  addEventListener("touchmove",e=>{if(d&&d.on)e.preventDefault()},{passive:false});
+  addEventListener("contextmenu",e=>{if(d)e.preventDefault()});
+  addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest("[data-clip]")&&document.querySelector("[data-t5]"))e.preventDefault()});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&d)end(e,true)});
+})();
 const tcSet=()=>{try{return new Set(JSON.parse(localStorage.getItem("hl.tclosed")||"[]"))}catch(e){return new Set()}};
 const tcSave=s=>{try{localStorage.setItem("hl.tclosed",JSON.stringify([...s]))}catch(e){}};
 const tcl=k=>tcSet().has(k)?" tclosed":"";
@@ -597,7 +645,7 @@ function vGames(t){
   return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist" data-fdd="Game">${list}</div><div class="panel">
    <div class="ghead"><div><div class="sc">Éanna <span>vs</span> ${esc(g.opp||g.name.replace(/^[A-Z]+ vs /i,""))}</div><div class="meta">${esc(t.name)} · ${esc(g.name)} · ${cs.length} clips (${fin} finished, ${cs.length-fin} unedited)</div></div>
    <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span></div></div>
-   <div class="top5"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Open a clip and pick its rank</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
+   <div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Drag a clip onto a number, or drag between numbers to swap (phone: hold, then drag). Or open a clip and pick its rank.</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
    ${tcBar()}<div class="tiers">${tiers}<div class="trow un${tcl("new")}" data-tkey="new"><div class="tl" title="Tap to open or close"><span class="tcar">▾</span>NEW<small>${un.length}</small></div><button class="tcnote">${un.length} not tiered yet · tap to show</button><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
 }
 function vPlayers(t){
@@ -684,9 +732,9 @@ function vStream(t){
 function vTop5(t){
   const gs=games(t.id);
   const s5=(t.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
-  const season=`<div class="top5" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small></div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
+  const season=`<div class="top5" data-t5="hlteam:${esc(t.id)}" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small></div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
   return top("Top 5s",`${esc(t.name)} · the season's best five, then the best five from every game`)+season+gs.map(g=>{const t5=(g.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
-    return `<div class="top5"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small><button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
+    return `<div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small><button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
 }
 function vSounds(t){
   const list=Object.values(sounds).sort((a,b)=>a.title.localeCompare(b.title));
