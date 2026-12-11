@@ -1228,7 +1228,7 @@ function vThumbs(){
   `<div class="sh" style="margin-top:18px"><h3>Four templates</h3><span>One per format, built in the Éanna colours. The words are examples.</span></div><div class="thg">${TH_EX.map(([n,w,t],i)=>`<div class="card"><img src="ytx/thumb-${i+1}.jpg" alt="${esc(n)} thumbnail example"><div class="lab" style="margin-top:10px">${n}</div><p class="fine">${w}</p><small class="sl">For: ${esc(t)}</small></div>`).join("")}</div>`+
   `<div class="sh" style="margin-top:18px"><h3>Style library</h3><span>${TS.length} looks from the references you liked, what they're for and how they're built. Pick any of them in the Thumbnail maker.</span></div>`+
   `<div style="margin-bottom:8px"><select class="inp sel small" id="ts_f"><option value="">All series</option>${Object.entries(TS_SER).map(([k,l])=>`<option value="${k}" ${st.tsf===k?"selected":""}>${l}</option>`).join("")}</select> <button class="btn small" data-go="maker">🎨 Open the Thumbnail maker</button></div>`+
-  `<div class="tsl">${TS.filter(s=>!st.tsf||s[3].includes(st.tsf)).map(s=>{const sc=tsScore(s[0]);return `<div class="card">${s[5]?`<img src="${TS_IMG(...s[5])}" alt="" loading="lazy">`:`<div class="tsx">${esc(s[4])}</div>`}<div class="lab" style="margin-top:8px">${esc(s[1])}${sc>0?` <span class="pill">♥ ${sc}</span>`:sc<0?` <span class="pill">👎 ${-sc}</span>`:""}</div><p class="fine">${esc(s[2])}</p><small class="sl">Best for: ${s[3].map(x=>TS_SER[x]).join(", ")} · e.g. “${esc(s[4])}”</small></div>`}).join("")}</div>`+
+  `<div class="tsl">${TS.filter(s=>!st.tsf||s[3].includes(st.tsf)).map(s=>{const sc=tsScore(s[0]);return `<div class="card"><img src="${tsImg(s)}" alt="${esc(s[1])} sample thumbnail" loading="lazy"><div class="lab" style="margin-top:8px">${esc(s[1])}${sc>0?` <span class="pill">♥ ${sc}</span>`:sc<0?` <span class="pill">👎 ${-sc}</span>`:""}</div><p class="fine">${esc(s[2])}</p><small class="sl">Best for: ${s[3].map(x=>TS_SER[x]).join(", ")} · e.g. “${esc(s[4])}”</small></div>`}).join("")}</div>`+
   `<div class="sh" style="margin-top:18px"><h3>Real examples from the research</h3><span>Big basketball and essay channels. Reference only: never reuse their images.</span></div>`+
   ["Debate","Investigation","Story","Ranking"].map(f=>`<div class="lab" style="margin:12px 0 8px">${f}</div><div class="thr">${TH_REAL.filter(x=>x[0]===f).map(([,id,ch,t,v,w])=>`<a class="card thx" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><b>${esc(t)}</b><small class="sl">${esc(ch)} · ${v} views</small><p class="fine">${w}</p></a>`).join("")}</div>`).join("")+
   `<div style="height:14px"></div>`+card("What they have in common",`<ul class="sxl">${TH_LESSONS.map(x=>`<li>${x}</li>`).join("")}</ul>`)+
@@ -1255,11 +1255,11 @@ const TS=[
  ["crossed","Crossed out","Big red painted X over the players who missed out, flag or club colours behind. Snubs and selections.",["rank","deb"],"LEFT OUT?",null],
  ["arrow","Arrow to","Two-colour gradient, red hand-drawn arrow from the words to a player or logo. Predictions, moves, records.",["deb","story"],"GOING 10–0?",null],
  ["host","Host reacts","The presenter's reaction face big on one side, the subject on the other. Reaction, podcast, opinion.",["pod","deb","mic"],"YOU NEED TO CALM DOWN",null],
- ["odd","Odd pairing","Two things that don't belong together (an oil painting and a player) with a playful question. Off-court, characters.",["mic","iv","story"],"KIKI LISTENS TO …?",null],
+ ["odd","Odd pairing","Two things that don't belong together (an oil painting and a player) with a playful question. Off-court, characters.",["mic","iv","story"],"THE COACH'S ART CLASS?",null],
  ["makebreak","Make or break","Two words stacked in green and red with a small OR between (or metallic money text for 'cash or rings'), faces either side.",["deb","story","hl"],"MAKE OR BREAK?!",null],
  ["drama","Dark drama","Dark smoky colour, skeletons/ghosts or shadows around a calm player, a mystery question. Stories, Halloween.",["story"],"WHAT HAPPENED?",null],
  ["grid","Roster grid","Headshots on coloured tiles in a grid, a huge two-colour title over the middle. Squad reveal, season preview.",["rank","iv","hl"],"THE 2026 SQUAD",null],
- ["hottake","Torn hot take","Two photos torn apart, a white paper label with black words over the tear. Hot takes.",["deb"],"NOT A LEGEND?!",null],
+ ["hottake","Torn hot take","Two photos torn apart, a white paper label with black words over the tear. Hot takes.",["deb"],"MOST UNDERRATED?!",null],
  ["sheet","Rankings sheet","Off-white paper with a grid, black banner title, hand-drawn arrows, players lined up in a row.",["rank"],"SL POINT GUARD RANKINGS",null],
  ["pills","Winners & losers","Faces on top, a title bar and team names in coloured pill banners underneath.",["rank","deb"],"WINNERS & LOSERS",null],
  ["logos","Logo column","A column of team crests on the left with an arrow, a trophy and a big red '?'. Who wins the league, where will he go.",["deb","rank"],"WHO WINS THE LEAGUE?",null],
@@ -1270,13 +1270,15 @@ const TS=[
  ["tv","Retro TV","An old CRT screen frame with green pixel words. Simulations, what-ifs.",["deb","rank"],"SEASON SIMULATION",null],
  ["social","Social media","Floating hearts / likes / phone screens around the players. Off-court and social stuff.",["mic","iv"],"SOCIAL MEDIA PLAYERS",null],
  ["biglogo","Big logo behind","A huge club or league logo split behind the player, the words at the bottom. Journey stories.",["story","iv"],"ROAD TO SUCCESS",null],
- ["thennow","Then and now","Two photos side by side with year tags at the bottom (2019 / 2026). Growth stories, comebacks.",["story","iv"],"2019 → 2026",null],
+ ["thennow","Then and now","Two photos side by side with year tags at the bottom (2019 / 2026). Growth stories, comebacks.",["story","iv"],"THEN → NOW",null],
  ["seriestag","Series tag","A small coloured tag in the top-left corner (DAY 1, PART 2, GAME 3 RECAP) so a series lines up in the feed.",["hl","mic","story"],"GAME 3 RECAP",null],
- ["record","Record boxes","WON / LOST stat boxes or one huge number beside the face. Records, numbers stories.",["story","hl"],"WON 9 · LOST 1",null],
- ["stamp","Stamp label","A red stamp word: MISSING, RELEASED, RUINED, HALL OF FAME / BUST under two faces.",["story","deb"],"RUINED?",null],
+ ["record","Record boxes","WON / LOST stat boxes or one huge number beside the face. Records, numbers stories.",["story","hl"],"ÉANNA 77 · TRALEE 75",null],
+ ["stamp","Stamp label","A red stamp word: MISSING, RELEASED, RUINED, HALL OF FAME / BUST under two faces.",["story","deb"],"HALL OF FAME OR BUST?",null],
  ["fire","Fire","Flames behind a fired-up face. Rivalries, hype.",["hl","deb"],"RIVALRY GAME",null],
- ["quote","Quote bubble","A real quote in a speech bubble or quote marks beside the person who said it. Interviews, podcast.",["iv","pod"],"“WE'RE NOT DONE”",null],
- ["chart","Stock chart","A red arrow crashing down (or green up) across the photo. Rise and fall stories.",["story"],"HOW BAD?",null]];
+ ["quote","Quote bubble","A real quote in a speech bubble or quote marks beside the person who said it. Interviews, podcast.",["iv","pod"],"“LET'S GO!”",null],
+ ["chart","Stock chart","A red arrow crashing down (or green up) across the photo. Rise and fall stories.",["story"],"ON THE RISE",null]];
+const TS_SMP="https://pub-4f4b4e629e8546c5bbf67d6ca3aac10f.r2.dev/lib/u/20261210-a9vrf3i7/style-";
+const tsImg=s=>s[5]?TS_IMG(...s[5]):TS_SMP+s[0]+".jpg";
 function tsFb(){return Object.values(D.ytfb||{})}
 function tsScore(k){let s=0;tsFb().forEach(f=>{if(f.style===k)s+=f.vote==="up"?1:f.vote==="down"?-1:0});return s}
 
@@ -1288,7 +1290,7 @@ function vMaker(){
   const PBX="https://pub-4f4b4e629e8546c5bbf67d6ca3aac10f.r2.dev/lib";
   const games=ph?ph.games:[];const gi=m.game===""?-1:+m.game;
   const grid=ph&&gi>=0?ph.rows.filter(r=>r[1]===gi).slice(0,400):[];
-  const styleCards=[...TS].sort((a,b)=>tsScore(b[0])-tsScore(a[0])).map(s=>{const on=m.styles.includes(s[0]),sc=tsScore(s[0]);return `<button class="tsc ${on?"on":""}" data-mst="${s[0]}">${s[5]?`<img src="${TS_IMG(...s[5])}" alt="" loading="lazy">`:`<div class="tsx">${esc(s[4])}</div>`}<b>${esc(s[1])}${sc>0?` <span class="pill">♥ ${sc}</span>`:sc<0?` <span class="pill">👎</span>`:""}</b><small>${s[3].map(x=>TS_SER[x]).join(" · ")}</small></button>`}).join("");
+  const styleCards=[...TS].sort((a,b)=>tsScore(b[0])-tsScore(a[0])).map(s=>{const on=m.styles.includes(s[0]),sc=tsScore(s[0]);return `<button class="tsc ${on?"on":""}" data-mst="${s[0]}"><img src="${tsImg(s)}" alt="${esc(s[1])} sample thumbnail" loading="lazy"><b>${esc(s[1])}${sc>0?` <span class="pill">♥ ${sc}</span>`:sc<0?` <span class="pill">👎</span>`:""}</b><small>${s[3].map(x=>TS_SER[x]).join(" · ")}</small></button>`}).join("");
   return top("Thumbnail maker","Pick the photos, a style and the words. Send it and the thumbnails come back on the video as options you can use, rate or remove.")+
   `<div class="card mk">
    <div class="mkr"><label class="fl">Video</label><select class="inp sel" id="mk_vid"><option value="">No video yet</option>${vs.map(v=>`<option value="${v.id}" ${m.vid===v.id?"selected":""}>${esc(v.title||"Untitled")}</option>`).join("")}</select></div>
