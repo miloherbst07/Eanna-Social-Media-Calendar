@@ -374,6 +374,17 @@ body.selon #toast{bottom:auto;top:70px}
 .fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .fddextra{align-self:center;margin-left:6px}
 @media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
+
+/* tier drop-downs (2026-12-11) */
+.tcar{display:inline-block;transition:transform .15s;font-size:.8em;opacity:.85;margin-left:auto}
+[data-tkey].tclosed .tcar{transform:rotate(-90deg)}
+.tgroup h4{cursor:pointer;user-select:none;-webkit-user-select:none}
+.trow .tl{cursor:pointer;position:relative;user-select:none;-webkit-user-select:none}
+.trow .tl .tcar{position:absolute;right:6px;top:5px;font-size:12px;margin:0}
+.tcnote{display:none;align-self:center;background:none;border:1px dashed var(--line-strong);border-radius:12px;color:var(--muted);font:inherit;font-size:13px;padding:12px 14px;cursor:pointer;text-align:left}
+.trow.tclosed .tclips{display:none}.trow.tclosed .tcnote{display:block}.trow.tclosed .tl{min-height:48px}
+.tgroup.tclosed>.grid{display:none}
+.tbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 10px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -558,6 +569,19 @@ function renderNav(){const t=curTeam();const tid=t?.id;
 function top(title,sub,right=""){return `<div class="top"><div><h2 class="disp">${title}</h2><div class="sub">${sub}</div></div><div class="right">${right}</div></div>`}
 const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${ph}" value="${esc(st.q)}" aria-label="${ph}">`;
 
+/* tier drop-downs (2026-12-11): tap a tier to open/close it; remembered per device in hl.tclosed */
+const tcSet=()=>{try{return new Set(JSON.parse(localStorage.getItem("hl.tclosed")||"[]"))}catch(e){return new Set()}};
+const tcSave=s=>{try{localStorage.setItem("hl.tclosed",JSON.stringify([...s]))}catch(e){}};
+const tcl=k=>tcSet().has(k)?" tclosed":"";
+const tcBar=()=>`<div class="tbar"><button class="btn ghost small" data-tall="open">Open all tiers</button><button class="btn ghost small" data-tall="close">Close all tiers</button></div>`;
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-tall]");
+  if(a){const close=a.dataset.tall==="close",s=tcSet();document.querySelectorAll("[data-tkey]").forEach(x=>{close?s.add(x.dataset.tkey):s.delete(x.dataset.tkey);x.classList.toggle("tclosed",close)});tcSave(s);return}
+  const h=e.target.closest("[data-tkey]>.tl,[data-tkey]>h4,[data-tkey]>.tcnote");if(!h)return;
+  const b=e.target.closest("button,a");if(b&&!b.classList.contains("tcnote"))return;
+  const k=h.closest("[data-tkey]").dataset.tkey,s=tcSet(),c=!s.has(k);c?s.add(k):s.delete(k);tcSave(s);
+  document.querySelectorAll(`[data-tkey="${k}"]`).forEach(x=>x.classList.toggle("tclosed",c));
+});
 function vGames(t){
   const gs=games(t.id);if(!gs.length)return top("By game",esc(t.name))+`<p class="empty">No game folders yet. Add one in Teams &amp; folders.</p>`;
   if(!gs.find(g=>g.id===st.game))st.game=gs[0].id;
@@ -567,14 +591,14 @@ function vGames(t){
     const nn=xc.filter(isNew).length;
     return `<button class="gi" data-game="${esc(x.id)}" aria-current="${x.id===g.id}">${f?`<span class="th"><img src="${esc(f.thumb)}" alt="" loading="lazy"><span class="dur">${xc.length}</span></span>`:""}<span><b>${esc(x.name)}</b><small>${esc(x.opp||"")}${x.date?" · "+esc(x.date):""}</small></span><span class="n">${nn?`<span style="color:var(--orange);font-weight:800">${nn} new</span><br>`:""}${u?`<span style="color:#FF8FA3">${u} to tier</span>`:(x.top5||[]).length?'<span style="color:var(--S)">★ Top 5</span>':""}</span></button>`}).join("");
   const fin=cs.filter(c=>c.finished).length;
-  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow"><div class="tl" style="background:${TC[k]}">${k}<small>${n}</small>${r.filter(c=>c.tech).length?`<i class="tlt" title="Clips with tech issues">⚠ ${r.filter(c=>c.tech).length}</i>`:""}</div><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
+  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow${tcl(k)}" data-tkey="${k}"><div class="tl" style="background:${TC[k]}" title="Tap to open or close"><span class="tcar">▾</span>${k}<small>${n}</small>${r.filter(c=>c.tech).length?`<i class="tlt" title="Clips with tech issues">⚠ ${r.filter(c=>c.tech).length}</i>`:""}</div><button class="tcnote">${r.length} clip${r.length===1?"":"s"} · tap to show</button><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
   const un=cs.filter(c=>!c.tier),lim=st.showAll?un.length:24;
   const allNew=teamClips(t.id).filter(isNew).length;
   return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist" data-fdd="Game">${list}</div><div class="panel">
    <div class="ghead"><div><div class="sc">Éanna <span>vs</span> ${esc(g.opp||g.name.replace(/^[A-Z]+ vs /i,""))}</div><div class="meta">${esc(t.name)} · ${esc(g.name)} · ${cs.length} clips (${fin} finished, ${cs.length-fin} unedited)</div></div>
    <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span></div></div>
    <div class="top5"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Open a clip and pick its rank</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
-   <div class="tiers">${tiers}<div class="trow un"><div class="tl">NEW<small>${un.length}</small></div><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
+   ${tcBar()}<div class="tiers">${tiers}<div class="trow un${tcl("new")}" data-tkey="new"><div class="tl" title="Tap to open or close"><span class="tcar">▾</span>NEW<small>${un.length}</small></div><button class="tcnote">${un.length} not tiered yet · tap to show</button><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
 }
 function vPlayers(t){
   const ro=roster(t.id),tc=teamClips(t.id),uq=unsureClips(t.id);
@@ -643,7 +667,7 @@ const sState=c=>c.streamWeb?"ready":c.streamMiss?"miss":c.wantStream?"wait":"";
 /* player / coach / team pages: clips grouped by tier (2026-12-10); card(c) draws one clip */
 function tierGroups(cs,card){
   const rows=[...TIERS.map(([k,n])=>[k,n,cs.filter(c=>c.tier===k)]),["","Not ranked yet",cs.filter(c=>!c.tier||!TC[c.tier])]].filter(x=>x[2].length);
-  return rows.map(([k,n,r])=>`<div class="ggroup tgroup"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small>${r.filter(c=>c.tech).length?`<span class="tlt">⚠ ${r.filter(c=>c.tech).length} with tech issues</span>`:""}</h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
+  return (rows.length>1?tcBar():"")+rows.map(([k,n,r])=>`<div class="ggroup tgroup${tcl(k||"un")}" data-tkey="${k||"un"}"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small>${r.filter(c=>c.tech).length?`<span class="tlt">⚠ ${r.filter(c=>c.tech).length} with tech issues</span>`:""}<span class="tcar">▾</span></h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
 const gGroup=()=>st.pgroup||localStorage.getItem("hl.pgroup")||"tier";
 const groupSw=()=>`<div class="gseg" role="group" aria-label="Group clips"><button data-pgroup="tier" aria-pressed="${gGroup()==="tier"}">By tier</button><button data-pgroup="game" aria-pressed="${gGroup()==="game"}">By game</button></div>`;
 function vStream(t){
