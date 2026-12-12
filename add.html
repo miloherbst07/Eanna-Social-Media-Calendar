@@ -4,11 +4,10 @@
 <body style="background:#15173D;color:#fff;font:600 16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box;text-align:center">
 <div id="m">Opening Éanna Ideas…</div>
 <script>
-/* The iPhone Shortcut "Add to Eanna Ideas" sends the shared link here (?u=...). Until the reveal the new calendar lives in beta/;
-   after the reveal change "beta/" to "./". */
+/* The iPhone Shortcut "Add to Eanna Ideas" sends the shared link here (?u=...). Revealed 2026-12-12: the new calendar is the site root. */
 var q=new URLSearchParams(location.search),u=(q.get("u")||q.get("url")||q.get("text")||"").trim();
-function go(u){try{localStorage.setItem("eanna-addidea",JSON.stringify({raw:u,at:Date.now()}))}catch(e){}location.replace("beta/?addidea="+encodeURIComponent(u)+"&t="+Date.now())}
-if(!u){document.getElementById("m").innerHTML="No link came through from the share.<br><br><span style='font-weight:400;opacity:.85'>In Instagram tap <b>Share › Copy link</b>, come back here and tap:</span><br><br><button id='pb' style='font:700 18px system-ui;background:#FF6A00;color:#fff;border:0;border-radius:14px;padding:16px 26px'>📋 Paste the link I copied</button><br><br><a style='color:#FF6A00' href='beta/'>Open the calendar</a>";
+function go(u){try{localStorage.setItem("eanna-addidea",JSON.stringify({raw:u,at:Date.now()}))}catch(e){}location.replace("./?addidea="+encodeURIComponent(u)+"&t="+Date.now())}
+if(!u){document.getElementById("m").innerHTML="No link came through from the share.<br><br><span style='font-weight:400;opacity:.85'>In Instagram tap <b>Share › Copy link</b>, come back here and tap:</span><br><br><button id='pb' style='font:700 18px system-ui;background:#FF6A00;color:#fff;border:0;border-radius:14px;padding:16px 26px'>📋 Paste the link I copied</button><br><br><a style='color:#FF6A00' href='./'>Open the calendar</a>";
   document.getElementById("pb").onclick=async function(){try{var t=(await navigator.clipboard.readText()||"").trim();if(/https?:\/\//.test(t))go(t);else alert("The copied text isn't a link. Copy the reel's link first.")}catch(e){alert("Couldn't read the clipboard. Allow Paste when Safari asks.")}};}
 else{go(u);}
 </script></body></html>

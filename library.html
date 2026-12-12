@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Library · Éanna Media</title>
+<title>Library · Éanna Media Hub</title>
 <meta name="theme-color" content="#120B50">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,6 +363,17 @@ textarea.inp{min-height:70px;resize:vertical}
 .sdl{background:var(--gold,#F5A623);color:#1a1033;border:0}.sdl svg{width:20px;height:20px}.sdl:hover{filter:brightness(1.1)}.sicon:hover{border-color:var(--gold)}
 .src{margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08)}.src.fe{color:#FFB86B}.src.es{color:#9fd8ff}
 
+/* Commentary */
+.crow{align-items:flex-start}.crow .sicon{margin-top:2px}
+.crow b{white-space:normal!important;overflow:visible!important;font-weight:600;line-height:1.35}
+.cplay{cursor:pointer;font-size:14px}.cplay.on{background:var(--gold,#F5A623);color:#1a1033;border-color:transparent}
+.cacts{display:flex;gap:6px;flex:none;align-self:center}
+.cdl{font:700 11.5px/1 var(--body,inherit);padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:inherit;text-decoration:none;cursor:pointer}
+.cdl:hover{border-color:var(--gold,#F5A623)}
+.ctag{display:inline-block;font:800 10px/1 var(--body,inherit);letter-spacing:.08em;padding:4px 6px;border-radius:6px;margin-right:7px;vertical-align:2px}
+.ctag.hk{background:#FF5A00;color:#fff}.ctag.ck{background:#E0383E;color:#fff}.ctag.ls{background:var(--surface-2);border:1px solid var(--line)}
+@media (max-width:640px){.crow{flex-wrap:wrap}.cacts{width:100%;padding-left:48px}}
+
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -388,7 +399,92 @@ textarea.inp{min-height:70px;resize:vertical}
 .fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .fddextra{align-self:center;margin-left:6px}
 @media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
-</style></head>
+/*extras-2026-12-10*/
+.rvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.rvcard{text-align:left;border-radius:14px;overflow:hidden;background:var(--surface-2,rgba(255,255,255,.06));border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;padding:0}
+.rvcard:hover{border-color:var(--orange)}
+.rvcard .th{aspect-ratio:16/10;background:#000 center/cover no-repeat;position:relative}
+.rvcard .th b{position:absolute;left:8px;top:8px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--orange);color:#fff}
+.rvcard .th b.ok{background:#1FA463}
+.rvcard .bd{padding:10px 12px}.rvcard .bd strong{display:block;font-size:15px}.rvcard .bd small{color:var(--muted);font-size:12px}
+.rvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.rvtabs button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.rvtabs button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.rvwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.rvwrap{grid-template-columns:1fr}}
+.rvplayer{background:#000;border-radius:14px;overflow:hidden}
+.rvplayer video{display:block;width:100%;max-height:72vh;background:#000}
+.rvbar{position:relative;height:16px;margin:8px 2px 0;border-radius:9px;background:rgba(255,255,255,.1);cursor:pointer}
+.rvbar .ph{position:absolute;top:0;bottom:0;left:0;background:rgba(255,90,0,.35);border-radius:9px;pointer-events:none}
+.rvbar i{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#FFC21A;border:2px solid #1a1440}
+.rvbar i.dn{background:#1FA463}
+.rvside{display:flex;flex-direction:column;gap:10px}
+.rvcompose{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.rvcompose textarea{width:100%;min-height:64px;border-radius:10px;padding:10px;font:inherit;background:rgba(255,255,255,.06);color:inherit;border:1px solid var(--line)}
+.rvcompose .row{display:flex;gap:8px;align-items:center}
+.rvlist{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}
+.rvc{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rvc.dn{opacity:.55}.rvc.dn .tx{text-decoration:line-through}
+.rvc .tm{flex:none;font-weight:800;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:8px;background:var(--orange);color:#fff;font-size:12.5px}
+.rvc .tx{flex:1;line-height:1.4;white-space:pre-wrap}.rvc .tx small{display:block;color:var(--muted);font-size:11.5px;white-space:normal;text-decoration:none}
+.rvc .ck{flex:none;font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);font-weight:700}
+.rvc .ck.on{background:#1FA463;border-color:#1FA463;color:#fff}
+.rvc .x{flex:none;opacity:.5;font-size:12px;padding:4px}
+.rvmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.rvmeta select{max-width:280px;background:rgba(255,255,255,.08);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px}
+.rvmeta select option{color:#111}
+.rvbtn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.rvbtn.pri{background:var(--orange);border-color:var(--orange);color:#fff}.rvbtn.ok{background:#1FA463;border-color:#1FA463;color:#fff}
+
+
+/* favourites (2026-12-10) */
+.lth .lfav{position:absolute;right:7px;bottom:7px;min-width:26px;height:24px;padding:0 6px;border-radius:7px;display:flex;gap:3px;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:14px;cursor:pointer;z-index:2}
+.lth .lfav.on{background:#FFC21A;color:#141650}.lth .lfav i{font-style:normal;font-size:10px;font-weight:800}
+.lfavbig{font-size:20px;line-height:1;padding:2px 8px;border-radius:8px;background:var(--surface-2,rgba(255,255,255,.08));color:#fff;vertical-align:middle;border:1px solid var(--line,rgba(255,255,255,.15))}
+.lfavbig.on{background:#FFC21A;color:#141650}
+
+.ptags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.ptags .chip{cursor:pointer}
+.ptgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptgrid[hidden]{display:none}
+.ptgrid button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;color:inherit}
+.ptgrid button[aria-pressed="true"]{border-color:var(--gold);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--gold)}
+
+.srow{flex-wrap:wrap}.sprev{flex-basis:100%;display:flex;flex-direction:column;gap:4px;margin:2px 0 8px}.sprev iframe{width:100%;height:90px;border:0;border-radius:12px;background:#000}.sprev a{font-size:12px;color:var(--muted)}.sicon.on{background:var(--gold);color:#111}
+
+/* cut-outs (2026-12-11) */
+.cutsend{display:grid;gap:12px;margin:0 0 18px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03)}
+.cuthint{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
+.linkbtn{background:none;border:0;color:#FFC21A;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.cutc{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.cutth{position:relative;aspect-ratio:1;display:grid;place-items:center;background:#0d0f33;overflow:hidden}
+.cutth.chk{background:repeating-conic-gradient(#d9dbe6 0 25%,#fff 0 50%) 0 0/18px 18px}
+.cutth img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.cutth img.dim{width:100%;height:100%;object-fit:cover;opacity:.35}
+.cutst{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:12.5px;font-weight:700;color:#FFD766;background:rgba(0,0,0,.6);border-radius:999px;padding:5px 8px}
+.cutst.bad{color:#ffb0a6}
+.cutb{padding:10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cutb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.cutb small{color:var(--muted);font-size:11.5px}
+.cutbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:620px){.cutgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.cutth{border:0;padding:0;width:100%;cursor:pointer;color:inherit;font:inherit}
+.cutwait{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,194,26,.12);border:1px solid rgba(255,194,26,.45)}
+.cutscrim{position:fixed;inset:0;z-index:80;background:rgba(5,6,30,.82);display:grid;place-items:center;padding:12px}
+.cutbox{width:min(760px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:#121444;border:1px solid rgba(255,255,255,.18);border-radius:20px;display:flex;flex-direction:column;gap:10px}
+.cutbox.wide{width:min(1100px,100%)}
+.cuthead{display:flex;align-items:center;gap:10px;padding:12px 14px 0}.cuthead b{font-size:16px}.cuthead span{flex:1;color:var(--muted);font-size:13px}
+.cuthead .x{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.cutpick{display:grid;place-items:center;padding:0 14px}
+.cutimg{position:relative;display:inline-block;line-height:0;max-width:100%}
+.cutimg img{max-width:100%;max-height:calc(100dvh - 230px);display:block;border-radius:10px;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.cutimg.chk{background:repeating-conic-gradient(#d9dbe6 0 25%,#fff 0 50%) 0 0/18px 18px;border-radius:10px}
+.cutimg.chk img{cursor:default}
+.cutdot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#FF5A00;border:3px solid #fff;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 0 18px #FF5A00;pointer-events:none}
+.cutcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}.cutcmp figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}.cutcmp figcaption{font-size:12px;color:var(--muted)}
+.cutcmp .cutimg img{max-height:calc(100dvh - 210px)}
+@media(max-width:620px){.cutcmp{grid-template-columns:1fr}}
+</style><link rel="preconnect" href="https://drive.google.com"><link rel="preconnect" href="https://www.gstatic.com">
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
 <symbol id="hlLogo" viewBox="0 0 120 120"><rect x="6" y="10" width="108" height="100" rx="24" fill="url(#hlg)"/>
@@ -402,7 +498,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
-<symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-rev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="11" rx="2"/><path d="M16 9l5-3v9l-5-3"/><path d="M7 20h6"/></symbol><symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
 <symbol id="i-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></symbol>
 <symbol id="i-post" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M19 7v12a2 2 0 0 1-2 2H7"/></symbol>
 <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></symbol>
@@ -411,7 +507,8 @@ textarea.inp{min-height:70px;resize:vertical}
 <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6c4 4 4 8 0 12M18 6c-4 4-4 8 0 12"/></symbol>
 <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
 <symbol id="i-sfx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></symbol>
-</defs></svg>
+<symbol id="i-comm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></symbol></defs></svg>
 
 <div class="pbar"><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><svg viewBox="0 0 120 120"><use href="#hlLogo"/></svg><b>Library</b><a class="chip" href="./">⌂ Spaces</a></div>
 <div class="app">
@@ -434,7 +531,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, writeBatch, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* Éanna Library (2026-12-08)
    Reels + Posts & carousels = the calendar's own entries (items with a date and no kind). The Library adds to them:
@@ -461,8 +558,8 @@ function note(t){const n=$("#notice");n.textContent=t||"";n.hidden=!t}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 let posts={}, libx={}, settings={categories:[],stages:[],people:[]}, me=null, store=null, auth=null;
-let base={photos:[],pgames:[],videos:[],brand:[],sounds:null};
-let st={view:"reels", cat:"", show:"posted", sort:"new", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
+let base={ptags:null,photos:[],pgames:[],videos:[],brand:[],sounds:null,comm:null};
+let st={pp:"",view:"reels", cat:"", show:"posted", sort:"new", who:"", layout:"cat", game:"", set:"jpeg", sel:new Set(), selMode:false, open:null, idx:0, vsec:"", bgroup:""};
 
 /* ---------- storage ---------- */
 function fsStore(fdb){
@@ -471,16 +568,22 @@ function fsStore(fdb){
     e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"The Library couldn't load. Reload the page to try again."));
   onSnapshot(query(collection(fdb,"items"),where("kind","==","libx")),s=>{const o={};s.forEach(x=>{o[x.id.slice(5)]={...x.data(),id:x.id.slice(5)}});libx=o;render()},()=>{});
   onSnapshot(doc(fdb,"config","settings"),d=>{settings={...settings,...(d.data()||{})};render()},()=>{});
+  onSnapshot(query(collection(fdb,"items"),where("kind","==","rev")),s=>{const o={};s.forEach(x=>o[x.id]={...x.data(),id:x.id});revs=o;render()},()=>{});
+  onSnapshot(query(collection(fdb,"items"),where("kind","==","revc")),s=>{const o={};s.forEach(x=>o[x.id]={...x.data(),id:x.id});revcs=o;render()},()=>{});
   return{
+    rev:(id,o)=>setDoc(doc(fdb,"items",id),{...o,kind:"rev"},{merge:true}),revc:(id,o)=>setDoc(doc(fdb,"items",id),{...o,kind:"revc"},{merge:true}),
+    revDel:id=>deleteDoc(doc(fdb,"items",id)),revcDel:id=>deleteDoc(doc(fdb,"items",id)),evt:o=>setDoc(doc(fdb,"items","evt-"+rid()),{...o,kind:"evt",at:Date.now()}).catch(()=>{}),
     post:(id,o)=>updateDoc(doc(fdb,"items",id),o),
     x:(id,o)=>setDoc(doc(fdb,"items","libx_"+id),{...o,kind:"libx"},{merge:true}),
+    xDel:id=>deleteDoc(doc(fdb,"items","libx_"+id)),
     async xMany(rows){for(let i=0;i<rows.length;i+=400){const b=writeBatch(fdb);rows.slice(i,i+400).forEach(([id,o])=>b.set(doc(fdb,"items","libx_"+id),{...o,kind:"libx"},{merge:true}));await b.commit()}}
   };
 }
 function memStore(){
   const fire=()=>setTimeout(render);
-  return{post:(id,o)=>{Object.assign(posts[id],o);fire();return Promise.resolve()},
+  return{rev:(id,o)=>{revs[id]={...(revs[id]||{}),...o,id};fire();return Promise.resolve()},revc:(id,o)=>{revcs[id]={...(revcs[id]||{}),...o,id};fire();return Promise.resolve()},revDel:id=>{delete revs[id];fire()},revcDel:id=>{delete revcs[id];fire()},evt:()=>{},post:(id,o)=>{Object.assign(posts[id],o);fire();return Promise.resolve()},
     x:(id,o)=>{libx[id]={...(libx[id]||{}),...o,id};fire();return Promise.resolve()},
+    xDel:id=>{delete libx[id];fire();return Promise.resolve()},
     xMany:async rows=>{rows.forEach(([id,o])=>libx[id]={...(libx[id]||{}),...o,id});fire()}};
 }
 const by=()=>({by:me?.name||"",at:Date.now()});
@@ -506,6 +609,16 @@ function libPosts(kind){/* kind: "reel" | "post" */
   const want=kind==="post"?postCats().map(c=>c.id):reelCats().map(c=>c.id);
   return Object.values(posts).filter(p=>!p.libHidden&&!p.ytvid&&(want.includes(p.category)||(kind==="reel"&&!cats().some(c=>c.id===p.category))));
 }
+/* people + favourites (favBy = person ids, same field the calendar uses) */
+const people=()=>settings.people||[];
+const pName=id=>people().find(x=>x.id===id)?.name||"";
+const myPid=()=>{const n=(me?.name||"").toLowerCase();return people().find(x=>(x.name||"").toLowerCase()===n)?.id||""};
+const isFav=p=>!!myPid()&&(p.favBy||[]).includes(myPid());
+const teamOf=p=>[p.doneBy,...(p.doneByMore||[]),p.editedBy,...(p.editedByMore||[]),p.workingOn,...(p.workingOnMore||[])].filter(Boolean).map(pName).filter(Boolean);
+const playersOf=p=>String(p.players||"").split(/[,&\/]| and /i).map(x=>x.trim()).filter(Boolean);
+function toggleFav(p){const m=myPid();if(!m){toast("Your name isn't in the calendar's people list yet.");return}
+  const l=(p.favBy||[]).filter(x=>x!==m),on=!(p.favBy||[]).includes(m);if(on)l.push(m);savePost(p.id,{favBy:l}).then(()=>toast(on?"★ Added to your favourites":"Taken out of your favourites"))}
+const SORTS=[["new","Newest first"],["old","Oldest first"],["views","Most views"],["saves","Most saves"],["shares","Most shares"],["follows","Most follows"],["favs","Most favourited"]];
 function filterPosts(list){
   let a=list;
   if(st.cat)a=a.filter(p=>p.category===st.cat);
@@ -513,8 +626,13 @@ function filterPosts(list){
   if(st.show==="nofile")a=a.filter(p=>isPosted(p)&&!(p.libFiles||[]).length);
   if(st.show==="music")a=a.filter(p=>p.libMusic===true);
   if(st.show==="nomusicset")a=a.filter(p=>isPosted(p)&&p.libMusic==null);
+  if(st.show==="fav")a=a.filter(isFav);
+  if(st.show==="favany")a=a.filter(p=>(p.favBy||[]).length);
+  if(st.who){const [t,n]=st.who.split(":");a=a.filter(p=>t==="t"?teamOf(p).includes(n):t==="f"?(p.favBy||[]).map(pName).includes(n):playersOf(p).includes(n))}
   const q=(st.q||"").toLowerCase();if(q)a=a.filter(p=>((p.title||"")+" "+(p.caption||"")+" "+catOf(p).name).toLowerCase().includes(q));
-  return a.sort(st.sort==="views"?(x,y)=>(statsOf(y)?.views||0)-(statsOf(x)?.views||0):(x,y)=>(y.date||"").localeCompare(x.date||""));
+  const k=st.sort,byDate=(x,y)=>(y.date||"").localeCompare(x.date||"");
+  return a.sort(k==="old"?(x,y)=>(x.date||"").localeCompare(y.date||""):k==="favs"?(x,y)=>(y.favBy||[]).length-(x.favBy||[]).length||byDate(x,y)
+    :["views","saves","shares","follows"].includes(k)?(x,y)=>(statsOf(y)?.[k]||0)-(statsOf(x)?.[k]||0)||byDate(x,y):byDate);
 }
 const coverOf=p=>{const f=(p.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?f.url:"")):""};
 
@@ -523,6 +641,11 @@ function photosAll(){
   const added=Object.values(libx).filter(x=>x.section==="photo"&&!x.removed).map(x=>({id:x.id,game:x.game,set:x.set||"jpeg",file:x.file||"",thumb:x.thumb||x.web||x.url,web:x.web||x.url,orig:x.url,added:true}));
   return base.photos.filter(p=>!removed(p.id)).concat(added);
 }
+/* players in photos: lib/photo-players.json (Claude's scan) + changes saved as libx pt_<photoId> */
+const PL=()=>base.ptags?.players||[];
+function tagsOf(p){const k=p.src||p.id,x=libx["pt_"+k];if(x&&Array.isArray(x.players))return x.players;return base.ptags?.tags[k]||[]}
+function curPh(){let a=photosAll();if(st.pp)a=a.filter(p=>tagsOf(p).includes(st.pp));return a.filter(p=>(st.game==="*"||p.game===st.game)&&p.set===st.set)}
+const plLabel=x=>(x.num!==""&&x.num!=null?"#"+x.num+" ":"")+x.name;
 function pgames(){const s=new Map();for(const g of base.pgames)s.set(g.name,{...g});
   Object.values(libx).filter(x=>x.section==="pgame"&&!x.removed).forEach(x=>s.set(x.name,{name:x.name,team:x.team||"",id:x.id}));
   return [...s.values()]}
@@ -589,12 +712,12 @@ function bindDrop(id,handle){
 }
 
 /* ---------- nav ---------- */
-const VIEWS=[["reels","Reels","i-reel"],["posts","Posts & carousels","i-post"],["photos","Photos","i-photo"],["interviews","Interviews","i-mic"],["walkouts","Walkouts","i-walk"],["brand","Brand & graphics","i-brand"],["music","Music","i-music"],["sfx","Sound effects","i-sfx"],["bin","Removed","i-bin"]];
+const VIEWS=[["reels","Reels","i-reel"],["posts","Posts & carousels","i-post"],["photos","Photos","i-photo"],["cutouts","Cut-outs","i-cut"],["interviews","Interviews","i-mic"],["walkouts","Walkouts","i-walk"],["brand","Brand & graphics","i-brand"],["music","Music","i-music"],["sfx","Sound effects","i-sfx"],["commentary","Commentary","i-comm"],["reviews","Reviews","i-rev"],["bin","Removed","i-bin"]];
 function renderNav(){
-  const counts={reels:libPosts("reel").filter(isPosted).length,posts:libPosts("post").filter(isPosted).length,photos:photosAll().length,interviews:vids("interview").length,walkouts:vids("walkout").length,brand:brandAll().length,music:base.sounds?.music.length||0,sfx:base.sounds?.sfx.length||0,
-    bin:Object.values(libx).filter(x=>x.removed&&x.section!=="config").length+Object.values(posts).filter(p=>p.libHidden).length};
+  const counts={reels:libPosts("reel").filter(isPosted).length,posts:libPosts("post").filter(isPosted).length,photos:photosAll().length,cutouts:cuts().filter(x=>x.status==="done").length,interviews:vids("interview").length,walkouts:vids("walkout").length,brand:brandAll().length,music:base.sounds?.music.length||0,sfx:base.sounds?.sfx.length||0,commentary:base.comm?.clips.length||0,
+    bin:Object.values(libx).filter(x=>x.removed&&!x.gone&&x.section!=="config").length+Object.values(posts).filter(p=>p.libHidden&&p.libHidden!=="gone").length};
   const need=libPosts("reel").filter(p=>isPosted(p)&&!(p.libFiles||[]).length).length;
-  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>(n===5?'<div class="shead">KIT</div>':n===8?'<div class="shead">MANAGE</div>':"")+`<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${k==="reels"&&need?`<em title="Posted reels with no final file yet">${need}</em>`:counts[k]?`<em class="q">${fmtN(counts[k])}</em>`:""}</button>`).join("");
+  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>(k==="brand"?'<div class="shead">KIT</div>':k===(VIEWS.some(x=>x[0]==="reviews")?"reviews":"bin")?'<div class="shead">MANAGE</div>':"")+`<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${k==="reels"&&need?`<em title="Posted reels with no final file yet">${need}</em>`:counts[k]?`<em class="q">${fmtN(counts[k])}</em>`:""}</button>`).join("");
   $("#storeBox").innerHTML=`<div class="store"><b>Upload box</b><br>${upURL()?'<span class="ok">On</span> · files go to the club\'s R2 store':'<span class="wait">Not set up yet</span>'}<br><span style="font-size:11px">Reels and posts come straight from the calendar.</span></div>`;
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{setMenu(false);st.view=b.dataset.view;st.cat="";st.selMode=false;st.sel.clear();render();scrollTo(0,0)});
 }
@@ -605,18 +728,27 @@ const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${p
 function postCard(p,shape){const c=catOf(p),s=statsOf(p),cv=coverOf(p),n=(p.libFiles||[]).length;
   return `<button class="lcard" data-post="${esc(p.id)}"><span class="lth ${shape}" style="--c:${esc(c.color)}">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span class="ph">${esc(p.title)}<small>${esc(c.name)}</small></span>`}
     <span class="bd">${p.libMusic?'<span class="mus">♫ TRENDING</span>':""}${p.libMusic&&p.libMuted?'<span class="mus">🔇 MUTED</span>':""}${isPosted(p)&&!n?'<span class="nofile">NO FILE YET</span>':""}${!isPosted(p)?`<span>${esc(stageName(p.status)||"Upcoming").toUpperCase()}</span>`:""}${n>1?`<span class="cnt">1/${n}</span>`:""}</span>
-    ${s&&s.views?`<span class="vw">${fmtN(s.views)}</span>`:""}</span><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · ${esc(c.name)}</small></button>`}
+    ${(()=>{const k=["saves","shares","follows"].includes(st.sort)?st.sort:"views";return s&&s[k]?`<span class="vw">${fmtN(s[k])}${k!=="views"?" "+k:""}</span>`:""})()}<span class="lfav${isFav(p)?" on":""}" role="button" data-lfav="${esc(p.id)}" title="${isFav(p)?"Take out of your favourites":"Add to your favourites"}">★${(p.favBy||[]).length?`<i>${(p.favBy||[]).length}</i>`:""}</span></span><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · ${esc(c.name)}</small></button>`}
+function personOpts(all){const team=new Map(),pl=new Map(),fv=new Map();
+  all.forEach(p=>{teamOf(p).forEach(n=>team.set(n,(team.get(n)||0)+1));playersOf(p).forEach(n=>pl.set(n,(pl.get(n)||0)+1));(p.favBy||[]).map(pName).filter(Boolean).forEach(n=>fv.set(n,(fv.get(n)||0)+1))});
+  const o=(m,t,lab)=>[...m].sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<button data-who="${t}:${esc(n)}" aria-pressed="${st.who===t+":"+n}" data-fddt="${esc(lab(n))}" data-fddn="${c}">${esc(lab(n))} <small>${c}</small></button>`).join("");
+  return o(team,"t",n=>n+" (made it)")+o(fv,"f",n=>n+"'s ★")+o(pl,"p",n=>n+" (in it)")}
 function postFilters(kind){
   const cs=kind==="post"?postCats():reelCats(),all=libPosts(kind);
   return `<div class="fddwrap" data-fdd="Category"><button data-cat="" aria-pressed="${!st.cat}">All <small>${all.filter(isPosted).length}</small></button>${cs.map(c=>`<button data-cat="${c.id}" aria-pressed="${st.cat===c.id}">${esc(c.name)} <small>${all.filter(p=>p.category===c.id&&isPosted(p)).length}</small></button>`).join("")}
-   <span class="wlab">Show</span>${[["posted","Posted"],["all","Everything, incl. upcoming"],["nofile","No final file yet"],["music","Trending music"],["nomusicset","Music not marked yet"]].map(([k,l])=>`<button data-show="${k}" aria-pressed="${st.show===k}">${l}</button>`).join("")}
-   <span class="wlab">Sort</span><button data-sort="new" aria-pressed="${st.sort==="new"}">Newest first</button><button data-sort="views" aria-pressed="${st.sort==="views"}">Most views</button></div>`;
+   <span class="wlab">Show</span>${[["posted","Posted"],["all","Everything, incl. upcoming"],["fav","★ My favourites"],["favany","★ Anyone's favourites"],["nofile","No final file yet"],["music","Trending music"],["nomusicset","Music not marked yet"]].map(([k,l])=>`<button data-show="${k}" aria-pressed="${st.show===k}">${l}</button>`).join("")}
+   <span class="wlab">Person</span><button data-who="" aria-pressed="${!st.who}">Everyone</button>${personOpts(all)}
+   ${kind==="reel"?`<span class="wlab">Layout</span><button data-layout="cat" aria-pressed="${st.layout!=="all"}">By category</button><button data-layout="all" aria-pressed="${st.layout==="all"}">All in one list</button>`:""}
+   <span class="wlab">Sort</span>${SORTS.map(([k,l])=>`<button data-sort="${k}" aria-pressed="${st.sort===k}">${l}</button>`).join("")}</div>`;
 }
 function vReels(){
   const list=filterPosts(libPosts("reel"));
-  const groups=st.cat?[[catOf({category:st.cat}),list]]:reelCats().map(c=>[c,list.filter(p=>p.category===c.id)]).concat([[{name:"Other",color:"#5B4799"},list.filter(p=>!cats().some(c=>c.id===p.category))]]).filter(x=>x[1].length);
-  return top("Reels",`Every video from the calendar · ${list.length} shown`,searchBox("Search reels…"))+postFilters("reel")
-    +(groups.map(([c,ps])=>`<section class="lsec" style="--c:${esc(c.color)}"><h3><i></i>${esc(c.name)} <small>${ps.length}</small>${driveBtn(c.name)}</h3><div class="lgrid">${ps.map(p=>postCard(p,"")).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
+  const c=st.cat?catOf({category:st.cat}):null;
+  const head=top("Reels",`Every video from the calendar · ${list.length} shown`,(c&&st.layout==="all"?driveBtn(c.name):"")+searchBox("Search reels…"))+postFilters("reel");
+  if(st.layout==="all")return head+(list.length?`<div class="lgrid">${list.map(p=>postCard(p,"")).join("")}</div>`:'<p class="empty">Nothing matches.</p>');
+  /* by category: one section per content type, each sorted the way you picked */
+  const groups=st.cat?[[c,list]]:reelCats().map(x=>[x,list.filter(p=>p.category===x.id)]).concat([[{name:"Other",color:"#5B4799"},list.filter(p=>!cats().some(x=>x.id===p.category))]]).filter(x=>x[1].length);
+  return head+(groups.map(([g,ps])=>`<section class="lsec" style="--c:${esc(g.color)}"><h3><i></i>${esc(g.name)} <small>${ps.length}</small>${driveBtn(g.name)}</h3><div class="lgrid">${ps.map(p=>postCard(p,"")).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
 }
 function vPosts(){
   const list=filterPosts(libPosts("post"));
@@ -625,21 +757,26 @@ function vPosts(){
 }
 const SETS=[["jpeg","JPEG"],["raw","RAW"],["edited","Edited"]];
 function vPhotos(){
-  const all=photosAll(),gs=pgames().map(g=>({...g,n:all.filter(p=>p.game===g.name).length}));
+  const every=photosAll(),pls=PL();if(st.pp&&!pls.find(x=>x.id===st.pp))st.pp="";
+  const all=st.pp?every.filter(p=>tagsOf(p).includes(st.pp)):every;
+  const gs=pgames().map(g=>({...g,n:all.filter(p=>p.game===g.name).length})).filter(g=>!st.pp||g.n);
+  if(st.pp)gs.unshift({name:"*",label:"All games",n:all.length});
   if(!st.game||!gs.find(g=>g.name===st.game))st.game=gs[0]?.name||"";
-  const inG=all.filter(p=>p.game===st.game),cnt=k=>inG.filter(p=>p.set===k).length;
+  const inG=st.game==="*"?all:all.filter(p=>p.game===st.game),cnt=k=>inG.filter(p=>p.set===k).length;
+  const pcount=id=>every.filter(p=>p.set!=="raw"&&tagsOf(p).includes(id)).length;
+  const ppick=pls.length?`<div class="fddwrap" data-fdd="Player"><button data-pp="" aria-pressed="${!st.pp}">Everyone</button>${pls.map(x=>`<button data-pp="${esc(x.id)}" aria-pressed="${st.pp===x.id}">${esc(plLabel(x))} <small>${pcount(x.id)}</small></button>`).join("")}</div>`:"";
   if(!cnt(st.set)){const f=SETS.find(([k])=>cnt(k));if(f)st.set=f[0]}
   const ph=inG.filter(p=>p.set===st.set);
   const lim=st.showAll?ph.length:240;
-  const list=`<div class="glist2" data-fdd="Game">${gs.map(g=>`<button data-pg="${esc(g.name)}" aria-current="${g.name===st.game}"><b>${esc(g.name)}</b><small>${g.n} photos</small></button>`).join("")}</div>`;
-  const selbar=st.selMode?`<div class="selbar"><b>${st.sel.size} selected</b><button class="btn ghost small" id="selAll">Select all ${ph.length}</button><button class="btn ghost small" id="selDl" ${st.sel.size?"":"disabled"}>⤓ Download</button><button class="btn small" id="selRm" style="background:#C0392B" ${st.sel.size?"":"disabled"}>🗑 Remove ${st.sel.size||""}</button><button class="btn ghost small" id="selDone">Done</button></div>`:"";
-  return top("Photos",`${all.length.toLocaleString()} photos · every game split into JPEG, RAW and Edited`)+`<div class="lone">${list}<div>
-    <div class="fddwrap" data-fdd="Type">${SETS.map(([k,l])=>`<button data-set="${k}" aria-pressed="${st.set===k}">${l} <small>${cnt(k)}</small></button>`).join("")}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px"><button class="btn ghost small" id="selMode">${st.selMode?"Selecting…":"☑ Select to remove"}</button><button class="btn ghost small" data-addgame>+ Add a game or event</button>${st.set==="raw"?'<span class="chip">RAW files show their JPEG twin here. Download gets the photo; the RAW itself is on the Kodak drive.</span>':""}</div>
+  const list=`<div class="glist2" data-fdd="Game">${gs.map(g=>`<button data-pg="${esc(g.name)}" aria-current="${g.name===st.game}"><b>${esc(g.label||g.name)}</b><small>${g.n} photos</small></button>`).join("")}</div>`;
+  const selbar=st.selMode?`<div class="selbar"><b>${st.sel.size} selected</b><button class="btn ghost small" id="selAll">Select all ${ph.length}</button><button class="btn ghost small" id="selDl" ${st.sel.size?"":"disabled"}>⤓ Download</button><button class="btn ghost small" id="selCut" ${st.sel.size?"":"disabled"}>✂ Cut out ${st.sel.size||""}</button><button class="btn small" id="selRm" style="background:#C0392B" ${st.sel.size?"":"disabled"}>🗑 Remove ${st.sel.size||""}</button><button class="btn ghost small" id="selDone">Done</button></div>`:"";
+  return top("Photos",`${all.length.toLocaleString()} photos · every game split into JPEG, RAW and Edited · pick a player to see only their photos`)+`<div class="lone">${list}<div>
+    ${ppick}<div class="fddwrap" data-fdd="Type">${SETS.map(([k,l])=>`<button data-set="${k}" aria-pressed="${st.set===k}">${l} <small>${cnt(k)}</small></button>`).join("")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px"><button class="btn ghost small" id="selMode">${st.selMode?"Selecting…":"☑ Select"}</button><button class="btn ghost small" data-addgame>+ Add a game or event</button>${st.set==="raw"?'<span class="chip">RAW files show their JPEG twin here. Download gets the photo; the RAW itself is on the Kodak drive.</span>':""}</div>
     ${selbar}<div class="lgrid sq">${ph.slice(0,lim).map(p=>`<button class="lcard" data-photo="${esc(p.id)}"><span class="lth sq${st.sel.has(p.id)?" picked":""}">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy">`:`<span class="ph"><small>${esc(p.file)}</small></span>`}${st.selMode?'<span class="sel"></span>':""}</span></button>`).join("")}</div>
     ${ph.length>lim?`<p style="text-align:center;margin:18px 0"><button class="btn ghost" id="showAll">Show all ${ph.length}</button></p>`:""}
     ${!ph.length?'<p class="empty">No photos here yet.</p>':""}
-    <div style="margin-top:18px">${dropZone("dropPh",`Add photos to ${esc(st.game)} · ${SETS.find(s=>s[0]===st.set)[1]}`,"image/*")}</div></div></div>`;
+    <div style="margin-top:18px">${st.game==="*"?"":dropZone("dropPh",`Add photos to ${esc(st.game)} · ${SETS.find(s=>s[0]===st.set)[1]}`,"image/*")}</div></div></div>`;
 }
 function vVids(sec,title,sub){
   const vs=vids(sec),gs=[...new Set(vs.map(v=>v.game||"Other"))];
@@ -657,8 +794,14 @@ function vBrand(){
 const gdl=id=>`https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
 const gview=id=>`https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
 const gfold=id=>`https://drive.google.com/drive/folders/${encodeURIComponent(id)}`;
-const soundRow=(x,line)=>`<div class="srow"><a class="sicon" href="${gview(x.id)}" target="_blank" rel="noopener" title="Play in Google Drive" aria-label="Play ${esc(x.t)}">▶</a><div class="grow"><b>${esc(x.t)}</b><small>${line}</small></div><a class="sdl" href="${gdl(x.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(x.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></div>`;
-const soundNote=`<div class="snote">Files open from the team's Google Drive folder. Be signed in to Google with the account it's shared with. For Éanna videos only: please don't pass the files on.</div>`;
+const soundRow=(x,line)=>`<div class="srow"><button class="sicon${sOpen===x.id?" on":""}" data-splay="${esc(x.id)}" title="Play here" aria-label="Play ${esc(x.t)}">${sOpen===x.id?"■":"▶"}</button><div class="grow"><b>${esc(x.t)}</b><small>${line}</small></div><a class="sdl" href="${gdl(x.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(x.t)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></div>${sOpen===x.id?`<div class="sprev"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(x.id)}/preview" allow="autoplay" title="Player"></iframe><a href="${gview(x.id)}" target="_blank" rel="noopener">Not playing? Open in Drive ↗</a></div>`:""}`;
+let sOpen="";
+const sPrev=id=>`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+/* load Drive's player in the background so the real one opens faster (its scripts are cached after the first) */
+function sWarm(id){sWarm.seen=sWarm.seen||{};if(sWarm.seen[id])return;sWarm.seen[id]=1;
+  const f=document.createElement("iframe");f.src=sPrev(id);f.tabIndex=-1;f.setAttribute("aria-hidden","true");
+  f.style.cssText="position:fixed;left:-9999px;top:0;width:300px;height:90px;border:0;visibility:hidden";document.body.appendChild(f);setTimeout(()=>f.remove(),30000)}
+const soundNote=`<div class="snote">Press ▶ to play here. The player is Google Drive's, so be signed in to Google with the account the folder is shared with. For Éanna videos only: please don't pass the files on.</div>`;
 function vMusic(){
   const S=base.sounds;if(!S)return top("Music","Loading…");
   const pls=S.playlists;if(!st.pl||!pls.find(p=>p.name===st.pl))st.pl=pls[0]?.name||"";
@@ -678,12 +821,58 @@ function vSfx(){
     +`<div class="fddwrap" data-fdd="Source">${[["","All"],["es","Epidemic Sound"],["fe","Four Editors"]].map(([k,l])=>`<button data-src="${k}" aria-pressed="${src===k}">${l} <small>${S.sfx.filter(x=>!k||x.s===k).length}</small></button>`).join("")}</div>`
     +(gs.map(([g,xs])=>`<section class="lsec"><h3>${esc(g.name.replace(/^\d\d /,""))} <small>${xs.length}</small>${g.folder?`<a class="drivebtn" href="${gfold(g.folder)}" target="_blank" rel="noopener">⤓ Whole folder</a>`:""}</h3>${g.tip?`<p class="stip">${esc(g.tip)}</p>`:""}<div class="slist">${xs.map(x=>soundRow(x,`${esc(x.w)}<span class="src ${x.s}">${x.s==="fe"?"Four Editors":"Epidemic"}</span>`)).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
 }
+/* ---------- Commentary (2026-12-09): live commentary lines from the Full Games (Belfast Star, Ballincollig, Garveys Tralee Warriors),
+   from the Commentary Quote Bank + the Kodak "Commentary" folder. Audio on R2 (lib/c/…), list = lib/commentary.json. */
+const CSEQ={"01":"Kiki three → “Big shot” → Cathal steal “That's Éanna basketball!” → “Absolute hooper” → “Éanna take the big win”",
+  "02":"“The kid. The kid.” → “Young player of the year” → “Nothing fazes this guy” → “Never ceases to impress me how hard that man plays” → “He's got both”",
+  "03":"“Fastest hands in the business” → “one of the smartest players in the Super League” → “extraordinary hands” → “doing captain things” → “bag of chips”",
+  "04":"“young lads coming through” → Adam's threes → Karl “just fearless” → Dean's buzzer → “next five years”",
+  "05":"“two twins back on” → “two Lynches on the court” → “out to his brother for three”",
+  "06":"“never seen someone put someone in the wrong direction” → “Euro step allows him to get that space” → the dunk → “if he sees the seam, he's gone”",
+  "07":"“new signing” → “Misha's on fire” → “shoot, drive, pass” → “you can see the potential”",
+  "08":"The half-court buzzer-beater as one clip, then “very solid in training” as the caption"};
+const cAud=new Audio();cAud.preload="none";let cPlaying="";
+cAud.onended=cAud.onpause=()=>{cPlaying="";document.querySelectorAll(".cplay.on").forEach(b=>{b.classList.remove("on");b.textContent="▶"})};
+function cPlay(b){const u=b.dataset.cplay;if(cPlaying===u&&!cAud.paused){cAud.pause();return}
+  document.querySelectorAll(".cplay.on").forEach(x=>{x.classList.remove("on");x.textContent="▶"});
+  cAud.src=u;cAud.play().then(()=>{cPlaying=u;b.classList.add("on");b.textContent="❚❚"}).catch(()=>toast("Couldn't play that clip."))}
+const cBtn=(u,label)=>`<button class="cplay sicon${cPlaying===u?" on":""}" data-cplay="${esc(u)}" aria-label="Play ${esc(label)}">${cPlaying===u?"❚❚":"▶"}</button>`;
+const cDl=(u,t,l)=>u?`<a class="cdl" href="${esc(u)}" download title="${esc(t)}">${l}</a>`:"";
+const cLine=x=>[esc(x.game),esc(x.tc),esc(x.use),x.players.filter(p=>p!=="Team").map(esc).join(", ")].filter(Boolean).join(" · ");
+function cRow(x){return `<div class="srow crow">${cBtn(x.play,x.line)}<div class="grow"><b>${x.hook?'<span class="ctag hk">HOOK</span>':""}${x.check?'<span class="ctag ck">CHECK FIRST</span>':""}${!x.exact&&!x.check?'<span class="ctag ls" title="Not found word for word: the clip has extra room either side. Have a listen.">LISTEN</span>':""}${esc(x.line)}</b><small>${cLine(x)}</small></div>
+  <div class="cacts">${cDl(x.wav,"Padded clip, levelled (3 s either side)","WAV")}${cDl(x.tight,"The line only, ready to drop on a beat","Tight")}${cDl(x.srt,"Captions for the padded WAV","SRT")}<button class="cdl" data-ccopy="${esc(x.line)}" title="Copy the line">Copy</button></div></div>`}
+function vComm(){
+  const D=base.comm;if(!D)return top("Commentary","Loading…");
+  const m=st.cm||"player",q=(st.q||"").toLowerCase(),g=st.cg||"",hk=!!st.chk;
+  const players=[...new Set(D.clips.flatMap(x=>x.players))].filter(p=>p!=="Team").sort((a,b)=>D.clips.filter(x=>x.players.includes(b)).length-D.clips.filter(x=>x.players.includes(a)).length);
+  const games=[...new Set(D.clips.map(x=>x.game))];
+  const fil=D.clips.filter(x=>(!g||x.game===g)&&(!hk||x.hook)&&(!q||(x.line+" "+x.use+" "+x.players.join(" ")+" "+x.type).toLowerCase().includes(q)));
+  const modes=[["player","By player"],["type","By type"],["seq","Story sequences"],["sting","Stingers & crowd"]];
+  let body="";
+  if(m==="player"||m==="type"){
+    const groups=m==="player"?players.concat(["Team"]).map(p=>[p==="Team"?"Team & hype":p,fil.filter(x=>x.players.includes(p))]):[...new Set(D.clips.map(x=>x.type))].sort().map(t=>[t.replace(/^\d\d /,""),fil.filter(x=>x.type===t)]);
+    const sel=st.cp&&groups.find(([n])=>n===st.cp)?st.cp:"";
+    body=`<div class="fddwrap" data-fdd="${m==="player"?"Player":"Type"}"><button data-cp="" aria-pressed="${!sel}">All <small>${fil.length}</small></button>${groups.filter(([,xs])=>xs.length).map(([n,xs])=>`<button data-cp="${esc(n)}" aria-pressed="${sel===n}">${esc(n)} <small>${xs.length}</small></button>`).join("")}</div>`
+      +(groups.filter(([n,xs])=>xs.length&&(!sel||n===sel)).map(([n,xs])=>`<section class="lsec"><h3>${esc(n)} <small>${xs.length}</small></h3><div class="slist">${xs.map(cRow).join("")}</div></section>`).join("")||'<p class="empty">Nothing matches.</p>');
+  }else if(m==="seq"){
+    body=`<p class="stip">The reels from the Quote Bank's content ideas, already joined in order. Each one is a starting point: swap lines in and out from the other tabs.</p><div class="slist">${D.sequences.map(x=>`<div class="srow crow">${cBtn(x.play,x.title)}<div class="grow"><b>${esc(x.title.replace(/^\d\d /,""))}</b><small>${esc(CSEQ[x.title.slice(0,2)]||"")} · ${fmtDur(x.secs)}</small></div><div class="cacts">${cDl(x.wav,"Download the WAV","WAV")}</div></div>`).join("")}</div>`;
+  }else{
+    const sr=(xs,f)=>xs.map(x=>`<div class="srow crow">${cBtn(x.play,x.title)}<div class="grow"><b>${esc(f(x))}</b><small>${fmtDur(x.secs)} s clip</small></div><div class="cacts">${cDl(x.wav,"Download the WAV","WAV")}</div></div>`).join("");
+    body=`<section class="lsec"><h3>Stingers <small>${D.stingers.length}</small></h3><p class="stip">One-to-three-second calls for hype edits and transitions.</p><div class="slist">${sr(D.stingers,x=>{const p=x.title.split("_");return (p[1]||"").replace(/-/g," ").replace(/^./,c=>c.toUpperCase())+" · "+(p[2]||"")+" "+(p[3]||"").replace(/-/g,":")})}</div></section>`
+      +`<section class="lsec"><h3>Crowd beds <small>${D.beds.length}</small></h3><p class="stip">Loud crowd with no talking, to layer under a hype edit.</p><div class="slist">${sr(D.beds,x=>{const p=x.title.split("_");return (p[1]||"")+" crowd · "+(p[2]||"").replace(/-/g,":")})}</div></section>`;
+  }
+  const filters=m==="player"||m==="type"?`<span class="wlab">Game</span>${[["","All games"],...games.map(x=>[x,x])].map(([k,l])=>`<button data-cg="${esc(k)}" aria-pressed="${g===k}">${esc(l)}</button>`).join("")}<span class="wlab">Show</span><button data-chk="" aria-pressed="${!hk}">Every line</button><button data-chk="1" aria-pressed="${hk}">Hooks only</button>`:"";
+  return top("Commentary",`Live commentary from the Full Games · ${D.clips.length} lines with audio · Belfast Star, Ballincollig, Garveys Tralee Warriors`,`<a class="drivebtn" href="${esc(D.source)}" target="_blank" rel="noopener">Quote Bank ↗</a>`+(m==="player"||m==="type"?searchBox("Search lines, e.g. Euro step, captain…"):""))
+    +`<div class="fddwrap" data-fdd="View">${modes.map(([k,l])=>`<button data-cm="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}${filters}</div>`
+    +`<div class="snote">▶ plays the line with a little room either side. <b>WAV</b> = that clip levelled, <b>Tight</b> = just the words (drops straight on a beat), <b>SRT</b> = captions for the WAV. <b>LISTEN</b> = timing is approximate, give it a quick listen. <b>CHECK FIRST</b> = clear it with the player before using it.</div>`
+    +body;
+}
 function vBin(){
-  const hp=Object.values(posts).filter(p=>p.libHidden),rx=Object.values(libx).filter(x=>x.removed);
+  const hp=Object.values(posts).filter(p=>p.libHidden&&p.libHidden!=="gone"),rx=Object.values(libx).filter(x=>x.removed&&!x.gone&&x.section!=="config");
   const nameOf=x=>{const b=base.photos.find(p=>p.id===x.id)||base.videos.find(v=>v.id===x.id)||base.brand.find(v=>v.id===x.id);return b?(b.file||b.title):(x.title||x.file||x.name||x.id)};
-  return top("Removed",`Nothing is deleted. Restore anything here. · ${hp.length+rx.length} items`)
-    +(hp.length?`<section class="lsec"><h3>Reels & posts <small>${hp.length}</small></h3>${hp.map(p=>`<div class="lrow"><div class="grow"><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · still on the calendar</small></div><button class="btn ghost small" data-unhide="${esc(p.id)}">Restore</button></div>`).join("")}</section>`:"")
-    +(rx.length?`<section class="lsec"><h3>Photos, videos & files <small>${rx.length}</small></h3><div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn ghost small" id="restoreAll">Restore all ${rx.length}</button></div>${rx.slice(0,300).map(x=>`<div class="lrow"><div class="grow"><b>${esc(nameOf(x))}</b><small>${esc(x.game||x.section||"")}${x.by?" · removed by "+esc(x.by):""}</small></div><button class="btn ghost small" data-restore="${esc(x.id)}">Restore</button></div>`).join("")}</section>`:"")
+  return top("Removed",`Restore anything here, or delete it for good (that can't be undone). · ${hp.length+rx.length} items`)
+    +(hp.length?`<section class="lsec"><h3>Reels & posts <small>${hp.length}</small></h3>${hp.map(p=>`<div class="lrow"><div class="grow"><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · still on the calendar</small></div><button class="btn ghost small" data-unhide="${esc(p.id)}">Restore</button><button class="btn ghost small" data-pgone="${esc(p.id)}" style="color:#FF9C9C" title="Out of the Library for good. It stays on the calendar.">Delete for good</button></div>`).join("")}</section>`:"")
+    +(rx.length?`<section class="lsec"><h3>Photos, videos & files <small>${rx.length}</small></h3><div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn ghost small" id="restoreAll">Restore all ${rx.length}</button><button class="btn ghost small" id="goneAll" style="color:#FF9C9C">Delete all ${rx.length} for good</button></div>${rx.slice(0,300).map(x=>`<div class="lrow"><div class="grow"><b>${esc(nameOf(x))}</b><small>${esc(x.game||x.section||"")}${x.by?" · removed by "+esc(x.by):""}</small></div><button class="btn ghost small" data-restore="${esc(x.id)}">Restore</button><button class="btn ghost small" data-xgone="${esc(x.id)}" style="color:#FF9C9C">Delete for good</button></div>`).join("")}</section>`:"")
     +(!hp.length&&!rx.length?'<p class="empty">Nothing removed.</p>':"");
 }
 
@@ -698,25 +887,32 @@ function renderModal(){
     const c=catOf(p),s=statsOf(p),fs=p.libFiles||[],f=fs[st.idx]||fs[0];
     stage=f?(f.t==="video"?`<video src="${esc(f.url)}" ${f.thumb?`poster="${esc(f.thumb)}"`:""} controls playsinline autoplay></video>`:`<img src="${esc(f.web||f.url)}" alt="">`)+(fs.length>1?`<button class="nav l" data-step="-1">‹</button><button class="nav r" data-step="1">›</button><span class="ct">${st.idx+1} / ${fs.length}</span>`:"")
       :`<div class="ph" style="padding:30px;text-align:center;color:var(--muted)"><b style="font:italic 800 26px var(--display);color:#fff">No final file yet</b><br>Add the video or carousel that went out, on the right.</div>`;
-    info=`<div class="meta"><span class="catc" style="--c:${esc(c.color)}">${esc(c.name)}</span>${fmtDate(p.date)}${p.time?" · "+esc(p.time):""} · ${esc(stageName(p.status)||"")}</div><h3>${esc(p.title)}</h3>
+    info=`<div class="meta"><span class="catc" style="--c:${esc(c.color)}">${esc(c.name)}</span>${fmtDate(p.date)}${p.time?" · "+esc(p.time):""} · ${esc(stageName(p.status)||"")}</div><h3>${esc(p.title)} <button class="lfavbig${isFav(p)?" on":""}" id="mfav" title="Favourite">★</button></h3>
+      ${(p.favBy||[]).length?`<small style="color:var(--muted)">★ ${(p.favBy||[]).map(pName).filter(Boolean).join(", ")}</small>`:""}
+      ${teamOf(p).length||playersOf(p).length?`<small style="color:var(--muted)">${teamOf(p).length?"Made by "+esc([...new Set(teamOf(p))].join(", ")):""}${playersOf(p).length?(teamOf(p).length?" · ":"")+"With "+esc(playersOf(p).join(", ")):""}</small>`:""}
       ${s?`<div class="stats4">${[["views","Views"],["saves","Saves"],["shares","Shares"],["follows","Follows"]].map(([k,l])=>`<div><b>${fmtN(s[k])}</b><small>${l}</small></div>`).join("")}</div>`:'<small style="color:var(--muted)">No stats logged on the calendar yet.</small>'}
       <div><div class="lbl">Trending music in it?</div><div class="seg2"><button class="mus" data-music="1" aria-pressed="${p.libMusic===true}">♫ Yes</button><button data-music="0" aria-pressed="${p.libMusic===false}">No</button></div> <small style="color:var(--muted);margin-left:6px">${p.libMusic===true?(p.libMuted===true?"The file here is muted. Add a sound before reposting.":"Swap the sound before reposting."):p.libMusic===false?"Safe to repost as is.":"Not marked yet."}</small></div>
       ${p.libMusic===true?`<div style="margin-top:10px"><div class="lbl">Is the file in the Library muted?</div><div class="seg2"><button class="mus" data-muted="1" aria-pressed="${p.libMuted===true}">🔇 Yes, muted</button><button data-muted="0" aria-pressed="${p.libMuted===false}">No, has sound</button></div></div>`:""}
       ${p.caption?`<div><div class="lbl">Caption</div><div class="cap">${esc(p.caption)}</div></div>`:""}
       <div><div class="lbl">Final file${fs.length>1?"s":""} ${fs.length?`· ${fs.length}`:""}</div><div class="files">${fs.map((x,i)=>`<div class="fr">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.url)}" alt="">`:""}<span>${esc(x.name||"file")}${x.size?" · "+fmtSize(x.size):""}</span>${i?`<button class="btn ghost small" data-fup="${i}" title="Move up">↑</button>`:""}<button class="btn ghost small" data-fdl="${i}">⤓</button><button class="btn ghost small" data-frm="${i}" title="Take off">✕</button></div>`).join("")}</div>
       <div style="margin-top:8px">${dropZone("dropPost",fs.length?"Add more (e.g. carousel slides)":"Add the final video or carousel","video/*,image/*")}</div></div>
+      ${window.editReq?window.editReq.fixBox({ref:p.id,label:"Reel/post: "+p.title}):""}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${p.link?`<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}${p.insp?`<a class="btn ghost small" href="${esc(p.insp)}" target="_blank" rel="noopener">Inspiration ↗</a>`:""}<a class="btn ghost small" href="./?post=${encodeURIComponent(p.id)}">📅 Open calendar post</a><button class="btn ghost small" id="mhide" style="color:#FF9C9C">🗑 Take out of the Library</button></div>`;
   }else if(o.t==="photo"){
-    const ph=photosAll().filter(p=>p.game===st.game&&p.set===st.set),i=Math.max(0,ph.findIndex(p=>p.id===o.id)),p=ph[i];
+    const ph=curPh(),i=Math.max(0,ph.findIndex(p=>p.id===o.id)),p=ph[i];
     if(!p){st.open=null;return renderModal()}st.idx=i;
     stage=`<img src="${esc(p.web||p.thumb)}" alt=""><button class="nav l" data-pstep="-1">‹</button><button class="nav r" data-pstep="1">›</button><span class="ct">${i+1} / ${ph.length}</span>`;
     info=`<div class="meta">${esc(p.game)} · ${esc((SETS.find(s=>s[0]===p.set)||[])[1]||"")}</div><h3 style="font-size:22px;word-break:break-all">${esc(p.file||"Photo")}</h3>
       ${p.rel?`<div class="file" style="font-size:11.5px;color:var(--muted)">Kodak: ${esc(p.rel)}</div>`:""}
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="pdl">⤓ Download</button><button class="btn ghost small" id="prm" style="color:#FF9C9C">🗑 Remove</button></div>`;
+      ${(()=>{const tg=tagsOf(p),team=(pgames().find(g=>g.name===p.game)||{}).team,opts=[...PL().filter(x=>!team||x.team===team),...PL().filter(x=>team&&x.team!==team)];
+        return `<div><div class="lbl">Who's in it</div><div class="ptags">${tg.length?tg.map(id=>{const x=PL().find(y=>y.id===id);return `<button class="chip" data-ppick="${esc(id)}" title="See all their photos">${esc(x?plLabel(x):id)}</button>`}).join(""):'<small style="color:var(--muted)">Nobody tagged.</small>'}<button class="btn ghost small" id="ptedit">✎ Change</button></div>
+        <div class="ptgrid" id="ptbox" hidden>${opts.map(x=>`<button data-pt="${esc(x.id)}" aria-pressed="${tg.includes(x.id)}">${esc(plLabel(x))}</button>`).join("")}</div></div>`})()}
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="pdl">⤓ Download</button><button class="btn ghost small" id="pcut">✂ Cut out</button><button class="btn ghost small" id="prm" style="color:#FF9C9C">🗑 Remove</button></div>`;
   }else if(o.t==="vid"){
     const v=[...vids("interview"),...vids("walkout")].find(x=>x.id===o.id);if(!v){st.open=null;return renderModal()}
     stage=v.web?`<video src="${esc(v.web)}" ${v.thumb?`poster="${esc(v.thumb)}"`:""} controls playsinline autoplay></video>`:`<div style="padding:30px;color:var(--muted)">The web copy isn't up yet.</div>`;
     info=`<div class="meta">${esc(v.game||"")}${v.dur?" · "+fmtDur(v.dur):""}</div><h3>${esc(v.title)}</h3>${v.rel?`<div class="file" style="font-size:11.5px;color:var(--muted)">Kodak: ${esc(v.rel)}</div>`:""}
+      ${window.editReq?window.editReq.fixBox({ref:v.id,label:(v.section==="interview"?"Interview: ":"Walkout: ")+v.title}):""}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${v.web||v.url?`<button class="btn small" id="vdl">⤓ Download</button>`:""}<button class="btn ghost small" id="vrm" style="color:#FF9C9C">🗑 Remove</button></div>`;
   }
   host.innerHTML=`<div class="scrim" id="scrim"><div class="lmodal" role="dialog" aria-modal="true"><div class="stage"><button class="x" id="mx" aria-label="Close">✕</button>${stage}</div><div class="info">${info}</div></div></div>`;
@@ -731,32 +927,132 @@ function renderModal(){
     host.querySelectorAll("[data-fup]").forEach(b=>b.onclick=()=>{const a=[...(p.libFiles||[])],i=+b.dataset.fup;[a[i-1],a[i]]=[a[i],a[i-1]];savePost(p.id,{libFiles:a})});
     host.querySelectorAll("[data-fdl]").forEach(b=>b.onclick=()=>{const f=p.libFiles[+b.dataset.fdl];dl(f.url,f.name)});
     bindDrop("dropPost",out=>savePost(p.id,{libFiles:[...(p.libFiles||[]),...out]}));
+    const mf=$("#mfav");if(mf)mf.onclick=()=>toggleFav(p);
     const h=$("#mhide");if(h)h.onclick=()=>{if(!h.dataset.sure){h.dataset.sure=1;h.textContent="Sure? It stays on the calendar";return}savePost(p.id,{libHidden:true});close();toast("Taken out of the Library")};
   }
   if(o.t==="photo"){const p=photosAll().find(x=>x.id===o.id);
+    const pe=$("#ptedit");if(pe)pe.onclick=()=>{const b=$("#ptbox");b.hidden=!b.hidden};
+    host.querySelectorAll("[data-ppick]").forEach(b=>b.onclick=()=>{st.pp=b.dataset.ppick;st.game="*";st.open=null;st.showAll=false;renderModal();render()});
+    host.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const k=p.src||p.id,t=new Set(tagsOf(p)),id=b.dataset.pt;t.has(id)?t.delete(id):t.add(id);
+      libx["pt_"+k]={...(libx["pt_"+k]||{}),players:[...t]};saveX("pt_"+k,{section:"ptag",ref:k,players:[...t]});renderModal();$("#ptbox").hidden=false});
     $("#pdl").onclick=()=>dl(p.orig||p.web,p.file?p.file.replace(/\.(nef|arw|cr3|dng)$/i,".jpg"):"photo.jpg");
+    $("#pcut").onclick=()=>sendCuts([p]);
     $("#prm").onclick=()=>{saveX(p.id,{removed:true,ref:p.id,section:"photo",game:p.game,file:p.file});toast("Removed · restore it from Removed");stepPhoto(1,true)};}
   if(o.t==="vid"){const v=[...vids("interview"),...vids("walkout")].find(x=>x.id===o.id);
     const d=$("#vdl");if(d)d.onclick=()=>dl(v.web||v.url,(v.title||"video")+".mp4");
     $("#vrm").onclick=()=>{saveX(v.id,{removed:true,ref:v.id,section:v.section,title:v.title});close();toast("Removed · restore it from Removed")};}
 }
-function stepPhoto(d,afterRemove){const ph=photosAll().filter(p=>p.game===st.game&&p.set===st.set);if(!ph.length){st.open=null;return renderModal()}
+function stepPhoto(d,afterRemove){const ph=curPh();if(!ph.length){st.open=null;return renderModal()}
   let i=st.idx+(afterRemove?0:d);i=(i+ph.length)%ph.length;st.open={t:"photo",id:ph[i].id};renderModal()}
 addEventListener("keydown",e=>{if(!st.open)return;if(e.key==="Escape"){st.open=null;renderModal()}
   if(st.open?.t==="photo"&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))stepPhoto(e.key==="ArrowRight"?1:-1);
   if(st.open?.t==="post"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const n=(posts[st.open.id]?.libFiles||[]).length;if(n>1){st.idx=(st.idx+(e.key==="ArrowRight"?1:-1)+n)%n;renderModal()}}});
 
+/* ---------- Cut-outs (2026-12-11): photos go in, see-through PNGs come back. Cutting = repo tools/cutouts.py (GitHub Actions, every 10 min) ---------- */
+/* request statuses: mark (waiting for someone to tap the player) -> open (queued) -> done | failed.
+   pt {x,y} = where the player is, as fractions of the photo; keep "point" | "one" (biggest) | "all" */
+const cuts=()=>Object.values(libx).filter(x=>x.section==="cut"&&!x.removed).sort((a,b)=>(b.at||0)-(a.at||0));
+async function sendCuts(list){if(!list.length)return;
+  const rows=list.map(p=>["cut-"+rid(),{section:"cut",src:p.orig||p.web||p.url,srcWeb:p.web||p.orig||p.url,srcThumb:p.thumb||p.web||"",file:(p.file||"photo").replace(/\.(nef|arw|cr3|dng)$/i,".jpg"),game:p.game||"",keep:"point",status:"mark",...by()}]);
+  try{await store.xMany(rows)}catch(e){toast("Couldn't send. Try again.");return}
+  st.view="cutouts";st.cf="all";st.open=null;renderModal();render();scrollTo(0,0);cutMark(rows.map(r=>r[0]));
+}
+/* ---- mark the player: one photo after another ---- */
+let cm=null; /* {ids, i, pt} */
+function cutMark(ids){cm={ids,i:0,pt:null};cmDraw()}
+function cmClose(){cm=null;const e=document.getElementById("cutModal");if(e)e.remove();document.body.style.overflow=""}
+function cmDraw(){
+  if(!cm)return;const id=cm.ids[cm.i],x=libx[id];if(!x){if(cm.i<cm.ids.length-1){cm.i++;return cmDraw()}return cmClose()}
+  let m=document.getElementById("cutModal");if(!m){m=document.createElement("div");m.id="cutModal";document.body.appendChild(m)}document.body.style.overflow="hidden";
+  const pt=cm.pt||x.pt;
+  m.innerHTML=`<div class="scrim cutscrim"><div class="cutbox"><div class="cuthead"><b>Tap the player to cut out</b><span>${cm.ids.length>1?`${cm.i+1} of ${cm.ids.length}`:""}</span><button class="x" data-cmx aria-label="Close">✕</button></div>
+    <div class="cutpick"><div class="cutimg"><img src="${esc(x.srcWeb||x.src)}" alt="${esc(x.file)}" draggable="false">${pt?`<i class="cutdot" style="left:${pt.x*100}%;top:${pt.y*100}%"></i>`:""}</div></div>
+    <p class="cuthint" style="text-align:center">${pt?"Got it. Tap somewhere else to change it.":"Tap on the middle of the player's body (their shirt), not on someone overlapping them."}</p>
+    <div class="cutbtns" style="justify-content:center;padding:0 14px 14px">${cm.i?`<button class="btn ghost small" data-cmp>‹ Back</button>`:""}
+      <button class="btn small" data-cmok ${pt?"":"disabled"}>${cm.i<cm.ids.length-1?"Cut this player · next ›":"✂ Cut this player"}</button>
+      <button class="btn ghost small" data-cmk="one" title="No tap: keep the biggest person in the photo">Main person</button><button class="btn ghost small" data-cmk="all" title="Keep everything in front of the background">Everyone</button>
+      ${cm.ids.length>1&&cm.i<cm.ids.length-1?`<button class="btn ghost small" data-cms>Later</button>`:""}</div></div></div>`;
+  const img=m.querySelector(".cutimg img");
+  img.onclick=e=>{const r=img.getBoundingClientRect();cm.pt={x:+((e.clientX-r.left)/r.width).toFixed(4),y:+((e.clientY-r.top)/r.height).toFixed(4)};cmDraw()};
+  const next=()=>{cm.pt=null;if(cm.i<cm.ids.length-1){cm.i++;cmDraw()}else{cmClose();toast(cm?"":"Cutting now · ready in about 10 to 15 minutes")}};
+  const go=o=>saveX(id,{status:"open",png:null,thumb:null,full:null,err:null,...o}).then(next);
+  m.querySelector("[data-cmx]").onclick=cmClose;m.querySelector(".cutscrim").onclick=e=>{if(e.target===e.currentTarget)cmClose()};
+  const ok=m.querySelector("[data-cmok]");ok.onclick=()=>{if(pt)go({keep:"point",pt})};
+  m.querySelectorAll("[data-cmk]").forEach(b=>b.onclick=()=>go({keep:b.dataset.cmk,pt:null}));
+  const s=m.querySelector("[data-cms]");if(s)s.onclick=next;
+  const p=m.querySelector("[data-cmp]");if(p)p.onclick=()=>{cm.i--;cm.pt=null;cmDraw()};
+}
+/* ---- see a result big ---- */
+function cutView(id){const x=libx[id];if(!x)return;cm=null;
+  let m=document.getElementById("cutModal");if(!m){m=document.createElement("div");m.id="cutModal";document.body.appendChild(m)}document.body.style.overflow="hidden";
+  const nm=(x.file||"photo").replace(/\.\w+$/,"")+"-cutout";
+  m.innerHTML=`<div class="scrim cutscrim"><div class="cutbox wide"><div class="cuthead"><b>${esc(x.file||"Cut-out")}</b><span>${x.keep==="all"?"Everyone":x.keep==="one"?"Main person":"Marked player"}${x.by?" · "+esc(x.by):""}</span><button class="x" data-cmx aria-label="Close">✕</button></div>
+    <div class="cutcmp"><figure><div class="cutimg chk"><img src="${esc(x.png)}" alt="Cut-out"></div><figcaption>Cut-out</figcaption></figure><figure><div class="cutimg"><img src="${esc(x.srcWeb||x.src)}" alt="Original">${x.pt?`<i class="cutdot" style="left:${x.pt.x*100}%;top:${x.pt.y*100}%"></i>`:""}</div><figcaption>Original${x.pt?" · dot = where it was marked":""}</figcaption></figure></div>
+    <div class="cutbtns" style="justify-content:center;padding:0 14px 14px"><button class="btn small" data-vdl>⤓ Download PNG</button>${x.full?`<button class="btn ghost small" data-vdf>⤓ Full frame PNG</button>`:""}<button class="btn ghost small" data-vre>Wrong person? Mark again</button>${window.editReq?`<button class="btn ghost small" data-vhand>Still not clean? Ask for a hand cut-out</button>`:""}</div></div></div>`;
+  m.querySelector("[data-cmx]").onclick=cmClose;m.querySelector(".cutscrim").onclick=e=>{if(e.target===e.currentTarget)cmClose()};
+  m.querySelector("[data-vdl]").onclick=()=>dl(x.png,nm+".png");
+  const f=m.querySelector("[data-vdf]");if(f)f.onclick=()=>dl(x.full,nm+"-full.png");
+  m.querySelector("[data-vre]").onclick=()=>cutMark([id]);
+  const vh=m.querySelector("[data-vhand]");if(vh)vh.onclick=()=>window.editReq.add({ref:id,label:"Cut-out: "+(x.file||""),text:"Hand cut-out needed (the automatic one isn't clean). Photo: "+(x.src||""),type:"cut"}).then(()=>{vh.textContent="Asked ✓ · it's in Edit notes";vh.disabled=true});
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("cutModal"))cmClose()});
+function vCutouts(){
+  const all=cuts(),f=st.cf||"all";
+  const mark=all.filter(x=>x.status==="mark"),open=all.filter(x=>x.status==="open"),done=all.filter(x=>x.status==="done"&&x.png);
+  const list=f==="done"?done:f==="open"?open:f==="mark"?mark:all;
+  return top("Cut-outs",`Send photos, tap the player you want, and each comes back as a see-through PNG. · ${done.length} ready${open.length?` · ${open.length} cutting`:""}`,done.length>1?`<button class="btn small" id="cutDlAll">⤓ Download all ${done.length}</button>`:"")
+    +(mark.length?`<div class="cutwait"><b>${mark.length} photo${mark.length>1?"s":""} waiting for the player to be marked</b><button class="btn small" id="cutMarkAll">👆 Mark ${mark.length>1?"them":"it"} now</button></div>`:"")
+    +`<div class="cutsend">${dropZone("dropCut","Upload photos to cut out (as many as you like)","image/*")}
+    <p class="cuthint">Or from <button class="linkbtn" data-view2="photos">Library › Photos</button>: open a photo and press ✂ Cut out, or ☑ Select several and press ✂ Cut out. Then tap the player in each photo. Cut-outs are ready in about 10 to 15 minutes, done automatically. Library photos are cut from their 1600 px copy, so upload the full-size file when you need it sharper.</p></div>`
+    +(all.length?`<div class="fddwrap" data-fdd="Show"><button data-cf="all" aria-pressed="${f==="all"}">All <small>${all.length}</small></button><button data-cf="done" aria-pressed="${f==="done"}">Ready <small>${done.length}</small></button><button data-cf="open" aria-pressed="${f==="open"}">Cutting <small>${open.length}</small></button><button data-cf="mark" aria-pressed="${f==="mark"}">To mark <small>${mark.length}</small></button></div>`:"")
+    +(list.length?`<div class="cutgrid">${list.map(cutCard).join("")}</div>`:`<p class="empty">${all.length?"Nothing here.":"No cut-outs yet. Upload a photo above or send some from Photos."}</p>`);
+}
+function cutCard(x){const ok=x.status==="done"&&x.png,bad=x.status==="failed",mk=x.status==="mark";
+  return `<div class="cutc"><button class="cutth${ok?" chk":""}" ${ok?`data-cview="${esc(x.id)}" title="See it big"`:`data-cmark="${esc(x.id)}" title="Mark the player"`}>${ok?`<img src="${esc(x.thumb||x.png)}" alt="Cut-out of ${esc(x.file)}" loading="lazy">`:`${x.srcThumb?`<img src="${esc(x.srcThumb)}" alt="" loading="lazy" class="dim">`:""}<span class="cutst${bad?" bad":""}">${bad?"Couldn't cut this one · try marking again":mk?"👆 Tap to mark the player":"✂ Cutting…"}</span>`}</button>
+    <div class="cutb"><b title="${esc(x.file)}">${esc(x.file||"Photo")}</b><small>${mk?"Not marked yet":x.keep==="all"?"Everyone":x.keep==="one"?"Main person":"Marked player"}${x.by?" · "+esc(x.by):""}</small>
+    <div class="cutbtns">${ok?`<button class="btn small" data-cdl="${esc(x.id)}">⤓ PNG</button><button class="btn ghost small" data-cview="${esc(x.id)}">View</button>`:""}${ok||bad?`<button class="btn ghost small" data-cmark="${esc(x.id)}">Mark again</button>`:""}<button class="btn ghost small" data-crm="${esc(x.id)}" title="Remove">🗑</button></div></div></div>`}
+function bindCut(v){
+  v.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{st.cf=b.dataset.cf;render()});
+  v.querySelectorAll("[data-view2]").forEach(b=>b.onclick=()=>{st.view=b.dataset.view2;render();scrollTo(0,0)});
+  const nm=x=>(x.file||"photo").replace(/\.\w+$/,"")+"-cutout";
+  v.querySelectorAll("[data-cdl]").forEach(b=>b.onclick=()=>{const x=libx[b.dataset.cdl];dl(x.png,nm(x)+".png")});
+  v.querySelectorAll("[data-cview]").forEach(b=>b.onclick=()=>cutView(b.dataset.cview));
+  v.querySelectorAll("[data-cmark]").forEach(b=>b.onclick=()=>{const x=libx[b.dataset.cmark];if(x&&x.status==="open"){toast("Already cutting. Wait for it, then Mark again if it's wrong.");return}cutMark([b.dataset.cmark])});
+  v.querySelectorAll("[data-crm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}saveX(b.dataset.crm,{removed:true}).then(()=>toast("Removed · restore it from Removed"))});
+  const ma=$("#cutMarkAll");if(ma)ma.onclick=()=>cutMark(cuts().filter(x=>x.status==="mark").map(x=>x.id).reverse());
+  const da=$("#cutDlAll");if(da)da.onclick=async()=>{for(const x of cuts().filter(x=>x.status==="done"&&x.png))await dl(x.png,nm(x)+".png")};
+  bindDrop("dropCut",out=>sendCuts(out.map(f=>({orig:f.url,web:f.web||f.url,thumb:f.thumb||f.web||"",file:f.name}))));
+  const sc=$("#selCut");if(sc)sc.onclick=()=>{const all=photosAll(),l=[...st.sel].map(id=>all.find(x=>x.id===id)).filter(Boolean);st.sel.clear();st.selMode=false;sendCuts(l)};
+}
+
 /* ---------- render ---------- */
 function render(){
   renderNav();const v=$("#view");const act=document.activeElement&&document.activeElement.id==="q";
-  v.innerHTML={reels:vReels,posts:vPosts,photos:vPhotos,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,music:vMusic,sfx:vSfx,bin:vBin}[st.view]();
-  v.querySelectorAll("[data-post]").forEach(b=>b.onclick=()=>openPost(b.dataset.post));
+  const keepV=document.getElementById("rvVideo"),keepT=document.getElementById("rvText"),tVal=keepT?keepT.value:"",tFoc=!!keepT&&document.activeElement===keepT;
+  v.innerHTML={reviews:vReviews,reels:vReels,posts:vPosts,photos:vPhotos,cutouts:vCutouts,interviews:()=>vVids("interview","Interviews","Pre and post game interviews"),walkouts:()=>vVids("walkout","Walkouts","Player walkout clips, with and without background"),brand:vBrand,music:vMusic,sfx:vSfx,commentary:vComm,bin:vBin}[st.view]();
+  rvAfter(keepV,tVal,tFoc);
+  v.querySelectorAll("[data-post]").forEach(b=>b.onclick=e=>{const f=e.target.closest("[data-lfav]");if(f){e.stopPropagation();const p=posts[f.dataset.lfav];if(p)toggleFav(p);return}openPost(b.dataset.post)});
+  v.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{st.who=b.dataset.who;render()});
+  v.querySelectorAll("[data-layout]").forEach(b=>b.onclick=()=>{st.layout=b.dataset.layout;render()});
   v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
   v.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{st.show=b.dataset.show;render()});
   v.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{st.sort=b.dataset.sort;render()});
   v.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{st.pl=b.dataset.pl;st.q="";render();scrollTo(0,0)});
+  v.querySelectorAll("[data-cm]").forEach(b=>b.onclick=()=>{st.cm=b.dataset.cm;st.cp="";render();scrollTo(0,0)});
+  v.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{st.cp=b.dataset.cp;render()});
+  v.querySelectorAll("[data-cg]").forEach(b=>b.onclick=()=>{st.cg=b.dataset.cg;render()});
+  v.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>{st.chk=!!b.dataset.chk;render()});
+  v.querySelectorAll("[data-cplay]").forEach(b=>b.onclick=()=>cPlay(b));
+  v.querySelectorAll("[data-splay]").forEach(b=>{const id=b.dataset.splay;
+    b.onpointerenter=b.ontouchstart=()=>sWarm(id);
+    b.onclick=()=>{const was=sOpen===id;document.querySelectorAll(".sprev").forEach(x=>x.remove());document.querySelectorAll("[data-splay].on").forEach(x=>{x.classList.remove("on");x.textContent="▶"});
+      sOpen=was?"":id;if(was)return;b.classList.add("on");b.textContent="■";
+      b.closest(".srow").insertAdjacentHTML("beforeend",`<div class="sprev"><iframe src="${sPrev(id)}" allow="autoplay" title="Player"></iframe><a href="${gview(id)}" target="_blank" rel="noopener">Not playing? Open in Drive ↗</a></div>`)}});
+  if((st.view==="music"||st.view==="sfx")&&!sWarm.done){sWarm.done=1;const f=v.querySelector("[data-splay]");if(f)sWarm(f.dataset.splay)}
+  v.querySelectorAll("[data-ccopy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.ccopy).then(()=>toast("Line copied")).catch(()=>toast("Couldn't copy")));
   v.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{st.src=b.dataset.src;render()});
   v.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{st.game=b.dataset.pg;st.sel.clear();st.showAll=false;render()});
+  v.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{st.pp=b.dataset.pp;st.game=st.pp?"*":"";st.sel.clear();st.showAll=false;render()});
   v.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{st.set=b.dataset.set;st.sel.clear();st.showAll=false;render()});
   v.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>{const id=b.dataset.photo;if(st.selMode){st.sel.has(id)?st.sel.delete(id):st.sel.add(id);render()}else{st.open={t:"photo",id};renderModal()}});
   v.querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>{st.open={t:"vid",id:b.dataset.vid};renderModal()});
@@ -764,10 +1060,17 @@ function render(){
   v.querySelectorAll("[data-brm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}const x=brandAll().find(y=>y.id===b.dataset.brm);saveX(x.id,{removed:true,ref:x.id,section:"brand",title:x.title})});
   v.querySelectorAll("[data-unhide]").forEach(b=>b.onclick=()=>savePost(b.dataset.unhide,{libHidden:null}).then(()=>toast("Back in the Library")));
   v.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>saveX(b.dataset.restore,{removed:null}).then(()=>toast("Restored")));
+  const isBase=id=>base.photos.some(p=>p.id===id)||base.videos.some(p=>p.id===id)||base.brand.some(p=>p.id===id);
+  const forGood=x=>isBase(x.id)||String(x.id).startsWith("pt_")?store.x(x.id,{gone:true}):store.xDel(x.id);
+  const sure=(b,t)=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t||"Sure? Can't be undone";return false};
+  v.querySelectorAll("[data-xgone]").forEach(b=>b.onclick=()=>{if(!sure(b))return;forGood(libx[b.dataset.xgone]).then(()=>toast("Deleted for good")).catch(()=>toast("Couldn't delete. Try again."))});
+  v.querySelectorAll("[data-pgone]").forEach(b=>b.onclick=()=>{if(!sure(b))return;savePost(b.dataset.pgone,{libHidden:"gone"}).then(()=>toast("Out of the Library for good (still on the calendar)"))});
+  const ga=$("#goneAll");if(ga)ga.onclick=async()=>{const rx=Object.values(libx).filter(x=>x.removed&&!x.gone&&x.section!=="config");if(!sure(ga,`Sure? Delete all ${rx.length} for good`))return;
+    try{for(const x of rx)await forGood(x);toast(rx.length+" deleted for good")}catch(e){toast("Couldn't delete them all. Try again.")}};
   const ra=$("#restoreAll");if(ra)ra.onclick=()=>{if(!ra.dataset.sure){ra.dataset.sure=1;ra.textContent="Sure?";return}store.xMany(Object.values(libx).filter(x=>x.removed).map(x=>[x.id,{removed:null}])).then(()=>toast("All restored"))};
   const sm=$("#selMode");if(sm)sm.onclick=()=>{st.selMode=!st.selMode;st.sel.clear();render()};
   const sd=$("#selDone");if(sd)sd.onclick=()=>{st.selMode=false;st.sel.clear();render()};
-  const sa=$("#selAll");if(sa)sa.onclick=()=>{photosAll().filter(p=>p.game===st.game&&p.set===st.set).forEach(p=>st.sel.add(p.id));render()};
+  const sa=$("#selAll");if(sa)sa.onclick=()=>{curPh().forEach(p=>st.sel.add(p.id));render()};
   const sr=$("#selRm");if(sr)sr.onclick=()=>{if(!sr.dataset.sure){sr.dataset.sure=1;sr.textContent=`Sure? Remove ${st.sel.size}`;return}
     const all=photosAll();store.xMany([...st.sel].map(id=>{const p=all.find(x=>x.id===id)||{};return [id,{removed:true,ref:id,section:"photo",game:p.game||"",file:p.file||"",...by()}]})).then(()=>{toast(`${st.sel.size} removed · restore from Removed`);st.sel.clear();st.selMode=false;render()})};
   const sdl=$("#selDl");if(sdl)sdl.onclick=async()=>{const all=photosAll();for(const id of st.sel){const p=all.find(x=>x.id===id);if(p)await dl(p.orig||p.web,(p.file||"photo").replace(/\.(nef|arw|cr3|dng)$/i,".jpg"))}};
@@ -776,8 +1079,80 @@ function render(){
   bindDrop("dropPh",out=>store.xMany(out.map(f=>[rid(),{section:"photo",game:st.game,set:st.set,file:f.name,url:f.url,web:f.web||f.url,thumb:f.thumb||f.web||f.url,size:f.size,...by()}])));
   bindDrop("dropVid",out=>store.xMany(out.map(f=>[rid(),{section:st.view==="interviews"?"interview":"walkout",title:f.name.replace(/\.\w+$/,""),game:prompt(`Which game is “${f.name}” from?`,"")||"",url:f.url,web:f.url,thumb:f.thumb||"",dur:f.dur||0,size:f.size,...by()}])));
   bindDrop("dropBrand",out=>store.xMany(out.map(f=>[rid(),{section:"brand",group:prompt(`Which group for “${f.name}”? (Éanna logos, Partners & leagues, Colours, Graphics, Team logos)`,"Graphics")||"Graphics",title:f.name.replace(/\.\w+$/,""),file:f.name,ext:(f.name.match(/\.\w+$/)||[""])[0].toLowerCase(),url:f.url,thumb:f.thumb||f.url,size:f.size,...by()}])));
+  bindCut(v);
   const q=$("#q");if(q){q.oninput=e=>{st.q=e.target.value;render()};if(act){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
   if(st.open)renderModal();
+}
+
+
+/* ---------- Reviews: a simple Frame.io (2026-12-10) ---------- */
+let revs={},revcs={};
+const fmtT=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+String(x).padStart(2,"0")};
+const ago=t=>{const d=(Date.now()-(t||0))/6e4;return d<1?"just now":d<60?Math.round(d)+" min ago":d<1440?Math.round(d/60)+" h ago":Math.round(d/1440)+" d ago"};
+const pidByName=n=>{const p=(settings.people||[]).find(x=>(x.name||"").trim().toLowerCase()===String(n||"").trim().toLowerCase());return p?p.id:""};
+const saveRev=(id,o)=>store.rev(id,o).catch(()=>toast("Couldn't save. Try again."));
+const saveRevc=(id,o)=>store.revc(id,o).catch(()=>toast("Couldn't save. Try again."));
+function revComments(r,v){return Object.values(revcs).filter(c=>c.rev===r.id&&(v==null||(c.v||0)===v)).sort((a,b)=>(a.t||0)-(b.t||0)||(a.at||0)-(b.at||0))}
+function vReviews(){
+  const r=st.rev&&revs[st.rev];
+  if(!r){st.rev="";const f=st.rvf||"review",all=Object.values(revs).sort((a,b)=>(b.updated||b.at||0)-(a.updated||a.at||0)),list=all.filter(x=>(x.status||"review")===f);
+    return top("Reviews","Upload a cut, everyone comments at the exact second, the editor ticks each note off.")
+      +dropZone("dropRev","Upload a cut for review","video/*")
+      +`<div class="rvtabs" style="margin-top:14px"><button data-rvf="review" aria-pressed="${f==="review"}">In review · ${all.filter(x=>(x.status||"review")==="review").length}</button><button data-rvf="approved" aria-pressed="${f==="approved"}">Approved · ${all.filter(x=>x.status==="approved").length}</button></div>`
+      +(list.length?`<div class="rvgrid">${list.map(x=>{const v=(x.versions||[]).length,last=(x.versions||[])[v-1]||{},open=revComments(x).filter(c=>!c.done).length;
+        return `<button class="rvcard" data-rvopen="${x.id}"><div class="th" style="background-image:url('${esc(last.thumb||"")}')"><b class="${x.status==="approved"?"ok":""}">${x.status==="approved"?"Approved":open?open+" to fix":"In review"}</b></div><div class="bd"><strong>${esc(x.title||"Untitled cut")}</strong><small>v${v} · ${esc(last.by||x.by||"")} · ${ago(last.at||x.at)}</small></div></button>`}).join("")}</div>`
+        :`<p class="sub" style="margin-top:14px">${f==="review"?"Nothing waiting for review. Upload a cut above.":"Nothing approved yet."}</p>`);}
+  const vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1),cur=vs[vi]||{},cs=revComments(r,vi),open=cs.filter(c=>!c.done).length;
+  const postOpts=Object.values(posts).filter(p=>p.date>=new Date(Date.now()-14*864e5).toISOString().slice(0,10)).sort((a,b)=>a.date<b.date?-1:1);
+  return `<button class="rvbtn" id="rvBack" style="margin-bottom:12px">&#8249; All reviews</button>`
+    +top(esc(r.title||"Untitled cut"),`Uploaded by ${esc(cur.by||r.by||"")} · ${ago(cur.at||r.at)} · ${open} note${open===1?"":"s"} to fix`,`<button class="rvbtn" id="rvRename">Rename</button>`)
+    +`<div class="rvtabs">${vs.map((v,i)=>`<button data-rvv="${i}" aria-pressed="${i===vi}">v${i+1}${i===vs.length-1?" (latest)":""}</button>`).join("")}</div>`
+    +`<div class="rvwrap"><div><div class="rvplayer"><div id="rvSlot" data-src="${esc(cur.url||"")}"></div></div>
+      <div class="rvbar" id="rvBar" title="Comments on the timeline"><div class="ph" id="rvPh"></div>${cs.map(c=>`<i class="${c.done?"dn":""}" data-rvseek="${c.t||0}" style="left:${cur.dur?Math.min(100,(c.t||0)/cur.dur*100):0}%" title="${fmtT(c.t)} ${esc(c.text).slice(0,60)}"></i>`).join("")}</div>
+      <div class="rvmeta">${r.status==="approved"?`<button class="rvbtn" id="rvUnapp">Approved ✓ · undo</button>`:`<button class="rvbtn ok" id="rvApp">Approve this cut</button>`}
+        <select id="rvPost" aria-label="Calendar post"><option value="">Link to a calendar post…</option>${postOpts.map(p=>`<option value="${p.id}" ${r.post===p.id?"selected":""}>${esc(fmtDate(p.date))} · ${esc(p.title)}</option>`).join("")}</select>
+        ${r.post&&posts[r.post]?`<button class="rvbtn" id="rvAttach">Use v${vi+1} as the post's final file</button>`:""}
+        <a class="rvbtn" href="${esc(cur.url||"#")}" target="_blank" rel="noopener" download>Download v${vi+1}</a>
+        <button class="rvbtn" id="rvDel" style="margin-left:auto">Delete review</button></div>
+      ${dropZone("dropRevV","Upload a new version (v"+(vs.length+1)+")","video/*")}</div>
+    <div class="rvside"><div class="rvcompose"><textarea id="rvText" placeholder="Pause where something needs changing and type the note…"></textarea>
+      <div class="row"><button class="rvbtn pri" id="rvAdd">Comment at <span id="rvAt">0:00</span></button><span class="sub" style="font-size:12px">Typing pauses the video</span></div></div>
+      <div class="rvlist">${cs.length?cs.map(c=>`<div class="rvc${c.done?" dn":""}"><button class="tm" data-rvseek="${c.t||0}">${fmtT(c.t)}</button><div class="tx">${esc(c.text)}<small>${esc(c.by||"")} · ${ago(c.at)}${c.done?` · ✓ fixed by ${esc(c.doneBy||"")}`:""}</small></div><button class="ck${c.done?" on":""}" data-rvdone="${c.id}">${c.done?"✓ Fixed":"Mark fixed"}</button>${c.by===(me?.name||"")?`<button class="x" data-rvdel="${c.id}" aria-label="Delete note">&#10005;</button>`:""}</div>`).join(""):`<p class="sub">No notes on v${vi+1} yet.</p>`}</div></div></div>`;
+}
+function rvAfter(keepV,tVal,tFoc){
+  if(st.view!=="reviews")return;const v=document;
+  v.querySelectorAll("[data-rvf]").forEach(b=>b.onclick=()=>{st.rvf=b.dataset.rvf;render()});
+  v.querySelectorAll("[data-rvopen]").forEach(b=>b.onclick=()=>{st.rev=b.dataset.rvopen;st.rvv=null;render();scrollTo(0,0)});
+  bindDrop("dropRev",async out=>{for(const f of out){const id="rev_"+rid();await saveRev(id,{title:f.name.replace(/\.\w+$/,""),versions:[{url:f.url,thumb:f.thumb||"",dur:f.dur||0,name:f.name,size:f.size||0,...by()}],status:"review",post:"",...by(),updated:Date.now()});st.rev=id;st.rvv=null}render()});
+  const r=st.rev&&revs[st.rev];if(!r)return;
+  const slot=$("#rvSlot");let vid=null;
+  if(slot){if(keepV&&keepV.dataset.src===slot.dataset.src){slot.replaceWith(keepV);vid=keepV}
+    else{vid=document.createElement("video");vid.id="rvVideo";vid.controls=true;vid.playsInline=true;vid.preload="metadata";vid.dataset.src=slot.dataset.src;vid.src=slot.dataset.src;slot.replaceWith(vid)}}
+  const at=$("#rvAt"),ph=$("#rvPh"),upd=()=>{if(!vid)return;if(at)at.textContent=fmtT(vid.currentTime);if(ph&&vid.duration)ph.style.width=(vid.currentTime/vid.duration*100)+"%"};
+  if(vid){vid.ontimeupdate=upd;vid.onloadedmetadata=()=>{upd();const vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1);if(vs[vi]&&!vs[vi].dur&&vid.duration){const nv=vs.map((x,i)=>i===vi?{...x,dur:vid.duration}:x);saveRev(r.id,{versions:nv})}};upd()}
+  const seek=t=>{if(vid){vid.currentTime=+t;vid.pause();upd()}};
+  v.querySelectorAll("[data-rvseek]").forEach(b=>b.onclick=e=>{e.stopPropagation();seek(b.dataset.rvseek)});
+  const bar=$("#rvBar");if(bar)bar.onclick=e=>{if(e.target!==bar&&e.target.id!=="rvPh")return;if(vid&&vid.duration){const x=(e.clientX-bar.getBoundingClientRect().left)/bar.clientWidth;seek(x*vid.duration)}};
+  const ta=$("#rvText");if(ta){ta.value=tVal||"";if(tFoc)ta.focus();ta.onfocus=()=>{if(vid)vid.pause()};ta.oninput=()=>{if(vid&&!vid.paused)vid.pause()};
+    ta.onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();$("#rvAdd").click()}}}
+  $("#rvAdd").onclick=async()=>{const tx=(ta.value||"").trim();if(!tx){ta.focus();return}const vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1),t=vid?Math.round(vid.currentTime*10)/10:0;
+    ta.value="";await saveRevc("revc_"+rid(),{rev:r.id,v:vi,t,text:tx,done:false,...by()});saveRev(r.id,{updated:Date.now()});
+    const up=(vs[vi]||{}).by||r.by,pid=pidByName(up);if(pid&&up!==(me?.name||""))store.evt({ev:"review",only:pid,self:true,actor:"",title:`New note on “${r.title||"your cut"}”`,message:`${me?.name||"Someone"} at ${fmtT(t)}: ${tx}`});
+    toast("Note added at "+fmtT(t))};
+  v.querySelectorAll("[data-rvdone]").forEach(b=>b.onclick=()=>{const c=revcs[b.dataset.rvdone];if(!c)return;saveRevc(c.id,{done:!c.done,doneBy:!c.done?(me?.name||""):"",doneAt:!c.done?Date.now():0})});
+  v.querySelectorAll("[data-rvdel]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}store.revcDel(b.dataset.rvdel)});
+  v.querySelectorAll("[data-rvv]").forEach(b=>b.onclick=()=>{st.rvv=+b.dataset.rvv;render()});
+  $("#rvBack").onclick=()=>{st.rev="";render()};
+  $("#rvRename").onclick=()=>{const n=prompt("Name this cut",r.title||"");if(n&&n.trim())saveRev(r.id,{title:n.trim()})};
+  const ap=$("#rvApp");if(ap)ap.onclick=()=>{saveRev(r.id,{status:"approved",approvedBy:me?.name||"",approvedAt:Date.now(),updated:Date.now()});toast("Approved")};
+  const un=$("#rvUnapp");if(un)un.onclick=()=>saveRev(r.id,{status:"review",updated:Date.now()});
+  $("#rvPost").onchange=e=>saveRev(r.id,{post:e.target.value});
+  const atc=$("#rvAttach");if(atc)atc.onclick=()=>{const p=posts[r.post],vs=r.versions||[],vi=Math.min(st.rvv??vs.length-1,vs.length-1),c=vs[vi];if(!p||!c)return;
+    if((p.libFiles||[]).some(f=>f.url===c.url)){toast("Already the post's final file");return}
+    savePost(p.id,{libFiles:[...(p.libFiles||[]),{t:"video",url:c.url,thumb:c.thumb||"",name:c.name||"",size:c.size||0,at:Date.now()}]}).then(()=>toast("Added to the post as its final file"))};
+  $("#rvDel").onclick=()=>{const b=$("#rvDel");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure? Delete it and its notes";return}
+    revComments(r).forEach(c=>store.revcDel(c.id));store.revDel(r.id);st.rev="";render();toast("Review deleted")};
+  bindDrop("dropRevV",async out=>{const f=out[out.length-1];const nv=[...(r.versions||[]),{url:f.url,thumb:f.thumb||"",dur:f.dur||0,name:f.name,size:f.size||0,...by()}];await saveRev(r.id,{versions:nv,status:"review",updated:Date.now()});st.rvv=nv.length-1;render()});
 }
 
 /* ---------- used by Claude from the signed-in page ---------- */
@@ -785,6 +1160,7 @@ window.lib={
   counts:()=>({posts:Object.keys(posts).length,libx:Object.keys(libx).length,photos:base.photos.length}),
   posts:()=>Object.values(posts).map(p=>({id:p.id,title:p.title,date:p.date,category:catOf(p).name,status:stageName(p.status),link:p.link||"",files:(p.libFiles||[]).length})),
   attach:async(id,files,o={})=>{const p=posts[id];if(!p)throw new Error("no post "+id);await store.post(id,{libFiles:[...(p.libFiles||[]),...files],...o,updated:Date.now()});return (p.libFiles||[]).length+files.length},
+  addReview:(o)=>{const id="rev_"+rid();return store.rev(id,{status:"review",post:"",...by(),updated:Date.now(),...o}).then(()=>id)},
   setUploader:u=>store.x("_config",{section:"config",uploader:u})
 };
 
@@ -796,10 +1172,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* ---------- boot ---------- */
 async function loadBase(){
-  const [ph,vi,br,so]=await Promise.all(["lib/photos.json","lib/videos.json","lib/brand.json","lib/sounds.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
+  const [ph,vi,br,so,cm,pt]=await Promise.all(["lib/photos.json","lib/videos.json","lib/brand.json","lib/sounds.json","lib/commentary.json","lib/photo-players.json"].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
   if(ph){base.pgames=ph.games.map(([name,team])=>({name,team}));const S=["jpeg","raw","edited"];
-    base.photos=ph.rows.map(([id,gi,si,file,src,rel])=>({id,game:ph.games[gi][0],set:S[si],file,rel,thumb:`${PB}/p/t/${src||id}.jpg`,web:`${PB}/p/w/${src||id}.jpg`}))}
-  if(vi)base.videos=vi;if(br)base.brand=br;if(so)base.sounds=so;render();
+    base.photos=ph.rows.map(([id,gi,si,file,src,rel])=>({id,src:src||"",game:ph.games[gi][0],set:S[si],file,rel,thumb:`${PB}/p/t/${src||id}.jpg`,web:`${PB}/p/w/${src||id}.jpg`}))}
+  if(pt)base.ptags=pt;if(vi)base.videos=vi;if(br)base.brand=br;if(so)base.sounds=so;if(cm)base.comm=cm;render();
 }
 const firebaseConfig={apiKey:"AIzaSyAsWri-GSXMJVGg1Q3eKVsOKC6JQtCTQl4",authDomain:"eanna-media-calendar.firebaseapp.com",projectId:"eanna-media-calendar",storageBucket:"eanna-media-calendar.firebasestorage.app",messagingSenderId:"364025776600",appId:"1:364025776600:web:474dc0ac15931bf39dcaad"};
 if(DEMO){
@@ -809,7 +1185,7 @@ if(DEMO){
   const app=initializeApp(firebaseConfig),fdb=getFirestore(app);auth=getAuth(app);window.__fdb=fdb;let booted=false;
   note("Loading…");loadBase();
   onAuthStateChanged(auth,u=>{
-    if(!u){$("#notice").innerHTML=`Sign in on the <a href="./">Éanna Media Calendar</a> first, then come back here.`;$("#notice").hidden=false;return}
+    if(!u){$("#notice").innerHTML=`Sign in on the <a href="./">Éanna Media Hub</a> first, then come back here.`;$("#notice").hidden=false;return}
     if(booted)return;booted=true;me={name:(u.displayName||u.email||"").split(" ")[0],email:u.email};store=fsStore(fdb);
   });
 }
@@ -874,5 +1250,156 @@ render();
   addEventListener("resize",kick);
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",scan);else scan();
 })();
+</script>
+<script type="module">
+/* Edit notes (2026-12-10): one pile of edit requests across every space of the site.
+   Anyone adds a note ("add 2 s at the end", "swap the music"...), from the ✎ button or a page's own buttons
+   (Highlights: Add time at start / end). When ready, "Copy all to send" copies the open notes as one message
+   and marks them Sent; Done when finished. Stored in Firestore items, kind "editreq". ?demo = localStorage. */
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const PAGE = (location.pathname.split("/").pop() || "index.html");
+const SECTION = { "highlights.html": "Highlights", "library.html": "Library", "yt.html": "YouTube", "aad.html": "Action a Day" }[PAGE] || "Calendar";
+const DEMO = /[?&]demo\b/.test(location.search);
+let rows = {}, db = null, user = null, open = false, tab = "open", listeners = [], general = false;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rid = () => "editreq_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let team = [];
+const who = () => { const w = ((user?.displayName || "") + " " + (user?.email || "").split("@")[0]).toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean);
+  const t = team.find(p => p.name && w.includes(String(p.name).toLowerCase().split(" ")[0])); return t ? t.name : (user?.displayName || "").split(" ")[0] || (DEMO ? "Milo" : "Someone") };
+const changed = () => { draw(); listeners.forEach(f => { try { f(rows) } catch (e) {} }) };
+
+/* ---------- storage ---------- */
+const local = { load() { try { rows = JSON.parse(localStorage.editreqDemo || "{}") } catch (e) { rows = {} } changed() }, save() { localStorage.editreqDemo = JSON.stringify(rows); changed() } };
+async function put(id, o) { if (DEMO) { rows[id] = { ...(rows[id] || {}), ...o, id }; local.save(); return } await setDoc(doc(db, "items", id), { kind: "editreq", ...o }, { merge: true }) }
+async function upd(id, o) { if (DEMO) { rows[id] = { ...rows[id], ...o }; local.save(); return } await updateDoc(doc(db, "items", id), o) }
+async function del(id) { if (DEMO) { delete rows[id]; local.save(); return } await deleteDoc(doc(db, "items", id)) }
+
+function start() {
+  if (DEMO) return local.load();
+  const app = getApps()[0]; if (!app) return setTimeout(start, 400);
+  db = getFirestore(app);
+  onAuthStateChanged(getAuth(app), u => {
+    user = u; if (!u) return;
+    getDoc(doc(db, "config", "settings")).then(d => { team = d.data()?.people || [] }).catch(() => {});
+    onSnapshot(query(collection(db, "items"), where("kind", "==", "editreq")), s => { rows = {}; s.forEach(d => rows[d.id] = { id: d.id, ...d.data() }); changed() }, () => {});
+  });
+}
+
+/* ---------- public API (pages add their own buttons) ---------- */
+window.editReq = {
+  section: SECTION,
+  /* {text, ref, label, link, type, data} */
+  async add(o) {
+    const id = rid();
+    await put(id, { section: o.section || SECTION, text: o.text || "", ref: o.ref || "", label: o.label || "", link: o.link || location.href.split("#")[0].replace(/[?&]demo\b/, "") + (location.hash || ""), type: o.type || "note", data: o.data || null, status: "open", by: who(), at: Date.now() });
+    return id;
+  },
+  list: (f = {}) => Object.values(rows).filter(r => (!f.status || r.status === f.status) && (!f.ref || r.ref === f.ref)).sort((a, b) => a.at - b.at),
+  done: id => upd(id, { status: "done", doneAt: Date.now(), doneBy: who() }),
+  remove: id => del(id),
+  onChange(f) { listeners.push(f) },
+  open(o) { open = true; if (o?.prefill) pre = o.prefill; draw() },
+  /* ⚑ Needs fixing box for one item (a clip, a video...): returns HTML; sending/removing is handled here */
+  fixBox(o) { return `<div class="erfix" data-erref="${esc(o.ref)}" data-erlabel="${esc(o.label || "")}" data-erlink="${esc(o.link || "")}"><div class="erfl">⚑ Needs fixing?</div><div class="erfr"><input type="text" placeholder="What needs fixing? e.g. sound cuts out at 0:12" aria-label="What needs fixing"><button type="button" data-erfix>Send</button></div><div class="erfls">${fixList(o.ref)}</div></div>` },
+};
+function fixList(ref) { const l = Object.values(rows).filter(r => r.ref === ref && r.status !== "done").sort((a, b) => a.at - b.at);
+  return l.map(r => `<div class="erfi"><span>${esc(r.text)} <small>${esc(r.by)} · ${r.status === "sent" ? "sent" : "waiting"}</small></span><button type="button" data-erfrm="${r.id}" title="Remove this note">✕</button></div>`).join("") }
+function fixRefresh() { document.querySelectorAll(".erfix").forEach(b => { const l = b.querySelector(".erfls"); if (l) l.innerHTML = fixList(b.dataset.erref) }) }
+async function fixSend(b) { const box = b.closest(".erfix"), inp = box.querySelector("input"), t = inp.value.trim(); if (!t) { inp.focus(); return }
+  inp.value = ""; await window.editReq.add({ ref: box.dataset.erref, label: box.dataset.erlabel, text: t, type: "fix", link: box.dataset.erlink || undefined });
+  const ok = document.createElement("small"); ok.className = "erok"; ok.textContent = "Added to Edit notes ✓"; box.querySelector(".erfl").appendChild(ok); setTimeout(() => ok.remove(), 2200) }
+document.addEventListener("click", e => { const s = e.target.closest("[data-erfix]"); if (s) { fixSend(s); return }
+  const r = e.target.closest("[data-erfrm]"); if (r) { if (!r.dataset.sure) { r.dataset.sure = 1; r.textContent = "Sure?"; return } del(r.dataset.erfrm) } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".erfix input")) { e.preventDefault(); fixSend(e.target) } });
+listeners.push(fixRefresh);
+let pre = null;
+
+/* ---------- message to send ---------- */
+function message(list) {
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  return "Edit notes (" + list.length + ")\n" + Object.entries(by).map(([s, l]) => "\n" + s + "\n" + l.map((r, i) =>
+    `${i + 1}. ${r.label ? r.label + " — " : ""}${r.text}${r.ref ? " [" + r.ref + "]" : ""} (${r.by}, ${new Date(r.at).toLocaleDateString("en-IE", { day: "numeric", month: "short" })})`).join("\n")).join("\n");
+}
+
+/* ---------- UI ---------- */
+const css = `
+#erBtn{position:fixed;left:70px;bottom:8px;z-index:9998;background:#1B1E5E;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;font:700 12px/1 system-ui;padding:7px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#erBtn b{background:#FF5A00;border-radius:999px;padding:2px 6px;margin-left:5px;font-size:11px}
+#erPane{position:fixed;left:10px;bottom:46px;z-index:9999;width:min(420px,calc(100vw - 20px));max-height:min(620px,calc(100vh - 70px));display:flex;flex-direction:column;background:#14164A;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);font:14px/1.4 system-ui}
+#erPane header{padding:12px 14px 8px;display:flex;align-items:center;gap:8px}#erPane header h4{margin:0;font-size:15px;flex:1}
+#erPane .x{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#erPane .tabs{display:flex;gap:4px;padding:0 14px 8px}#erPane .tabs button{background:rgba(255,255,255,.08);border:0;color:#cfd2ff;border-radius:999px;padding:5px 10px;font:600 12px system-ui;cursor:pointer}#erPane .tabs button.on{background:#FF5A00;color:#fff}
+#erPane .list{overflow:auto;padding:0 14px;flex:1}
+#erPane .it{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+#erPane .it .t{font-weight:600}#erPane .it small{color:#aab0e8;display:block;margin-top:2px}
+#erPane .it .a{display:flex;gap:6px;margin-top:6px}#erPane .it .a button,#erPane .it .a a{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;padding:3px 8px;font:600 11px system-ui;cursor:pointer;text-decoration:none}
+#erPane .sec{font:800 10px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C;margin:8px 0 4px}
+#erPane form{padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
+#erPane textarea{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px;font:14px system-ui;min-height:54px;resize:vertical}
+#erPane .row{display:flex;gap:6px;align-items:center}#erPane .row .grow{flex:1;color:#aab0e8;font-size:12px}
+#erPane .go{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+#erPane .ghost{background:rgba(255,255,255,.1)}
+#erPane .empty{color:#aab0e8;text-align:center;padding:16px 0}
+.erfix{display:flex;flex-direction:column;gap:6px;margin:4px 0}.erfl{font:800 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#FF9A5C}.erfl .erok{margin-left:8px;color:#7ff0b8;letter-spacing:0;text-transform:none;font-weight:700}
+.erfr{display:flex;gap:6px}.erfr input{flex:1;min-width:0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px;font:14px system-ui}.erfr button{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+.erfi{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:9px;padding:6px 8px;font-size:13px}.erfi span{flex:1}.erfi small{display:block;color:#aab0e8;font-size:11.5px}.erfi button{background:none;border:0;color:#ffb0a6;cursor:pointer;font:700 12px system-ui}
+@media (max-width:700px){#erBtn{left:auto;right:10px;bottom:10px}#erPane{left:10px;bottom:52px}}`;
+
+function ctx() { try { return (window.__editCtx && window.__editCtx()) || null } catch (e) { return null } }
+
+function draw() {
+  let b = document.getElementById("erBtn"); if (!b) return;
+  const openN = window.editReq.list({ status: "open" }).length;
+  b.innerHTML = `✎ Edit notes${openN ? `<b>${openN}</b>` : ""}`;
+  let p = document.getElementById("erPane");
+  if (!open) { if (p) p.remove(); return }
+  const keep = p?.querySelector("textarea")?.value || "";
+  if (!p) { p = document.createElement("div"); p.id = "erPane"; document.body.appendChild(p) }
+  const list = window.editReq.list({ status: tab });
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  const c = ctx();
+  p.innerHTML = `<header><h4>✎ Edit notes</h4><button class="x" data-x aria-label="Close">✕</button></header>
+  <div class="tabs">${[["open", "To send"], ["sent", "Sent"], ["done", "Done"]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l} ${window.editReq.list({ status: k }).length}</button>`).join("")}</div>
+  <div class="list">${list.length ? Object.entries(by).map(([s, l]) => `<div class="sec">${esc(s)}</div>` + l.map(r => `<div class="it"><div class="t">${r.label ? esc(r.label) + " — " : ""}${esc(r.text)}</div><small>${esc(r.by)} · ${new Date(r.at).toLocaleString("en-IE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${r.status === "done" && r.doneBy ? " · done by " + esc(r.doneBy) : ""}</small>
+    <div class="a">${r.link ? `<a data-go href="${esc(r.link)}">Open</a>` : ""}${r.status !== "done" ? `<button data-done="${r.id}">✓ Done</button>` : `<button data-reopen="${r.id}">↺ Reopen</button>`}<button data-ed="${r.id}">✎ Edit</button><button data-rm="${r.id}">🗑 Remove</button></div></div>`).join("")).join("")
+      : `<p class="empty">${tab === "open" ? "Nothing waiting. Add a note below, or use Add time on a clip." : "Nothing here."}</p>`}</div>
+  ${tab !== "open" && list.length ? `<div style="padding:0 14px 6px"><button class="go ghost" type="button" data-rmall style="width:100%">🗑 Remove all ${list.length} ${tab === "sent" ? "sent" : "done"} notes</button></div>` : ""}
+  ${true ? `<form id="erForm"><textarea placeholder="What needs changing?${c ? "" : " (says which page you're on)"}">${esc(keep || pre || "")}</textarea>
+   <div class="row"><span class="grow">${general ? "General note (not about one page)" : c ? "About: <b>" + esc(c.label) + "</b>" : "Section: " + esc(SECTION)}<br><label style="cursor:pointer"><input type="checkbox" data-gen ${general ? "checked" : ""}> General note</label></span>${tab === "open" ? `<button class="go ghost" type="button" data-copy ${list.length ? "" : "disabled"}>Copy all to send</button>` : ""}<button class="go" type="submit">Add</button></div></form>` : ""}`;
+  pre = null;
+  p.querySelector("[data-x]").onclick = () => { open = false; draw() };
+  p.querySelectorAll("[data-tab]").forEach(x => x.onclick = () => { tab = x.dataset.tab; draw() });
+  p.querySelectorAll("a[data-go]").forEach(x => x.onclick = e => { const u = new URL(x.href, location.href);
+    if (u.pathname === location.pathname) { e.preventDefault(); open = false; draw(); if (location.hash === u.hash) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = u.hash } });
+  p.querySelectorAll("[data-done]").forEach(x => x.onclick = () => window.editReq.done(x.dataset.done));
+  p.querySelectorAll("[data-reopen]").forEach(x => x.onclick = () => upd(x.dataset.reopen, { status: "open" }));
+  p.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = "Sure?"; return } del(x.dataset.rm) });
+  p.querySelectorAll("[data-ed]").forEach(x => x.onclick = () => { const r = rows[x.dataset.ed]; const t = prompt("Change the note", r.text || ""); if (t != null && t.trim()) upd(r.id, { text: t.trim(), editedAt: Date.now() }) });
+  const ra = p.querySelector("[data-rmall]"); if (ra) ra.onclick = async () => { if (!ra.dataset.sure) { ra.dataset.sure = 1; ra.textContent = "Sure? This deletes them for good"; return } for (const r of list) await del(r.id) };
+  const f = p.querySelector("#erForm");
+  if (f) {
+    f.onsubmit = async e => { e.preventDefault(); const t = f.querySelector("textarea").value.trim(); if (!t) return; f.querySelector("textarea").value = ""; const c2 = general ? null : ctx(); await window.editReq.add(general ? { text: t, section: "General", link: "" } : { text: t, ref: c2?.ref, label: c2?.label, link: c2?.link }); if (tab !== "open") { tab = "open"; draw() } };
+    const g = f.querySelector("[data-gen]"); if (g) g.onchange = () => { general = g.checked; draw() };
+    const cp = p.querySelector("[data-copy]");
+    if (cp) cp.onclick = async () => {
+      const l = window.editReq.list({ status: "open" }); if (!l.length) return;
+      const m = message(l);
+      try { await navigator.clipboard.writeText(m) } catch (e) { const ta = document.createElement("textarea"); ta.value = m; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove() }
+      for (const r of l) await upd(r.id, { status: "sent", sentAt: Date.now() });
+      cp.textContent = "Copied ✓ — paste it to send"; tab = "sent"; setTimeout(draw, 1600);
+    };
+  }
+}
+
+function mount() {
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  const b = document.createElement("button"); b.id = "erBtn"; b.type = "button"; b.onclick = () => { open = !open; draw() };
+  document.body.appendChild(b); draw(); start();
+}
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", mount); else mount();
+
 </script>
 </body></html>

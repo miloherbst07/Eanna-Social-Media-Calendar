@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Game Highlights · Éanna Media</title>
+<title>Game Highlights · Éanna Media Hub</title>
 <meta name="theme-color" content="#120B50">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -199,18 +199,32 @@ button.chip[aria-pressed="true"]{background:var(--ink);color:#141650;border-colo
 
 /* modal */
 .scrim{position:fixed;inset:0;background:rgba(5,6,25,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50;padding:16px}
-.modal{width:min(1220px,100%);max-height:calc(100vh - 32px);background:#121444;border:1px solid var(--line-strong);border-radius:22px;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.modal{width:min(1220px,100%);max-height:calc(100dvh - 32px);grid-template-rows:minmax(0,1fr);background:#121444;border:1px solid var(--line-strong);border-radius:22px;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 .player{background:#000;position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
-.player video{width:100%;max-height:calc(100vh - 32px);display:block;background:#000}
+.player video{width:100%;max-height:calc(100dvh - 32px);display:block;background:#000}
 .player .nov{position:relative;width:100%;aspect-ratio:16/9}
 .player .nov img{width:100%;height:100%;object-fit:contain;opacity:.55}
 .player .nov p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:rgba(10,11,40,.85);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center;line-height:1.5;width:min(340px,90%)}
-.side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto}
+.side2{padding:20px 22px;display:flex;flex-direction:column;gap:15px;overflow:auto;max-height:calc(100dvh - 32px);overscroll-behavior:contain;min-height:0}
+.side2>*{flex:none}
+.gseg{display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;margin:4px 0 12px}.gseg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.75}.gseg button[aria-pressed="true"]{background:#FFC21A;color:#141650;opacity:1}
+.tgroup h4{display:flex;align-items:center;gap:8px}.tbadge{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;font-family:var(--display);font-weight:800;color:#141650;font-size:16px}.gopp{color:var(--muted);font-weight:600}
+.swrap{display:flex;flex-direction:column;gap:6px}.swrap .clip{width:100%}
+.stick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;line-height:1.3}
+.stick input{width:18px;height:18px;accent-color:#FFC21A;flex:none}.stick.wait{border-color:#FFC21A;color:#FFD766}.stick.ready{border-color:#3ecf8e;color:#7ff0b8}.stick.miss{border-color:#ff7a6b;color:#ffb0a6}.stick a{color:inherit}
+.snote{font-size:13px;color:var(--muted);margin:0 0 10px}.ggroup h4 .btn{margin-left:8px;vertical-align:middle}
+.verdd{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:6px;border-radius:999px;background:rgba(0,0,0,.65);padding:4px 6px 4px 12px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.verdd select{font:inherit;font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:#141650;background:#FFC21A;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;-webkit-text-fill-color:#141650}
+.verseg{position:absolute;left:12px;top:12px;z-index:3;display:flex;border-radius:999px;background:rgba(0,0,0,.6);padding:3px}.verseg button{border:0;background:none;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer}.verseg button[aria-pressed="true"]{background:#FFC21A;color:#141650}
+.roles{display:flex;flex-direction:column;gap:10px}.rrow{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)}.rname{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.rolet{color:#FFC21A;font-weight:700}
+.ttl{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.ttl h3{flex:1 1 220px}.tedit{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;font-size:12.5px;font-weight:600;padding:5px 11px;cursor:pointer;flex:none}.tin{flex:1 1 100%;font:inherit;font-size:16px;font-weight:600;padding:9px 12px;border-radius:10px;background:#1d2068;color:#fff;border:1px solid #FFC21A}
+.shotsel{display:flex;gap:8px;flex-wrap:wrap}.shotsel select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;background:#1d2068!important;color:#fff!important;-webkit-text-fill-color:#fff;border:1px solid rgba(255,255,255,.22);color-scheme:dark;min-width:150px;flex:1 1 150px}.shotsel select option{background:#fff;color:#141650}
+.hlfilt select,.shotsel select{appearance:auto}
 .side2 h3{margin:0;font-size:30px;line-height:1}
 .x.fs{right:56px;font-size:18px}
 .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;font-size:16px}
 .lab{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .tierbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+@media(max-width:520px){.tierbtns{grid-template-columns:repeat(3,1fr)}}
 .tierbtns button{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:10px;padding:7px 0;font-family:var(--display);font-weight:800;font-size:22px;line-height:1}
 .tierbtns button small{display:block;font-family:var(--body);font-weight:600;font-size:10px;color:var(--muted)}
 .tierbtns button[aria-pressed="true"]{color:#141650}
@@ -249,6 +263,14 @@ textarea.inp{min-height:70px;resize:vertical}
   .top h2{font-size:34px}
   .top .right{margin-left:0;width:100%}.search{width:100%}
   .pteams{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+  .hlfilt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+  .hlfilt .seg{display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;background:rgba(255,255,255,.04)}
+  .hlfilt .seg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.75}
+  .hlfilt .seg button[aria-pressed="true"]{background:#FFC21A;color:#141650;opacity:1}
+  .hlfilt select{font:inherit;font-size:13px;color:#fff!important;-webkit-text-fill-color:#fff;color-scheme:dark;background:#1d2068!important;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;max-width:220px}
+  .hlfilt select option{color:#141650}
+  .hlfilt .clr{font-size:12px;opacity:.7;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+  
   .gv{grid-template-columns:1fr}
   .glist{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
   .gi{flex:none;width:auto;padding:7px 12px;border-radius:99px}
@@ -262,8 +284,9 @@ textarea.inp{min-height:70px;resize:vertical}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .mg{grid-template-columns:1fr}
   .urow{grid-template-columns:100px 1fr}.urow .th{width:100px}.urow .acts{grid-column:1/-1;justify-content:flex-start}
-  .modal{grid-template-columns:1fr;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);overflow:auto;overscroll-behavior:contain}
+  .modal{grid-template-columns:1fr;grid-template-rows:auto;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);overflow:auto;overscroll-behavior:contain}
   .scrim{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);align-items:start}
+  .side2{max-height:none;overflow:visible}
   .player{min-height:0;position:sticky;top:0;z-index:4}
   .player video{max-height:46dvh}
   .player{flex-direction:column;padding-top:46px}
@@ -277,6 +300,54 @@ textarea.inp{min-height:70px;resize:vertical}
 @media (min-width:861px){.pteams{display:none}}
 @media (max-width:860px) and (display-mode:standalone){.scrim{padding-top:max(calc(env(safe-area-inset-top,0px) + 10px),54px)}}
 @media (prefers-reduced-motion:no-preference){.clip .th,.gi,.tab{transition:box-shadow .15s,background .15s}}
+
+/* trim (2026-12-10) */
+.trimbox .tbar{position:relative;height:44px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.trimbox .tsel{position:absolute;top:0;bottom:0;background:rgba(255,90,0,.22);border-top:3px solid var(--orange,#FF5A00);border-bottom:3px solid var(--orange,#FF5A00)}
+.trimbox .tph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none;transform:translateX(-1px)}
+.trimbox .thd{position:absolute;top:-3px;bottom:-3px;width:18px;margin-left:-9px;border-radius:6px;background:var(--orange,#FF5A00);border:0;padding:0;cursor:ew-resize;display:flex;align-items:center;justify-content:center}
+.trimbox .thd::after{content:"";width:2px;height:16px;border-left:2px solid rgba(255,255,255,.85);border-right:2px solid rgba(255,255,255,.85);box-sizing:content-box;width:2px}
+.trimbox .thd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.trimbox .trow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.trimbox .trow .grow{flex:1;text-align:center;font-size:13px;color:var(--muted);min-width:120px}
+.trimbox .trow .grow b{color:var(--ink);font-variant-numeric:tabular-nums}
+.trimbox .nud{display:inline-flex;gap:2px}
+.trimbox .nud button{background:rgba(255,255,255,.08);border:1px solid var(--line-strong);color:var(--ink);border-radius:7px;font:inherit;font-size:12px;font-weight:700;padding:5px 7px;cursor:pointer;min-width:34px}
+.trimbox .nud button:hover{border-color:rgba(255,255,255,.35)}
+.trimbox.on .lab .tst{color:var(--orange,#FF5A00)}
+.th .techb{position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:#D9465F;color:#fff;padding:2px 6px;border-radius:5px}
+.th .techb.up{bottom:28px}
+.clip.tech .th::after{content:"";position:absolute;inset:0;border:3px solid #D9465F;border-radius:inherit;pointer-events:none;z-index:2}
+.tl .tlt{font-style:normal;font-family:var(--body);font-size:10.5px;font-weight:800;background:#D9465F;color:#fff;border-radius:5px;padding:1px 5px;margin-top:5px;letter-spacing:0}
+h4 .tlt{font-size:12px;font-weight:800;color:#FF8A9C;margin-left:6px}
+.techbox .pls{margin-top:9px}.techbox .stick.on{border-color:#D9465F;background:rgba(217,70,95,.16)}
+.th .trimb{position:absolute;right:6px;bottom:28px;font-size:10.5px;font-weight:800;background:var(--orange,#FF5A00);color:#fff;padding:1px 5px;border-radius:5px}
+
+/* bulk (2026-12-10) */
+.th .bl{position:absolute;left:6px;bottom:6px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;z-index:1}
+.th .bl>span{position:static!important}
+.th .strb{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:5px}
+.th .strb.wait{background:#FFC21A;color:#141650}.th .strb.ready{background:#3ecf8e;color:#062B17}.th .strb.miss{background:#ff7a6b;color:#2a0905}
+.selfab{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;font-size:14px;background:var(--orange,#FF5A00);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer}
+.clip.selmode .favb,.clip.selmode .dlb{pointer-events:none;opacity:.35}
+.clip.selmode .th::before{content:"";position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:8px;border:2px solid #fff;background:rgba(0,0,0,.5);z-index:4;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff}
+.clip.selmode.picked .th::before{content:"✓";background:var(--orange,#FF5A00);border-color:var(--orange,#FF5A00)}
+.clip.selmode.picked .th{outline:3px solid var(--orange,#FF5A00);outline-offset:-3px}
+.clip.selmode .th .ed,.clip.selmode .th .used{left:40px}
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:61;width:min(980px,calc(100vw - 20px));background:var(--surface,#1E2166);border:1px solid var(--line-strong,rgba(255,255,255,.2));border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-height:60dvh;overflow:auto}
+.selbar .sbtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.selbar .sbtop b{font-size:15px;margin-right:auto}
+.selbar .sbacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.selbar .sbacts>span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 6px}
+.selbar button.sb{border:1px solid var(--line-strong,rgba(255,255,255,.2));background:var(--surface-2,rgba(255,255,255,.06));color:var(--ink,#fff);border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.selbar button.sb:hover{border-color:rgba(255,255,255,.4)}
+.selbar button.sb.t{min-width:34px;font-family:var(--display);font-size:16px;padding:4px 8px}
+.selbar button.sb.red{color:#FF9C9C;border-color:rgba(255,120,120,.4)}
+.selbar select{background:var(--surface-2,#14164A);color:var(--ink,#fff);border:1px solid var(--line-strong,rgba(255,255,255,.2));border-radius:9px;padding:6px 8px;font:inherit;font-size:13px;max-width:210px}
+.selbar .sbtier{display:inline-flex;gap:4px}
+body.selon main{padding-bottom:230px}
+body.selon #toast{bottom:auto;top:70px}
+@media(max-width:620px){.selbar .sbacts>span{flex-basis:100%;margin:4px 0 0}}
 
 /* Option A dropdowns (2026-12-08) */
 .fdd-src{display:none!important}
@@ -302,6 +373,33 @@ textarea.inp{min-height:70px;resize:vertical}
 .fddck.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .fddextra{align-self:center;margin-left:6px}
 @media(max-width:860px){.fddbox{flex:1 1 calc(50% - 4px);min-width:0}.fddmenu{max-width:calc(100vw - 28px)}}
+
+/* tier drop-downs (2026-12-11) */
+.tcar{display:inline-block;transition:transform .15s;font-size:.8em;opacity:.85;margin-left:auto}
+[data-tkey].tclosed .tcar{transform:rotate(-90deg)}
+.tgroup h4{cursor:pointer;user-select:none;-webkit-user-select:none}
+.trow .tl{cursor:pointer;position:relative;user-select:none;-webkit-user-select:none}
+.trow .tl .tcar{position:absolute;right:6px;top:5px;font-size:12px;margin:0}
+.tcnote{display:none;align-self:center;background:none;border:1px dashed var(--line-strong);border-radius:12px;color:var(--muted);font:inherit;font-size:13px;padding:12px 14px;cursor:pointer;text-align:left}
+.trow.tclosed .tclips{display:none}.trow.tclosed .tcnote{display:block}.trow.tclosed .tl{min-height:48px}
+.tgroup.tclosed>.grid{display:none}
+.tbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 10px}
+
+/* top 5 drag (2026-12-11) */
+.top5{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:16px 16px 18px}
+.rk{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rk .no{position:static;font-size:30px;line-height:1;text-shadow:none;pointer-events:none}
+.rk .clip{width:100%;min-width:0}
+.rk .th{width:100%}
+.rk .th .bl{display:none}
+.rk.empty .th{aspect-ratio:16/9;width:100%}
+.rk[data-slot]{border-radius:13px;transition:box-shadow .12s,transform .12s}
+.rk.t5over{box-shadow:0 0 0 3px #FFD766,0 10px 30px rgba(255,194,26,.35);transform:scale(1.03)}
+body.t5drag,body.t5drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+body.t5drag .rk[data-slot]{outline:2px dashed rgba(255,214,102,.55);outline-offset:3px}
+.t5ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);opacity:.92;box-shadow:0 18px 40px rgba(0,0,0,.6);border-radius:11px;overflow:hidden}
+.clip img{-webkit-touch-callout:none}
+@media(max-width:860px){.top5{grid-template-columns:repeat(5,minmax(170px,1fr));overflow-x:auto;overscroll-behavior-x:contain}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
@@ -334,6 +432,7 @@ textarea.inp{min-height:70px;resize:vertical}
   <main>
     <div class="notice" id="notice" hidden></div>
     <div class="pteams" id="pteams" data-fdd="Team"></div>
+    <div class="hlfilt" id="hlfilt"></div>
     <div id="view"></div>
   </main>
 </div>
@@ -357,23 +456,30 @@ const SOUND_TOPICS=["tp-cat-highlight","tp-music-2"];
 const KINDS=["hlteam","hlgame","hlclip","hlplayer"];
 const TIERS=[["S","Elite"],["A","Great"],["B","Good"],["C","Filler"]];
 const TC={S:"var(--S)",A:"var(--A)",B:"var(--B)",C:"var(--C)"};
+const TECH=[["focus","Out of focus"],["shake","Shaky"],["frame","Framing / cut off"],["light","Too dark / bad light"]],TECHN=Object.fromEntries(TECH);
+const techTxt=c=>(c.techList||[]).map(k=>TECHN[k]).filter(Boolean).join(", ");
+/* T = technical issue (focus off, not in frame, shaky...) 2026-12-10 */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDur=s=>{s=Math.round(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const fmtT=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1)};
+const trimOf=(c,ver)=>{const t=ver==="s"?c.streamTrim:c.trim;return t&&(t.s>0||t.e>0)?{s:+t.s||0,e:+t.e||0}:null};
+const cutOf=(c,ver)=>{const t=trimOf(c,ver),k=ver==="s"?c.streamTrimCut:c.trimCut;return t&&k&&k.url&&Math.abs(k.s-t.s)<.05&&Math.abs(k.e-t.e)<.05?k.url:""};
+const clipLen=c=>{const t=trimOf(c);return t&&t.e?Math.max(0,t.e-t.s):Math.max(0,(c.dur||0)-(t?t.s:0))};
 const PH=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const DEMO=PH&&new URLSearchParams(location.search).has("demo");
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 function note(t){const n=$("#notice");n.textContent=t||"";n.hidden=!t}
 
 let data={hlteam:{},hlgame:{},hlclip:{},hlplayer:{}}, sounds={}, posts={}, people=[], whoami={}, me=null, store=null;
-let st={team:localStorage.getItem("hl.team")||"", view:"games", game:"", player:"", q:"", f:"all", play:"", fav:"", open:null, sound:"", teamMenu:false};
+let st={venue:localStorage.getItem("hl.venue")||"",shot:"",sub:"",team:localStorage.getItem("hl.team")||"", view:"games", game:"", player:"", q:"", f:"all", play:"", fav:"", open:null, sound:"", teamMenu:false};
 
 /* ---------- storage: Firestore, or in-memory sample data for the local preview ---------- */
 function fsStore(fdb){
   const listeners=[];
   onSnapshot(query(collection(fdb,"items"),where("kind","in",KINDS)),s=>{
     const d={hlteam:{},hlgame:{},hlclip:{},hlplayer:{}};
-    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(d[v.kind])d[v.kind][id]={...v,id}});
+    s.forEach(x=>{const v=x.data();const id=x.id.slice(v.kind.length+1);if(v.kind==="hlclip"&&v.tier==="T"){v.tier="C";v.tech=true;v.techOld=true}if(d[v.kind])d[v.kind][id]={...v,id}});
     data=d;note("");render();
   },e=>note(e&&e.code==="permission-denied"?"This account isn't on the calendar's access list. Ask Milo to add you.":"Highlights couldn't load. Reload the page to try again."));
   onSnapshot(query(collection(fdb,"items"),where("topic","in",SOUND_TOPICS)),s=>{
@@ -405,26 +511,38 @@ const teams=()=>Object.values(data.hlteam).sort((a,b)=>(a.order??9)-(b.order??9)
 const curTeam=()=>{const t=teams();return t.find(x=>x.id===st.team)||t[0]};
 const clipsAll=()=>Object.values(data.hlclip);
 const live=c=>!c.removed;
-const teamClips=t=>clipsAll().filter(c=>c.team===t&&live(c));
-const games=t=>Object.values(data.hlgame).filter(g=>g.team===t).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
-const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c));
+/* shot types (2026-12-10): clip.shot={type,sub}; older clips are sorted from their play tags */
+const SHOTS=[["inside","Inside shot",["Layup","Driving layup","Fast-break layup","Coast-to-coast layup","Putback","Post move","Floater","Hook shot","Reverse layup","Finger roll","Euro step"]],["dunk","Dunk",["One-hand dunk","Two-hand dunk","Putback dunk","Driving dunk","Alley-oop"]],["three","3",["Catch-and-shoot 3","Pull-up 3","Corner 3","Step-back 3","Deep 3"]],["mid","Mid-range",["Jump shot","Pull-up jumper","Fadeaway","Turnaround"]],["defence","Defence",["Steal + score","Block + score","Charge taken"]],["dribble","Dribbling",["Crossover","Behind the back","Spin move","Ankle breaker"]],["other","Other",["Assist","Celebration","Buzzer beater","Other"]]];
+const SHOTN=Object.fromEntries(SHOTS.map(x=>[x[0],x[1]]));
+const shotOf=c=>{if(c.shot&&c.shot.type)return c.shot;const p=Array.isArray(c.plays)?c.plays:PGUESS.filter(([k,r])=>r.test(c.title||"")).map(x=>x[0]);
+  const t=p.includes("dunk")?"dunk":p.includes("three")?"three":p.includes("mid")?"mid":p.includes("layup")?"inside":(p.includes("steal")||p.includes("block")||p.includes("defence"))?"defence":"other";return{type:t,sub:""}};
+const isAway=g=>!!(g&&g.away);
+const venueOK=c=>!st.venue||(st.venue==="away")===isAway(data.hlgame[c.game]);
+const shotOK=c=>{if(!st.shot)return true;const s=shotOf(c);return s.type===st.shot&&(!st.sub||s.sub===st.sub)};
+const fOK=c=>venueOK(c)&&shotOK(c);
+const teamClips=t=>clipsAll().filter(c=>c.team===t&&live(c)&&fOK(c));
+const games=t=>Object.values(data.hlgame).filter(g=>g.team===t&&(!st.venue||(st.venue==="away")===isAway(g))).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+const gameClips=g=>clipsAll().filter(c=>c.game===g&&live(c)&&shotOK(c));
 const roster=t=>Object.values(data.hlplayer).filter(p=>p.team===t).sort((a,b)=>((a.role==="coach")-(b.role==="coach"))||(!!a.note-!!b.note)||a.name.localeCompare(b.name));
 const isCoach=p=>p&&p.role==="coach";
 const ddInner=h=>h.replace(/^<div[^>]*>/,"").replace(/<\/div>$/,"");
-const sortClips=a=>a.sort((x,y)=>"SABC".indexOf(x.tier||"Z")-"SABC".indexOf(y.tier||"Z")||(y.finished-x.finished)||x.title.localeCompare(y.title));
+const sortClips=a=>a.sort((x,y)=>"SABCT".indexOf(x.tier||"Z")-"SABCT".indexOf(y.tier||"Z")||(y.finished-x.finished)||x.title.localeCompare(y.title));
 const PLAYS=[["dunk","Dunk"],["three","Three"],["mid","Mid-range"],["layup","Layup / finish"],["block","Block"],["steal","Steal"],["assist","Assist"],["andone","And-one"],["defence","Defence"],["hype","Celebration"]];
 const PL=Object.fromEntries(PLAYS);
 const PGUESS=[["dunk",/dunk|slam|jam|poster/i],["three",/\b3\b|three|3pt|triple|from deep|logo/i],["mid",/middy|mid ?range|pull ?up|jumper|fadeaway/i],["layup",/lay ?up|floater|finish|reverse|euro|scoop|putback|put back/i],["block",/block|swat|reject/i],["steal",/steal|pick ?pocket/i],["assist",/assist|dime|alley|lob|\bto [A-Z]/],["andone",/and[ -]?(1|one)\b/i],["defence",/defen[cs]e|charge|lockdown/i],["hype",/celebrat|hype|bench|crowd|walk ?out/i]];
 const playsOf=c=>Array.isArray(c.plays)?c.plays:PGUESS.filter(([k,r])=>r.test(c.title||"")).map(x=>x[0]);
+/* who did what (2026-12-10): clip.roles={playerName:[playKey]} when 2+ players are tagged */
+const roleOf=(c,p)=>(c.roles&&Array.isArray(c.roles[p])&&c.roles[p].length)?c.roles[p]:null;
+const playsFor=(c,p)=>roleOf(c,p)||playsOf(c);
 const seenAt=t=>{const k="hl.seen."+t;let v=+localStorage.getItem(k);if(!v){v=Date.now();localStorage.setItem(k,v)}return v};
 const isNew=c=>(c.created||0)>seenAt(c.team);
 const markSeen=t=>{localStorage.setItem("hl.seen."+t,Date.now());render()};
-const matchQ=(c,q)=>(c.title+" "+(c.players||[]).join(" ")+" "+(data.hlgame[c.game]?.name||"")+" "+(data.hlgame[c.game]?.opp||"")+" "+playsOf(c).map(k=>PL[k]).join(" ")+" "+(c.notes||"")).toLowerCase().includes(q);
+const matchQ=(c,q)=>(c.title+" "+(c.players||[]).join(" ")+" "+(data.hlgame[c.game]?.name||"")+" "+(data.hlgame[c.game]?.opp||"")+" "+playsOf(c).map(k=>PL[k]).join(" ")+" "+(SHOTN[shotOf(c).type]||"")+" "+(shotOf(c).sub||"")+" "+(c.notes||"")).toLowerCase().includes(q);
 async function dl(c){
   if(!c.web){if(c.driveUrl){open(c.driveUrl,"_blank");return}toast("The web copy isn't up yet. The original is on Google Drive.");return}
-  const name=(c.title||"clip").replace(/[\\/:*?"<>|]+/g,"").trim()+".mp4";toast("Downloading "+name+"…");
-  try{const r=await fetch(c.web);if(!r.ok)throw 0;const b=await r.blob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
-  catch(e){open(c.web,"_blank")}
+  const name=(c.title||"clip").replace(/[\\/:*?"<>|]+/g,"").trim()+".mp4";{const t=trimOf(c);toast(t?(cutOf(c)?"Downloading the trimmed clip…":`The trimmed copy is still being made (about 10 minutes). Downloading the full clip for now: use ${fmtT(t.s)} to ${fmtT(t.e)}`):"Downloading "+name+"…")}
+  const src=cutOf(c)||c.web;try{const r=await fetch(src);if(!r.ok)throw 0;const b=await r.blob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+  catch(e){open(src,"_blank")}
 }
 const personById=id=>people.find(p=>p.id===id);
 function myPid(){const em=(me?.email||"").toLowerCase();if(whoami[em]&&personById(whoami[em]))return whoami[em];const f=(me?.name||"").trim().toLowerCase();const p=f&&people.find(x=>x.name.trim().toLowerCase()===f);return p?p.id:""}
@@ -436,8 +554,8 @@ const initials=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
 function av(n,s=24){const f=pRec(n)?.photo;return `<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px" title="${esc(n)}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(initials(n)||"?")}</span>`}
 function pcard(p,n,on){return `<button class="pcard${p.note?" out":""}" data-fddt="${esc(p.name+(p.num!=null&&p.num!==""?" #"+p.num:""))}" data-fddn="${p.note?"":n}" data-player="${esc(p.name)}" aria-pressed="${on}"><span class="pimg">${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:`<i>${esc(initials(p.name))}</i>`}</span>${p.num!=null&&p.num!==""?`<span class="pnum">${esc(String(p.num))}</span>`:""}<span class="pname">${esc(p.name)}</span><small>${p.note?esc(p.note):n+" clip"+(n===1?"":"s")}</small></button>`}
 function th(c,o={}){const top=o.rank?"":"";return `<span class="th">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:`<span class="ph">No preview</span>`}
-  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}${!c.web?'<span class="nw">web copy soon</span>':""}${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}<span class="dur">${fmtDur(c.dur)}</span></span>`}
-function clipCard(c,o={}){const ps=c.players||[];return `<button class="clip" data-clip="${esc(c.id)}">${th(c,o)}<span class="t">${o.prefix||""}${esc(c.title)}</span>
+  ${c.finished?'<span class="ed">FINISHED</span>':(o.raw?'<span class="ed raw">UNEDITED</span>':"")}${c.tier?`<span class="tier" style="background:${TC[c.tier]}">${c.tier}</span>`:""}<span class="bl">${!c.web?'<span class="nw">web copy soon</span>':""}${c.tech?`<span class="techb" title="${esc(techTxt(c)||"Has tech issues")}">⚠ TECH</span>`:""}${!(data.hlgame[c.game]||{}).away&&(c.wantStream||c.streamWeb||c.streamMiss)?`<span class="strb ${c.streamWeb?"ready":c.streamMiss?"miss":"wait"}" title="Home stream version">${c.streamWeb?"📡 STREAM ✓":c.streamMiss?"📡 STREAM NOT FOUND":"📡 STREAM ASKED"}</span>`:""}</span>${(c.posts||[]).length?'<span class="used">✓ USED</span>':""}<span class="favb${isFav(c)?" on":""}" data-fav="${esc(c.id)}" role="button" aria-label="${isFav(c)?"Remove from":"Add to"} my favourites" title="${(c.favBy||[]).map(id=>personById(id)?.name).filter(Boolean).join(", ")||"Favourite"}">${isFav(c)?"★":"☆"}${(c.favBy||[]).length>1||((c.favBy||[]).length&&!isFav(c))?`<i>${(c.favBy||[]).length}</i>`:""}</span>${isNew(c)?'<span class="newb">NEW</span>':""}${c.web||c.driveUrl?`<span class="dlb" data-dl="${esc(c.id)}" role="button" aria-label="Download" title="Download">⤓</span>`:""}${trimOf(c)?'<span class="trimb" title="Trimmed">✂</span>':""}<span class="dur">${fmtDur(clipLen(c))}</span></span>`}
+function clipCard(c,o={}){const ps=c.players||[];return `<button class="clip${c.tech?" tech":""}" data-clip="${esc(c.id)}">${th(c,o)}<span class="t">${o.prefix||""}${esc(c.title)}</span>
   <span class="m">${ps.length?`<span class="avs">${ps.slice(0,3).map(p=>av(p,22)).join("")}</span><span class="names">${esc(ps.join(", "))}</span>`:""}${(c.unsure||[]).length?`<span class="uq">? ${esc(c.unsure.join(", "))}</span>`:""}${(c.sounds||[]).length?`<span class="sn">♫ ${c.sounds.length}</span>`:""}</span></button>`}
 const teamDot=t=>`<span class="dot" style="background:${esc(t.color||"#FF5A00")}">${esc(t.short||t.name.slice(0,2))}</span>`;
 const unsureClips=t=>teamClips(t).filter(c=>(c.unsure||[]).length);
@@ -445,11 +563,11 @@ const unsureClips=t=>teamClips(t).filter(c=>(c.unsure||[]).length);
 const teamOnly=t=>teamClips(t).filter(c=>!(c.players||[]).length&&!(c.unsure||[]).length);
 
 /* ---------- nav ---------- */
-const VIEWS=[["games","By game","i-game"],["players","By player","i-player"],["favs","Favourites","i-heart"],["all","All clips","i-all"],["top5","Top 5s","i-star"],["sounds","Sounds","i-sound"],["manage","Teams & folders","i-folder"],["bin","Removed","i-bin"]];
+const VIEWS=[["games","By game","i-game"],["players","By player","i-player"],["favs","Favourites","i-heart"],["all","All clips","i-all"],["top5","Top 5s","i-star"],["stream","Stream versions","i-all"],["sounds","Sounds","i-sound"],["manage","Teams & folders","i-folder"],["bin","Removed","i-bin"]];
 function renderNav(){const t=curTeam();const tid=t?.id;
   const badge={games:tid?teamClips(tid).filter(isNew).length:0,all:tid?teamClips(tid).filter(c=>!c.tier).length:0,players:tid?unsureClips(tid).length:0,bin:clipsAll().filter(c=>c.removed).length};
-  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>`${n===6?'<div class="shead">MANAGE</div>':""}<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${badge[k]?`<em class="${k==="bin"?"q":""}" title="${k==="games"?"new since your last visit":k==="all"?"not tiered yet":k==="players"?"unsure players":"removed"}">${badge[k]}</em>`:""}</button>`).join("");
-  $("#ptabs").innerHTML=VIEWS.filter(v=>v[0]!=="bin"&&v[0]!=="sounds").map(([k,l,i])=>`<button data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${({games:"Games",players:"Players",favs:"Faves",all:"All clips",top5:"Top 5s",sounds:"Sounds",manage:"Folders"})[k]}</button>`).join("");
+  $("#nav").innerHTML=VIEWS.map(([k,l,i],n)=>`${k==="manage"?'<div class="shead">MANAGE</div>':""}<button class="tab" data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${l}${badge[k]?`<em class="${k==="bin"?"q":""}" title="${k==="games"?"new since your last visit":k==="all"?"not tiered yet":k==="players"?"unsure players":"removed"}">${badge[k]}</em>`:""}</button>`).join("");
+  $("#ptabs").innerHTML=VIEWS.filter(v=>v[0]!=="bin"&&v[0]!=="sounds").map(([k,l,i])=>`<button data-view="${k}" ${st.view===k?'aria-current="page"':""}><svg><use href="#${i}"/></svg>${({games:"Games",players:"Players",favs:"Faves",all:"All clips",top5:"Top 5s",stream:"Stream",sounds:"Sounds",manage:"Folders"})[k]}</button>`).join("");
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{setMenu(false);st.view=b.dataset.view;st.player=st.view==="players"?st.player:"";render();scrollTo(0,0)});
   $("#teamsw").innerHTML=t?`${teamDot(t)}<span><b>${esc(t.name)}</b><small>${teamClips(t.id).length} clips · switch team</small></span><span class="car">▾</span>`:`<span><b>No teams yet</b></span>`;
   $("#teamsw").setAttribute("aria-expanded",st.teamMenu);$("#teammenu").hidden=!st.teamMenu;
@@ -466,6 +584,51 @@ function renderNav(){const t=curTeam();const tid=t?.id;
 function top(title,sub,right=""){return `<div class="top"><div><h2 class="disp">${title}</h2><div class="sub">${sub}</div></div><div class="right">${right}</div></div>`}
 const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${ph}" value="${esc(st.q)}" aria-label="${ph}">`;
 
+/* tier drop-downs (2026-12-11): tap a tier to open/close it; remembered per device in hl.tclosed */
+/* drag clips into / around a Top 5 (2026-12-11) */
+(()=>{let d=null;
+  const box=el=>{const b=el&&el.closest("[data-t5]");if(!b)return null;const i=b.dataset.t5.indexOf(":");return{k:b.dataset.t5.slice(0,i),id:b.dataset.t5.slice(i+1)}};
+  const fits=(t,c)=>{const a=box(t);return !!a&&!!c&&(a.k==="hlgame"?c.game===a.id:c.team===a.id)};
+  const under=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest("[data-t5] [data-slot]")};
+  function start(e){const c=data.hlclip[d.id];if(!c){d=null;return}
+    const th=d.card.querySelector(".th");const g=(th||d.card).cloneNode(true);g.classList.add("t5ghost");g.style.width=Math.min((th||d.card).getBoundingClientRect().width,230)+"px";
+    document.body.appendChild(g);d.ghost=g;d.on=true;d.clip=c;document.body.classList.add("t5drag");if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}move(e)}
+  function move(e){d.ghost.style.left=e.clientX+"px";d.ghost.style.top=e.clientY+"px";const t=under(e.clientX,e.clientY);
+    document.querySelectorAll(".rk.t5over").forEach(x=>{if(x!==t)x.classList.remove("t5over")});if(t&&fits(t,d.clip))t.classList.add("t5over")}
+  function end(e,cancel){if(!d)return;clearTimeout(d.timer);const was=d.on;
+    if(was){const t=!cancel&&under(e.clientX,e.clientY);d.ghost.remove();document.body.classList.remove("t5drag");document.querySelectorAll(".rk.t5over").forEach(x=>x.classList.remove("t5over"));
+      const stop=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener("click",stop,true);setTimeout(()=>removeEventListener("click",stop,true),60);
+      if(t&&fits(t,d.clip))place(t,d.clip);else if(t)toast("That Top 5 is for another game")}
+    d=null}
+  function place(t,c){const a=box(t),n=+t.dataset.slot,o=(a.k==="hlgame"?data.hlgame:data.hlteam)[a.id];if(!o)return;
+    let arr=(o.top5||[]).filter(x=>data.hlclip[x]&&live(data.hlclip[x]));const i=arr.indexOf(c.id);
+    if(i===n)return;
+    if(i>=0){if(n<arr.length){[arr[i],arr[n]]=[arr[n],arr[i]]}else{arr.splice(i,1);arr.push(c.id)}}
+    else{arr.splice(Math.min(n,arr.length),0,c.id);arr=arr.slice(0,5)}
+    save(a.k,a.id,{top5:arr});toast(`${c.title} → number ${arr.indexOf(c.id)+1}`)}
+  addEventListener("pointerdown",e=>{if(e.button>0||!document.querySelector("[data-t5]"))return;const card=e.target.closest("[data-clip]");if(!card||card.closest(".modal,.sheet,#erPane"))return;
+    d={id:card.dataset.clip,card,x:e.clientX,y:e.clientY,touch:e.pointerType!=="mouse",on:false};
+    if(d.touch)d.timer=setTimeout(()=>{if(d&&!d.on)start({clientX:d.x,clientY:d.y})},350)});
+  addEventListener("pointermove",e=>{if(!d)return;if(d.on){move(e);return}const far=Math.hypot(e.clientX-d.x,e.clientY-d.y)>8;
+    if(far){if(d.touch){clearTimeout(d.timer);d=null}else start(e)}else if(d.touch){d.x=e.clientX;d.y=e.clientY}});
+  addEventListener("pointerup",e=>end(e));addEventListener("pointercancel",e=>end(e,true));
+  addEventListener("touchmove",e=>{if(d&&d.on)e.preventDefault()},{passive:false});
+  addEventListener("contextmenu",e=>{if(d)e.preventDefault()});
+  addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest("[data-clip]")&&document.querySelector("[data-t5]"))e.preventDefault()});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&d)end(e,true)});
+})();
+const tcSet=()=>{try{return new Set(JSON.parse(localStorage.getItem("hl.tclosed")||"[]"))}catch(e){return new Set()}};
+const tcSave=s=>{try{localStorage.setItem("hl.tclosed",JSON.stringify([...s]))}catch(e){}};
+const tcl=k=>tcSet().has(k)?" tclosed":"";
+const tcBar=()=>`<div class="tbar"><button class="btn ghost small" data-tall="open">Open all tiers</button><button class="btn ghost small" data-tall="close">Close all tiers</button></div>`;
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-tall]");
+  if(a){const close=a.dataset.tall==="close",s=tcSet();document.querySelectorAll("[data-tkey]").forEach(x=>{close?s.add(x.dataset.tkey):s.delete(x.dataset.tkey);x.classList.toggle("tclosed",close)});tcSave(s);return}
+  const h=e.target.closest("[data-tkey]>.tl,[data-tkey]>h4,[data-tkey]>.tcnote");if(!h)return;
+  const b=e.target.closest("button,a");if(b&&!b.classList.contains("tcnote"))return;
+  const k=h.closest("[data-tkey]").dataset.tkey,s=tcSet(),c=!s.has(k);c?s.add(k):s.delete(k);tcSave(s);
+  document.querySelectorAll(`[data-tkey="${k}"]`).forEach(x=>x.classList.toggle("tclosed",c));
+});
 function vGames(t){
   const gs=games(t.id);if(!gs.length)return top("By game",esc(t.name))+`<p class="empty">No game folders yet. Add one in Teams &amp; folders.</p>`;
   if(!gs.find(g=>g.id===st.game))st.game=gs[0].id;
@@ -475,14 +638,14 @@ function vGames(t){
     const nn=xc.filter(isNew).length;
     return `<button class="gi" data-game="${esc(x.id)}" aria-current="${x.id===g.id}">${f?`<span class="th"><img src="${esc(f.thumb)}" alt="" loading="lazy"><span class="dur">${xc.length}</span></span>`:""}<span><b>${esc(x.name)}</b><small>${esc(x.opp||"")}${x.date?" · "+esc(x.date):""}</small></span><span class="n">${nn?`<span style="color:var(--orange);font-weight:800">${nn} new</span><br>`:""}${u?`<span style="color:#FF8FA3">${u} to tier</span>`:(x.top5||[]).length?'<span style="color:var(--S)">★ Top 5</span>':""}</span></button>`}).join("");
   const fin=cs.filter(c=>c.finished).length;
-  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow"><div class="tl" style="background:${TC[k]}">${k}<small>${n}</small></div><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
+  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow${tcl(k)}" data-tkey="${k}"><div class="tl" style="background:${TC[k]}" title="Tap to open or close"><span class="tcar">▾</span>${k}<small>${n}</small>${r.filter(c=>c.tech).length?`<i class="tlt" title="Clips with tech issues">⚠ ${r.filter(c=>c.tech).length}</i>`:""}</div><button class="tcnote">${r.length} clip${r.length===1?"":"s"} · tap to show</button><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
   const un=cs.filter(c=>!c.tier),lim=st.showAll?un.length:24;
   const allNew=teamClips(t.id).filter(isNew).length;
   return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist" data-fdd="Game">${list}</div><div class="panel">
    <div class="ghead"><div><div class="sc">Éanna <span>vs</span> ${esc(g.opp||g.name.replace(/^[A-Z]+ vs /i,""))}</div><div class="meta">${esc(t.name)} · ${esc(g.name)} · ${cs.length} clips (${fin} finished, ${cs.length-fin} unedited)</div></div>
    <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span></div></div>
-   <div class="top5"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Open a clip and pick its rank</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
-   <div class="tiers">${tiers}<div class="trow un"><div class="tl">NEW<small>${un.length}</small></div><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
+   <div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Drag a clip onto a number, or drag between numbers to swap (phone: hold, then drag). Or open a clip and pick its rank.</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
+   ${tcBar()}<div class="tiers">${tiers}<div class="trow un${tcl("new")}" data-tkey="new"><div class="tl" title="Tap to open or close"><span class="tcar">▾</span>NEW<small>${un.length}</small></div><button class="tcnote">${un.length} not tiered yet · tap to show</button><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
 }
 function vPlayers(t){
   const ro=roster(t.id),tc=teamClips(t.id),uq=unsureClips(t.id);
@@ -491,8 +654,8 @@ function vPlayers(t){
   const strip=`<div class="pstrip" data-fdd="Player">${uq.length?`<button class="pc uns" data-fddt="Unsure" data-fddn="${uq.length}" data-player="?unsure" aria-pressed="${st.player==="?unsure"}"><span class="av" style="width:64px;height:64px">?</span>Unsure<small>${uq.length} clips</small></button>`:""}<button class="pcard teamc" data-fddt="Team (nobody tagged)" data-fddn="${teamOnly(t.id).length}" data-player="?team" aria-pressed="${st.player==="?team"}"><span class="pimg"><img src="hl/crest.png" alt=""></span><span class="pname">Team</span><small>${teamOnly(t.id).length} clips</small></button>${ro.filter(p=>!isCoach(p)).map(p=>pcard(p,count(p.name),st.player===p.name)).join("")}${ro.some(isCoach)?`<span class="pdiv wlab">Coaches</span>${ro.filter(isCoach).map(p=>pcard(p,count(p.name),st.player===p.name)).join("")}`:""}</div>`;
   let body="";
   if(st.player==="?unsure"){
-    body=`<div class="panel"><div class="ph2">Unsure <small>A name in the file could be more than one player. Pick who it is.</small></div>${uq.map(c=>`<div class="urow"><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · already tagged: ${esc((c.players||[]).join(", ")||"nobody")}</small></div>
-      <div class="acts">${c.unsure.map(u=>ro.filter(p=>p.name.split(" ")[0]===u).map(p=>`<button class="btn small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("")+`<button class="btn ghost small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="">Not a player</button>`).join("")}</div></div>`).join("")||'<p class="empty">Nothing unsure.</p>'}</div>`;
+    body=`<div class="panel"><div class="ph2">Unsure <small>A name in the file could be more than one player, or (away games) the shirt number could not be read. Pick who it is.</small></div>${uq.map(c=>`<div class="urow"><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · already tagged: ${esc((c.players||[]).join(", ")||"nobody")}</small></div>
+      <div class="acts">${c.unsure.map(u=>ro.filter(p=>!isCoach(p)&&(u==="?"||p.name.split(" ")[0]===u)).map(p=>`<button class="btn small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("")+`<button class="btn ghost small" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="">${u==="?"?"Can\u2019t tell":"Not a player"}</button>`).join("")}</div></div>`).join("")||'<p class="empty">Nothing unsure.</p>'}</div>`;
   }else if(st.player==="?team"){
     const allT=sortClips(teamOnly(t.id)),tT=st.play?allT.filter(c=>playsOf(c).includes(st.play)):allT;
     const byGall=games(t.id).map(g=>[g,tT.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
@@ -500,21 +663,21 @@ function vPlayers(t){
     const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall;
     const gchips=byGall.length?`<div class="gchips" data-fdd="Game"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${tT.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
     body=`<div class="panel"><div class="phero"><img class="phimg" src="hl/crest.png" alt="" style="height:96px;margin:0"><div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">Team</h3><div class="sub" style="color:var(--muted);font-size:14px">${esc(t.name)} · ${allT.length} clips with no one player or coach: bench, warmups, crowd, walkouts. Tag a player in a clip and it moves to them.</div></div></div>
-      ${gchips}${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
+      ${gchips}${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>clipCard(c,{raw:1,prefix:`<span class="gopp">${esc(data.hlgame[c.game]?.opp||data.hlgame[c.game]?.name||"")} · </span>`}))||'<p class="empty">No team clips.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
   }else if(st.player){
     const mineAll=sortClips(tc.filter(c=>(c.players||[]).includes(st.player)));
-    const mine=st.play?mineAll.filter(c=>playsOf(c).includes(st.play)):mineAll;
+    const mine=st.play?mineAll.filter(c=>playsFor(c,st.player).includes(st.play)):mineAll;
     const byGall=games(t.id).map(g=>[g,mine.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
     if(st.pgame&&!byGall.find(x=>x[0].id===st.pgame))st.pgame="";
     const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall,pr=pRec(st.player)||{};
     const gchips=byGall.length?`<div class="gchips" data-fdd="Game"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${mine.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
     const inTop=games(t.id).reduce((n,g)=>n+(g.top5||[]).filter(id=>mine.find(c=>c.id===id)).length,0);
-    const pchips=`<div class="gchips cscroll" style="margin-top:8px">${[["","Any play"],...PLAYS].map(([k,l])=>{const n=k?mineAll.filter(c=>playsOf(c).includes(k)).length:mineAll.length;return n||!k?`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l} <small>${n}</small></button>`:""}).join("")}</div>`;
+    const pchips=`<div class="gchips cscroll" style="margin-top:8px">${[["","Any play"],...PLAYS].map(([k,l])=>{const n=k?mineAll.filter(c=>playsFor(c,st.player).includes(k)).length:mineAll.length;return n||!k?`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l} <small>${n}</small></button>`:""}).join("")}</div>`;
     const reel=st.reel?reelPanel(t,pr,mineAll):"";
     body=`<div class="panel"><div class="phero">${pr.photo?`<img class="phimg" src="${esc(pr.photo)}" alt="">`:av(st.player,84)}<div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">${pr.num!=null&&pr.num!==""?`<span class="hnum">#${esc(String(pr.num))}</span> `:""}${esc(st.player)}</h3><div class="sub" style="color:var(--muted);font-size:14px">${isCoach(pr)?"Coach · ":""}${esc(t.name)} · tagged in ${mine.length} clips across ${byGall.length} games${pr.note?" · "+esc(pr.note):""}</div>
       <div class="kpis"><div class="kpi"><b>${mine.length}</b><small>clips</small></div><div class="kpi"><b style="color:var(--S)">${mine.filter(c=>c.tier==="S").length}</b><small>S tier</small></div><div class="kpi"><b style="color:#FFD766">${inTop}</b><small>in a Top 5</small></div><div class="kpi"><b>${mine.filter(c=>c.finished).length}</b><small>finished</small></div></div>
       <button class="btn small" id="reelBtn" style="margin-top:6px">🎬 ${st.reel?"Hide season reel":"Season reel"}</button></div></div>
-      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
+      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>{const g=data.hlgame[c.game]||{};return clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")+`<span class="gopp">${esc(g.opp||g.name||"")} · </span>`})})||'<p class="empty">No clips tagged yet.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
   }else body=`<p class="empty">No players yet. Add the roster in Teams &amp; folders.</p>`;
   return top("By player",`${esc(t.name)} · one clip can tag several players`)+strip+body;
 }
@@ -522,9 +685,9 @@ function reelDefault(t,mine){const gs=games(t.id).slice().reverse(),rank=c=>{con
   return mine.filter(c=>c.tier==="S"||c.tier==="A"||(data.hlgame[c.game]?.top5||[]).includes(c.id)).sort((a,b)=>gs.findIndex(g=>g.id===a.game)-gs.findIndex(g=>g.id===b.game)||rank(a)-rank(b)||"SA".indexOf(a.tier)-"SA".indexOf(b.tier)).map(c=>c.id)}
 function reelPanel(t,pr,mine){
   const ids=(pr.reel&&pr.reel.length?pr.reel:reelDefault(t,mine)).filter(id=>data.hlclip[id]&&live(data.hlclip[id]));st.reelIds=ids;
-  const cs=ids.map(id=>data.hlclip[id]),tot=cs.reduce((n,c)=>n+(c.dur||0),0),rest=mine.filter(c=>!ids.includes(c.id));
+  const cs=ids.map(id=>data.hlclip[id]),tot=cs.reduce((n,c)=>n+clipLen(c),0),rest=mine.filter(c=>!ids.includes(c.id));
   return `<div class="reel"><div class="ph2" style="margin-bottom:4px">🎬 ${esc(pr.name||st.player)} · season reel <small>${cs.length} clips · ${fmtDur(tot)} of footage${pr.reel&&pr.reel.length?" · saved order":" · suggested: Top 5s, Elite and Great, oldest game first"}</small></div>
-   ${cs.map((c,i)=>`<div class="rr"><span class="no">${i+1}</span><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · ${c.tier||"no tier"} · ${fmtDur(c.dur)}</small></div><div class="ra"><button data-rmv="${i}" data-d="-1" aria-label="Move up">↑</button><button data-rmv="${i}" data-d="1" aria-label="Move down">↓</button><button data-rdel="${i}" aria-label="Take out" style="color:#FF9C9C">✕</button></div></div>`).join("")||'<p class="empty">No Elite, Great or Top 5 clips yet. Tier some clips, or add any clip below.</p>'}
+   ${cs.map((c,i)=>`<div class="rr"><span class="no">${i+1}</span><button class="clip" data-clip="${esc(c.id)}">${th(c)}</button><div><b>${esc(c.title)}</b><small>${esc(data.hlgame[c.game]?.name||"")} · ${c.tier||"no tier"} · ${fmtDur(clipLen(c))}${trimOf(c)?" ✂":""}</small></div><div class="ra"><button data-rmv="${i}" data-d="-1" aria-label="Move up">↑</button><button data-rmv="${i}" data-d="1" aria-label="Move down">↓</button><button data-rdel="${i}" aria-label="Take out" style="color:#FF9C9C">✕</button></div></div>`).join("")||'<p class="empty">No Elite, Great or Top 5 clips yet. Tier some clips, or add any clip below.</p>'}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn small" id="reelCopy">Copy file list</button>${pr.reel&&pr.reel.length?`<button class="btn ghost small" id="reelReset">Reset to suggested</button>`:""}</div>
    ${rest.length?`<details style="margin-top:12px"><summary class="chip" style="cursor:pointer">＋ Add another of ${esc((pr.name||st.player).split(" ")[0])}'s clips (${rest.length})</summary><div class="pchips" style="margin-top:8px">${rest.map(c=>`<button class="pchip" data-radd="${esc(c.id)}">${esc(c.title)} <small style="color:var(--muted)">${esc(data.hlgame[c.game]?.opp||"")}</small></button>`).join("")}</div></details>`:""}</div>`;
 }
@@ -545,12 +708,32 @@ function vAll(t){
   return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…"))+`<div class="fddwrap" data-fdd="Show">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}<span class="wlab">Play type</span>${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
    <div class="grid">${cs.slice(0,lim).map(c=>clipCard(c,{raw:1,prefix:`<span style="color:var(--muted)">${esc(data.hlgame[c.game]?.name||"")} · </span>`})).join("")||'<p class="empty">No clips match.</p>'}</div>${cs.length>lim?`<p><button class="btn ghost" id="showAll">Show all ${cs.length}</button></p>`:""}`;
 }
+/* ---------- Home stream versions (2026-12-10): tick camera clips -> Claude finds the same moment in the home game stream ----------
+   hlclip.wantStream (tick), streamWeb/streamThumb/streamAt (found), streamMiss (couldn't find, note) ; hlgame.noStream = no stream file yet */
+const sState=c=>c.streamWeb?"ready":c.streamMiss?"miss":c.wantStream?"wait":"";
+/* player / coach / team pages: clips grouped by tier (2026-12-10); card(c) draws one clip */
+function tierGroups(cs,card){
+  const rows=[...TIERS.map(([k,n])=>[k,n,cs.filter(c=>c.tier===k)]),["","Not ranked yet",cs.filter(c=>!c.tier||!TC[c.tier])]].filter(x=>x[2].length);
+  return (rows.length>1?tcBar():"")+rows.map(([k,n,r])=>`<div class="ggroup tgroup${tcl(k||"un")}" data-tkey="${k||"un"}"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small>${r.filter(c=>c.tech).length?`<span class="tlt">⚠ ${r.filter(c=>c.tech).length} with tech issues</span>`:""}<span class="tcar">▾</span></h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
+const gGroup=()=>st.pgroup||localStorage.getItem("hl.pgroup")||"tier";
+const groupSw=()=>`<div class="gseg" role="group" aria-label="Group clips"><button data-pgroup="tier" aria-pressed="${gGroup()==="tier"}">By tier</button><button data-pgroup="game" aria-pressed="${gGroup()==="game"}">By game</button></div>`;
+function vStream(t){
+  const hg=Object.values(data.hlgame).filter(g=>g.team===t.id&&!g.away).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(a.name||"").localeCompare(b.name||""));
+  const all=hg.flatMap(g=>clipsAll().filter(c=>c.game===g.id&&live(c)));
+  const n=k=>all.filter(c=>sState(c)===k).length,f=st.sf||"";
+  const F=[["","All home clips",all.length],["wait","Ticked, waiting",n("wait")],["ready","Stream version ready",n("ready")],["miss","Couldn’t find",n("miss")]];
+  return top("Home stream versions",`${esc(t.name)} · tick the camera clips you also want from the game stream. Claude finds the same moment, cuts it and it shows on the clip as “Stream”.`)+
+  `<div class="gchips" style="margin-bottom:14px">${F.map(([k,l,c])=>`<button class="gchip" data-sf="${k}" aria-pressed="${f===k}">${l} <small>${c}</small></button>`).join("")}</div>`+
+  hg.map(g=>{const cs=sortClips(clipsAll().filter(c=>c.game===g.id&&live(c)&&(!f||sState(c)===f)));if(!cs.length)return"";const tk=cs.filter(c=>c.wantStream).length;
+    return `<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips · ${tk} ticked</small> <button class="btn ghost small" data-sall="${esc(g.id)}" data-on="${tk<cs.length?1:0}">${tk<cs.length?"Tick all":"Untick all"}</button></h4>${g.noStream?`<p class="snote">No stream of this game yet. Ticks are kept; they get done once the stream is added.</p>`:""}
+    <div class="grid">${cs.map(c=>{const sx=sState(c);return `<div class="swrap">${clipCard(c,{raw:1})}<label class="stick ${sx}"><input type="checkbox" data-want="${esc(c.id)}" ${c.wantStream||c.streamWeb?"checked":""}> ${sx==="ready"?"✓ Stream version ready":sx==="miss"?"Couldn’t find it"+(c.streamMiss&&c.streamMiss!==true?": "+esc(c.streamMiss):""):sx==="wait"?"Ticked · Claude will find it":"Add home stream version"}</label></div>`}).join("")}</div></div>`}).join("")||'<p class="empty">Nothing here.</p>';
+}
 function vTop5(t){
   const gs=games(t.id);
   const s5=(t.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
-  const season=`<div class="top5" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small></div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
+  const season=`<div class="top5" data-t5="hlteam:${esc(t.id)}" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small></div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
   return top("Top 5s",`${esc(t.name)} · the season's best five, then the best five from every game`)+season+gs.map(g=>{const t5=(g.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
-    return `<div class="top5"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small><button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
+    return `<div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small><button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
 }
 function vSounds(t){
   const list=Object.values(sounds).sort((a,b)=>a.title.localeCompare(b.title));
@@ -577,25 +760,37 @@ function vBin(){
 }
 
 /* ---------- clip viewer ---------- */
-function openClip(id){st.open=id;renderModal()}
-function renderModal(){
+function openClip(id){if(st.open!==id)st.mver="";st.open=id;renderModal()}
+
+/* keep the scroll position when a window re-draws (2026-12-10) */
+function _keepScroll(host,fn){const sels=[".scrim",".modal",".side2",".vp"];const m={};sels.forEach(s=>{const e=host&&host.querySelector(s);if(e)m[s]=e.scrollTop});const r=fn();
+  const put=()=>sels.forEach(s=>{const e=host&&host.querySelector(s);if(e&&m[s])e.scrollTop=m[s]});put();requestAnimationFrame(put);return r}
+function renderModal(){return _keepScroll($("#modalHost"),_renderModal)}
+function _renderModal(){
   const c=st.open&&data.hlclip[st.open];const host=$("#modalHost");
+  {const ov=host.querySelector(".player video"),key=(c&&c.id)+"|"+(st.mver||"");st.vkeep=ov&&st.vkey===key&&ov.readyState>0?{t:ov.currentTime,p:ov.paused}:null;st.vkey=key;if(ov)ov.pause()}
   if(!c){host.innerHTML="";document.body.style.overflow="";return}
   document.body.style.overflow="hidden";
   const g=data.hlgame[c.game]||{},ro=roster(c.team),rank=(g.top5||[]).indexOf(c.id),tm=data.hlteam[c.team]||{},srank=(tm.top5||[]).indexOf(c.id);
   const ps=c.players||[],others=ro.filter(p=>!ps.includes(p.name));
   const sl=Object.values(sounds).sort((a,b)=>((c.sounds||[]).includes(b.id))-((c.sounds||[]).includes(a.id))||a.title.localeCompare(b.title));
   host.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(c.title)}">
-   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.web?`<video src="${esc(c.web)}" ${c.thumb?`poster="${esc(c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
+   <div class="player"><button class="x" id="mx" aria-label="Close">✕</button>${c.web||c.streamWeb?`<button class="x fs" id="mfs" aria-label="Full screen" title="Full screen">⤢</button>`:""}${c.streamWeb?`<label class="verdd"><span>Version</span><select id="mVer" aria-label="Clip version"><option value="" ${st.mver!=="s"?"selected":""}>Camera</option><option value="s" ${st.mver==="s"?"selected":""}>Home stream</option></select></label>`:""}${c.web||c.streamWeb?`<video src="${esc(st.mver==="s"&&c.streamWeb?c.streamWeb:c.web)}" ${(st.mver==="s"?c.streamThumb:c.thumb)?`poster="${esc(st.mver==="s"?c.streamThumb:c.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`:`<div class="nov">${c.thumb?`<img src="${esc(c.thumb)}" alt="">`:""}<p>The web copy of this clip isn't up yet, so it can't play here.${c.driveUrl?`<br><a href="${esc(c.driveUrl)}" target="_blank" rel="noopener">Watch the original in Drive ↗</a>`:"<br>The original is on the Kodak drive and Google Drive."}</p></div>`}</div>
    <div class="side2">
-    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(c.dur)}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><h3 class="disp">${esc(c.title)}</h3>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
+    ${c.web||c.streamWeb?`<div class="trimbox" id="trimBox"><div class="lab">✂ Trim <span class="tst" id="tSt" style="text-transform:none;letter-spacing:0;font-weight:600"></span></div><div class="tbar" id="tBar" aria-label="Trim: drag either end"><div class="tsel" id="tSel"></div><div class="tph" id="tPh"></div><button class="thd" id="tH0" aria-label="Trim start (arrow keys nudge)"></button><button class="thd" id="tH1" aria-label="Trim end (arrow keys nudge)"></button></div><div class="trow"><span class="nud"><button data-tn="s" data-d="-0.5">−½</button><button data-tn="s" data-d="0.5">+½</button></span><button class="btn ghost small" id="tSet0" title="Start the clip where the video is now">⟵ Start here</button><span class="grow" id="tTxt"></span><button class="btn ghost small" id="tSet1" title="End the clip where the video is now">End here ⟶</button><span class="nud"><button data-tn="e" data-d="-0.5">−½</button><button data-tn="e" data-d="0.5">+½</button></span></div><div class="trow" style="margin-top:6px"><span style="font-size:12px;color:var(--muted);flex:1">Drag the orange ends, or play to the spot and tap Start here / End here. Saves by itself, and a trimmed copy for Download is made within about 10 minutes.</span><button class="btn ghost small" id="tReset">Reset</button></div></div>`:""}
+    ${window.editReq?window.editReq.fixBox({ref:c.id,label:c.title,link:location.href.split("#")[0]+"#clip="+c.id}):""}${c.web||c.streamWeb?`<div class="trimbox" id="extBox"><div class="lab">⇔ Needs more time? <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">${c.ext&&(c.ext.s||c.ext.e)?"already "+[c.ext.s?"+"+c.ext.s+" s at start":"",c.ext.e?"+"+c.ext.e+" s at end":""].filter(Boolean).join(", "):""}</span></div><div class="trow"><span style="font-size:12px;color:var(--muted)">At start</span><span class="nud">${[1,2,3,5].map(n=>`<button data-ext="s" data-n="${n}">+${n}</button>`).join("")}</span><span class="grow"></span><span style="font-size:12px;color:var(--muted)">At end</span><span class="nud">${[1,2,3,5].map(n=>`<button data-ext="e" data-n="${n}">+${n}</button>`).join("")}</span></div><div id="extList" style="font-size:12px;color:var(--muted);margin-top:6px"></div></div>`:""}
+    <div><button class="btn small" id="mfav" style="float:right;${isFav(c)?"background:#FFC21A;color:#141650":""}">${isFav(c)?"★ In my favourites":"☆ Favourite"}</button><div class="lab">${esc(g.name||"")} · ${c.finished?"Finished":"Unedited"} · ${fmtDur(clipLen(c))}${trimOf(c)?" (trimmed)":""}${c.shooter?" · filmed by "+esc(c.shooter):""}</div><div class="ttl"><h3 class="disp" id="mTitle">${esc(c.title)}</h3><button class="tedit" id="mTitleEd" title="Edit title" aria-label="Edit title">✎ Edit</button></div>${(c.favBy||[]).length?`<div class="sub" style="color:#FFD766;font-size:13px">★ ${esc((c.favBy||[]).map(id=>personById(id)?.name||"").filter(Boolean).join(", "))}</div>`:""}</div>
     <div><div class="lab">Tier</div><div class="tierbtns">${TIERS.map(([k,n])=>`<button data-tier="${k}" aria-pressed="${c.tier===k}" ${c.tier===k?`style="background:${TC[k]};border-color:${TC[k]}"`:""}>${k}<small>${n}</small></button>`).join("")}<button data-tier="" aria-pressed="${!c.tier}">–<small>None</small></button></div></div>
+    <div class="techbox"><div class="lab">Tech issues</div><label class="stick inm${c.tech?" on":""}"><input type="checkbox" id="mTech" ${c.tech?"checked":""}> ${c.tech?"⚠ Has tech issues":"Has tech issues"}</label>${c.tech?`<div class="pls">${TECH.map(([k,l])=>`<button data-tech="${k}" aria-pressed="${(c.techList||[]).includes(k)}">${l}</button>`).join("")}</div>`:""}</div>
     <div><div class="lab">Top 5 for ${esc(g.name||"this game")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-rank="${n}" aria-pressed="${rank===n-1}">${n}</button>`).join("")}${rank>=0?`<button data-rank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${rank>=0?"Picking a number moves the others down":"Pick a spot"}</span></div></div>
     <div><div class="lab">🏆 Season Top 5 · ${esc(tm.name||"")}</div><div class="rank">${[1,2,3,4,5].map(n=>`<button data-srank="${n}" aria-pressed="${srank===n-1}">${n}</button>`).join("")}${srank>=0?`<button data-srank="0" style="width:auto;padding:0 10px">Take out</button>`:""}<span>${srank>=0?"Picking a number moves the others down":"The best five of the whole season"}</span></div></div>
     <div><div class="lab">Players in this clip</div><div class="pchips">${ps.map(p=>`<button class="pchip" data-tag="${esc(p)}" aria-pressed="true" title="Tap to untag">${av(p,26)}${esc(p)} ✕</button>`).join("")}
-      ${(c.unsure||[]).map(u=>`<span class="pchip uq">? ${esc(u)}: who is it?</span>${ro.filter(p=>p.name.split(" ")[0]===u).map(p=>`<button class="pchip" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}`).join("")}</div>
+      ${(c.unsure||[]).map(u=>`<span class="pchip uq">${u==="?"?"Who scored?":"? "+esc(u)+": who is it?"}</span>${ro.filter(p=>!isCoach(p)&&(u==="?"||p.name.split(" ")[0]===u)).map(p=>`<button class="pchip" data-res="${esc(c.id)}" data-u="${esc(u)}" data-p="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}`).join("")}</div>
       ${others.length?`<details style="margin-top:8px"><summary class="chip" style="cursor:pointer">＋ Tag player</summary><div class="pchips" style="margin-top:8px">${others.map(p=>`<button class="pchip" data-tag="${esc(p.name)}" aria-pressed="false">${av(p.name,26)}${esc(p.name)}</button>`).join("")}</div></details>`:""}</div>
+    ${ps.length>1?`<div><div class="lab">Who did what <span style='text-transform:none;letter-spacing:0;font-weight:500'>· tap each player's part (e.g. pass = Assist)</span></div><div class="roles">${ps.map(p=>`<div class="rrow"><span class="rname">${av(p,24)}${esc(p)}</span><div class="pls">${PLAYS.map(([k,l])=>`<button data-role-p="${esc(p)}" data-role-k="${k}" aria-pressed="${(roleOf(c,p)||[]).includes(k)}">${l}</button>`).join("")}</div></div>`).join("")}</div></div>`:""}
     <div><div class="lab">Play type ${Array.isArray(c.plays)?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed from the clip name</span>"}</div><div class="pls">${PLAYS.map(([k,l])=>`<button data-play-t="${k}" aria-pressed="${playsOf(c).includes(k)}">${l}</button>`).join("")}</div></div>
+    ${!g.away?`<div><div class="lab">Home stream version</div><label class="stick inm ${sState(c)}"><input type="checkbox" id="mWant" ${c.wantStream||c.streamWeb?"checked":""} ${c.streamWeb?"disabled":""}> ${c.streamWeb?`✓ Ready · <a href="${esc(cutOf(c,"s")||c.streamWeb)}" download target="_blank" rel="noopener">download stream version</a>`:c.streamMiss?"Couldn’t find it"+(c.streamMiss!==true?": "+esc(c.streamMiss):""):c.wantStream?"Ticked · Claude will find it":"Add the home stream version of this clip"}</label></div>`:""}
+    <div><div class="lab">Shot type ${c.shot&&c.shot.type?"":"<span style='text-transform:none;letter-spacing:0;font-weight:500'>· guessed</span>"}</div><div class="shotsel"><select id="mShot">${SHOTS.map(([k,l])=>`<option value="${k}" ${shotOf(c).type===k?"selected":""}>${l}</option>`).join("")}</select><select id="mSub"><option value="">Kind…</option>${((SHOTS.find(x=>x[0]===shotOf(c).type)||[,,[]])[2]).map(x=>`<option ${shotOf(c).sub===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></div>
     <div><div class="lab">Used in a post</div><div class="postl">${(c.posts||[]).map(id=>{const p=posts[id];return `<div class="pr">📅 <span><b>${esc(p?.title||"A post")}</b><br><small>${esc(p?.date||"")}${p?.status?" · "+esc(p.status):""}</small></span><button data-unpost="${esc(id)}" aria-label="Unlink">✕</button></div>`}).join("")}
       ${Object.keys(posts).length?`<select class="inp" id="mpost"><option value="">＋ Link to a calendar post…</option>${Object.values(posts).filter(p=>!(c.posts||[]).includes(p.id)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,200).map(p=>`<option value="${esc(p.id)}">${esc(p.date)} · ${esc(p.title)}</option>`).join("")}</select>`:'<span class="empty" style="padding:0">Calendar posts show here once you’re signed in.</span>'}</div></div>
     <div><div class="lab">Sounds · Ideas › Highlights</div><div class="snds">${sl.map(s=>`<button class="snd" data-snd="${esc(s.id)}" aria-pressed="${(c.sounds||[]).includes(s.id)}"><b>${(c.sounds||[]).includes(s.id)?"✓ ":"♫ "}${esc(s.title)}</b><small>${s.topic==="tp-music-2"?"Music":"Highlights"}</small></button>`).join("")||'<span class="empty" style="padding:0">No highlight sounds in Ideas yet.</span>'}</div></div>
@@ -605,14 +800,58 @@ function renderModal(){
    </div></div></div>`;
   const close=()=>{st.open=null;renderModal()};
   $("#mx").onclick=close;
+  /* add time at start / end -> Edit notes pile (2026-12-10) */
+  {const box=host.querySelector("#extBox");
+   const show=()=>{const l=host.querySelector("#extList");if(!l)return;const R=window.editReq?window.editReq.list({ref:c.id}).filter(r=>r.status!=="done"):[];
+     l.innerHTML=R.length?R.map(r=>`⏳ ${esc(r.text)} · ${r.status==="sent"?"sent":"in Edit notes"}`).join("<br>"):"Tap one: it goes into ✎ Edit notes, to send with the rest when you're ready."};
+   if(box){show();window.editReq&&window.editReq.onChange(()=>{if(host.contains(box))show()});
+    box.querySelectorAll("[data-ext]").forEach(b=>b.onclick=async()=>{if(!window.editReq){toast("Edit notes still loading");return}const at=b.dataset.ext==="s"?"start":"end";
+      await window.editReq.add({ref:c.id,label:c.title,text:`Add ${b.dataset.n} s at the ${at}`,type:"extend",data:{clip:c.id,[b.dataset.ext]:+b.dataset.n},link:location.href.split("#")[0]+"#clip="+c.id});toast(`Asked: +${b.dataset.n} s at the ${at}`);show()})}}
+  /* trim (2026-12-10) */
+  {const v=host.querySelector(".player video"),box=host.querySelector("#trimBox");
+   if(v){const ver=st.mver==="s"&&c.streamWeb?"s":"",fld=ver?"streamTrim":"trim";
+    let D=ver?0:(c.dur||0),T=trimOf(c,ver)||{s:0,e:0},drag=null,raf=0;
+    const E=()=>T.e&&T.e<=D?T.e:D,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),r1=x=>Math.round(x*10)/10;
+    const q=id=>host.querySelector(id);
+    const draw=()=>{if(!box)return;const d=D||1,a=T.s/d*100,b=E()/d*100;q("#tSel").style.left=a+"%";q("#tSel").style.width=Math.max(0,b-a)+"%";q("#tH0").style.left=a+"%";q("#tH1").style.left=b+"%";q("#tPh").style.left=(v.currentTime/d*100)+"%";
+      const on=T.s>0.05||(D&&E()<D-0.05);box.classList.toggle("on",on);q("#tTxt").innerHTML=D?`<b>${fmtT(T.s)}</b> → <b>${fmtT(E())}</b> · ${(E()-T.s).toFixed(1)} s of ${D.toFixed(1)} s`:"Loading…";const saved=trimOf(c,ver),same=saved&&Math.abs(saved.s-T.s)<.05&&Math.abs(saved.e-E())<.05;q("#tSt").textContent=on?(same&&cutOf(c,ver)?"· trimmed · ✓ trimmed download ready":"· trimmed · trimmed download ready in about 10 min"):"· full clip"};
+    const commit=()=>{const e=E(),full=T.s<=0.05&&(!D||e>=D-0.05);const val=full?null:{s:r1(T.s),e:r1(e)};const cur=trimOf(c,ver);
+      if(JSON.stringify(cur)===JSON.stringify(val))return;save("hlclip",c.id,{[fld]:val,trimBy:me?.name||"",trimAt:Date.now()});toast(full?"Trim taken off":"Trim saved")};
+    const setS=x=>{T.s=r1(clamp(x,0,E()-0.5))},setE=x=>{T.e=r1(clamp(x,T.s+0.5,D))};
+    const guard=()=>{if(drag||!D)return;const e=E();if(!v.paused&&v.currentTime>=e-0.04){v.pause();v.currentTime=e}else if(v.currentTime<T.s-0.08)v.currentTime=T.s;else if(v.currentTime>e+0.08)v.currentTime=e};
+    const loop=()=>{guard();draw();raf=v.paused?0:requestAnimationFrame(loop)};
+    v.addEventListener("loadedmetadata",()=>{D=v.duration||D;if(T.e>D)T.e=D;const k=st.vkeep;st.vkeep=null;
+      if(k){v.currentTime=clamp(k.t,T.s,E());if(k.p)v.pause()}else if(T.s>0)v.currentTime=T.s;draw()});
+    v.addEventListener("play",()=>{if(D&&v.currentTime>=E()-0.06)v.currentTime=T.s;if(!raf)raf=requestAnimationFrame(loop)});
+    v.addEventListener("seeked",()=>{guard();draw()});v.addEventListener("timeupdate",()=>{guard();draw()});
+    if(box){const bar=q("#tBar");
+     const at=e=>{const r=bar.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)*D};
+     bar.addEventListener("pointerdown",e=>{if(!D)return;e.preventDefault();const x=at(e);drag=e.target.id==="tH0"?"s":e.target.id==="tH1"?"e":(Math.abs(x-T.s)<=Math.abs(x-E())?"s":"e");bar.setPointerCapture(e.pointerId);v.pause();(drag==="s"?setS:setE)(x);v.currentTime=drag==="s"?T.s:E();draw()});
+     bar.addEventListener("pointermove",e=>{if(!drag)return;(drag==="s"?setS:setE)(at(e));v.currentTime=drag==="s"?T.s:E();draw()});
+     const up=()=>{if(!drag)return;const w=drag;drag=null;if(w==="s")v.currentTime=T.s;draw();commit()};
+     bar.addEventListener("pointerup",up);bar.addEventListener("pointercancel",up);
+     [["#tH0","s"],["#tH1","e"]].forEach(([id,w])=>q(id).addEventListener("keydown",e=>{const d=e.key==="ArrowLeft"?-0.1:e.key==="ArrowRight"?0.1:0;if(!d||!D)return;e.preventDefault();if(w==="s"){setS(T.s+d*(e.shiftKey?10:1));v.currentTime=T.s}else{setE(E()+d*(e.shiftKey?10:1));v.currentTime=E()}draw();clearTimeout(st.tTo);st.tTo=setTimeout(commit,700)}));
+     q("#tSet0").onclick=()=>{if(!D)return;setS(v.currentTime);draw();commit()};
+     q("#tSet1").onclick=()=>{if(!D)return;setE(v.currentTime);v.pause();draw();commit()};
+     host.querySelectorAll("[data-tn]").forEach(b=>b.onclick=()=>{if(!D)return;const d=+b.dataset.d;if(b.dataset.tn==="s"){setS(T.s+d);v.currentTime=T.s}else{setE(E()+d);v.currentTime=E();v.pause()}draw();clearTimeout(st.tTo);st.tTo=setTimeout(commit,700)});
+     q("#tReset").onclick=()=>{T={s:0,e:0};draw();commit()};}
+    draw()}}
+
   {const v=host.querySelector(".player video"),fb=$("#mfs");if(fb&&v)fb.onclick=()=>{try{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen()}catch(e){}};
    const md=host.querySelector(".modal");if(md)md.scrollTop=0;}
 $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
   host.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{tier:b.dataset.tier}));
+  {const mt=host.querySelector("#mTech");if(mt)mt.onchange=()=>save("hlclip",c.id,mt.checked?{tech:true,techList:c.techList||[],...(c.techOld?{tier:"C"}:{})}:{tech:false,techList:[],...(c.techOld?{tier:"C"}:{})});
+   host.querySelectorAll("[data-tech]").forEach(b=>b.onclick=()=>{const k=b.dataset.tech,cur=c.techList||[];save("hlclip",c.id,{tech:true,techList:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k],...(c.techOld?{tier:"C"}:{})})})}
   host.querySelectorAll("[data-rank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.rank;let t5=(g.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlgame",g.id,{top5:t5.slice(0,5)})});
   host.querySelectorAll("[data-srank]").forEach(b=>b.onclick=()=>{const n=+b.dataset.srank;let t5=(tm.top5||[]).filter(x=>x!==c.id&&data.hlclip[x]&&live(data.hlclip[x]));if(n)t5.splice(n-1,0,c.id);save("hlteam",tm.id,{top5:t5.slice(0,5)})});
-  host.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const p=b.dataset.tag;const cur=c.players||[];save("hlclip",c.id,{players:cur.includes(p)?cur.filter(x=>x!==p):[...cur,p]})});
+  host.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const p=b.dataset.tag;const cur=c.players||[];const o={players:cur.includes(p)?cur.filter(x=>x!==p):[...cur,p]};if(cur.includes(p)&&c.roles&&c.roles[p]){const r={...c.roles};delete r[p];o.roles=r}save("hlclip",c.id,o)});
+  host.querySelectorAll("[data-role-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.roleP,k=b.dataset.roleK,r={...(c.roles||{})},cur=r[p]||[];r[p]=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k];if(!r[p].length)delete r[p];const all=playsOf(c);const o={roles:r};if(!cur.includes(k)&&!all.includes(k))o.plays=[...all,k];save("hlclip",c.id,o)});
   host.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{const s=b.dataset.snd;const cur=c.sounds||[];save("hlclip",c.id,{sounds:cur.includes(s)?cur.filter(x=>x!==s):[...cur,s]})});
+  {const te=host.querySelector("#mTitleEd"),th=host.querySelector("#mTitle");if(te&&th)te.onclick=()=>{const box=th.parentElement;box.innerHTML=`<input id="mTitleIn" class="tin" value="${esc(c.title)}" aria-label="Clip title"><button class="btn small" id="mTitleOk">Save</button><button class="btn ghost small" id="mTitleNo">Cancel</button>`;const i=box.querySelector("#mTitleIn");i.focus();i.select();const done=v=>{if(v!=null&&v.trim()&&v.trim()!==c.title){save("hlclip",c.id,{title:v.trim()});toast("Title saved")}openClip(c.id)};box.querySelector("#mTitleOk").onclick=()=>done(i.value);box.querySelector("#mTitleNo").onclick=()=>done(null);i.onkeydown=e=>{if(e.key==="Enter")done(i.value);if(e.key==="Escape")done(null)}}}
+  {const mw=host.querySelector("#mWant");if(mw)mw.onchange=()=>save("hlclip",c.id,mw.checked?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false});
+   const mv=host.querySelector("#mVer");if(mv)mv.onchange=()=>{st.mver=mv.value;renderModal()}}
+  {const ms=host.querySelector("#mShot"),mb=host.querySelector("#mSub");if(ms){ms.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:""}});mb.onchange=()=>save("hlclip",c.id,{shot:{type:ms.value,sub:mb.value}})}}
   host.querySelectorAll("[data-play-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.playT,cur=playsOf(c);save("hlclip",c.id,{plays:cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]})});
   host.querySelectorAll("[data-unpost]").forEach(b=>b.onclick=()=>save("hlclip",c.id,{posts:(c.posts||[]).filter(x=>x!==b.dataset.unpost)}));
   const mp=$("#mpost");if(mp)mp.onchange=()=>{if(mp.value)save("hlclip",c.id,{posts:[...(c.posts||[]),mp.value]}).then(()=>toast("Linked to the post"))};
@@ -628,16 +867,82 @@ $("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
 function bindResolve(host){host.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{const c=data.hlclip[b.dataset.res];const u=b.dataset.u,p=b.dataset.p;
   const players=p&&!(c.players||[]).includes(p)?[...(c.players||[]),p]:(c.players||[]);save("hlclip",c.id,{players,unsure:(c.unsure||[]).filter(x=>x!==u)});if(p)toast(`Tagged ${p}`)})}
 
+/* ---------- Home / Away + shot type filter ---------- */
+function renderFilt(){const h=$("#hlfilt");if(!h)return;if(["manage","bin","sounds","stream"].includes(st.view)){h.innerHTML="";return}
+  const subs=(SHOTS.find(x=>x[0]===st.shot)||[,,[]])[2];
+  h.innerHTML=`<div class="seg" role="group" aria-label="Home or away">${[["","All games"],["home","Home"],["away","Away"]].map(([k,l])=>`<button data-venue="${k}" aria-pressed="${st.venue===k}">${l}</button>`).join("")}</div>
+   <select id="fShot" aria-label="Shot type"><option value="">All shot types</option>${SHOTS.map(([k,l])=>`<option value="${k}" ${st.shot===k?"selected":""}>${l}</option>`).join("")}</select>
+   ${st.shot?`<select id="fSub" aria-label="Kind of ${esc(SHOTN[st.shot])}"><option value="">Every kind of ${esc(SHOTN[st.shot]==="3"?"3":SHOTN[st.shot].toLowerCase())}</option>${subs.map(x=>`<option ${st.sub===x?"selected":""}>${esc(x)}</option>`).join("")}</select>`:""}
+   ${st.venue||st.shot?`<button class="clr" id="fClr">Clear</button>`:""}`;
+  h.querySelectorAll("[data-venue]").forEach(b=>b.onclick=()=>{st.venue=b.dataset.venue;localStorage.setItem("hl.venue",st.venue);const g=data.hlgame[st.game];if(g&&st.venue&&(st.venue==="away")!==isAway(g))st.game="";render()});
+  const fs=$("#fShot");fs.onchange=()=>{st.shot=fs.value;st.sub="";render()};
+  const fb=$("#fSub");if(fb)fb.onchange=()=>{st.sub=fb.value;render()};
+  const fc=$("#fClr");if(fc)fc.onclick=()=>{st.venue="";st.shot="";st.sub="";localStorage.setItem("hl.venue","");render()};
+}
+
 /* ---------- render ---------- */
+
+/* bulk (2026-12-10): select several clips, then act on all of them */
+st.sel=new Set();st.selOn=false;
+const SELVIEWS=["games","players","favs","all","top5","stream"];
+function selDecorate(v){
+  let fab=$("#selFab");if(!fab){fab=document.createElement("button");fab.id="selFab";fab.className="selfab";document.body.append(fab);fab.onclick=()=>{st.selOn=true;render()}}
+  const can=SELVIEWS.includes(st.view)&&!!v.querySelector("[data-clip]");fab.hidden=st.selOn||!can;fab.textContent="☑ Select clips";
+  document.body.classList.toggle("selon",st.selOn);
+  let bar=$("#selBar");
+  if(!st.selOn){if(bar)bar.remove();return}
+  v.querySelectorAll("button.clip[data-clip]").forEach(b=>{b.classList.add("selmode");b.classList.toggle("picked",st.sel.has(b.dataset.clip));
+    b.onclick=e=>{e.preventDefault();const id=b.dataset.clip;st.sel.has(id)?st.sel.delete(id):st.sel.add(id);selDecorate(v)}});
+  v.querySelectorAll("[data-want]").forEach(x=>x.closest("label")&&(x.closest("label").style.opacity=".5"));
+  if(!bar){bar=document.createElement("div");bar.id="selBar";bar.className="selbar";document.body.append(bar)}
+  const ids=[...st.sel].filter(id=>data.hlclip[id]),n=ids.length,t=curTeam(),gs=Object.values(data.hlgame).filter(g=>!t||g.team===t.id).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name));
+  const ro=t?roster(t.id).filter(p=>p.team!=="_removed"):[];
+  const shown=[...new Set([...v.querySelectorAll("button.clip[data-clip]")].map(b=>b.dataset.clip))];
+  bar.innerHTML=`<div class="sbtop"><b>${n} clip${n===1?"":"s"} selected</b><button class="sb" id="sbAll">Select all shown (${shown.length})</button>${n?`<button class="sb" id="sbNone">Clear</button>`:""}<button class="sb" id="sbDone">Done</button></div>
+   ${n?`<div class="sbacts"><span>Tier</span><span class="sbtier" style="all:unset;display:inline-flex;gap:4px">${TIERS.map(([k,l])=>`<button class="sb t" data-bt="${k}" title="${l}" style="background:${TC[k]};color:#141650;border-color:${TC[k]}">${k}</button>`).join("")}<button class="sb t" data-bt="" title="No tier">–</button></span>
+    <span>Tech</span><button class="sb" data-btech="1">⚠ Has tech issues</button><button class="sb" data-btech="0">No tech issues</button>
+    <span>Home stream</span><button class="sb" data-bstr="1">📡 Add stream version</button><button class="sb" data-bstr="0">Un-tick</button></div>
+   <div class="sbacts"><span>Move</span><select id="sbMove"><option value="">Move to game…</option>${gs.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}${g.away?" (away)":""}</option>`).join("")}</select>
+    <span>Players</span><select id="sbTag"><option value="">＋ Tag player…</option>${ro.map(p=>`<option>${esc(p.name)}</option>`).join("")}</select><select id="sbUntag"><option value="">✕ Untag player…</option>${[...new Set(ids.flatMap(id=>data.hlclip[id].players||[]))].sort().map(p=>`<option>${esc(p)}</option>`).join("")}</select>
+    <span>More</span><button class="sb" id="sbFav">☆ Favourite</button><button class="sb" id="sbDl">⤓ Download</button><button class="sb red" id="sbRm">🗑 Remove</button></div>`:`<div class="sbacts" style="color:var(--muted);font-size:13px">Tap clips to pick them, then choose what to do with all of them.</div>`}`;
+  const all=fn=>{const cs=ids.map(id=>data.hlclip[id]).filter(Boolean);cs.forEach(fn);return cs.length};
+  const q=id=>bar.querySelector(id);
+  q("#sbDone").onclick=()=>{st.selOn=false;st.sel.clear();render()};
+  q("#sbAll").onclick=()=>{shown.forEach(id=>st.sel.add(id));selDecorate(v)};
+  if(q("#sbNone"))q("#sbNone").onclick=()=>{st.sel.clear();selDecorate(v)};
+  if(!n)return;
+  bar.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{const k=b.dataset.bt;all(c=>save("hlclip",c.id,{tier:k}));toast(`${n} clip${n===1?"":"s"} → ${k?"tier "+k:"no tier"}`)});
+  bar.querySelectorAll("[data-btech]").forEach(b=>b.onclick=()=>{const on=b.dataset.btech==="1";all(c=>save("hlclip",c.id,on?{tech:true,techList:c.techList||[]}:{tech:false,techList:[]}));toast(on?`Marked ${n} with tech issues. Open a clip to say which.`:"Tech issues cleared")});
+  bar.querySelectorAll("[data-bstr]").forEach(b=>b.onclick=()=>{const on=b.dataset.bstr==="1";let k=0,skip=0;
+    all(c=>{const away=(data.hlgame[c.game]||{}).away;if(away||c.streamWeb){skip++;return}if(!!c.wantStream===on)return;k++;save("hlclip",c.id,on?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})});
+    toast((on?`Stream version asked for ${k} clip${k===1?"":"s"}`:`Un-ticked ${k}`)+(skip?` · ${skip} skipped (away game or already has it)`:""))});
+  q("#sbMove").onchange=e=>{const g=data.hlgame[e.target.value];if(!g)return;
+    all(c=>{if(c.game===g.id)return;const og=data.hlgame[c.game];if(og&&(og.top5||[]).includes(c.id))save("hlgame",og.id,{top5:og.top5.filter(x=>x!==c.id)});save("hlclip",c.id,{game:g.id,team:g.team})});toast(`Moved ${n} to ${g.name}`)};
+  q("#sbTag").onchange=e=>{const p=e.target.value;if(!p)return;all(c=>{const cur=c.players||[];if(!cur.includes(p))save("hlclip",c.id,{players:[...cur,p]})});toast(`Tagged ${p} in ${n}`)};
+  q("#sbUntag").onchange=e=>{const p=e.target.value;if(!p)return;all(c=>{const cur=c.players||[];if(cur.includes(p)){const o={players:cur.filter(x=>x!==p)};if(c.roles&&c.roles[p]){const r={...c.roles};delete r[p];o.roles=r}save("hlclip",c.id,o)}});toast(`Untagged ${p}`)};
+  q("#sbFav").onclick=()=>{const m=myPid();if(!m){toast("Your name isn't set up in the calendar's Settings yet.");return}all(c=>{if(!(c.favBy||[]).includes(m))store.fav(c.id,m,true)});toast(`Added ${n} to your favourites`)};
+  q("#sbDl").onclick=async()=>{const cs=ids.map(id=>data.hlclip[id]).filter(c=>c&&(c.web||c.driveUrl));toast(`Downloading ${cs.length} clips one by one…`);for(const c of cs){await dl(c);await new Promise(r=>setTimeout(r,900))}};
+  q("#sbRm").onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Tap again to remove ${n}`;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="🗑 Remove"}},3000);return}
+    const now=Date.now();all(c=>{const g=data.hlgame[c.game],tm=data.hlteam[c.team];
+      if(g&&(g.top5||[]).includes(c.id))save("hlgame",g.id,{top5:g.top5.filter(x=>!st.sel.has(x))});
+      if(tm&&(tm.top5||[]).includes(c.id))save("hlteam",tm.id,{top5:tm.top5.filter(x=>!st.sel.has(x))});
+      save("hlclip",c.id,{removed:{by:me?.name||"",at:now}})});
+    st.sel.clear();toast(`Moved ${n} to Removed. You can restore them for 30 days.`)};
+}
 function render(){
-  renderNav();const t=curTeam();const v=$("#view");
-  if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;return}
+  {const m=!st._hashDone&&location.hash.match(/^#clip=(.+)$/);if(m&&data.hlclip[decodeURIComponent(m[1])]){st._hashDone=1;st.open=decodeURIComponent(m[1])}}
+  renderNav();const t=curTeam();const v=$("#view");renderFilt();
+  if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;selDecorate(v);return}
   const act=document.activeElement&&document.activeElement.id==="q";
-  v.innerHTML={games:()=>vGames(t),players:()=>vPlayers(t),favs:()=>vFavs(t),all:()=>vAll(t),top5:()=>vTop5(t),sounds:()=>vSounds(t),manage:()=>vManage(t),bin:vBin}[st.view]();
+  v.innerHTML={games:()=>vGames(t),players:()=>vPlayers(t),favs:()=>vFavs(t),all:()=>vAll(t),top5:()=>vTop5(t),stream:()=>vStream(t),sounds:()=>vSounds(t),manage:()=>vManage(t),bin:vBin}[st.view]();
   v.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(data.hlclip[b.dataset.fav])});
   v.querySelectorAll("[data-favp]").forEach(b=>b.onclick=()=>{st.fav=b.dataset.favp;render()});
   v.querySelectorAll("[data-dl]").forEach(b=>b.onclick=e=>{e.stopPropagation();dl(data.hlclip[b.dataset.dl])});
   v.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>openClip(b.dataset.clip));
+  v.querySelectorAll("[data-pgroup]").forEach(b=>b.onclick=()=>{st.pgroup=b.dataset.pgroup;localStorage.setItem("hl.pgroup",st.pgroup);render()});
+  v.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{st.sf=b.dataset.sf;render()});
+  v.querySelectorAll("[data-want]").forEach(b=>b.onchange=()=>{const c=data.hlclip[b.dataset.want];save("hlclip",c.id,b.checked?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})});
+  v.querySelectorAll("[data-sall]").forEach(b=>b.onclick=()=>{const on=b.dataset.on==="1";clipsAll().filter(c=>c.game===b.dataset.sall&&live(c)&&!c.streamWeb).forEach(c=>{if(!!c.wantStream!==on)save("hlclip",c.id,on?{wantStream:true,wantStreamBy:me?.name||"",streamMiss:null}:{wantStream:false})})});
   v.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{st.play=b.dataset.play;st.showAll=false;render()});
   const ms=$("#markSeen");if(ms)ms.onclick=()=>markSeen(t.id);
   const rb=$("#reelBtn");if(rb)rb.onclick=()=>{st.reel=!st.reel;render()};
@@ -646,7 +951,7 @@ function render(){
   v.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{const a=[...st.reelIds];a.splice(+b.dataset.rdel,1);setReel(a)});
   v.querySelectorAll("[data-radd]").forEach(b=>b.onclick=()=>setReel([...st.reelIds,b.dataset.radd]));
   const rr=$("#reelReset");if(rr)rr.onclick=()=>setReel([]);
-  const rc=$("#reelCopy");if(rc)rc.onclick=()=>{const txt=st.reelIds.map((id,i)=>{const c=data.hlclip[id];return `${i+1}. ${c.title} (${data.hlgame[c.game]?.name||""}, ${fmtDur(c.dur)}) · ${c.rel||c.file||""}`}).join("\n");navigator.clipboard.writeText(txt).then(()=>toast("File list copied"),()=>{prompt("Copy the list",txt)})};
+  const rc=$("#reelCopy");if(rc)rc.onclick=()=>{const txt=st.reelIds.map((id,i)=>{const c=data.hlclip[id];const t=trimOf(c);return `${i+1}. ${c.title} (${data.hlgame[c.game]?.name||""}, ${fmtDur(clipLen(c))}${t?`, use ${fmtT(t.s)} to ${t.e?fmtT(t.e):"end"}`:""}) · ${c.rel||c.file||""}`}).join("\n");navigator.clipboard.writeText(txt).then(()=>toast("File list copied"),()=>{prompt("Copy the list",txt)})};
   v.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>{st.game=b.dataset.game;st.showAll=false;if(b.dataset.go)st.view=b.dataset.go;render()});
   v.querySelectorAll("[data-player]").forEach(b=>b.onclick=()=>{st.player=b.dataset.player;st.pgame="";st.play="";render()});
   v.querySelectorAll("[data-pgame]").forEach(b=>b.onclick=()=>{st.pgame=b.dataset.pgame;render()});
@@ -666,12 +971,16 @@ function render(){
   v.querySelectorAll("[data-rename-team]").forEach(b=>b.onclick=()=>{const x=data.hlteam[b.dataset.renameTeam];const n=prompt("Team name",x.name);if(n&&n.trim())save("hlteam",x.id,{name:n.trim()})});
   v.querySelectorAll("[data-edit-game]").forEach(b=>b.onclick=()=>{const g=data.hlgame[b.dataset.editGame];const n=prompt("Folder name",g.name);if(!n||!n.trim())return;const o=prompt("Opponent (as shown on the game page)",g.opp||"");const d=prompt("Game date (YYYY-MM-DD, optional)",g.date||"");save("hlgame",g.id,{name:n.trim(),opp:(o||"").trim(),date:(d||"").trim()})});
   const gq=$("#gq");if(gq){gq.oninput=e=>{st.q=e.target.value;if(st.view!=="all"){st.view="all";st.f="all"}render();const g2=$("#gq");g2.focus();g2.setSelectionRange(g2.value.length,g2.value.length)}}
+  selDecorate(v);
   if(st.open)renderModal();
 }
-addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;renderModal()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;renderModal()}else if(e.key==="Escape"&&st.selOn){st.selOn=false;st.sel.clear();render()}});
 
 /* ---------- import (used by Claude from the signed-in page: window.hl) ---------- */
+addEventListener("hashchange",()=>{const m=location.hash.match(/^#clip=(.+)$/);const id=m&&decodeURIComponent(m[1]);if(id&&data.hlclip[id]){st.open=id;renderModal()}});
+window.__editCtx=()=>{const c=st.open&&data.hlclip[st.open];return c?{ref:c.id,label:c.title,link:location.href.split("#")[0]+"#clip="+c.id}:null};
 window.hl={
+  async migrateTech(){const ids=Object.values(data.hlclip).filter(c=>c.techOld).map(c=>c.id);for(const id of ids)await store.update("hlclip",id,{tier:"C",tech:true,updated:Date.now(),updatedBy:me?.name||""});return {moved:ids.length}},
   players:()=>Object.entries(data.hlplayer).map(([id,p])=>({id,name:p.name,team:p.team,photo:p.photo||""})),
   setPlayer:(id,o)=>{if(!data.hlplayer[id])throw new Error("no player "+id);return save("hlplayer",id,o)},
   counts:()=>Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])),
@@ -715,7 +1024,7 @@ if(DEMO){
   const app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app);let booted=false;
   note("Loading…");
   onAuthStateChanged(auth,u=>{
-    if(!u){$("#notice").innerHTML=`Sign in on the <a href="./">Éanna Media Calendar</a> first, then come back here.`;$("#notice").hidden=false;return}
+    if(!u){$("#notice").innerHTML=`Sign in on the <a href="./">Éanna Media Hub</a> first, then come back here.`;$("#notice").hidden=false;return}
     if(booted)return;booted=true;me={name:(u.displayName||u.email||"").split(" ")[0],email:u.email};store=fsStore(fdb);
   });
 }
@@ -779,5 +1088,156 @@ render();
   addEventListener("resize",kick);
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",scan);else scan();
 })();
+</script>
+<script type="module">
+/* Edit notes (2026-12-10): one pile of edit requests across every space of the site.
+   Anyone adds a note ("add 2 s at the end", "swap the music"...), from the ✎ button or a page's own buttons
+   (Highlights: Add time at start / end). When ready, "Copy all to send" copies the open notes as one message
+   and marks them Sent; Done when finished. Stored in Firestore items, kind "editreq". ?demo = localStorage. */
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const PAGE = (location.pathname.split("/").pop() || "index.html");
+const SECTION = { "highlights.html": "Highlights", "library.html": "Library", "yt.html": "YouTube", "aad.html": "Action a Day" }[PAGE] || "Calendar";
+const DEMO = /[?&]demo\b/.test(location.search);
+let rows = {}, db = null, user = null, open = false, tab = "open", listeners = [], general = false;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rid = () => "editreq_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let team = [];
+const who = () => { const w = ((user?.displayName || "") + " " + (user?.email || "").split("@")[0]).toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean);
+  const t = team.find(p => p.name && w.includes(String(p.name).toLowerCase().split(" ")[0])); return t ? t.name : (user?.displayName || "").split(" ")[0] || (DEMO ? "Milo" : "Someone") };
+const changed = () => { draw(); listeners.forEach(f => { try { f(rows) } catch (e) {} }) };
+
+/* ---------- storage ---------- */
+const local = { load() { try { rows = JSON.parse(localStorage.editreqDemo || "{}") } catch (e) { rows = {} } changed() }, save() { localStorage.editreqDemo = JSON.stringify(rows); changed() } };
+async function put(id, o) { if (DEMO) { rows[id] = { ...(rows[id] || {}), ...o, id }; local.save(); return } await setDoc(doc(db, "items", id), { kind: "editreq", ...o }, { merge: true }) }
+async function upd(id, o) { if (DEMO) { rows[id] = { ...rows[id], ...o }; local.save(); return } await updateDoc(doc(db, "items", id), o) }
+async function del(id) { if (DEMO) { delete rows[id]; local.save(); return } await deleteDoc(doc(db, "items", id)) }
+
+function start() {
+  if (DEMO) return local.load();
+  const app = getApps()[0]; if (!app) return setTimeout(start, 400);
+  db = getFirestore(app);
+  onAuthStateChanged(getAuth(app), u => {
+    user = u; if (!u) return;
+    getDoc(doc(db, "config", "settings")).then(d => { team = d.data()?.people || [] }).catch(() => {});
+    onSnapshot(query(collection(db, "items"), where("kind", "==", "editreq")), s => { rows = {}; s.forEach(d => rows[d.id] = { id: d.id, ...d.data() }); changed() }, () => {});
+  });
+}
+
+/* ---------- public API (pages add their own buttons) ---------- */
+window.editReq = {
+  section: SECTION,
+  /* {text, ref, label, link, type, data} */
+  async add(o) {
+    const id = rid();
+    await put(id, { section: o.section || SECTION, text: o.text || "", ref: o.ref || "", label: o.label || "", link: o.link || location.href.split("#")[0].replace(/[?&]demo\b/, "") + (location.hash || ""), type: o.type || "note", data: o.data || null, status: "open", by: who(), at: Date.now() });
+    return id;
+  },
+  list: (f = {}) => Object.values(rows).filter(r => (!f.status || r.status === f.status) && (!f.ref || r.ref === f.ref)).sort((a, b) => a.at - b.at),
+  done: id => upd(id, { status: "done", doneAt: Date.now(), doneBy: who() }),
+  remove: id => del(id),
+  onChange(f) { listeners.push(f) },
+  open(o) { open = true; if (o?.prefill) pre = o.prefill; draw() },
+  /* ⚑ Needs fixing box for one item (a clip, a video...): returns HTML; sending/removing is handled here */
+  fixBox(o) { return `<div class="erfix" data-erref="${esc(o.ref)}" data-erlabel="${esc(o.label || "")}" data-erlink="${esc(o.link || "")}"><div class="erfl">⚑ Needs fixing?</div><div class="erfr"><input type="text" placeholder="What needs fixing? e.g. sound cuts out at 0:12" aria-label="What needs fixing"><button type="button" data-erfix>Send</button></div><div class="erfls">${fixList(o.ref)}</div></div>` },
+};
+function fixList(ref) { const l = Object.values(rows).filter(r => r.ref === ref && r.status !== "done").sort((a, b) => a.at - b.at);
+  return l.map(r => `<div class="erfi"><span>${esc(r.text)} <small>${esc(r.by)} · ${r.status === "sent" ? "sent" : "waiting"}</small></span><button type="button" data-erfrm="${r.id}" title="Remove this note">✕</button></div>`).join("") }
+function fixRefresh() { document.querySelectorAll(".erfix").forEach(b => { const l = b.querySelector(".erfls"); if (l) l.innerHTML = fixList(b.dataset.erref) }) }
+async function fixSend(b) { const box = b.closest(".erfix"), inp = box.querySelector("input"), t = inp.value.trim(); if (!t) { inp.focus(); return }
+  inp.value = ""; await window.editReq.add({ ref: box.dataset.erref, label: box.dataset.erlabel, text: t, type: "fix", link: box.dataset.erlink || undefined });
+  const ok = document.createElement("small"); ok.className = "erok"; ok.textContent = "Added to Edit notes ✓"; box.querySelector(".erfl").appendChild(ok); setTimeout(() => ok.remove(), 2200) }
+document.addEventListener("click", e => { const s = e.target.closest("[data-erfix]"); if (s) { fixSend(s); return }
+  const r = e.target.closest("[data-erfrm]"); if (r) { if (!r.dataset.sure) { r.dataset.sure = 1; r.textContent = "Sure?"; return } del(r.dataset.erfrm) } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".erfix input")) { e.preventDefault(); fixSend(e.target) } });
+listeners.push(fixRefresh);
+let pre = null;
+
+/* ---------- message to send ---------- */
+function message(list) {
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  return "Edit notes (" + list.length + ")\n" + Object.entries(by).map(([s, l]) => "\n" + s + "\n" + l.map((r, i) =>
+    `${i + 1}. ${r.label ? r.label + " — " : ""}${r.text}${r.ref ? " [" + r.ref + "]" : ""} (${r.by}, ${new Date(r.at).toLocaleDateString("en-IE", { day: "numeric", month: "short" })})`).join("\n")).join("\n");
+}
+
+/* ---------- UI ---------- */
+const css = `
+#erBtn{position:fixed;left:70px;bottom:8px;z-index:9998;background:#1B1E5E;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;font:700 12px/1 system-ui;padding:7px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#erBtn b{background:#FF5A00;border-radius:999px;padding:2px 6px;margin-left:5px;font-size:11px}
+#erPane{position:fixed;left:10px;bottom:46px;z-index:9999;width:min(420px,calc(100vw - 20px));max-height:min(620px,calc(100vh - 70px));display:flex;flex-direction:column;background:#14164A;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5);font:14px/1.4 system-ui}
+#erPane header{padding:12px 14px 8px;display:flex;align-items:center;gap:8px}#erPane header h4{margin:0;font-size:15px;flex:1}
+#erPane .x{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#erPane .tabs{display:flex;gap:4px;padding:0 14px 8px}#erPane .tabs button{background:rgba(255,255,255,.08);border:0;color:#cfd2ff;border-radius:999px;padding:5px 10px;font:600 12px system-ui;cursor:pointer}#erPane .tabs button.on{background:#FF5A00;color:#fff}
+#erPane .list{overflow:auto;padding:0 14px;flex:1}
+#erPane .it{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+#erPane .it .t{font-weight:600}#erPane .it small{color:#aab0e8;display:block;margin-top:2px}
+#erPane .it .a{display:flex;gap:6px;margin-top:6px}#erPane .it .a button,#erPane .it .a a{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;padding:3px 8px;font:600 11px system-ui;cursor:pointer;text-decoration:none}
+#erPane .sec{font:800 10px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#FF9A5C;margin:8px 0 4px}
+#erPane form{padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
+#erPane textarea{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px;font:14px system-ui;min-height:54px;resize:vertical}
+#erPane .row{display:flex;gap:6px;align-items:center}#erPane .row .grow{flex:1;color:#aab0e8;font-size:12px}
+#erPane .go{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+#erPane .ghost{background:rgba(255,255,255,.1)}
+#erPane .empty{color:#aab0e8;text-align:center;padding:16px 0}
+.erfix{display:flex;flex-direction:column;gap:6px;margin:4px 0}.erfl{font:800 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#FF9A5C}.erfl .erok{margin-left:8px;color:#7ff0b8;letter-spacing:0;text-transform:none;font-weight:700}
+.erfr{display:flex;gap:6px}.erfr input{flex:1;min-width:0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px;font:14px system-ui}.erfr button{background:#FF5A00;color:#fff;border:0;border-radius:9px;padding:7px 12px;font:700 13px system-ui;cursor:pointer}
+.erfi{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:9px;padding:6px 8px;font-size:13px}.erfi span{flex:1}.erfi small{display:block;color:#aab0e8;font-size:11.5px}.erfi button{background:none;border:0;color:#ffb0a6;cursor:pointer;font:700 12px system-ui}
+@media (max-width:700px){#erBtn{left:auto;right:10px;bottom:10px}#erPane{left:10px;bottom:52px}}`;
+
+function ctx() { try { return (window.__editCtx && window.__editCtx()) || null } catch (e) { return null } }
+
+function draw() {
+  let b = document.getElementById("erBtn"); if (!b) return;
+  const openN = window.editReq.list({ status: "open" }).length;
+  b.innerHTML = `✎ Edit notes${openN ? `<b>${openN}</b>` : ""}`;
+  let p = document.getElementById("erPane");
+  if (!open) { if (p) p.remove(); return }
+  const keep = p?.querySelector("textarea")?.value || "";
+  if (!p) { p = document.createElement("div"); p.id = "erPane"; document.body.appendChild(p) }
+  const list = window.editReq.list({ status: tab });
+  const by = {}; list.forEach(r => (by[r.section] = by[r.section] || []).push(r));
+  const c = ctx();
+  p.innerHTML = `<header><h4>✎ Edit notes</h4><button class="x" data-x aria-label="Close">✕</button></header>
+  <div class="tabs">${[["open", "To send"], ["sent", "Sent"], ["done", "Done"]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l} ${window.editReq.list({ status: k }).length}</button>`).join("")}</div>
+  <div class="list">${list.length ? Object.entries(by).map(([s, l]) => `<div class="sec">${esc(s)}</div>` + l.map(r => `<div class="it"><div class="t">${r.label ? esc(r.label) + " — " : ""}${esc(r.text)}</div><small>${esc(r.by)} · ${new Date(r.at).toLocaleString("en-IE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${r.status === "done" && r.doneBy ? " · done by " + esc(r.doneBy) : ""}</small>
+    <div class="a">${r.link ? `<a data-go href="${esc(r.link)}">Open</a>` : ""}${r.status !== "done" ? `<button data-done="${r.id}">✓ Done</button>` : `<button data-reopen="${r.id}">↺ Reopen</button>`}<button data-ed="${r.id}">✎ Edit</button><button data-rm="${r.id}">🗑 Remove</button></div></div>`).join("")).join("")
+      : `<p class="empty">${tab === "open" ? "Nothing waiting. Add a note below, or use Add time on a clip." : "Nothing here."}</p>`}</div>
+  ${tab !== "open" && list.length ? `<div style="padding:0 14px 6px"><button class="go ghost" type="button" data-rmall style="width:100%">🗑 Remove all ${list.length} ${tab === "sent" ? "sent" : "done"} notes</button></div>` : ""}
+  ${true ? `<form id="erForm"><textarea placeholder="What needs changing?${c ? "" : " (says which page you're on)"}">${esc(keep || pre || "")}</textarea>
+   <div class="row"><span class="grow">${general ? "General note (not about one page)" : c ? "About: <b>" + esc(c.label) + "</b>" : "Section: " + esc(SECTION)}<br><label style="cursor:pointer"><input type="checkbox" data-gen ${general ? "checked" : ""}> General note</label></span>${tab === "open" ? `<button class="go ghost" type="button" data-copy ${list.length ? "" : "disabled"}>Copy all to send</button>` : ""}<button class="go" type="submit">Add</button></div></form>` : ""}`;
+  pre = null;
+  p.querySelector("[data-x]").onclick = () => { open = false; draw() };
+  p.querySelectorAll("[data-tab]").forEach(x => x.onclick = () => { tab = x.dataset.tab; draw() });
+  p.querySelectorAll("a[data-go]").forEach(x => x.onclick = e => { const u = new URL(x.href, location.href);
+    if (u.pathname === location.pathname) { e.preventDefault(); open = false; draw(); if (location.hash === u.hash) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = u.hash } });
+  p.querySelectorAll("[data-done]").forEach(x => x.onclick = () => window.editReq.done(x.dataset.done));
+  p.querySelectorAll("[data-reopen]").forEach(x => x.onclick = () => upd(x.dataset.reopen, { status: "open" }));
+  p.querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = "Sure?"; return } del(x.dataset.rm) });
+  p.querySelectorAll("[data-ed]").forEach(x => x.onclick = () => { const r = rows[x.dataset.ed]; const t = prompt("Change the note", r.text || ""); if (t != null && t.trim()) upd(r.id, { text: t.trim(), editedAt: Date.now() }) });
+  const ra = p.querySelector("[data-rmall]"); if (ra) ra.onclick = async () => { if (!ra.dataset.sure) { ra.dataset.sure = 1; ra.textContent = "Sure? This deletes them for good"; return } for (const r of list) await del(r.id) };
+  const f = p.querySelector("#erForm");
+  if (f) {
+    f.onsubmit = async e => { e.preventDefault(); const t = f.querySelector("textarea").value.trim(); if (!t) return; f.querySelector("textarea").value = ""; const c2 = general ? null : ctx(); await window.editReq.add(general ? { text: t, section: "General", link: "" } : { text: t, ref: c2?.ref, label: c2?.label, link: c2?.link }); if (tab !== "open") { tab = "open"; draw() } };
+    const g = f.querySelector("[data-gen]"); if (g) g.onchange = () => { general = g.checked; draw() };
+    const cp = p.querySelector("[data-copy]");
+    if (cp) cp.onclick = async () => {
+      const l = window.editReq.list({ status: "open" }); if (!l.length) return;
+      const m = message(l);
+      try { await navigator.clipboard.writeText(m) } catch (e) { const ta = document.createElement("textarea"); ta.value = m; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove() }
+      for (const r of l) await upd(r.id, { status: "sent", sentAt: Date.now() });
+      cp.textContent = "Copied ✓ — paste it to send"; tab = "sent"; setTimeout(draw, 1600);
+    };
+  }
+}
+
+function mount() {
+  const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  const b = document.createElement("button"); b.id = "erBtn"; b.type = "button"; b.onclick = () => { open = !open; draw() };
+  document.body.appendChild(b); draw(); start();
+}
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", mount); else mount();
+
 </script>
 </body></html>
