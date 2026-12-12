@@ -1432,6 +1432,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 .pv-th img{width:100%;height:100%;object-fit:cover;display:block}
 .pv-th[aria-current="true"]{border-color:var(--focus,#FF5A00)}
 .pv-th .pl{position:absolute;inset:0;display:grid;place-items:center;text-shadow:0 1px 4px #000}
+.pv-nope{padding:40px 22px;text-align:center;color:#fff;display:flex;flex-direction:column;gap:6px;font-size:14px}.pv-nope span{color:#A3A8CF;font-size:13px}
 .pv-empty{font-size:13px;color:var(--muted);padding:2px 2px 6px}
 </style>
 </head>
@@ -3164,6 +3165,8 @@ function renderPostView(keep){
         ${many?`<button type="button" class="btn ghost small" data-pvall>⤓ Download all ${fs.length}</button>`:""}</div>
       ${many?`<div class="pv-strip">${fs.map((x,i)=>`<button type="button" class="pv-th" data-pvi="${i}" aria-current="${i===pvI}" aria-label="${kind==="carousel"?"Slide":"File"} ${i+1}">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.web||x.url)}" alt="" loading="lazy">`:""}${x.t==="video"?'<span class="pl">▶</span>':""}</button>`).join("")}</div>`:""}</div>`;
     box.hidden=false;
+    const md=box.querySelector(".pv-stage video,.pv-stage img");
+    if(md)md.addEventListener("error",()=>{const d=document.createElement("div");d.className="pv-nope";d.innerHTML=`<b>This ${f.t==="image"?"photo":"video"} can't be shown in this browser</b><span>${/\.(heic|heif)$/i.test(f.name||f.url)?"It's an iPhone HEIC photo.":/\.mov$/i.test(f.name||f.url)?"It's a .mov file.":"The file type isn't supported here."} Press Download to watch it, or upload an .mp4 / .jpg.</span>`;md.replaceWith(d)},{once:true});
     box.querySelectorAll("[data-pvgo]").forEach(b=>b.onclick=()=>{pvI=(pvI+ +b.dataset.pvgo+fs.length)%fs.length;renderPostView(true)});
     box.querySelectorAll("[data-pvi]").forEach(b=>b.onclick=()=>{pvI=+b.dataset.pvi;renderPostView(true)});
     box.querySelector("[data-pvdl]").onclick=()=>{toast("Downloading…");pvDl(f.url,f.name)};
@@ -4619,7 +4622,7 @@ async function luOne(file){
   return out;
 }
 function renderFileBox(){
-  const box=document.getElementById("e-files");if(!box||!editing)return;try{if(document.getElementById("e-view").innerHTML)renderPostView(true)}catch(e){}const fs=editing.libFiles||[];
+  const box=document.getElementById("e-files");if(!box||!editing)return;try{renderPostView(true)}catch(e){}const fs=editing.libFiles||[];
   box.innerHTML=`${fs.map((f,i)=>`<div class="ufile">${f.thumb||f.t==="image"?`<img src="${esc(f.thumb||f.web||f.url)}" alt="">`:`<span class="uic">▶</span>`}<span class="un">${esc(f.name||"file")}${f.drive?' <em class="ud">✓ on Drive</em>':f.at?' <em class="uw">goes to Drive once Scheduled</em>':""}</span><button type="button" class="btn ghost small" data-ufrm="${i}">Remove</button></div>`).join("")}
     <label class="udrop"><input type="file" accept="video/*,image/*" multiple hidden><b>${fs.length?"＋ Add more (e.g. carousel slides)":"⤒ Upload the final video or carousel"}</b><small>or drop files here · they go to the Library and the right Drive folder</small><span class="prog" hidden><i></i></span></label>`;
   box.querySelectorAll("[data-ufrm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}const a=[...(editing.libFiles||[])];a.splice(+b.dataset.ufrm,1);editing.libFiles=a;renderFileBox()});
