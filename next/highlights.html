@@ -714,6 +714,7 @@ async function hlUpload(gid,files){
   }
   const ok=jobs.filter(j=>j.st==="done").length;toast(ok?`${ok} clip${ok===1?"":"s"} added to ${g.name}. Open them to tag players and tier.`:"Upload failed. Check your connection and try again.");
 }
+window.__hlUpload=(gid,files)=>hlUpload(gid,files);window.__hlAddGame=o=>store.set("hlgame",o.id,o.data);
 function hlPick(gid){const i=document.createElement("input");i.type="file";i.multiple=true;i.accept="video/*,.mov,.mp4,.m4v";i.onchange=()=>hlUpload(gid,i.files);i.click()}
 function hlAddGame(t){
   let d=$("#hlGameDlg");if(d)d.remove();d=document.createElement("div");d.id="hlGameDlg";
