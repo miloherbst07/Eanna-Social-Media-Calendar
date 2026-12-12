@@ -1467,6 +1467,9 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 .pl-day .dn span{font-size:11px;font-weight:600;color:var(--muted)}
 .pl-post{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .pl-post i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.gvplan{display:flex;align-items:center;font-size:11px;font-weight:600;font-style:italic;color:var(--muted);border:1px dashed var(--c);border-left:3px solid var(--c);border-radius:7px;padding:2px 6px;overflow:hidden;white-space:nowrap;cursor:pointer;opacity:.85}
+.gvplan span{overflow:hidden;text-overflow:ellipsis}.gvplan:hover{opacity:1;color:var(--text)}
+.gvlegend .gvplanlg{border:1px dashed var(--muted);border-radius:6px;padding:0 6px;font-style:italic}
 #plDlg{position:fixed;inset:0;z-index:300;background:rgba(5,6,26,.7);display:grid;place-items:center;padding:16px}
 #plDlg form{background:var(--surface-2,var(--surface));border:1px solid var(--line-strong);border-radius:16px;padding:18px;width:min(440px,100%);display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow:auto}
 #plDlg h3{margin:0;font-family:var(--display);font-style:italic;font-size:24px}
@@ -2796,6 +2799,10 @@ function planWire(){
     const mk=planMonthKey(),cur=planMonth().days||{},patch={};Object.keys(cur).filter(k=>k.startsWith(mk)).forEach(k=>patch[k]=[]);planSave("plan_m_"+mk,"month",{month:mk,days:patch});renderCalendar();toast("Month plan cleared (posts already made stay on the calendar)")};
   const g=$("#plGoal");if(g)g.onchange=()=>{const mk=planMonthKey();planSave("plan_m_"+mk,"month",{month:mk,goal:g.value.trim()});toast("Month theme saved")};
 }
+function planMonthChips(ds){
+  const sl=(((recs.plan||{})["plan_m_"+ds.slice(0,7)]||{}).days||{})[ds]||[],open=sl.filter(s=>!(s.post&&items[s.post]));if(!open.length)return "";
+  return open.slice(0,2).map(s=>{const c=catById(s.cat);return `<div class="gvplan" role="button" tabindex="0" data-plmc="${esc(s.id)}" data-plk="${esc(ds)}" style="--c:${esc(c?c.color:"#9AA0C8")}" title="Planned: ${esc((c?c.name+" · ":"")+(s.title||"Untitled"))}"><span>${esc(s.title||"Untitled")}</span></div>`}).join("")+(open.length>2?`<span class="gvmore">+${open.length-2} planned</span>`:"");
+}
 window.planDebug=()=>recs.plan;
 
 function renderCalendar(){
@@ -3102,6 +3109,7 @@ function monthHTML(){
       <div class="gvmh"><span>${d.getDate()}</span>${ds===today?"<em>TODAY</em>":""}<button class="add" data-new="${ds}" aria-label="Add post on ${ds}">+</button></div>
       ${list.slice(0,3).map(it=>{const st=stById(it.status);return `<div class="gvchip" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))};--s:${esc(st?st.color:"transparent")}"><span>${esc(it.title||"Untitled")}</span><i></i></div>`}).join("")}
       ${list.length>3?`<span class="gvmore">+${list.length-3} more</span>`:""}
+      ${out?"":planMonthChips(ds)}
       ${thumbs.length?`<div class="gvmthumbs">${thumbs.map(u=>`<i style="background-image:url('${esc(u)}')"></i>`).join("")}</div>`:""}
       <span class="gvdots">${list.slice(0,5).map(it=>`<i style="--c:${esc(catColor(it))}"></i>`).join("")}</span>
 </div>`;
@@ -3112,7 +3120,7 @@ function monthHTML(){
   const bySeries=settings.categories.map(c=>{const l=inMonth.filter(it=>it.category===c.id);if(!l.length)return "";const n=l.filter(posted).length;
     return `<div class="gvsr" style="--c:${esc(c.color)}"><div><span>${esc(c.name)}</span><small>${n} / ${l.length}</small></div><div class="gvbar"><i style="width:${n/l.length*100}%"></i></div></div>`}).join("");
   return `<div class="gvmonthwrap"><div class="gvmonth"><div class="gvdow">${DOW.map(x=>`<div>${x}</div>`).join("")}</div><div class="gvmgrid">${cells}</div>
-    <div class="gvlegend">${settings.statuses.map(st=>`<span style="--s:${esc(st.color)}">${esc(st.name)}</span>`).join("")}</div></div>
+    <div class="gvlegend"><span class="gvplanlg">Planned (not a post yet)</span>${settings.statuses.map(st=>`<span style="--s:${esc(st.color)}">${esc(st.name)}</span>`).join("")}</div></div>
     <aside class="gvside"><div class="gvpanel"><p class="gvh3">${esc(MONTHS[mo].toUpperCase())} BY SERIES · POSTED / PLANNED</p>${bySeries||'<div class="gvmuted">Nothing planned this month yet.</div>'}</div>
     <div class="gvpanel">${gvSummary(inMonth)}</div></aside></div>`;
 }
@@ -3129,6 +3137,7 @@ function wireCalendar(){
   body.querySelectorAll("[data-day]").forEach(c=>c.addEventListener("click",()=>{cursor=parseYmd(c.dataset.day);calMode="day";renderCalendar()}));
   body.querySelectorAll("[data-month]").forEach(b=>b.addEventListener("click",()=>{cursor=new Date(cursor.getFullYear(),+b.dataset.month,1);calMode="month";renderCalendar()}));
   wireDrops(body,"date");
+  body.querySelectorAll("[data-plmc]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();planEdit("m",b.dataset.plk,b.dataset.plmc)}));
 }
 
 /* ---------- Calendar controls ---------- */
