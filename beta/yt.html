@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Éanna YouTube · Éanna Media</title>
+<title>YouTube · Éanna Media Hub</title>
 <meta name="theme-color" content="#120B50">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -565,12 +565,12 @@ a.thx,a.thx:hover{text-decoration:none;color:inherit}a.thx:hover{border-color:rg
 <symbol id="i-bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
 </defs></svg>
 
-<div class="pbar"><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><svg viewBox="0 0 120 84"><rect width="120" height="84" rx="22" fill="#FF0000"/><path d="M48 24v36l32-18z" fill="#fff"/></svg><b>Éanna YouTube</b><a class="chip" href="beta/">⌂ Spaces</a></div>
+<div class="pbar"><button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><svg viewBox="0 0 120 84"><rect width="120" height="84" rx="22" fill="#FF0000"/><path d="M48 24v36l32-18z" fill="#fff"/></svg><b>YouTube</b><a class="chip" href="beta/">⌂ Spaces</a></div>
 <div class="app">
   <aside class="side" aria-label="YouTube menu">
-    <div class="brand"><svg viewBox="0 0 120 84"><rect width="120" height="84" rx="22" fill="#FF0000"/><path d="M48 24v36l32-18z" fill="#fff"/></svg><div><b>Éanna YouTube</b><small>Videos, podcast and goals</small></div></div>
+    <div class="brand"><svg viewBox="0 0 120 84"><rect width="120" height="84" rx="22" fill="#FF0000"/><path d="M48 24v36l32-18z" fill="#fff"/></svg><div><b>YouTube</b><small>Videos, podcast and goals</small></div></div>
     <a class="back" href="beta/">← All spaces</a>
-    <div class="shead">ÉANNA YOUTUBE</div>
+    <div class="shead">YOUTUBE</div>
     <nav id="nav"></nav>
     <div class="sp"></div>
     <div id="storeBox"></div>
@@ -693,7 +693,7 @@ async function calSync(){
         const ids=(v.owner||[]).map(n=>((S.people||[]).find(p=>p.name===n)||{}).id).filter(Boolean);
         await store.setPost(postId(v),{...want,ytSync:want,ytvid:v.id,category:CAL_CAT.id,time:"",slot:"",insp:"",platforms:[],ready:false,
           workingOn:ids[0]||"",editedBy:"",doneBy:"",workingOnMore:ids.slice(1),editedByMore:[],doneByMore:[],players:"",caption:"",
-          notes:"YouTube · "+SER(v.series)[1]+" · open it in the Éanna YouTube space for the script, notes and packaging",
+          notes:"YouTube · "+SER(v.series)[1]+" · open it in the YouTube space for the script, notes and packaging",
           draft:false,wasDate:"",views:null,saves:null,shares:null,follows:null,pstats:{},created:Date.now(),updated:Date.now()});
       }
     }
@@ -835,7 +835,7 @@ function vPage(v){
   <div class="steps">${STAGES.map(([k,n],j)=>`<button data-stage="${k}" class="${j<SI(v.stage)?"d":j===SI(v.stage)?"on":""}">${j<SI(v.stage)?"✓ ":""}${n}</button>`).join("")}</div>
   <div class="meta"><label>Series<select class="inp" id="vser">${SERIES.map(x=>`<option value="${x[0]}" ${v.series===x[0]?"selected":""}>${esc(x[1])}</option>`).join("")}</select></label>
   <label>Upload date<input class="inp" type="date" id="vdate" value="${esc(v.date||"")}"></label>
-  <label>Content calendar<span class="owners"><button class="chip ${v.cal!==false?"on":""}" id="vcal" title="Put this video on the Éanna Content calendar on its upload date">${v.cal!==false?(v.date?"📅 On the calendar":"📅 Goes on once it has a date"):"Not on the calendar"}</button>${P[v.id]?`<a class="chip" href="${calUrl(v)}">Open post ↗</a>`:""}</span></label>
+  <label>Content calendar<span class="owners"><button class="chip ${v.cal!==false?"on":""}" id="vcal" title="Put this video on the Content calendar on its upload date">${v.cal!==false?(v.date?"📅 On the calendar":"📅 Goes on once it has a date"):"Not on the calendar"}</button>${P[v.id]?`<a class="chip" href="${calUrl(v)}">Open post ↗</a>`:""}</span></label>
   <label>Who's on it<span class="owners">${(people.length?people.map(p=>p.name):["Milo","Anna","Clyde"]).map(n=>`<button class="chip ${(v.owner||[]).includes(n)?"on":""}" data-own="${esc(n)}">${esc(n)}</button>`).join("")}</span></label></div>
   <div class="vg"><div class="vcol">
    <div class="card fvc"><div class="lab">Finished video <span class="r">watch it here before it goes out</span></div>
@@ -1352,7 +1352,7 @@ if(DEMO){
   const app=initializeApp(firebaseConfig),fdb=getFirestore(app);auth=getAuth(app);let booted=false;
   note("Loading…");
   onAuthStateChanged(auth,u=>{
-    if(!u){note(`Sign in on the <a href="beta/">Éanna Media Calendar</a> first, then come back here.`);return}
+    if(!u){note(`Sign in on the <a href="beta/">Éanna Media Hub</a> first, then come back here.`);return}
     if(booted)return;booted=true;me={name:(u.displayName||u.email||"").split(" ")[0],email:u.email};store=fsStore(fdb);
   });
 }

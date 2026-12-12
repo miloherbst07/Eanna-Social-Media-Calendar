@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <base href="../"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>An Action a Day Studio · Éanna Media</title>
+<title>An Action a Day Studio · Éanna Media Hub</title>
 <meta name="theme-color" content="#120B50">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 
@@ -739,7 +739,7 @@ const auth=getAuth(fbApp);
 const fdb=getFirestore(fbApp);
 let booted=false;
 onAuthStateChanged(auth,user=>{
-  if(!user){note(`Sign in on the <a href="beta/">Éanna Media Calendar</a> first, then come back here.`,true);$("#ideaList").innerHTML=`<p class="empty">Your ideas show here once you're signed in.</p>`;return;}
+  if(!user){note(`Sign in on the <a href="beta/">Éanna Media Hub</a> first, then come back here.`,true);$("#ideaList").innerHTML=`<p class="empty">Your ideas show here once you're signed in.</p>`;return;}
   if(booted)return;booted=true;
   db=makeDb(fdb,user);
   let first=true;const timer=setTimeout(()=>{if(first)note("Can't reach your studio yet. It will load when the connection comes back.");},10000);

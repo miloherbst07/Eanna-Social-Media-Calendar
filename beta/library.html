@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Library · Éanna Media</title>
+<title>Library · Éanna Media Hub</title>
 <meta name="theme-color" content="#120B50">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1186,7 +1186,7 @@ if(DEMO){
   const app=initializeApp(firebaseConfig),fdb=getFirestore(app);auth=getAuth(app);window.__fdb=fdb;let booted=false;
   note("Loading…");loadBase();
   onAuthStateChanged(auth,u=>{
-    if(!u){$("#notice").innerHTML=`Sign in on the <a href="beta/">Éanna Media Calendar</a> first, then come back here.`;$("#notice").hidden=false;return}
+    if(!u){$("#notice").innerHTML=`Sign in on the <a href="beta/">Éanna Media Hub</a> first, then come back here.`;$("#notice").hidden=false;return}
     if(booted)return;booted=true;me={name:(u.displayName||u.email||"").split(" ")[0],email:u.email};store=fsStore(fdb);
   });
 }
