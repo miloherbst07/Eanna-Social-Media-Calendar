@@ -1415,6 +1415,25 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 
 </style>
 <style>:root{--p-youtube:#E62117;--p-ytshorts:#FF5E7A}</style>
+<style>/*pview-2026-12-12*/
+#e-view{margin:-2px 0 4px}
+.pv{border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.28);overflow:hidden}
+.pv-stage{position:relative;display:grid;place-items:center;background:#05061a;min-height:220px;max-height:min(66vh,620px)}
+.pv-stage video,.pv-stage img{display:block;max-width:100%;max-height:min(66vh,620px);width:auto;height:auto;object-fit:contain}
+.pv-stage iframe{width:100%;height:min(66vh,560px);border:0;display:block}
+.pv-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,12,40,.72);color:#fff;font-size:22px;line-height:40px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.pv-nav:hover{background:rgba(255,90,0,.9)}.pv-nav.l{left:10px}.pv-nav.r{right:10px}
+.pv-count{position:absolute;top:10px;right:10px;background:rgba(10,12,40,.75);color:#fff;font:700 12px/1 var(--body);padding:5px 9px;border-radius:999px}
+.pv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px}
+.pv-name{flex:1 1 160px;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-bar .btn{white-space:nowrap}
+.pv-strip{display:flex;gap:6px;overflow-x:auto;padding:0 12px 12px;scrollbar-width:thin}
+.pv-th{flex:none;width:54px;height:68px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:#111430;cursor:pointer;position:relative;color:#fff;font-size:16px}
+.pv-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-th[aria-current="true"]{border-color:var(--focus,#FF5A00)}
+.pv-th .pl{position:absolute;inset:0;display:grid;place-items:center;text-shadow:0 1px 4px #000}
+.pv-empty{font-size:13px;color:var(--muted);padding:2px 2px 6px}
+</style>
 </head>
 <body class="has-side at-home">
 <!-- Home: pick a space (2026-12-08). data-style = 1 Glass night · 2 Court · 3 Scoreboard · 4 Matchday light · 5 Split screen -->
@@ -1861,6 +1880,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
     <div class="modal-head"><h2 id="mtitle">New post</h2>
       <button class="btn ghost icon" id="mclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="modal-body">
+      <div class="full" id="e-view" hidden></div>
       <div class="full"><label class="f" for="e-title">Title</label><input type="text" id="e-title" class="title-input" placeholder="e.g. Game winner vs Neptune"></div>
       <div class="full">
         <label class="f">Is it ready to go?</label>
@@ -3117,6 +3137,48 @@ async function vembPlay(btn){
   lb.innerHTML=`<div class="vlb-box ${cls}"><iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.name)} video"></iframe></div><div class="vlb-bar"><button type="button" data-vlbx>Close</button><a href="${esc(u)}" target="_blank" rel="noopener">Open on ${esc(v.name)}</a></div>`;
   document.body.appendChild(lb);document.documentElement.style.overflow="hidden";
   lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest("[data-vlbx]"))vlbClose()});
+}
+
+/*pview-2026-12-12: see the post's video / photos / carousel and download them */
+let pvI=0;
+const pvDrive=u=>{const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/i.exec(u||"");return m?m[1]:""};
+async function pvDl(url,name){
+  try{const r=await fetch(url,{mode:"cors"});if(!r.ok)throw 0;const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name||url.split("/").pop();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+  catch(e){window.open(url,"_blank","noopener")}
+}
+function pvStop(){document.querySelectorAll("#e-view video").forEach(v=>{try{v.pause()}catch(e){}})}
+function renderPostView(keep){
+  const box=document.getElementById("e-view");if(!box)return;pvStop();
+  if(!editing){box.hidden=true;box.innerHTML="";return}
+  if(!keep)pvI=0;
+  const fs=(editing.libFiles||[]).filter(f=>f&&f.url);
+  if(fs.length){
+    if(pvI>=fs.length)pvI=0;
+    const f=fs[pvI],many=fs.length>1,kind=fs.every(x=>x.t==="image")?(many?"carousel":"photo"):(many?"files":"video");
+    const media=f.t==="image"?`<img src="${esc(f.web||f.url)}" alt="${esc(f.name||"")}">`
+      :`<video src="${esc(f.url)}" ${f.thumb?`poster="${esc(f.thumb)}"`:""} controls playsinline preload="metadata"></video>`;
+    box.innerHTML=`<div class="pv"><div class="pv-stage">${media}
+        ${many?`<button type="button" class="pv-nav l" data-pvgo="-1" aria-label="Previous">‹</button><button type="button" class="pv-nav r" data-pvgo="1" aria-label="Next">›</button><span class="pv-count">${pvI+1} / ${fs.length}</span>`:""}</div>
+      <div class="pv-bar"><span class="pv-name">${esc(f.name||"File")}</span>
+        <button type="button" class="btn small" data-pvdl="${pvI}">⤓ Download${many?" this one":""}</button>
+        ${many?`<button type="button" class="btn ghost small" data-pvall>⤓ Download all ${fs.length}</button>`:""}</div>
+      ${many?`<div class="pv-strip">${fs.map((x,i)=>`<button type="button" class="pv-th" data-pvi="${i}" aria-current="${i===pvI}" aria-label="${kind==="carousel"?"Slide":"File"} ${i+1}">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.web||x.url)}" alt="" loading="lazy">`:""}${x.t==="video"?'<span class="pl">▶</span>':""}</button>`).join("")}</div>`:""}</div>`;
+    box.hidden=false;
+    box.querySelectorAll("[data-pvgo]").forEach(b=>b.onclick=()=>{pvI=(pvI+ +b.dataset.pvgo+fs.length)%fs.length;renderPostView(true)});
+    box.querySelectorAll("[data-pvi]").forEach(b=>b.onclick=()=>{pvI=+b.dataset.pvi;renderPostView(true)});
+    box.querySelector("[data-pvdl]").onclick=()=>{toast("Downloading…");pvDl(f.url,f.name)};
+    const all=box.querySelector("[data-pvall]");if(all)all.onclick=async()=>{toast(`Downloading ${fs.length} files…`);for(const x of fs){await pvDl(x.url,x.name);await new Promise(r=>setTimeout(r,700))}};
+    const st=box.querySelector(".pv-stage");let x0=null;
+    st.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+    st.addEventListener("touchend",e=>{if(x0===null||!many)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45&&f.t==="image"){pvI=(pvI+(dx<0?1:-1)+fs.length)%fs.length;renderPostView(true)}},{passive:true});
+    return;
+  }
+  const link=(editing.link||"").trim();
+  if(link&&vidInfo(link)){box.innerHTML=`<div class="pv" style="padding:10px">${vembHTML(link,"The final file isn't attached yet, so this plays the posted video")}</div>`;box.hidden=false;return}
+  const gd=pvDrive(link);
+  if(gd){box.innerHTML=`<div class="pv"><div class="pv-stage"><iframe src="https://drive.google.com/file/d/${esc(gd)}/preview" allow="autoplay; fullscreen" allowfullscreen title="Google Drive file"></iframe></div>
+    <div class="pv-bar"><span class="pv-name">From Google Drive (only plays if you have access)</span><a class="btn small" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(gd)}" target="_blank" rel="noopener">⤓ Download</a></div></div>`;box.hidden=false;return}
+  box.innerHTML="";box.hidden=true;
 }
 function vlbClose(){const l=document.getElementById("vlb");if(l){l.remove();document.documentElement.style.overflow=""}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("vlb")){e.stopPropagation();vlbClose()}},true);
@@ -4557,7 +4619,7 @@ async function luOne(file){
   return out;
 }
 function renderFileBox(){
-  const box=document.getElementById("e-files");if(!box||!editing)return;const fs=editing.libFiles||[];
+  const box=document.getElementById("e-files");if(!box||!editing)return;try{if(document.getElementById("e-view").innerHTML)renderPostView(true)}catch(e){}const fs=editing.libFiles||[];
   box.innerHTML=`${fs.map((f,i)=>`<div class="ufile">${f.thumb||f.t==="image"?`<img src="${esc(f.thumb||f.web||f.url)}" alt="">`:`<span class="uic">▶</span>`}<span class="un">${esc(f.name||"file")}${f.drive?' <em class="ud">✓ on Drive</em>':f.at?' <em class="uw">goes to Drive once Scheduled</em>':""}</span><button type="button" class="btn ghost small" data-ufrm="${i}">Remove</button></div>`).join("")}
     <label class="udrop"><input type="file" accept="video/*,image/*" multiple hidden><b>${fs.length?"＋ Add more (e.g. carousel slides)":"⤒ Upload the final video or carousel"}</b><small>or drop files here · they go to the Library and the right Drive folder</small><span class="prog" hidden><i></i></span></label>`;
   box.querySelectorAll("[data-ufrm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}const a=[...(editing.libFiles||[])];a.splice(+b.dataset.ufrm,1);editing.libFiles=a;renderFileBox()});
@@ -4601,7 +4663,7 @@ function openEditor(it,defaults,full){
   if(hasLegacy(editing)){lg.hidden=false;lg.innerHTML=`<strong>Earlier combined total:</strong> ${METRICS.map(k=>`${fmt(num(editing[k])||0)} ${METRIC_NAMES[k].toLowerCase()}`).join(" · ")}. Once you add platform numbers below, they replace this.`}
   else lg.hidden=true;
   $("#e-delete").style.display=isNew?"none":"";$("#e-dup").style.display=isNew?"none":"";
-  syncModalBits();inspPlayUI();inspTab="link";$("#e-iq").value="";inspIdeaUI();renderFileBox();ytBackLink();
+  syncModalBits();inspPlayUI();inspTab="link";$("#e-iq").value="";inspIdeaUI();renderFileBox();renderPostView();ytBackLink();
   $("#scrim").classList.add("open");$("#scrim").setAttribute("aria-hidden","false");
   if(!TOUCH)setTimeout(()=>$(full?"#e-date":"#e-title").focus(),30);
 }
@@ -4622,7 +4684,7 @@ function setSlotUI(v){document.querySelectorAll("#e-slots [data-slot]").forEach(
 document.querySelectorAll("#e-slots [data-slot]").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";setSlotUI(on?b.dataset.slot:"");if(on)$("#e-time").value=""});
 $("#e-time").addEventListener("input",()=>{if($("#e-time").value)setSlotUI("")});
 $("#e-cleartime").onclick=()=>{$("#e-time").value="";setSlotUI("")};
-function closeEditor(){$("#scrim").classList.remove("open");$("#scrim").setAttribute("aria-hidden","true");editing=null}
+function closeEditor(){pvStop();$("#scrim").classList.remove("open");$("#scrim").setAttribute("aria-hidden","true");editing=null}
 function readEditor(){
   let link=$("#e-link").value.trim();if(link&&!/^https?:\/\//i.test(link))link="https://"+link;
   let insp=$("#e-insp").value.trim();if(insp&&!/^https?:\/\//i.test(insp))insp="https://"+insp;
