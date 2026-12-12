@@ -1436,6 +1436,48 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 .pv-nope{padding:40px 22px;text-align:center;color:#fff;display:flex;flex-direction:column;gap:6px;font-size:14px}.pv-nope span{color:#A3A8CF;font-size:13px}
 .pv-empty{font-size:13px;color:var(--muted);padding:2px 2px 6px}
 </style>
+<style>/*plan-2026-12-12*/
+.plan{display:flex;flex-direction:column;gap:14px}
+.pl-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pl-top .grow{flex:1}
+.pl-hint{color:var(--muted);font-size:13px}
+.pl-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pl-sum .pc{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong)}
+.pl-sum .pc i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.pl-goal{display:flex;gap:8px;align-items:center}.pl-goal input{flex:1}
+.pl-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.pl-col{background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:8px;min-height:160px;display:flex;flex-direction:column;gap:6px}
+.pl-col h4{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pl-slot{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border-radius:9px;padding:6px 8px 6px 10px;font-size:13px;line-height:1.25;background:color-mix(in srgb,var(--cc) 16%,transparent);border:1.5px dashed color-mix(in srgb,var(--cc) 70%,transparent);position:relative}
+.pl-slot b{display:block;font-weight:700;overflow-wrap:anywhere}
+.pl-slot small{display:block;color:var(--muted);font-size:11px;margin-top:2px;overflow-wrap:anywhere}
+.pl-slot .k{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--cc)}
+.pl-slot.made{border-style:solid}
+.pl-slot.made::after{content:"✓ post";position:absolute;top:5px;right:7px;font-size:10px;font-weight:800;color:#5BD38C}
+.pl-add{all:unset;cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px;border-radius:8px;border:1px dashed var(--line-strong)}
+.pl-add:hover{color:inherit;border-color:currentColor}
+.pl-mo{display:grid;grid-template-columns:88px repeat(7,minmax(0,1fr));gap:6px}
+.pl-mo .dh{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 4px}
+.pl-wl{display:flex;flex-direction:column;gap:6px;justify-content:flex-start;font-size:12px;color:var(--muted);padding-top:6px}
+.pl-wl b{color:inherit;font-size:12px}
+.pl-wl button{all:unset;cursor:pointer;font-size:11px;font-weight:700;padding:3px 6px;border-radius:7px;border:1px solid var(--line-strong);text-align:center}
+.pl-day{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:6px;min-height:110px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.pl-day.out{opacity:.35}.pl-day.past{opacity:.6}.pl-day.today{border-color:var(--orange,#FF5A00)}
+.pl-day .dn{font-weight:800;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.pl-day .dn span{font-size:11px;font-weight:600;color:var(--muted)}
+.pl-post{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.pl-post i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--cc)}
+#plDlg{position:fixed;inset:0;z-index:300;background:rgba(5,6,26,.7);display:grid;place-items:center;padding:16px}
+#plDlg form{background:var(--surface-2,var(--surface));border:1px solid var(--line-strong);border-radius:16px;padding:18px;width:min(440px,100%);display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow:auto}
+#plDlg h3{margin:0;font-family:var(--display);font-style:italic;font-size:24px}
+#plDlg .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+#plDlg .row .l{margin-right:auto}
+@media (max-width:860px){
+ .pl-wk{grid-template-columns:1fr}.pl-col{min-height:0}
+ .pl-mo{grid-template-columns:1fr}.pl-mo .dh{display:none}.pl-day.out{display:none}.pl-day{min-height:0}
+ .pl-wl{flex-direction:row;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--line-strong)}
+}
+</style>
 </head>
 <body class="has-side at-home">
 <!-- Home: pick a space (2026-12-08). data-style = 1 Glass night · 2 Court · 3 Scoreboard · 4 Matchday light · 5 Split screen -->
@@ -1575,6 +1617,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
         <button data-mode="month" aria-pressed="true">Month</button>
         <button data-mode="year" aria-pressed="false">Year</button>
         <button data-mode="custom" aria-pressed="false">Custom</button>
+        <button data-mode="plan" aria-pressed="false">Plan ahead</button>
       </div>
       <div class="seg" id="weekby" hidden><button data-by="day" aria-pressed="false">By day</button><button data-by="series" aria-pressed="true">By series</button></div>
       <button class="btn primary" id="newpost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New post</button>
@@ -2349,7 +2392,7 @@ function startListening(){
     else if(!s.metadata.fromCache){settings=clone(DEFAULT_SETTINGS);persistSettings();renderAll()}
   },listenErr));
   unsubs.push(onSnapshot(collection(fdb,"items"),s=>{
-    const n={},r={task:{},approval:{},shoot:{},msg:{},evt:{},goal:{},aad:{},aadref:{},aadblob:{},hlteam:{},hlgame:{},hlclip:{},hlplayer:{},libx:{},ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{},wtask:{},fxlog:{},rev:{},revc:{}};
+    const n={},r={task:{},approval:{},shoot:{},msg:{},evt:{},goal:{},aad:{},aadref:{},aadblob:{},hlteam:{},hlgame:{},hlclip:{},hlplayer:{},libx:{},ytvid:{},ytgoal:{},ytstat:{},ytchan:{},ytconf:{},wtask:{},fxlog:{},rev:{},revc:{},plan:{}};
     s.forEach(d=>{const v=Object.assign({},d.data(),{id:d.id});if(v.kind&&r[v.kind])r[v.kind][d.id]=v;else n[d.id]=v});
     // Waiting notifications are sent and cleared by the GitHub job; tidy any that got stuck for over 3 days
     if(!s.metadata||!s.metadata.fromCache)Object.values(r.evt).forEach(e=>{if((e.at||0)<Date.now()-3*864e5)deleteDoc(doc(fdb,"items",e.id)).catch(()=>{})});
@@ -2662,6 +2705,99 @@ function cardHTML(it){
   </div>`;
 }
 
+/* ---------- Plan ahead (2026-12-12): ideal week + month plans (items kind "plan") ---------- */
+let planSub=(()=>{try{return localStorage.getItem("planSub")||"month"}catch(e){return "month"}})();
+const planDoc=id=>(recs.plan||{})[id]||null;
+const planMonthKey=()=>cursor.getFullYear()+"-"+String(cursor.getMonth()+1).padStart(2,"0");
+const planIdeal=()=>(planDoc("plan_ideal")||{}).days||{};
+const planMonth=()=>planDoc("plan_m_"+planMonthKey())||{};
+function planSave(id,type,patch){
+  const base={kind:"plan",type,updated:Date.now(),updatedBy:(typeof me!=="undefined"&&me&&(me.displayName||me.email))||""};
+  const cur=Object.assign({},planDoc(id)||{},base);if(patch.days)cur.days=Object.assign({},cur.days||{},patch.days);if("goal" in patch)cur.goal=patch.goal;if(patch.month)cur.month=patch.month;
+  recs.plan=recs.plan||{};recs.plan[id]=Object.assign(cur,{id});
+  setDoc(doc(fdb,"items",id),Object.assign({},base,patch),{merge:true}).catch(fail);
+}
+function planSlotHTML(sl,where,ds){
+  const c=catById(sl.cat),post=sl.post&&items[sl.post];
+  return `<button class="pl-slot${post?" made":""}" style="--cc:${esc(c?c.color:"#9AA0C8")}" data-plslot="${esc(sl.id)}" data-plw="${where}" data-plk="${esc(ds)}"><span class="k">${esc(c?c.name:"No category")}</span><b>${esc(sl.title||"Untitled")}</b>${sl.note?`<small>${esc(sl.note)}</small>`:""}</button>`;
+}
+function planCounts(slots){const m={};slots.forEach(sl=>{m[sl.cat||""]=(m[sl.cat||""]||0)+1});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const c=catById(k);return `<span class="pc" style="--cc:${esc(c?c.color:"#9AA0C8")}"><i></i>${esc(c?c.name:"No category")} <b>${n}</b></span>`}).join("")}
+function planHTML(){
+  const sub=`<div class="seg" id="plsub"><button data-pl="week" aria-pressed="${planSub==="week"}">Ideal week</button><button data-pl="month" aria-pressed="${planSub==="month"}">Month plan</button></div>`;
+  if(planSub==="week"){
+    setPeriod("Ideal week");
+    const d=planIdeal(),all=[0,1,2,3,4,5,6].flatMap(i=>d[i]||[]);
+    return `<div class="plan"><div class="pl-top">${sub}<span class="pl-hint grow">The content week we aim for. Use it to fill a month plan in one tap.</span></div>
+      <div class="pl-sum"><b>${all.length} post${all.length===1?"":"s"} a week</b>${planCounts(all)}</div>
+      <div class="pl-wk">${DOWL.map((n,i)=>`<div class="pl-col"><h4>${n}</h4>${(d[i]||[]).map(sl=>planSlotHTML(sl,"w",String(i))).join("")}<button class="pl-add" data-pladd="w" data-plk="${i}">＋ Add</button></div>`).join("")}</div></div>`;
+  }
+  const y=cursor.getFullYear(),m=cursor.getMonth(),mk=planMonthKey(),pm=planMonth(),days=pm.days||{};
+  setPeriod("Plan · "+MONTHS[m]+" "+y);
+  const today=todayStr(),allSlots=Object.entries(days).filter(([k])=>k.startsWith(mk)).flatMap(([,v])=>v||[]);
+  const made=allSlots.filter(sl=>sl.post&&items[sl.post]).length,hasIdeal=Object.values(planIdeal()).some(a=>(a||[]).length);
+  let d=mondayOf(new Date(y,m,1));const end=addDays(mondayOf(new Date(y,m+1,0)),6);let rows="";
+  while(d<=end){
+    const wk=ymd(d);rows+=`<div class="pl-wl"><b>Week of ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}</b>${hasIdeal?`<button data-plfill="${wk}">Fill from ideal</button>`:""}</div>`;
+    for(let i=0;i<7;i++){const x=addDays(d,i),ds=ymd(x),out=x.getMonth()!==m,sl=days[ds]||[];
+      const posts=Object.values(items).filter(it=>it.date===ds&&!it.draft&&!sl.some(s=>s.post===it.id));
+      rows+=`<div class="pl-day${out?" out":""}${ds<today?" past":""}${ds===today?" today":""}"><div class="dn">${DOW[i]} ${x.getDate()}${posts.length?`<span>${posts.length} post${posts.length===1?"":"s"}</span>`:""}</div>
+        ${posts.slice(0,3).map(it=>`<div class="pl-post" style="--cc:${esc(catColor(it))}" data-plpost="${esc(it.id)}" title="Already on the calendar"><i></i>${esc(it.title||"Untitled")}</div>`).join("")}${posts.length>3?`<div class="pl-post">+${posts.length-3} more</div>`:""}
+        ${sl.map(s=>planSlotHTML(s,"m",ds)).join("")}${out?"":`<button class="pl-add" data-pladd="m" data-plk="${ds}">＋ Plan</button>`}</div>`}
+    d=addDays(d,7);
+  }
+  return `<div class="plan"><div class="pl-top">${sub}<span class="pl-hint grow">Plan ideas ahead. Dashed cards are plans; “Make it a post” puts one on the calendar.</span>
+     ${hasIdeal?`<button class="btn" id="plFillM">Fill month from ideal week</button>`:`<button class="btn" data-pl="week">Set up your ideal week first</button>`}${allSlots.length?`<button class="btn" id="plClear">Clear plan</button>`:""}</div>
+    <div class="pl-goal"><label class="f" style="margin:0;white-space:nowrap" for="plGoal">Month theme</label><input type="text" id="plGoal" maxlength="160" placeholder="e.g. Cup run, player spotlights, Christmas content" value="${esc(pm.goal||"")}"></div>
+    <div class="pl-sum"><b>${allSlots.length} planned</b>${allSlots.length?` · ${made} made into posts`:""}${planCounts(allSlots)}</div>
+    <div class="pl-mo"><div class="dh"></div>${DOW.map(x=>`<div class="dh">${x}</div>`).join("")}${rows}</div></div>`;
+}
+function planGet(where,k){return where==="w"?(planIdeal()[k]||[]):((planMonth().days||{})[k]||[])}
+function planPut(where,k,arr){if(where==="w")planSave("plan_ideal","ideal",{days:{[k]:arr}});else planSave("plan_m_"+k.slice(0,7),"month",{month:k.slice(0,7),days:{[k]:arr}});renderCalendar()}
+function planFill(from,to){
+  const ideal=planIdeal(),today=todayStr(),mk=planMonthKey(),cur=planMonth().days||{},patch={};let n=0;
+  for(let x=parseYmd(from);ymd(x)<=to;x=addDays(x,1)){const ds=ymd(x);if(!ds.startsWith(mk)||ds<today||(cur[ds]||[]).length)continue;
+    const w=(x.getDay()+6)%7,src=ideal[w]||[];if(!src.length)continue;patch[ds]=src.map(sl=>({id:uid("pl"),cat:sl.cat||"",title:sl.title||"",note:sl.note||""}));n+=src.length}
+  if(!n){toast("Nothing to fill: those days already have plans, are in the past, or the ideal week is empty.");return}
+  planSave("plan_m_"+mk,"month",{month:mk,days:patch});renderCalendar();toast(`Added ${n} planned post${n===1?"":"s"}`);
+}
+function planEdit(where,k,slotId){
+  const arr=planGet(where,k),sl=slotId?arr.find(x=>x.id===slotId):null,isNew=!sl,post=sl&&sl.post&&items[sl.post];
+  const ideas=Object.values(items).filter(isIdeaItem).filter(it=>it.title).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,400);
+  const when=where==="w"?DOWL[+k]+"s (ideal week)":shortDate(k);
+  let d=$("#plDlg");if(d)d.remove();d=document.createElement("div");d.id="plDlg";
+  d.innerHTML=`<form><h3>${isNew?"Plan a post":"Planned post"}</h3><div class="pl-hint" style="margin-top:-6px">${esc(when)}</div>
+    <div><label class="f" for="plCat">Category</label><select id="plCat"><option value="">No category</option>${settings.categories.map(c=>`<option value="${esc(c.id)}"${(sl?sl.cat:(settings.categories[0]||{}).id)===c.id?" selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+    <div><label class="f" for="plTitle">Idea / title</label><input type="text" id="plTitle" list="plIdeas" maxlength="140" placeholder="Type, or pick one of your ideas" value="${esc(sl?sl.title:"")}"><datalist id="plIdeas">${ideas.map(it=>`<option value="${esc(it.title)}">`).join("")}</datalist></div>
+    <div><label class="f" for="plNote">Note</label><textarea id="plNote" rows="2" maxlength="400" placeholder="Who films it, angle, platforms…" style="min-height:60px">${esc(sl?sl.note:"")}</textarea></div>
+    <div class="row">${isNew?"":`<button type="button" class="btn l" data-pldel>Delete</button>`}<button type="button" class="btn" data-plx>Cancel</button>
+      ${where==="m"&&!isNew?(post?`<button type="button" class="btn" data-plopen>Open post</button>`:`<button type="button" class="btn" data-plmake>Make it a post</button>`):""}<button class="btn primary">Save</button></div></form>`;
+  document.body.append(d);const f=d.querySelector("form");if(isNew)setTimeout(()=>$("#plTitle").focus(),30);
+  const close=()=>d.remove();d.onclick=e=>{if(e.target===d)close()};d.querySelector("[data-plx]").onclick=close;
+  const read=()=>{const title=$("#plTitle").value.trim(),idea=ideas.find(it=>it.title.trim().toLowerCase()===title.toLowerCase());
+    const o={id:sl?sl.id:uid("pl"),cat:$("#plCat").value,title,note:$("#plNote").value.trim()};if(idea)o.ideaRef=idea.id;if(sl&&sl.post)o.post=sl.post;return o};
+  const write=o=>{const a=planGet(where,k).slice(),i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);planPut(where,k,a)};
+  f.onsubmit=e=>{e.preventDefault();const o=read();if(!o.title&&!o.note){toast("Give it a title or a note");return}write(o);close()};
+  const del=d.querySelector("[data-pldel]");if(del)del.onclick=()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Tap again to delete";return}planPut(where,k,planGet(where,k).filter(x=>x.id!==sl.id));close()};
+  const op=d.querySelector("[data-plopen]");if(op)op.onclick=()=>{close();openEditor(items[sl.post],null,true)};
+  const mk=d.querySelector("[data-plmake]");if(mk)mk.onclick=()=>{const o=read();if(!o.title){toast("Give it a title first");return}
+    const ex={title:o.title,category:o.cat||"",date:k,notes:o.note||""};if(o.ideaRef)ex.ideaRef=o.ideaRef;const it=blankItem(ex);
+    persistItem(it);o.post=it.id;write(o);close();toast("Added to the calendar on "+shortDate(k));setTimeout(()=>openEditor(items[it.id],null,true),80)};
+}
+function planWire(){
+  const body=$("#calbody");
+  body.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{planSub=b.dataset.pl;try{localStorage.setItem("planSub",planSub)}catch(e){}renderCalendar()});
+  body.querySelectorAll("[data-pladd]").forEach(b=>b.onclick=e=>{e.stopPropagation();planEdit(b.dataset.pladd,b.dataset.plk,null)});
+  body.querySelectorAll("[data-plslot]").forEach(b=>b.onclick=e=>{e.stopPropagation();planEdit(b.dataset.plw,b.dataset.plk,b.dataset.plslot)});
+  body.querySelectorAll("[data-plpost]").forEach(b=>b.onclick=e=>{e.stopPropagation();const it=items[b.dataset.plpost];if(it)openEditor(it,null,true)});
+  body.querySelectorAll("[data-plfill]").forEach(b=>b.onclick=()=>{const a=b.dataset.plfill;planFill(a,ymd(addDays(parseYmd(a),6)))});
+  const fm=$("#plFillM");if(fm)fm.onclick=()=>{const y=cursor.getFullYear(),m=cursor.getMonth();planFill(ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0)))};
+  const cl=$("#plClear");if(cl)cl.onclick=()=>{if(!cl.dataset.sure){cl.dataset.sure=1;cl.textContent="Tap again to clear the month";setTimeout(()=>{if(cl.isConnected){delete cl.dataset.sure;cl.textContent="Clear plan"}},3000);return}
+    const mk=planMonthKey(),cur=planMonth().days||{},patch={};Object.keys(cur).filter(k=>k.startsWith(mk)).forEach(k=>patch[k]=[]);planSave("plan_m_"+mk,"month",{month:mk,days:patch});renderCalendar();toast("Month plan cleared (posts already made stay on the calendar)")};
+  const g=$("#plGoal");if(g)g.onchange=()=>{const mk=planMonthKey();planSave("plan_m_"+mk,"month",{month:mk,goal:g.value.trim()});toast("Month theme saved")};
+}
+window.planDebug=()=>recs.plan;
+
 function renderCalendar(){
   {const wb=document.getElementById("weekby");if(wb){wb.hidden=calMode!=="week";wb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.by===weekBy))}}
   document.querySelectorAll("#calmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===calMode));
@@ -2672,8 +2808,9 @@ function renderCalendar(){
   else if(calMode==="week"){const m=mondayOf(cursor);body.innerHTML=daysHTML(ymd(m),ymd(addDays(m,6)),true)}
   else if(calMode==="custom")body.innerHTML=daysHTML(range.from,range.to,false);
   else if(calMode==="day")body.innerHTML=dayHTML();
+  else if(calMode==="plan")body.innerHTML=planHTML();
   else body.innerHTML=yearHTML();
-  wireCalendar();
+  wireCalendar();if(calMode==="plan")planWire();
 }
 function setPeriod(t){$("#period").textContent=t}
 
@@ -2998,7 +3135,7 @@ function wireCalendar(){
 function step(dir){
   if(calMode==="day")cursor=addDays(cursor,dir);
   else if(calMode==="week")cursor=addDays(cursor,7*dir);
-  else if(calMode==="month")cursor=new Date(cursor.getFullYear(),cursor.getMonth()+dir,1);
+  else if(calMode==="month"||calMode==="plan")cursor=new Date(cursor.getFullYear(),cursor.getMonth()+dir,1);
   else if(calMode==="year")cursor=new Date(cursor.getFullYear()+dir,cursor.getMonth(),1);
   else{const n=daysBetween(range.from,range.to)+1;range={from:ymd(addDays(parseYmd(range.from),n*dir)),to:ymd(addDays(parseYmd(range.to),n*dir))}}
   renderCalendar();

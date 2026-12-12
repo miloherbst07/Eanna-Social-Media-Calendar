@@ -400,7 +400,24 @@ body.t5drag .rk[data-slot]{outline:2px dashed rgba(255,214,102,.55);outline-offs
 .t5ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);opacity:.92;box-shadow:0 18px 40px rgba(0,0,0,.6);border-radius:11px;overflow:hidden}
 .clip img{-webkit-touch-callout:none}
 @media(max-width:860px){.top5{grid-template-columns:repeat(5,minmax(170px,1fr));overflow-x:auto;overscroll-behavior-x:contain}}
-</style></head>
+</style><style>/*hlplus-2026-12-12*/
+.gv>*{min-width:0}.top5h{flex-wrap:wrap}.ghead .right{flex-wrap:wrap}
+.dlall{white-space:nowrap}.dlall small{opacity:.7;margin-left:2px}
+.tl .dlall,.ggroup h4 .dlall{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.28);color:#fff;margin-top:4px}
+.ggroup h4 .dlall{background:rgba(255,255,255,.1);margin:0 0 0 8px;vertical-align:middle}
+.tl .dlall:hover,.ggroup h4 .dlall:hover{background:rgba(0,0,0,.5)}
+.hlup-btn{background:var(--orange,#FF5A00)!important;color:#fff!important;border-color:transparent!important}
+#hlUpBox{position:fixed;left:16px;bottom:16px;z-index:90;width:min(360px,calc(100vw - 32px));background:#141650;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:13px}
+#hlUpBox b{font-size:14px}#hlUpBox .r{display:flex;gap:8px;align-items:center;margin-top:8px}#hlUpBox .r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hlUpBox .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;width:90px;flex:none}#hlUpBox .bar i{display:block;height:100%;background:var(--orange,#FF5A00);width:0}
+#hlUpBox .x{all:unset;cursor:pointer;float:right;opacity:.7;padding:0 4px}
+#hlGameDlg{position:fixed;inset:0;z-index:95;background:rgba(5,6,26,.7);display:grid;place-items:center;padding:16px}
+#hlGameDlg form{background:#141650;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;width:min(420px,100%);display:flex;flex-direction:column;gap:10px}
+#hlGameDlg h3{margin:0 0 4px}#hlGameDlg label{font-size:12px;font-weight:700;color:var(--muted)}#hlGameDlg .inp{width:100%}
+#hlGameDlg .seg2{display:flex;gap:6px}#hlGameDlg .seg2 button{flex:1}
+#hlGameDlg .seg2 button[aria-pressed="true"]{background:var(--orange,#FF5A00);color:#fff;border-color:transparent}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
 <symbol id="hlLogo" viewBox="0 0 120 120"><rect x="6" y="10" width="108" height="100" rx="24" fill="url(#hlg)"/>
@@ -629,8 +646,96 @@ document.addEventListener("click",e=>{
   const k=h.closest("[data-tkey]").dataset.tkey,s=tcSet(),c=!s.has(k);c?s.add(k):s.delete(k);tcSave(s);
   document.querySelectorAll(`[data-tkey="${k}"]`).forEach(x=>x.classList.toggle("tclosed",c));
 });
+/* ---------- 2026-12-12: download all / upload clips / add game ---------- */
+var DLK={},dlN=0,dlRun=null;
+function dlBtn(cs,label,cls){cs=(cs||[]).filter(c=>c&&live(c)&&c.web);if(!cs.length)return"";const k="d"+(++dlN);DLK[k]=cs.map(c=>c.id);
+  return `<button class="btn ghost small dlall${cls?" "+cls:""}" data-dlall="${k}" title="Download all ${cs.length} clips">⤓${label?" "+label:""} <small>${cs.length}</small></button>`}
+async function dlAll(ids){
+  if(dlRun){dlRun.stop=true;toast("Stopped downloading");return}
+  const cs=(ids||[]).map(i=>data.hlclip[i]).filter(c=>c&&c.web);if(!cs.length){toast("Nothing to download yet");return}
+  if(cs.length>3&&!confirm(`Download ${cs.length} clips?\n\nThey download one at a time. Your browser may ask once to allow several downloads: say Allow.\nTap ⤓ again any time to stop.`))return;
+  const r=dlRun={stop:false};let i=0;
+  for(const c of cs){if(r.stop)break;i++;await dl(c);toast(`Downloading ${i} of ${cs.length}… (tap ⤓ again to stop)`);await new Promise(z=>setTimeout(z,1100))}
+  dlRun=null;if(!r.stop)toast(`Done: ${i} clip${i===1?"":"s"} downloaded`);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dlall]");if(!b)return;e.preventDefault();e.stopPropagation();dlAll(DLK[b.dataset.dlall])},true);
+
+/* uploads: same Cloudflare worker as the Library (checks your calendar sign-in), files go to R2 lib/u/... */
+const HL_UPLOADER="https://eanna-library-upload.miloherbst7.workers.dev";
+const rid6=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+async function hlPut(blob,name,onp){
+  const au=window.__hlAuth;if(!au||!au.currentUser)throw new Error("signin");
+  const tk=await au.currentUser.getIdToken(),H={Authorization:"Bearer "+tk};
+  const d=new Date(),day=""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  const safe=(name||"file").normalize("NFKD").replace(/[^\w.-]+/g,"-").replace(/-+/g,"-").slice(-80);
+  const key=`lib/u/${day}-${rid6()}/${safe}`,ct=blob.type||"application/octet-stream",u=HL_UPLOADER;
+  if(blob.size<=90e6){
+    const r=await new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open("PUT",`${u}/put?key=${encodeURIComponent(key)}`);x.setRequestHeader("Authorization",H.Authorization);x.setRequestHeader("Content-Type",ct);
+      x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(e.loaded/e.total)};x.onload=()=>x.status<300?res(JSON.parse(x.responseText)):rej(new Error("up "+x.status));x.onerror=()=>rej(new Error("net"));x.send(blob)});
+    onp&&onp(1);return r.url;
+  }
+  const c=await fetch(`${u}/mpu/create?key=${encodeURIComponent(key)}`,{method:"POST",headers:{...H,"Content-Type":ct}});if(!c.ok)throw new Error("mpu");
+  const {uploadId}=await c.json(),PART=50e6,parts=[];
+  for(let i=0,n=1;i<blob.size;i+=PART,n++){
+    const r=await fetch(`${u}/mpu/part?key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}&part=${n}`,{method:"PUT",headers:H,body:blob.slice(i,i+PART)});
+    if(!r.ok)throw new Error("part");parts.push(await r.json());onp&&onp(Math.min(1,(i+PART)/blob.size));
+  }
+  const f=await fetch(`${u}/mpu/complete?key=${encodeURIComponent(key)}&uploadId=${encodeURIComponent(uploadId)}`,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({parts})});
+  if(!f.ok)throw new Error("done");return (await f.json()).url;
+}
+function hlProbe(file){return new Promise(res=>{const v=document.createElement("video");let done=false;const fin=o=>{if(done)return;done=true;try{URL.revokeObjectURL(v.src)}catch(e){}res(o)};
+  v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(file);setTimeout(()=>fin({dur:0,thumb:null}),12000);
+  v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};
+  v.onseeked=()=>{const s=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight)||1),c=document.createElement("canvas");c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);
+    try{c.getContext("2d").drawImage(v,0,0,c.width,c.height);c.toBlob(b=>fin({dur:Math.round((v.duration||0)*10)/10,thumb:b}),"image/jpeg",.8)}catch(e){fin({dur:v.duration||0,thumb:null})}};
+  v.onerror=()=>fin({dur:0,thumb:null})})}
+let hlUpQ=[];
+function hlUpDraw(){let b=$("#hlUpBox");const left=hlUpQ.filter(x=>x.st!=="done"&&x.st!=="fail").length;
+  if(!hlUpQ.length){if(b)b.remove();return}
+  if(!b){b=document.createElement("div");b.id="hlUpBox";document.body.append(b)}
+  b.innerHTML=`<button class="x" aria-label="Close" ${left?"hidden":""}>✕</button><b>${left?`Uploading ${left} clip${left===1?"":"s"}…`:"Uploads finished"}</b>${left?'<div style="color:var(--muted);margin-top:2px">Keep this page open until it says finished.</div>':""}`+
+   hlUpQ.map(x=>`<div class="r"><span title="${esc(x.name)}">${esc(x.name)}</span>${x.st==="done"?'<b style="color:#5BD38C">✓</b>':x.st==="fail"?`<b style="color:#FF8FA3" title="${esc(x.err||"")}">Failed</b>`:`<span class="bar"><i style="width:${Math.round((x.p||0)*100)}%"></i></span>`}</div>`).join("");
+  const x=b.querySelector(".x");if(x)x.onclick=()=>{hlUpQ=[];hlUpDraw()}}
+async function hlUpload(gid,files){
+  const g=data.hlgame[gid];if(!g||!files.length)return;
+  const demo=!window.__hlAuth;const jobs=[...files].map(f=>({f,name:f.name,st:"wait",p:0}));hlUpQ.push(...jobs);hlUpDraw();
+  for(const j of jobs){
+    try{j.st="up";hlUpDraw();
+      const pr=await hlProbe(j.f);let thumb="",web="";
+      if(demo){web=URL.createObjectURL(j.f);thumb=pr.thumb?URL.createObjectURL(pr.thumb):""}
+      else{if(pr.thumb)thumb=await hlPut(pr.thumb,j.name.replace(/\.[^.]+$/,"")+"-thumb.jpg");
+        web=await hlPut(j.f,j.name,p=>{j.p=p;hlUpDraw()})}
+      const cid="up"+rid6(),now=Date.now();
+      await store.set("hlclip",cid,{team:g.team,game:g.id,title:j.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim()||"Clip",file:j.name,rel:"",finished:false,shooter:me?.name||"",dur:pr.dur||0,
+        players:[],unsure:[],tier:"",sounds:[],notes:"",web,thumb,driveUrl:"",removed:null,uploaded:true,size:j.f.size,created:now,by:me?.name||""});
+      j.st="done";j.p=1;
+    }catch(e){j.st="fail";j.err=e&&e.message==="signin"?"Sign in first":"Upload failed";console.error(e)}
+    hlUpDraw();
+  }
+  const ok=jobs.filter(j=>j.st==="done").length;toast(ok?`${ok} clip${ok===1?"":"s"} added to ${g.name}. Open them to tag players and tier.`:"Upload failed. Check your connection and try again.");
+}
+window.__hlUpload=(gid,files)=>hlUpload(gid,files);window.__hlAddGame=o=>store.set("hlgame",o.id,o.data);
+function hlPick(gid){const i=document.createElement("input");i.type="file";i.multiple=true;i.accept="video/*,.mov,.mp4,.m4v";i.onchange=()=>hlUpload(gid,i.files);i.click()}
+function hlAddGame(t){
+  let d=$("#hlGameDlg");if(d)d.remove();d=document.createElement("div");d.id="hlGameDlg";
+  d.innerHTML=`<form><h3 class="disp">＋ Add a game</h3><div style="color:var(--muted);font-size:13px;margin-top:-6px">${esc(t.name)} · then upload your clips into it</div>
+   <label>Opponent<input class="inp" name="opp" placeholder="e.g. Neptune" required maxlength="40"></label>
+   <label>Competition<input class="inp" name="comp" value="SL" maxlength="20" placeholder="SL, Cup, Friendly…"></label>
+   <label>Date<input class="inp" name="date" type="date"></label>
+   <div class="seg2"><button type="button" class="btn ghost small" data-v="home" aria-pressed="true">Home</button><button type="button" class="btn ghost small" data-v="away" aria-pressed="false">Away</button></div>
+   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button type="button" class="btn ghost small" data-x>Cancel</button><button class="btn small hlup-btn">Add game</button></div></form>`;
+  document.body.append(d);const f=d.querySelector("form");let away=false;f.opp.focus();
+  d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{away=b.dataset.v==="away";d.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  d.querySelector("[data-x]").onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+  f.onsubmit=e=>{e.preventDefault();const opp=f.opp.value.trim();if(!opp)return;const comp=f.comp.value.trim(),gid="g"+rid6();
+    store.set("hlgame",gid,{team:t.id,name:(comp?comp+" ":"")+"vs "+opp,opp,date:f.date.value||"",away,top5:[],manual:true,created:Date.now(),by:me?.name||""})
+      .then(()=>{d.remove();st.view="games";st.game=gid;st.venue="";render();toast("Game added. Tap ＋ Upload clips to add your clips.")},er=>toast(er?.code==="permission-denied"?"You can view highlights but not change them.":"Couldn't save. Try again."))};
+}
+document.addEventListener("click",e=>{const u=e.target.closest("[data-hlup]");if(u){e.preventDefault();hlPick(u.dataset.hlup);return}
+  const a=e.target.closest("[data-hladdgame]");if(a){e.preventDefault();const t=curTeam();if(t)hlAddGame(t)}});
+
 function vGames(t){
-  const gs=games(t.id);if(!gs.length)return top("By game",esc(t.name))+`<p class="empty">No game folders yet. Add one in Teams &amp; folders.</p>`;
+  const gs=games(t.id);if(!gs.length)return top("By game",esc(t.name),`<button class="btn small hlup-btn" data-hladdgame>＋ Add game</button>`)+`<p class="empty">No games yet. Tap ＋ Add game.</p>`;
   if(!gs.find(g=>g.id===st.game))st.game=gs[0].id;
   const g=data.hlgame[st.game],cs=sortClips(gameClips(g.id));
   const t5=(g.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
@@ -638,14 +743,14 @@ function vGames(t){
     const nn=xc.filter(isNew).length;
     return `<button class="gi" data-game="${esc(x.id)}" aria-current="${x.id===g.id}">${f?`<span class="th"><img src="${esc(f.thumb)}" alt="" loading="lazy"><span class="dur">${xc.length}</span></span>`:""}<span><b>${esc(x.name)}</b><small>${esc(x.opp||"")}${x.date?" · "+esc(x.date):""}</small></span><span class="n">${nn?`<span style="color:var(--orange);font-weight:800">${nn} new</span><br>`:""}${u?`<span style="color:#FF8FA3">${u} to tier</span>`:(x.top5||[]).length?'<span style="color:var(--S)">★ Top 5</span>':""}</span></button>`}).join("");
   const fin=cs.filter(c=>c.finished).length;
-  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow${tcl(k)}" data-tkey="${k}"><div class="tl" style="background:${TC[k]}" title="Tap to open or close"><span class="tcar">▾</span>${k}<small>${n}</small>${r.filter(c=>c.tech).length?`<i class="tlt" title="Clips with tech issues">⚠ ${r.filter(c=>c.tech).length}</i>`:""}</div><button class="tcnote">${r.length} clip${r.length===1?"":"s"} · tap to show</button><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
+  const tiers=TIERS.map(([k,n])=>{const r=cs.filter(c=>c.tier===k);return `<div class="trow${tcl(k)}" data-tkey="${k}"><div class="tl" style="background:${TC[k]}" title="Tap to open or close"><span class="tcar">▾</span>${k}<small>${n}</small>${dlBtn(r,"","tdl")}${r.filter(c=>c.tech).length?`<i class="tlt" title="Clips with tech issues">⚠ ${r.filter(c=>c.tech).length}</i>`:""}</div><button class="tcnote">${r.length} clip${r.length===1?"":"s"} · tap to show</button><div class="tclips">${r.map(c=>clipCard(c)).join("")||'<span class="empty" style="padding:8px">None yet</span>'}</div></div>`}).join("");
   const un=cs.filter(c=>!c.tier),lim=st.showAll?un.length:24;
   const allNew=teamClips(t.id).filter(isNew).length;
-  return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<div class="gv"><div class="glist" data-fdd="Game">${list}</div><div class="panel">
+  return top("By game",`${esc(t.name)} · ${gs.length} games · ${teamClips(t.id).length} clips`,(allNew?`<span class="chip hot">${allNew} new clips</span><button class="btn ghost small" id="markSeen">Mark all as seen</button>`:"")+`<button class="btn ghost small" data-hladdgame>＋ Add game</button>`)+`<div class="gv"><div class="glist" data-fdd="Game">${list}</div><div class="panel">
    <div class="ghead"><div><div class="sc">Éanna <span>vs</span> ${esc(g.opp||g.name.replace(/^[A-Z]+ vs /i,""))}</div><div class="meta">${esc(t.name)} · ${esc(g.name)} · ${cs.length} clips (${fin} finished, ${cs.length-fin} unedited)</div></div>
-   <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span></div></div>
+   <div class="right">${g.driveUrl?`<a class="drive" href="${esc(g.driveUrl)}" target="_blank" rel="noopener">Originals in Drive ↗</a>`:""}<span class="chip hot">♫ ${cs.filter(c=>(c.sounds||[]).length).length} with sounds</span><button class="btn small hlup-btn" data-hlup="${esc(g.id)}">＋ Upload clips</button>${dlBtn(cs,"Download game")}</div></div>
    <div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ Top 5 · ${esc(g.name)}</b><small>Drag a clip onto a number, or drag between numbers to swap (phone: hold, then drag). Or open a clip and pick its rank.</small></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Top 5 → ${i+1}</span></div>`).join("")}</div>
-   ${tcBar()}<div class="tiers">${tiers}<div class="trow un${tcl("new")}" data-tkey="new"><div class="tl" title="Tap to open or close"><span class="tcar">▾</span>NEW<small>${un.length}</small></div><button class="tcnote">${un.length} not tiered yet · tap to show</button><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
+   ${tcBar()}<div class="tiers">${tiers}<div class="trow un${tcl("new")}" data-tkey="new"><div class="tl" title="Tap to open or close"><span class="tcar">▾</span>NEW<small>${un.length}</small>${dlBtn(un,"","tdl")}</div><button class="tcnote">${un.length} not tiered yet · tap to show</button><div class="tclips">${un.slice(0,lim).map(c=>clipCard(c,{raw:1})).join("")||'<span class="empty" style="padding:8px">Everything is tiered 🎉</span>'}${un.length>lim?`<button class="btn ghost small more" id="showAll">Show all ${un.length}</button>`:""}</div></div></div></div></div>`;
 }
 function vPlayers(t){
   const ro=roster(t.id),tc=teamClips(t.id),uq=unsureClips(t.id);
@@ -662,8 +767,8 @@ function vPlayers(t){
     if(st.pgame&&!byGall.find(x=>x[0].id===st.pgame))st.pgame="";
     const byG=st.pgame?byGall.filter(x=>x[0].id===st.pgame):byGall;
     const gchips=byGall.length?`<div class="gchips" data-fdd="Game"><button class="gchip" data-pgame="" aria-pressed="${!st.pgame}">All games <small>${tT.length}</small></button>${byGall.map(([g,cs])=>`<button class="gchip" data-pgame="${esc(g.id)}" aria-pressed="${st.pgame===g.id}">${esc(g.opp?"vs "+g.opp:g.name)} <small>${cs.length}</small></button>`).join("")}</div>`:"";
-    body=`<div class="panel"><div class="phero"><img class="phimg" src="hl/crest.png" alt="" style="height:96px;margin:0"><div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">Team</h3><div class="sub" style="color:var(--muted);font-size:14px">${esc(t.name)} · ${allT.length} clips with no one player or coach: bench, warmups, crowd, walkouts. Tag a player in a clip and it moves to them.</div></div></div>
-      ${gchips}${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>clipCard(c,{raw:1,prefix:`<span class="gopp">${esc(data.hlgame[c.game]?.opp||data.hlgame[c.game]?.name||"")} · </span>`}))||'<p class="empty">No team clips.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
+    body=`<div class="panel"><div class="phero"><img class="phimg" src="hl/crest.png" alt="" style="height:96px;margin:0"><div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">Team</h3><div class="sub" style="color:var(--muted);font-size:14px">${esc(t.name)} · ${allT.length} clips with no one player or coach: bench, warmups, crowd, walkouts. Tag a player in a clip and it moves to them.</div>${dlBtn(tT,"Download all team clips")}</div></div>
+      ${gchips}${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>clipCard(c,{raw:1,prefix:`<span class="gopp">${esc(data.hlgame[c.game]?.opp||data.hlgame[c.game]?.name||"")} · </span>`}))||'<p class="empty">No team clips.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small>${dlBtn(cs,"","tdl")}</h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||'<p class="empty">No team clips.</p>'}</div>`;
   }else if(st.player){
     const mineAll=sortClips(tc.filter(c=>(c.players||[]).includes(st.player)));
     const mine=st.play?mineAll.filter(c=>playsFor(c,st.player).includes(st.play)):mineAll;
@@ -676,8 +781,8 @@ function vPlayers(t){
     const reel=st.reel?reelPanel(t,pr,mineAll):"";
     body=`<div class="panel"><div class="phero">${pr.photo?`<img class="phimg" src="${esc(pr.photo)}" alt="">`:av(st.player,84)}<div><h3 class="disp" style="margin:0;font-size:40px;line-height:.95">${pr.num!=null&&pr.num!==""?`<span class="hnum">#${esc(String(pr.num))}</span> `:""}${esc(st.player)}</h3><div class="sub" style="color:var(--muted);font-size:14px">${isCoach(pr)?"Coach · ":""}${esc(t.name)} · tagged in ${mine.length} clips across ${byGall.length} games${pr.note?" · "+esc(pr.note):""}</div>
       <div class="kpis"><div class="kpi"><b>${mine.length}</b><small>clips</small></div><div class="kpi"><b style="color:var(--S)">${mine.filter(c=>c.tier==="S").length}</b><small>S tier</small></div><div class="kpi"><b style="color:#FFD766">${inTop}</b><small>in a Top 5</small></div><div class="kpi"><b>${mine.filter(c=>c.finished).length}</b><small>finished</small></div></div>
-      <button class="btn small" id="reelBtn" style="margin-top:6px">🎬 ${st.reel?"Hide season reel":"Season reel"}</button></div></div>
-      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>{const g=data.hlgame[c.game]||{};return clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")+`<span class="gopp">${esc(g.opp||g.name||"")} · </span>`})})||'<p class="empty">No clips tagged yet.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn small" id="reelBtn">🎬 ${st.reel?"Hide season reel":"Season reel"}</button>${dlBtn(mine,"Download all of "+esc(st.player.split(" ")[0])+"'s clips")}</div></div></div>
+      ${reel}<div class="fddwrap" data-fdd="Game">${ddInner(gchips)}<span class="wlab">Play type</span>${ddInner(pchips)}</div>${groupSw()}${gGroup()==="tier"?(tierGroups(sortClips(byG.flatMap(x=>x[1])),c=>{const g=data.hlgame[c.game]||{};return clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")+`<span class="gopp">${esc(g.opp||g.name||"")} · </span>`})})||'<p class="empty">No clips tagged yet.</p>'):byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small>${dlBtn(cs,"","tdl")}</h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1,prefix:(roleOf(c,st.player)?`<span class="rolet">${roleOf(c,st.player).map(k=>esc(PL[k]||k)).join(" + ")} · </span>`:"")+((t.top5||[]).includes(c.id)?`<span style="color:var(--orange)">🏆 #${t.top5.indexOf(c.id)+1} · </span>`:"")+((g.top5||[]).includes(c.id)?`<span style="color:#FFD766">★ #${g.top5.indexOf(c.id)+1} · </span>`:"")})).join("")}</div></div>`).join("")||'<p class="empty">No clips tagged yet.</p>'}</div>`;
   }else body=`<p class="empty">No players yet. Add the roster in Teams &amp; folders.</p>`;
   return top("By player",`${esc(t.name)} · one clip can tag several players`)+strip+body;
 }
@@ -697,7 +802,7 @@ function vFavs(t){
   const p=personById(st.fav)||ppl.find(x=>x.id===st.fav),mine=sortClips(tc.filter(c=>(c.favBy||[]).includes(st.fav)));
   const byG=games(t.id).map(g=>[g,mine.filter(c=>c.game===g.id)]).filter(x=>x[1].length);
   const chips=`<div class="favp" data-fdd="Whose favourites">${ppl.map(x=>{const n=tc.filter(c=>(c.favBy||[]).includes(x.id)).length;return `<button data-favp="${esc(x.id)}" aria-pressed="${x.id===st.fav}"><span class="pav">${esc(initials(x.name))}</span>${esc(x.name)}'s favourites <small>${n}</small></button>`}).join("")}</div>`;
-  return top("Favourites",`${esc(t.name)} · tap ☆ on any clip to add it to your own list`)+chips+(p?`<div class="panel"><div class="ph2">★ ${esc(p.name)}'s favourites <small>${mine.length} clips${st.fav===myPid()?" · yours":""}</small></div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small></h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||`<p class="empty">${st.fav===myPid()?"No favourites yet. Tap ☆ on a clip to add it.":"No favourites yet."}</p>`}</div>`:'<p class="empty">Add the team in the calendar\'s Settings › People first.</p>');
+  return top("Favourites",`${esc(t.name)} · tap ☆ on any clip to add it to your own list`)+chips+(p?`<div class="panel"><div class="ph2">★ ${esc(p.name)}'s favourites <small>${mine.length} clips${st.fav===myPid()?" · yours":""}</small> ${dlBtn(mine,"Download all")}</div>${byG.map(([g,cs])=>`<div class="ggroup"><h4>${esc(g.name)} <small>${cs.length} clips</small>${dlBtn(cs,"","tdl")}</h4><div class="grid">${cs.map(c=>clipCard(c,{raw:1})).join("")}</div></div>`).join("")||`<p class="empty">${st.fav===myPid()?"No favourites yet. Tap ☆ on a clip to add it.":"No favourites yet."}</p>`}</div>`:'<p class="empty">Add the team in the calendar\'s Settings › People first.</p>');
 }
 function vAll(t){
   const F=[["all","All"],["fresh","New since last visit"],["new","Not tiered"],["unused","Not used in a post"],["used","Used in a post"],["finished","Finished"],["raw","Unedited"],["noplayer","No players"],["web","Has web copy"]];
@@ -705,7 +810,7 @@ function vAll(t){
   const fl={fresh:isNew,unused:c=>!(c.posts||[]).length,used:c=>!!(c.posts||[]).length,new:c=>!c.tier,finished:c=>c.finished,raw:c=>!c.finished,noplayer:c=>!(c.players||[]).length,web:c=>!!c.web}[st.f];
   if(fl)cs=cs.filter(fl);if(st.play)cs=cs.filter(c=>playsOf(c).includes(st.play));if(q)cs=cs.filter(c=>matchQ(c,q));
   cs=sortClips(cs);const lim=st.showAll?cs.length:120;
-  return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…"))+`<div class="fddwrap" data-fdd="Show">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}<span class="wlab">Play type</span>${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
+  return top("All clips",`${esc(t.name)} · ${cs.length} shown`,searchBox("Search clips, players, games, plays…")+dlBtn(cs,"Download all shown"))+`<div class="fddwrap" data-fdd="Show">${F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}<span class="wlab">Play type</span>${[["","Any play"],...PLAYS].map(([k,l])=>`<button class="gchip" data-play="${k}" aria-pressed="${st.play===k}">${l}</button>`).join("")}</div>
    <div class="grid">${cs.slice(0,lim).map(c=>clipCard(c,{raw:1,prefix:`<span style="color:var(--muted)">${esc(data.hlgame[c.game]?.name||"")} · </span>`})).join("")||'<p class="empty">No clips match.</p>'}</div>${cs.length>lim?`<p><button class="btn ghost" id="showAll">Show all ${cs.length}</button></p>`:""}`;
 }
 /* ---------- Home stream versions (2026-12-10): tick camera clips -> Claude finds the same moment in the home game stream ----------
@@ -714,7 +819,7 @@ const sState=c=>c.streamWeb?"ready":c.streamMiss?"miss":c.wantStream?"wait":"";
 /* player / coach / team pages: clips grouped by tier (2026-12-10); card(c) draws one clip */
 function tierGroups(cs,card){
   const rows=[...TIERS.map(([k,n])=>[k,n,cs.filter(c=>c.tier===k)]),["","Not ranked yet",cs.filter(c=>!c.tier||!TC[c.tier])]].filter(x=>x[2].length);
-  return (rows.length>1?tcBar():"")+rows.map(([k,n,r])=>`<div class="ggroup tgroup${tcl(k||"un")}" data-tkey="${k||"un"}"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small>${r.filter(c=>c.tech).length?`<span class="tlt">⚠ ${r.filter(c=>c.tech).length} with tech issues</span>`:""}<span class="tcar">▾</span></h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
+  return (rows.length>1?tcBar():"")+rows.map(([k,n,r])=>`<div class="ggroup tgroup${tcl(k||"un")}" data-tkey="${k||"un"}"><h4>${k?`<span class="tbadge" style="background:${TC[k]}">${k}</span>`:""}${esc(n)} <small>${r.length} clip${r.length===1?"":"s"}</small>${r.filter(c=>c.tech).length?`<span class="tlt">⚠ ${r.filter(c=>c.tech).length} with tech issues</span>`:""}${dlBtn(r,"","tdl")}<span class="tcar">▾</span></h4><div class="grid">${r.map(card).join("")}</div></div>`).join("")}
 const gGroup=()=>st.pgroup||localStorage.getItem("hl.pgroup")||"tier";
 const groupSw=()=>`<div class="gseg" role="group" aria-label="Group clips"><button data-pgroup="tier" aria-pressed="${gGroup()==="tier"}">By tier</button><button data-pgroup="game" aria-pressed="${gGroup()==="game"}">By game</button></div>`;
 function vStream(t){
@@ -731,9 +836,9 @@ function vStream(t){
 function vTop5(t){
   const gs=games(t.id);
   const s5=(t.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
-  const season=`<div class="top5" data-t5="hlteam:${esc(t.id)}" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small></div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
+  const season=`<div class="top5" data-t5="hlteam:${esc(t.id)}" style="border-color:rgba(255,90,0,.6);background:linear-gradient(135deg,rgba(255,90,0,.16),rgba(255,194,26,.08))"><div class="top5h"><b>🏆 Season Top 5 · ${esc(t.name)}</b><small>${s5.length}/5 picked · the best five of the whole season</small>${dlBtn(s5,"Download")}</div>${[0,1,2,3,4].map(i=>s5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(s5[i],{prefix:`<span style="color:var(--muted)">${esc(data.hlgame[s5[i].game]?.opp||"")} · </span>`})}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Open a clip → Season Top 5 → ${i+1}</span></div>`).join("")}</div>`;
   return top("Top 5s",`${esc(t.name)} · the season's best five, then the best five from every game`)+season+gs.map(g=>{const t5=(g.top5||[]).map(id=>data.hlclip[id]).filter(c=>c&&live(c));
-    return `<div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small><button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
+    return `<div class="top5" data-t5="hlgame:${esc(g.id)}"><div class="top5h"><b>★ ${esc(g.name)}</b><small>${t5.length}/5 picked</small>${dlBtn(t5,"","tdl")}<button class="btn ghost small" data-game="${esc(g.id)}" data-go="games" style="margin-left:auto">Open game</button></div>${[0,1,2,3,4].map(i=>t5[i]?`<div class="rk" data-slot="${i}"><span class="no">${i+1}</span>${clipCard(t5[i])}</div>`:`<div class="rk empty" data-slot="${i}"><span class="no">${i+1}</span><span class="th">Not picked</span></div>`).join("")}</div>`}).join("");
 }
 function vSounds(t){
   const list=Object.values(sounds).sort((a,b)=>a.title.localeCompare(b.title));
@@ -930,6 +1035,7 @@ function selDecorate(v){
     st.sel.clear();toast(`Moved ${n} to Removed. You can restore them for 30 days.`)};
 }
 function render(){
+  for(const k in DLK)delete DLK[k];
   {const m=!st._hashDone&&location.hash.match(/^#clip=(.+)$/);if(m&&data.hlclip[decodeURIComponent(m[1])]){st._hashDone=1;st.open=decodeURIComponent(m[1])}}
   renderNav();const t=curTeam();const v=$("#view");renderFilt();
   if(!t&&st.view!=="manage"){v.innerHTML=top("Game Highlights","")+`<p class="empty">${Object.keys(data.hlclip).length?"":"Nothing here yet. Milo is loading the season's clips."}</p>`;selDecorate(v);return}
@@ -1021,7 +1127,7 @@ if(DEMO){
     cl.filter(c=>c.team==="sl").slice(0,4).forEach((c,i)=>c.posts=[["p1","p2","p3","p1"][i]]);
     note("Preview with the real clip list. Nothing here is saved.");render()});
 }else{
-  const app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app);let booted=false;
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),fdb=getFirestore(app);let booted=false;window.__hlAuth=auth;
   note("Loading…");
   onAuthStateChanged(auth,u=>{
     if(!u){$("#notice").innerHTML=`Sign in on the <a href="./">Éanna Media Hub</a> first, then come back here.`;$("#notice").hidden=false;return}
