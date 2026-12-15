@@ -1480,6 +1480,52 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
  .pl-mo{grid-template-columns:1fr}.pl-mo .dh{display:none}.pl-day.out{display:none}.pl-day{min-height:0}
  .pl-wl{flex-direction:row;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--line-strong)}
 }
+/*ideas-grid-2026-12-15: Ideas tab as a grid of tall reel cards (like VERUS Short form ideas › Saved reels)*/
+#view-ideas.igrid #ideakind,#view-ideas.igrid #ideawho,#view-ideas.igrid .ideatools,#view-ideas.igrid #newtopic{display:none!important}
+.ig-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.ig-tools select,.ig-tools input[type=search]{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 12px;font:inherit;font-size:14px}
+.ig-tools select#ig-st{min-width:min(100%,260px);font-weight:600}
+.ig-tools input[type=search]{flex:1 1 200px;min-width:160px}
+.ig-tools .btn{min-height:40px}
+.ig-count{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.ig-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:8px 8px 10px;min-width:0;transition:transform .15s,border-color .15s}
+.ig-card:hover{transform:translateY(-2px);border-color:var(--c,#FF5A00)}
+.ig-card:focus-visible{outline:2px solid #FF5A00;outline-offset:2px}
+.ig-th{position:relative;display:block;aspect-ratio:9/16;border-radius:11px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#2F37B5) 70%,#0b0d26),#0b0d26)}
+.ig-th img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-ph{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;color:#fff;font-weight:700;font-size:15px;line-height:1.25;opacity:.9}
+.ig-ph small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:6px}
+.ig-pl{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.58);color:#fff;display:grid;place-items:center;font-size:12px}
+.ig-st{position:absolute;top:8px;left:8px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.62);color:#fff;letter-spacing:.01em}
+.ig-st.making{background:#F4B860;color:#1a1a1a}.ig-st.made{background:#21C08B;color:#04241a}.ig-st.skip{background:#5b5f7a}.ig-st.posted{background:#FF5A00;color:#fff}
+.ig-fav{position:absolute;top:7px;right:8px;color:#FFC83D;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ig-film{position:absolute;right:8px;bottom:10px;font-size:11px;font-weight:700;padding:3px 7px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff}
+.ig-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c,transparent)}
+.ig-tt{font-weight:700;font-size:14.5px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ig-meta{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-nt{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ig-empty{padding:22px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+/* editor with the reel playing beside it */
+#ieditor.hasvid{max-width:1000px}
+#ieditor.hasvid .modal-body{grid-template-columns:minmax(0,340px) 1fr 1fr}
+#ieditor.hasvid .modal-body>*{grid-column:auto}
+#ieditor.hasvid .modal-body>.full,#ieditor.hasvid .modal-body>.sec{grid-column:2 / span 2}
+#ieditor.hasvid #i-play{grid-column:1;grid-row:1 / span 30;align-self:start;position:sticky;top:0}
+#i-play iframe{display:block;width:100%;height:min(70vh,600px);border:0;border-radius:14px;background:#000}
+#i-play .ig-cap{margin-top:8px;font-size:12.5px;color:var(--muted)}
+#i-play .ig-cap summary{cursor:pointer}
+#i-play .ig-cap p{white-space:pre-wrap;margin:6px 0 0}
+.ig-favbtn.on{color:#E8A317;border-color:#E8A317}
+@media (max-width:760px){
+  .ig-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #ieditor.hasvid .modal-body{grid-template-columns:1fr}
+  #ieditor.hasvid .modal-body>.full,#ieditor.hasvid #i-play{grid-column:1;grid-row:auto;position:static}
+  #i-play iframe{height:62vh}
+}
+#view-ideas.igrid #board{display:block!important;overflow:visible!important;grid-template-columns:none!important;columns:auto!important;padding:0}
+.ig-tools select{width:auto!important;flex:0 1 auto;max-width:100%}.ig-tools input[type=search]{width:auto!important}
+
 </style>
 </head>
 <body class="has-side at-home">
@@ -2018,6 +2064,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
     <div class="modal-head"><h2 id="ititle">New idea</h2>
       <button class="btn ghost icon" id="iclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="modal-body">
+      <div id="i-play" hidden></div>
       <div class="full"><label class="f" for="i-title" id="i-titlelabel">Title</label><input type="text" id="i-title" class="title-input"></div>
       <div class="full"><label class="f">Section</label><div class="seg" id="i-kind" role="group" aria-label="Section"></div></div>
       <div class="full" id="i-artistwrap"><label class="f" for="i-artist">Artist</label><input type="text" id="i-artist" placeholder="e.g. Doechii"></div>
@@ -2025,6 +2072,8 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
         <div class="addrow" id="i-newtopicrow" hidden><input type="text" id="i-newtopic" placeholder="New topic name"><button class="btn" type="button" id="i-addtopic">Add</button></div></div>
       <div id="i-statuswrap"><label class="f" for="i-status">Stage</label><select id="i-status"></select></div>
       <div><label class="f" for="i-by">Submitted by</label><select id="i-by"></select></div>
+      <div><label class="f" for="i-istate">Status</label><select id="i-istate"><option value="idea">Idea</option><option value="making">Making</option><option value="made">Made</option><option value="skip">Skip</option></select></div>
+      <div style="align-self:end"><button type="button" class="btn ig-favbtn" id="i-favbtn">&#9734; Favourite</button></div>
       <div id="i-filmwrap"><label class="f" for="i-film">Filming day</label><input type="date" id="i-film"></div>
       <div class="full"><label class="f" for="i-insp" id="i-insplabel">Video inspiration</label>
         <div class="linkrow"><input type="url" id="i-insp"><a class="btn" id="i-insp-open" target="_blank" rel="noopener">Open</a></div></div>
@@ -3430,7 +3479,7 @@ function wireIdeaControls(root){
   root.querySelectorAll("[data-iedit]").forEach(b=>b.onclick=e=>{e.stopPropagation();openEditor(items[b.dataset.iedit])});
   root.querySelectorAll("[data-film]").forEach(i=>{i.addEventListener("click",e=>e.stopPropagation());i.addEventListener("change",()=>setFilmDate(i.dataset.film,i.value))});
 }
-function renderBoard(){
+function renderBoardList(){
   const board=$("#board"),_pm=postedMap(),all=Object.values(items).filter(it=>!it.date&&!it.draft&&!_pm[it.id]);
   const counts={};KIND_IDS.forEach(k=>counts[k]=0);all.forEach(it=>counts[ideaKind(it)]++);
   $("#ideakind").innerHTML=IDEA_KINDS.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="${k.id===ideaView}">${esc(k.name)}<span class="kc">${counts[k.id]}</span></button>`).join("")+`<button type="button" data-k="posted" aria-pressed="${ideaView==="posted"}">&#10003; Posted ideas<span class="kc">${postedEntries().length}</span></button>`;
@@ -3490,6 +3539,124 @@ function renderBoard(){
     });
   });
 }
+/*ideas-grid-2026-12-15: Ideas tab = grid of tall reel cards. Section / topic / submitted by / favourites / posted are filters.
+  Idea fields used here: thumb (cover image URL), igUser (@handle), igCode, caption, folder, istate (idea|making|made|skip). */
+const IG_ST=[["idea","Idea"],["making","Making"],["made","Made"],["skip","Skip"]];
+const igStLbl=k=>(IG_ST.find(x=>x[0]===k)||IG_ST[0])[1];
+const IGF_KEY="eanna-ideas-grid";
+let igF={st:"all",topic:"all",who:"all",fav:"all",folder:"all",q:""};
+try{Object.assign(igF,JSON.parse(localStorage.getItem(IGF_KEY)||"{}"),{q:""})}catch(e){}
+function igSave(){try{const o=Object.assign({},igF);delete o.q;localStorage.setItem(IGF_KEY,JSON.stringify(o))}catch(e){}}
+const igFolder=it=>it.folder||"Added here";
+function igCardHTML(it,o){
+  o=o||{};const t=topicById(ideaTopic(it)),k=ideaKind(it),st=o.posted?"posted":(it.istate||"idea"),v=vidInfo(it.insp);
+  const meta=[it.igUser?"@"+it.igUser:(it.insp?linkLabel(it.insp):""),k==="music"&&it.artist?it.artist:"",t&&t.name].filter(Boolean).join(" · ");
+  const safeThumb=/^https:\/\//i.test(it.thumb||"")||/^data:image\//i.test(it.thumb||"");
+  return `<button type="button" class="ig-card" data-igopen="${esc(o.postId||it.id)}"${o.self?' data-igpost="1"':""} style="--c:${esc(t?t.color:"#2F37B5")}">
+    <span class="ig-th">${safeThumb?`<img src="${esc(it.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ig-ph"><span>${k==="music"?"&#9835; ":""}${esc(it.title||"Untitled")}<small>${esc(v?v.name:(t?t.name:"No video yet"))}</small></span></span>`}
+      ${v?'<span class="ig-pl">&#9654;</span>':""}<span class="ig-st ${esc(st)}">${esc(o.posted?"Posted":igStLbl(st))}</span>
+      ${isFav(it)?'<span class="ig-fav" title="In your favourites">&#9733;</span>':""}${it.filmDate&&k!=="music"?`<span class="ig-film">&#127916; ${esc(shortDate(it.filmDate))}</span>`:""}<span class="ig-bar"></span></span>
+    <span class="ig-tt">${esc(it.title||"Untitled")}</span>
+    ${meta?`<span class="ig-meta">${esc(meta)}</span>`:""}
+    ${it.notes?`<span class="ig-nt">${esc(it.notes)}</span>`:""}
+  </button>`;
+}
+function renderBoard(){
+  const view=$("#view-ideas"),board=$("#board");view.classList.add("igrid");view.classList.remove("posted-mode");board.classList.remove("posted");
+  if(ideaView==="posted"){ideaView="media";igF.st="posted"}
+  const _pm=postedMap(),open=Object.values(items).filter(it=>!it.date&&!it.draft&&!_pm[it.id]);
+  const inKind=open.filter(it=>ideaKind(it)===ideaView);
+  const posted=postedEntries().filter(e=>ideaKind(e.idea)===ideaView);
+  if(igF.topic!=="all"&&igF.topic!=="__none"&&!(topicById(igF.topic)&&topicById(igF.topic).kind===ideaView))igF.topic="all";
+  if(igF.who!=="all"&&!personById(igF.who))igF.who="all";
+  const favOf=(it,pid)=>pid==="any"?(it.favBy||[]).some(x=>personById(x)):(it.favBy||[]).includes(pid);
+  const mine=myPid(),words=normS(igF.q).split(/\s+/).filter(Boolean);
+  const pass=(it,skipSt)=>(igF.topic==="all"||(igF.topic==="__none"?!ideaTopic(it):ideaTopic(it)===igF.topic))
+    &&(igF.who==="all"||ideaBy(it)===igF.who)
+    &&(igF.fav==="all"||favOf(it,igF.fav==="mine"?(mine||"-"):igF.fav))
+    &&(igF.folder==="all"||igFolder(it)===igF.folder)
+    &&(!words.length||(t=>words.every(w=>t.includes(w)))(normS([it.title,it.notes,it.caption,it.igUser,it.artist,(it.fields||[]).map(f=>f&&f.value).join(" ")].join(" "))));
+  const cnt=k=>inKind.filter(it=>(it.istate||"idea")===k&&pass(it)).length;
+  const postedPass=posted.filter(e=>pass(e.idea));
+  let list;
+  if(igF.st==="posted")list=postedPass.map(e=>({it:e.idea,o:{posted:true,self:!!e.self,postId:e.self?e.idea.id:e.idea.id}}));
+  else list=inKind.filter(it=>pass(it)&&(igF.st==="all"?(it.istate||"idea")!=="skip":(it.istate||"idea")===igF.st)).map(it=>({it,o:{}}));
+  list.sort((a,b)=>((b.it.added||b.it.updated||0)-(a.it.added||a.it.updated||0)));
+  const allN=inKind.filter(it=>pass(it)&&(it.istate||"idea")!=="skip").length;
+  const topics=topicsList().filter(t=>t.kind===ideaView),folders=[...new Set(inKind.map(igFolder))];
+  const opt=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?" selected":""}>${esc(l)}</option>`;
+  const selT=topicById(igF.topic);
+  board.innerHTML=`<div class="ig-tools">
+      <select id="ig-st" aria-label="Status">${opt("all",`All (${allN})`,igF.st)}${IG_ST.map(([k,l])=>opt(k,`${l} (${cnt(k)})`,igF.st)).join("")}${opt("posted",`Posted ideas (${postedPass.length})`,igF.st)}</select>
+      <select id="ig-kind" aria-label="Section">${IDEA_KINDS.map(k=>opt(k.id,k.name,ideaView)).join("")}</select>
+      <select id="ig-topic" aria-label="Topic">${opt("all","Every topic",igF.topic)}${topics.map(t=>opt(t.id,`${t.name} (${inKind.filter(it=>ideaTopic(it)===t.id).length})`,igF.topic)).join("")}${inKind.some(it=>!ideaTopic(it))?opt("__none","No topic",igF.topic):""}${opt("__new","+ New topic…","")}</select>
+      ${selT?`<button type="button" class="btn" id="ig-edtopic" title="Rename, recolour or delete this topic">&#9998; Topic</button>`:""}
+      <select id="ig-who" aria-label="Submitted by">${opt("all","Submitted by anyone",igF.who)}${settings.people.map(p=>opt(p.id,"Submitted by "+p.name,igF.who)).join("")}</select>
+      <select id="ig-fav" aria-label="Favourites">${opt("all","All, not just favourites",igF.fav)}${opt("mine","&#9733; My favourites".replace("&#9733;","★"),igF.fav)}${settings.people.filter(p=>p.id!==mine).map(p=>opt(p.id,"★ "+p.name+"'s favourites",igF.fav)).join("")}${opt("any","★ Anyone's favourites",igF.fav)}</select>
+      ${folders.length>1||igF.folder!=="all"?`<select id="ig-folder" aria-label="Where it came from">${opt("all","From anywhere",igF.folder)}${folders.map(f=>opt(f,f==="Added here"?"Added here":"Instagram saved: "+f,igF.folder)).join("")}</select>`:""}
+      <input type="search" id="ig-q" placeholder="Search titles, notes, captions, @accounts" value="${esc(igF.q)}" aria-label="Search ideas">
+    </div>
+    <p class="ig-count">${list.length} shown · tap one to watch it and edit</p>
+    ${list.length?`<div class="ig-grid">${list.map(x=>igCardHTML(x.it,x.o)).join("")}</div>`
+      :`<div class="ig-empty">${inKind.length||posted.length?"Nothing matches those filters.":"No ideas here yet. Tap New idea or Paste link."}</div>`}`;
+  const re=()=>{igSave();renderBoard()};
+  $("#ig-st").onchange=e=>{igF.st=e.target.value;re()};
+  $("#ig-kind").onchange=e=>{igF.topic="all";setIdeaView(e.target.value)};
+  $("#ig-topic").onchange=e=>{if(e.target.value==="__new"){e.target.value=igF.topic;openTopic(null);return}igF.topic=e.target.value;re()};
+  if($("#ig-edtopic"))$("#ig-edtopic").onclick=()=>openTopic(topicById(igF.topic));
+  $("#ig-who").onchange=e=>{igF.who=e.target.value;re()};
+  $("#ig-fav").onchange=e=>{igF.fav=e.target.value;re()};
+  if($("#ig-folder"))$("#ig-folder").onchange=e=>{igF.folder=e.target.value;re()};
+  const q=$("#ig-q");q.oninput=()=>{igF.q=q.value;const pos=q.selectionStart;renderBoard();const n=$("#ig-q");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  board.querySelectorAll("[data-igopen]").forEach(b=>b.onclick=()=>{const it=items[b.dataset.igopen];if(!it)return;
+    if(b.dataset.igpost)openEditor(it,null,true);else openIdea(it)});
+  $("#newidea").lastChild.textContent=ideaView==="music"?"Add song":"New idea";
+}
+/* the idea editor plays the reel beside the form and has Status + Favourite */
+function igStop(){const p=document.getElementById("i-play");if(p){p.innerHTML="";p.hidden=true}const e=document.getElementById("ieditor");if(e)e.classList.remove("hasvid")}
+function igPlayer(){
+  const box=$("#i-play"),ed=$("#ieditor");if(!box||!ideaEditing)return;
+  const u=$("#i-insp").value.trim(),v=vidInfo(u);
+  if(box.dataset.u===u&&!box.hidden)return;box.dataset.u=u;
+  if(!v){igStop();return}
+  const cap=ideaEditing.caption?`<details class="ig-cap"><summary>Original caption${ideaEditing.igUser?" · @"+esc(ideaEditing.igUser):""}</summary><p>${esc(ideaEditing.caption)}</p></details>`:"";
+  box.innerHTML=(v.src?`<iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(v.name)} video"></iframe>`:vembHTML(u))+cap;
+  box.hidden=false;ed.classList.add("hasvid");
+}
+function igEditorOpen(){
+  const s=$("#i-istate");if(s)s.value=ideaEditing.istate||"idea";
+  const f=$("#i-favbtn");if(f){const on=isFav(ideaEditing);f.classList.toggle("on",on);f.innerHTML=on?"&#9733; Favourite":"&#9734; Favourite";f.hidden=!!ideaEditing._new}
+  const p=$("#i-play");if(p)p.dataset.u="";igPlayer();
+}
+$("#i-insp").addEventListener("change",igPlayer);
+$("#i-favbtn").onclick=()=>{if(!ideaEditing||ideaEditing._new)return;toggleFav(ideaEditing.id);const it=items[ideaEditing.id];if(it)ideaEditing.favBy=(it.favBy||[]).slice();
+  const on=isFav(ideaEditing),f=$("#i-favbtn");f.classList.toggle("on",on);f.innerHTML=on?"&#9733; Favourite":"&#9734; Favourite"};
+
+/* Instagram saved folder → ideas (used by the daily scan in the signed-in site):
+   window.ideasIg.codes()            Instagram codes already in the site (ideas + posts), to skip
+   window.ideasIg.import([{code,url,user,title,caption,thumb,folder,order}])  adds new ones, skips duplicates, returns how many
+   window.ideasIg.needThumbs()       ideas with an Instagram link but no cover yet
+   window.ideasIg.setThumbs({id:url}) */
+const igCodeOf=u=>{const m=/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/i.exec(u||"");return m?m[1]:""};
+window.ideasIg={
+  codes(){const s=new Set();Object.values(items).forEach(it=>{if(!it)return;if(it.igCode)s.add(it.igCode);[it.insp,it.link].forEach(u=>{const c=igCodeOf(u);if(c)s.add(c)})});return [...s]},
+  list(folder){return Object.values(items).filter(it=>it&&it.igCode&&(!folder||it.folder===folder)).map(it=>({id:it.id,code:it.igCode,title:it.title,user:it.igUser,thumb:it.thumb,folder:it.folder}))},
+  async import(list,opts){
+    opts=opts||{};const have=new Set(this.codes()),now=Date.now(),by=miloId();let n=0;const added=[];
+    for(const x of list||[]){const code=x.code||igCodeOf(x.url);if(!code||have.has(code))continue;have.add(code);
+      const it=blankItem({title:(x.title||"").trim()||"Instagram reel",ideaKind:"media",topic:opts.topic||"",insp:x.url||`https://www.instagram.com/reel/${code}/`,
+        igCode:code,igUser:x.user||"",thumb:x.thumb||"",caption:x.caption||"",folder:x.folder||"Instagram saved",istate:"idea",by,fields:[],
+        added:now-(x.order||0)*1000,created:now,updated:now-(x.order||0)*1000,importedBy:"Instagram saved scan"});
+      items[it.id]=it;const body=clone(it);delete body._new;await setDoc(doc(fdb,"items",it.id),body);n++;added.push(it.title)}
+    if(n){try{notify("idea",`${n} new idea${n>1?"s":""} from Instagram saved`,added.slice(0,3).join(" · ")+(n>3?" …":""))}catch(e){}renderAll()}
+    return n;
+  },
+  needThumbs(){return Object.values(items).filter(it=>it&&!it.date&&!it.thumb&&igCodeOf(it.insp)).map(it=>({id:it.id,code:igCodeOf(it.insp),title:it.title}))},
+  async setThumbs(map){let n=0;for(const [id,url] of Object.entries(map||{})){const it=items[id];if(!it||!/^https:\/\//.test(url))continue;
+      const nx=Object.assign({},it,{thumb:url});items[id]=nx;const body=clone(nx);delete body._new;await setDoc(doc(fdb,"items",id),body);n++}
+    if(n)renderAll();return n}
+};
+
 $("#newtopic").onclick=()=>openTopic(null);
 
 /* Idea editor */
@@ -3550,12 +3717,12 @@ function openIdea(it,defaults){
   fillSelect($("#i-by"),settings.people,isNew?(myPid()||miloId()):ideaBy(ideaEditing),"Nobody");$("#i-film").value=ideaEditing.filmDate||"";
   $("#i-fields").innerHTML="";(ideaEditing.fields||[]).forEach(f=>addFieldRow(f));
   $("#i-delete").style.display=isNew?"none":"";
-  syncIdeaKind();syncIdeaLink();
+  syncIdeaKind();syncIdeaLink();igEditorOpen();
   const t=topicById(ideaEditing.topic);$("#ieditor").style.setProperty("--c",t?t.color:"#9AA0C8");
   $("#iscrim").classList.add("open");$("#iscrim").setAttribute("aria-hidden","false");
   if(!TOUCH)setTimeout(()=>$("#i-title").focus(),30);
 }
-function closeIdea(){$("#iscrim").classList.remove("open");$("#iscrim").setAttribute("aria-hidden","true");ideaEditing=null}
+function closeIdea(){igStop();$("#iscrim").classList.remove("open");$("#iscrim").setAttribute("aria-hidden","true");ideaEditing=null}
 function readIdea(){
   let insp=$("#i-insp").value.trim();if(insp&&!/^https?:\/\//i.test(insp))insp="https://"+insp;
   let topic=$("#i-topic").value;if(topic==="__new")topic="";
@@ -3563,7 +3730,7 @@ function readIdea(){
   const kind=curIdeaKind();
   const out=Object.assign({},ideaEditing,{title:$("#i-title").value.trim()||"Untitled",ideaKind:kind,topic,insp,notes:$("#i-notes").value,fields,
     by:$("#i-by").value,filmDate:kind==="music"?"":$("#i-film").value,
-    artist:kind==="music"?$("#i-artist").value.trim():(ideaEditing.artist||""),status:kind==="music"?ideaEditing.status:$("#i-status").value,updated:Date.now()});
+    artist:kind==="music"?$("#i-artist").value.trim():(ideaEditing.artist||""),status:kind==="music"?ideaEditing.status:$("#i-status").value,istate:$("#i-istate").value||"idea",updated:Date.now()});
   const m=/^tp-(.+)$/.exec(topic);if(m&&catById(m[1]))out.category=m[1];
   return out;
 }
