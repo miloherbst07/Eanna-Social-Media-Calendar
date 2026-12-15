@@ -1526,6 +1526,16 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 #view-ideas.igrid #board{display:block!important;overflow:visible!important;grid-template-columns:none!important;columns:auto!important;padding:0}
 .ig-tools select{width:auto!important;flex:0 1 auto;max-width:100%}.ig-tools input[type=search]{width:auto!important}
 
+/*ideas-list-2026-12-15*/
+.ig-lay{flex:none}
+.ig-count .btn{margin-left:8px;padding:2px 10px;font-size:12px}
+.ig-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}
+.ig-list .card.idea{margin:0}
+.ig-lth{width:34px;height:48px;object-fit:cover;border-radius:6px;flex:none;margin-right:8px}
+.ig-lst{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:1px 8px;background:rgba(255,255,255,.1)}
+.ig-lst.making{background:#E8A317;color:#1a1300}.ig-lst.made,.ig-lst.posted{background:#1E9E6A;color:#fff}.ig-lst.skip{opacity:.6}
+@media (max-width:700px){.ig-list{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="has-side at-home">
@@ -3544,7 +3554,7 @@ function renderBoardList(){
 const IG_ST=[["idea","Idea"],["making","Making"],["made","Made"],["skip","Skip"]];
 const igStLbl=k=>(IG_ST.find(x=>x[0]===k)||IG_ST[0])[1];
 const IGF_KEY="eanna-ideas-grid";
-let igF={st:"all",topic:"all",who:"all",fav:"all",folder:"all",q:""};
+let igF={st:"all",topic:"all",who:"all",fav:"all",folder:"all",q:"",lay:"grid"};
 try{Object.assign(igF,JSON.parse(localStorage.getItem(IGF_KEY)||"{}"),{q:""})}catch(e){}
 function igSave(){try{const o=Object.assign({},igF);delete o.q;localStorage.setItem(IGF_KEY,JSON.stringify(o))}catch(e){}}
 const igFolder=it=>it.folder||"Added here";
@@ -3560,6 +3570,12 @@ function igCardHTML(it,o){
     ${meta?`<span class="ig-meta">${esc(meta)}</span>`:""}
     ${it.notes?`<span class="ig-nt">${esc(it.notes)}</span>`:""}
   </button>`;
+}
+/* Drop-down layout: the classic idea card (tap to open: reel, notes, sections, Favourite, filming day, Edit) with the status + cover added */
+function igListHTML(it,o){
+  const st=o.posted?"posted":(it.istate||"idea"),safeThumb=/^https:\/\//i.test(it.thumb||"")||/^data:image\//i.test(it.thumb||"");
+  return ideaCardHTML(it).replace('<span class="m">',`<span class="m"><span class="ig-lst ${esc(st)}">${esc(o.posted?"Posted":igStLbl(st))}</span>`)
+    .replace('<span class="t">',safeThumb?`<span class="t"><img class="ig-lth" src="${esc(it.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="t">');
 }
 function renderBoard(){
   const view=$("#view-ideas"),board=$("#board");view.classList.add("igrid");view.classList.remove("posted-mode");board.classList.remove("posted");
@@ -3587,6 +3603,7 @@ function renderBoard(){
   const opt=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?" selected":""}>${esc(l)}</option>`;
   const selT=topicById(igF.topic);
   board.innerHTML=`<div class="ig-tools">
+      <div class="seg ig-lay" role="group" aria-label="Show ideas as"><button type="button" data-iglay="grid" aria-pressed="${igF.lay!=="list"}">&#9638; Grid</button><button type="button" data-iglay="list" aria-pressed="${igF.lay==="list"}">&#9776; Drop-downs</button></div>
       <select id="ig-st" aria-label="Status">${opt("all",`All (${allN})`,igF.st)}${IG_ST.map(([k,l])=>opt(k,`${l} (${cnt(k)})`,igF.st)).join("")}${opt("posted",`Posted ideas (${postedPass.length})`,igF.st)}</select>
       <select id="ig-kind" aria-label="Section">${IDEA_KINDS.map(k=>opt(k.id,k.name,ideaView)).join("")}</select>
       <select id="ig-topic" aria-label="Topic">${opt("all","Every topic",igF.topic)}${topics.map(t=>opt(t.id,`${t.name} (${inKind.filter(it=>ideaTopic(it)===t.id).length})`,igF.topic)).join("")}${inKind.some(it=>!ideaTopic(it))?opt("__none","No topic",igF.topic):""}${opt("__new","+ New topic…","")}</select>
@@ -3596,8 +3613,8 @@ function renderBoard(){
       ${folders.length>1||igF.folder!=="all"?`<select id="ig-folder" aria-label="Where it came from">${opt("all","From anywhere",igF.folder)}${folders.map(f=>opt(f,f==="Added here"?"Added here":"Instagram saved: "+f,igF.folder)).join("")}</select>`:""}
       <input type="search" id="ig-q" placeholder="Search titles, notes, captions, @accounts" value="${esc(igF.q)}" aria-label="Search ideas">
     </div>
-    <p class="ig-count">${list.length} shown · tap one to watch it and edit</p>
-    ${list.length?`<div class="ig-grid">${list.map(x=>igCardHTML(x.it,x.o)).join("")}</div>`
+    <p class="ig-count">${list.length} shown · ${igF.lay==="list"?`tap one to open it <button type="button" class="btn ghost" id="ig-openall">${list.length&&list.every(x=>ideaOpen.has(x.it.id))?"Close all":"Open all"}</button>`:"tap one to watch it and edit"}</p>
+    ${list.length?(igF.lay==="list"?`<div class="ig-list">${list.map(x=>igListHTML(x.it,x.o)).join("")}</div>`:`<div class="ig-grid">${list.map(x=>igCardHTML(x.it,x.o)).join("")}</div>`)
       :`<div class="ig-empty">${inKind.length||posted.length?"Nothing matches those filters.":"No ideas here yet. Tap New idea or Paste link."}</div>`}`;
   const re=()=>{igSave();renderBoard()};
   $("#ig-st").onchange=e=>{igF.st=e.target.value;re()};
@@ -3608,6 +3625,9 @@ function renderBoard(){
   $("#ig-fav").onchange=e=>{igF.fav=e.target.value;re()};
   if($("#ig-folder"))$("#ig-folder").onchange=e=>{igF.folder=e.target.value;re()};
   const q=$("#ig-q");q.oninput=()=>{igF.q=q.value;const pos=q.selectionStart;renderBoard();const n=$("#ig-q");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  board.querySelectorAll("[data-iglay]").forEach(b=>b.onclick=()=>{igF.lay=b.dataset.iglay;re()});
+  if(igF.lay==="list"){wireItems(board);wireIdeaControls(board);
+    const oa=$("#ig-openall");if(oa)oa.onclick=()=>{const all=list.every(x=>ideaOpen.has(x.it.id));list.forEach(x=>all?ideaOpen.delete(x.it.id):ideaOpen.add(x.it.id));renderBoard()}}
   board.querySelectorAll("[data-igopen]").forEach(b=>b.onclick=()=>{const it=items[b.dataset.igopen];if(!it)return;
     if(b.dataset.igpost)openEditor(it,null,true);else openIdea(it)});
   $("#newidea").lastChild.textContent=ideaView==="music"?"Add song":"New idea";
