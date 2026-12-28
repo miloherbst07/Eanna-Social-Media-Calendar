@@ -288,7 +288,8 @@ textarea.inp{min-height:70px;resize:vertical}
 .lsec>h3 small{font:600 13px var(--body);color:var(--muted)}
 .lcard{display:flex;flex-direction:column;gap:7px;text-align:left;color:var(--ink);min-width:0}
 .lth{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#2F37B5) 55%,#14164A),#0E0F35);aspect-ratio:9/16;border:1px solid var(--line)}
-.lth.p45{aspect-ratio:4/5}.lth.v169{aspect-ratio:16/9}.lth.sq{aspect-ratio:1}
+.lth.p45{aspect-ratio:4/5}.lth.v169{aspect-ratio:16/9}
+.lcard.land{grid-column:span 2}.lcard.land .lth{aspect-ratio:16/9}.lgrid{grid-auto-flow:row dense}.lth.sq{aspect-ratio:1}
 .lth img,.lth video{width:100%;height:100%;object-fit:cover;display:block}
 .lth .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font:italic 800 19px/1.05 var(--display);color:rgba(255,255,255,.88)}
 .lth .ph small{display:block;font:600 11.5px var(--body);color:rgba(255,255,255,.6);margin-top:6px;font-style:normal}
@@ -634,7 +635,10 @@ function filterPosts(list){
   return a.sort(k==="old"?(x,y)=>(x.date||"").localeCompare(y.date||""):k==="favs"?(x,y)=>(y.favBy||[]).length-(x.favBy||[]).length||byDate(x,y)
     :["views","saves","shares","follows"].includes(k)?(x,y)=>(statsOf(y)?.[k]||0)-(statsOf(x)?.[k]||0)||byDate(x,y):byDate);
 }
-const coverOf=p=>{const f=(p.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?f.url:"")):""};
+/* thumbnail of a post (2026-12-28): its own upload (it.cover) first, then the video's first picture. Old posts that hold a video + one image: the image is the thumbnail */
+function splitFiles(it){const a=((it&&it.libFiles)||[]).filter(f=>f&&f.url),v=a.filter(f=>f.t==="video"),im=a.filter(f=>f.t!=="video");if(it&&it.cover&&it.cover.url)return{files:a,cover:it.cover};if(v.length===1&&im.length===1)return{files:v,cover:im[0]};return{files:a,cover:null}}
+function coverPic(it){const s=splitFiles(it),f=s.files[0];if(s.cover)return s.cover.web||s.cover.url||s.cover.thumb;return f?(f.thumb||(f.t==="image"?(f.web||f.url):"")):""}
+const coverOf=coverPic;
 
 /* photos: Kodak list + anything added, minus removed */
 function photosAll(){
@@ -725,8 +729,8 @@ function renderNav(){
 /* ---------- views ---------- */
 function top(title,sub,right=""){return `<div class="top"><div><h2 class="disp">${title}</h2><div class="sub">${sub}</div></div><div class="right">${right}</div></div>`}
 const searchBox=ph=>`<input class="search" id="q" type="search" placeholder="${ph}" value="${esc(st.q||"")}" aria-label="Search">`;
-function postCard(p,shape){const c=catOf(p),s=statsOf(p),cv=coverOf(p),n=(p.libFiles||[]).length;
-  return `<button class="lcard" data-post="${esc(p.id)}"><span class="lth ${shape}" style="--c:${esc(c.color)}">${cv?`<img src="${esc(cv)}" alt="" loading="lazy">`:`<span class="ph">${esc(p.title)}<small>${esc(c.name)}</small></span>`}
+function postCard(p,shape){const c=catOf(p),s=statsOf(p),cv=coverOf(p),n=splitFiles(p).files.length;
+  return `<button class="lcard" data-post="${esc(p.id)}"><span class="lth ${shape}" style="--c:${esc(c.color)}">${cv?`<img src="${esc(cv)}" alt="" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.15)this.closest('.lcard').classList.add('land')">`:`<span class="ph">${esc(p.title)}<small>${esc(c.name)}</small></span>`}
     <span class="bd">${p.libMusic?'<span class="mus">♫ TRENDING</span>':""}${p.libMusic&&p.libMuted?'<span class="mus">🔇 MUTED</span>':""}${isPosted(p)&&!n?'<span class="nofile">NO FILE YET</span>':""}${!isPosted(p)?`<span>${esc(stageName(p.status)||"Upcoming").toUpperCase()}</span>`:""}${n>1?`<span class="cnt">1/${n}</span>`:""}</span>
     ${(()=>{const k=["saves","shares","follows"].includes(st.sort)?st.sort:"views";return s&&s[k]?`<span class="vw">${fmtN(s[k])}${k!=="views"?" "+k:""}</span>`:""})()}<span class="lfav${isFav(p)?" on":""}" role="button" data-lfav="${esc(p.id)}" title="${isFav(p)?"Take out of your favourites":"Add to your favourites"}">★${(p.favBy||[]).length?`<i>${(p.favBy||[]).length}</i>`:""}</span></span><b>${esc(p.title)}</b><small>${fmtDate(p.date)} · ${esc(c.name)}</small></button>`}
 function personOpts(all){const team=new Map(),pl=new Map(),fv=new Map();
@@ -884,8 +888,8 @@ function renderModal(){
   document.body.style.overflow="hidden";let stage="",info="";
   if(o.t==="post"){
     const p=posts[o.id];if(!p){st.open=null;return renderModal()}
-    const c=catOf(p),s=statsOf(p),fs=p.libFiles||[],f=fs[st.idx]||fs[0];
-    stage=f?(f.t==="video"?`<video src="${esc(f.url)}" ${f.thumb?`poster="${esc(f.thumb)}"`:""} controls playsinline autoplay></video>`:`<img src="${esc(f.web||f.url)}" alt="">`)+(fs.length>1?`<button class="nav l" data-step="-1">‹</button><button class="nav r" data-step="1">›</button><span class="ct">${st.idx+1} / ${fs.length}</span>`:"")
+    const c=catOf(p),s=statsOf(p),sp=splitFiles(p),cov=sp.cover,all=p.libFiles||[],fs=sp.files,f=fs[st.idx]||fs[0];
+    stage=f?(f.t==="video"?`<video src="${esc(f.web||f.url)}" ${coverOf(p)?`poster="${esc(coverOf(p))}"`:""} controls playsinline autoplay></video>`:`<img src="${esc(f.web||f.url)}" alt="">`)+(fs.length>1?`<button class="nav l" data-step="-1">‹</button><button class="nav r" data-step="1">›</button><span class="ct">${st.idx+1} / ${fs.length}</span>`:"")
       :`<div class="ph" style="padding:30px;text-align:center;color:var(--muted)"><b style="font:italic 800 26px var(--display);color:#fff">No final file yet</b><br>Add the video or carousel that went out, on the right.</div>`;
     info=`<div class="meta"><span class="catc" style="--c:${esc(c.color)}">${esc(c.name)}</span>${fmtDate(p.date)}${p.time?" · "+esc(p.time):""} · ${esc(stageName(p.status)||"")}</div><h3>${esc(p.title)} <button class="lfavbig${isFav(p)?" on":""}" id="mfav" title="Favourite">★</button></h3>
       ${(p.favBy||[]).length?`<small style="color:var(--muted)">★ ${(p.favBy||[]).map(pName).filter(Boolean).join(", ")}</small>`:""}
@@ -894,8 +898,9 @@ function renderModal(){
       <div><div class="lbl">Trending music in it?</div><div class="seg2"><button class="mus" data-music="1" aria-pressed="${p.libMusic===true}">♫ Yes</button><button data-music="0" aria-pressed="${p.libMusic===false}">No</button></div> <small style="color:var(--muted);margin-left:6px">${p.libMusic===true?(p.libMuted===true?"The file here is muted. Add a sound before reposting.":"Swap the sound before reposting."):p.libMusic===false?"Safe to repost as is.":"Not marked yet."}</small></div>
       ${p.libMusic===true?`<div style="margin-top:10px"><div class="lbl">Is the file in the Library muted?</div><div class="seg2"><button class="mus" data-muted="1" aria-pressed="${p.libMuted===true}">🔇 Yes, muted</button><button data-muted="0" aria-pressed="${p.libMuted===false}">No, has sound</button></div></div>`:""}
       ${p.caption?`<div><div class="lbl">Caption</div><div class="cap">${esc(p.caption)}</div></div>`:""}
-      <div><div class="lbl">Final file${fs.length>1?"s":""} ${fs.length?`· ${fs.length}`:""}</div><div class="files">${fs.map((x,i)=>`<div class="fr">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.url)}" alt="">`:""}<span>${esc(x.name||"file")}${x.size?" · "+fmtSize(x.size):""}</span>${i?`<button class="btn ghost small" data-fup="${i}" title="Move up">↑</button>`:""}<button class="btn ghost small" data-fdl="${i}">⤓</button><button class="btn ghost small" data-frm="${i}" title="Take off">✕</button></div>`).join("")}</div>
+      <div><div class="lbl">Final file${fs.length>1?"s":""} ${fs.length?`· ${fs.length}`:""}</div><div class="files">${fs.map(x=>[x,all.indexOf(x)]).map(([x,i])=>`<div class="fr">${x.thumb||x.t==="image"?`<img src="${esc(x.thumb||x.url)}" alt="">`:""}<span>${esc(x.name||"file")}${x.size?" · "+fmtSize(x.size):""}</span>${i?`<button class="btn ghost small" data-fup="${i}" title="Move up">↑</button>`:""}<button class="btn ghost small" data-fdl="${i}">⤓</button><button class="btn ghost small" data-frm="${i}" title="Take off">✕</button></div>`).join("")}</div>
       <div style="margin-top:8px">${dropZone("dropPost",fs.length?"Add more (e.g. carousel slides)":"Add the final video or carousel","video/*,image/*")}</div></div>
+      <div><div class="lbl">Thumbnail</div>${cov?`<div class="files"><div class="fr"><img src="${esc(cov.web||cov.url)}" alt="Thumbnail"><span>${esc(cov.name||"Thumbnail")}</span><button class="btn ghost small" id="covDl">⤓</button><button class="btn ghost small" id="covRm" title="Take off">✕</button></div></div>`:""}<div style="margin-top:8px">${dropZone("dropCover",cov?"Change the thumbnail":"Add the thumbnail","image/*")}</div></div>
       ${window.editReq?window.editReq.fixBox({ref:p.id,label:"Reel/post: "+p.title}):""}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${p.link?`<a class="btn ghost small" href="${esc(p.link)}" target="_blank" rel="noopener">Open link ↗</a>`:""}${p.insp?`<a class="btn ghost small" href="${esc(p.insp)}" target="_blank" rel="noopener">Inspiration ↗</a>`:""}<a class="btn ghost small" href="./?post=${encodeURIComponent(p.id)}">📅 Open calendar post</a><button class="btn ghost small" id="mhide" style="color:#FF9C9C">🗑 Take out of the Library</button></div>`;
   }else if(o.t==="photo"){
@@ -918,7 +923,7 @@ function renderModal(){
   host.innerHTML=`<div class="scrim" id="scrim"><div class="lmodal" role="dialog" aria-modal="true"><div class="stage"><button class="x" id="mx" aria-label="Close">✕</button>${stage}</div><div class="info">${info}</div></div></div>`;
   const close=()=>{st.open=null;renderModal()};
   $("#mx").onclick=close;$("#scrim").onclick=e=>{if(e.target.id==="scrim")close()};
-  host.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const n=(posts[o.id].libFiles||[]).length;st.idx=(st.idx+(+b.dataset.step)+n)%n;renderModal()});
+  host.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const n=splitFiles(posts[o.id]).files.length;st.idx=(st.idx+(+b.dataset.step)+n)%n;renderModal()});
   host.querySelectorAll("[data-pstep]").forEach(b=>b.onclick=()=>stepPhoto(+b.dataset.pstep));
   if(o.t==="post"){const p=posts[o.id];
     host.querySelectorAll("[data-music]").forEach(b=>b.onclick=()=>{const v=b.dataset.music==="1";savePost(p.id,{libMusic:p.libMusic===v?null:v})});
@@ -926,6 +931,9 @@ function renderModal(){
     host.querySelectorAll("[data-frm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}const a=[...(p.libFiles||[])];a.splice(+b.dataset.frm,1);st.idx=0;savePost(p.id,{libFiles:a})});
     host.querySelectorAll("[data-fup]").forEach(b=>b.onclick=()=>{const a=[...(p.libFiles||[])],i=+b.dataset.fup;[a[i-1],a[i]]=[a[i],a[i-1]];savePost(p.id,{libFiles:a})});
     host.querySelectorAll("[data-fdl]").forEach(b=>b.onclick=()=>{const f=p.libFiles[+b.dataset.fdl];dl(f.url,f.name)});
+    {const cv=splitFiles(p).cover,rest=()=>p.cover?(p.libFiles||[]):(p.libFiles||[]).filter(f=>f!==cv);
+     bindDrop("dropCover",out=>out[0]&&savePost(p.id,{cover:out[0],libFiles:rest()}));
+     const cd=$("#covDl");if(cd)cd.onclick=()=>dl(cv.url,cv.name);const cr=$("#covRm");if(cr)cr.onclick=()=>{if(!cr.dataset.sure){cr.dataset.sure=1;cr.textContent="Sure?";return}savePost(p.id,{cover:null,libFiles:rest()})}}
     bindDrop("dropPost",out=>savePost(p.id,{libFiles:[...(p.libFiles||[]),...out]}));
     const mf=$("#mfav");if(mf)mf.onclick=()=>toggleFav(p);
     const h=$("#mhide");if(h)h.onclick=()=>{if(!h.dataset.sure){h.dataset.sure=1;h.textContent="Sure? It stays on the calendar";return}savePost(p.id,{libHidden:true});close();toast("Taken out of the Library")};
@@ -946,7 +954,7 @@ function stepPhoto(d,afterRemove){const ph=curPh();if(!ph.length){st.open=null;r
   let i=st.idx+(afterRemove?0:d);i=(i+ph.length)%ph.length;st.open={t:"photo",id:ph[i].id};renderModal()}
 addEventListener("keydown",e=>{if(!st.open)return;if(e.key==="Escape"){st.open=null;renderModal()}
   if(st.open?.t==="photo"&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))stepPhoto(e.key==="ArrowRight"?1:-1);
-  if(st.open?.t==="post"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const n=(posts[st.open.id]?.libFiles||[]).length;if(n>1){st.idx=(st.idx+(e.key==="ArrowRight"?1:-1)+n)%n;renderModal()}}});
+  if(st.open?.t==="post"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const n=splitFiles(posts[st.open.id]).files.length;if(n>1){st.idx=(st.idx+(e.key==="ArrowRight"?1:-1)+n)%n;renderModal()}}});
 
 /* ---------- Cut-outs (2026-12-11): photos go in, see-through PNGs come back. Cutting = repo tools/cutouts.py (GitHub Actions, every 10 min) ---------- */
 /* request statuses: mark (waiting for someone to tap the player) -> open (queued) -> done | failed.

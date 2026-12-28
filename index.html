@@ -1422,6 +1422,16 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
 .pv-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;background:#05061a;min-height:220px;max-height:min(66vh,620px)}
 .pv-stage video,.pv-stage img{display:block;max-width:100%;max-height:min(66vh,620px);width:auto;height:auto;object-fit:contain}
 .pv-stage iframe{width:100%;height:min(66vh,560px);border:0;display:block}
+.dhcard.land{flex-direction:column}.dhcard.land .dhimg{width:100%;height:auto;aspect-ratio:16/9}
+.gvland{background-size:contain!important;background-repeat:no-repeat!important;background-color:#05061a!important}
+/*cover-look*/
+#e-cover .ufile{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#e-cover .ufile img,#e-cover .uic{width:44px;height:56px;object-fit:cover;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--line)}
+#e-cover .un{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}#e-cover .un em{font-style:normal;font-weight:600;font-size:11.5px;margin-left:4px}
+#e-cover .udrop{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:14px;border:1.5px dashed var(--line-strong);border-radius:12px;cursor:pointer;position:relative}
+#e-cover .udrop.on{border-color:var(--c,#2F37B5);background:color-mix(in srgb,var(--c,#2F37B5) 8%,transparent)}
+#e-cover .udrop small{color:var(--muted,#888);font-size:12px}
+#e-cover .udrop{padding:10px}#e-cover .covf{margin-bottom:8px}#e-cover .covf img{width:auto;height:64px;max-width:130px;object-fit:contain}
 .pv-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,12,40,.72);color:#fff;font-size:22px;line-height:40px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .pv-nav:hover{background:rgba(255,90,0,.9)}.pv-nav.l{left:10px}.pv-nav.r{right:10px}
 .pv-count{position:absolute;top:10px;right:10px;background:rgba(10,12,40,.75);color:#fff;font:700 12px/1 var(--body);padding:5px 9px;border-radius:999px}
@@ -2016,7 +2026,8 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
       <div class="full"><label class="f">Posting on</label><div class="toggles" id="e-plats"></div></div>
       <div class="full"><label class="f" for="e-link">Video or file link</label>
         <div class="linkrow"><input type="url" id="e-link" placeholder="Paste a Google Drive, Dropbox or Frame.io link"><a class="btn" id="e-open" target="_blank" rel="noopener">Open</a></div></div>
-      <div class="full"><label class="f">Final file <span style="font-weight:400">(the video or carousel that goes out)</span></label><div id="e-files"></div></div>
+      <div class="full"><label class="f">Video or carousel <span style="font-weight:400">(what goes out)</span></label><div id="e-files"></div></div>
+      <div class="full"><label class="f">Thumbnail <span style="font-weight:400">(the cover picture for this post)</span></label><div id="e-cover"></div></div>
       <div class="full"><label class="f" for="e-insp">Inspiration <span style="font-weight:400">(a video or idea that inspires this one)</span></label>
         <div class="itabs" id="e-itabs" role="group" aria-label="Inspiration"><button type="button" data-it="link" aria-pressed="true">Paste a link</button><button type="button" data-it="pick" aria-pressed="false">Pick an idea</button></div>
         <div class="ichosen" id="e-ichosen" hidden></div>
@@ -2760,6 +2771,9 @@ function whoHTML(it){
   const u=[...new Set(PPL_FIELDS.flatMap(f=>peopleIn(it,f)))].map(personById).filter(Boolean);
   return u.length?`<span class="who">${u.map(p=>`<b title="${esc(p.name)}">${esc(initials(p.name))}</b>`).join("")}</span>`:"";
 }
+/* thumbnail of a post (2026-12-28): its own upload (it.cover) first, then the video's first picture. Old posts that hold a video + one image: the image is the thumbnail */
+function splitFiles(it){const a=((it&&it.libFiles)||[]).filter(f=>f&&f.url),v=a.filter(f=>f.t==="video"),im=a.filter(f=>f.t!=="video");if(it&&it.cover&&it.cover.url)return{files:a,cover:it.cover};if(v.length===1&&im.length===1)return{files:v,cover:im[0]};return{files:a,cover:null}}
+function coverPic(it){const s=splitFiles(it),f=s.files[0];if(s.cover)return s.cover.web||s.cover.url||s.cover.thumb;return f?(f.thumb||(f.t==="image"?(f.web||f.url):"")):""}
 function nofileMark(it){return !it.ytvid&&it.date&&it.date<=todayStr()&&!it.libHidden&&!(it.libFiles||[]).length?'<span class="nofile" title="No final file in the Library yet">⚠</span>':""}
 function cardHTML(it){
   return `<div class="card" role="button" tabindex="0" ${TOUCH?"":'draggable="true"'} data-id="${it.id}" style="--c:${esc(catColor(it))}">
@@ -2999,21 +3013,24 @@ function toggleReady(id){
   const HOVER=matchMedia("(hover:hover) and (pointer:fine)").matches;
   const pop=document.createElement("div");pop.className="dayhov";pop.hidden=true;document.body.appendChild(pop);
   let cur=null,timer=0;
-  const cover=it=>{const f=(it.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?(f.web||f.url):"")):""};
+  const cover=coverPic;
   function card(it){
-    const c=catById(it.category),st=stById(it.status),img=cover(it),n=(it.libFiles||[]).length;
+    const c=catById(it.category),st=stById(it.status),img=cover(it),n=splitFiles(it).files.length;
     const stats=hasStats(it)?`<div class="dhstats">${METRICS.map(k=>`<span><b>${fmt(mval(it,k)||0)}</b>${METRIC_NAMES[k]}</span>`).join("")}</div>`:`<div class="dhnone">No stats yet</div>`;
     return `<div class="dhcard" style="--c:${esc(catColor(it))}">
-      <div class="dhimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${nofileMark(it)?"⚠ No final file yet":"No file yet"}</span>`}${n>1?`<em>${n}</em>`:""}</div>
+      <div class="dhimg">${img?`<img src="${esc(img)}" alt="" onload="if(this.naturalWidth>this.naturalHeight*1.15)this.closest('.dhcard').classList.add('land')">`:`<span>${nofileMark(it)?"⚠ No final file yet":"No file yet"}</span>`}${n>1?`<em>${n}</em>`:""}</div>
       <div class="dhbody"><div class="dht">${esc(it.title||"Untitled")}</div>
         <div class="dhmeta">${timeLabel(it)?esc(timeLabel(it))+" · ":""}${c?`<b style="color:${esc(c.color)}">${esc(c.name)}</b>`:"No category"}</div>
         <div class="dhrow">${stagePill(st)}${platsHTML(it)}</div>${stats}</div></div>`;
   }
+  let onCell=null;pop.addEventListener("load",()=>{if(onCell&&!pop.hidden)place(onCell)},true);
   function show(cell){
     const ds=cell.dataset.day,list=itemsOn(ds);
     if(!list.length){hide();return}
     pop.innerHTML=`<div class="dhhead">${esc(shortDate(ds))} · ${list.length} post${list.length>1?"s":""}</div>${list.map(card).join("")}`;
-    pop.hidden=false;
+    pop.hidden=false;onCell=cell;place(cell);
+  }
+  function place(cell){
     const r=cell.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=innerWidth,vh=innerHeight;
     let x=r.right+10;if(x+w>vw-8)x=r.left-w-10;if(x<8)x=Math.max(8,Math.min(vw-w-8,r.left));
     let y=Math.min(Math.max(8,r.top),vh-h-8);
@@ -3057,13 +3074,15 @@ function toggleReady(id){
 
 /* ---------- Glass calendar views (Milo, 2026-12-09): Day · Week (by day or by series) · Month ---------- */
 let weekBy=(()=>{try{return localStorage.getItem("calWeekBy")||"series"}catch(e){return "series"}})();
-const gvCover=it=>{const f=(it.libFiles||[])[0];return f?(f.thumb||(f.t==="image"?(f.web||f.url):"")):""};
+const gvCover=coverPic;
 const gvK=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);
 const gvMon3=d=>MONTHS[d.getMonth()].slice(0,3);
 function gvViews(it){if(!hasStats(it))return "";const v=mval(it,"views");return v?`<u>▶ ${gvK(v)}</u>`:""}
+/* landscape pictures stay whole on the portrait week cards */
+const gvLand={};function gvShape(u){if(!u||u in gvLand)return;gvLand[u]=0;const i=new Image();i.onload=()=>{if(i.naturalWidth>i.naturalHeight*1.15){gvLand[u]=1;document.querySelectorAll("[data-gvimg]").forEach(e=>{if(e.dataset.gvimg===u)e.classList.add("gvland")})}};i.src=u}
 function gvThumb(it,cls){
-  const img=gvCover(it),c=catById(it.category);
-  return `<div class="${cls}${img?"":" none"}"${img?` style="background-image:url('${esc(img)}')"`:""}>${img?"":`<span>${esc(c?c.name:"Post")}</span>`}${timeLabel(it)?`<b>${esc(timeLabel(it))}</b>`:""}${gvViews(it)}</div>`;
+  const img=gvCover(it);gvShape(img);const c=catById(it.category);
+  return `<div class="${cls}${img?"":" none"}${gvLand[img]?" gvland":""}"${img?` data-gvimg="${esc(img)}" style="background-image:url('${esc(img)}')"`:""}>${img?"":`<span>${esc(c?c.name:"Post")}</span>`}${timeLabel(it)?`<b>${esc(timeLabel(it))}</b>`:""}${gvViews(it)}</div>`;
 }
 function gvCard(it,side){
   const c=catById(it.category);
@@ -3359,12 +3378,12 @@ function renderPostView(keep){
   const box=document.getElementById("e-view");if(!box)return;pvStop();
   if(!editing){box.hidden=true;box.innerHTML="";return}
   if(!keep)pvI=0;
-  const fs=(editing.libFiles||[]).filter(f=>f&&f.url);
+  const sp=splitFiles(editing),fs=sp.files;
   if(fs.length){
     if(pvI>=fs.length)pvI=0;
     const f=fs[pvI],many=fs.length>1,kind=fs.every(x=>x.t==="image")?(many?"carousel":"photo"):(many?"files":"video");
     const media=f.t==="image"?`<img src="${esc(f.web||f.url)}" alt="${esc(f.name||"")}">`
-      :`<video src="${esc(f.url)}" ${f.thumb?`poster="${esc(f.thumb)}"`:""} controls playsinline preload="metadata"></video>`;
+      :`<video src="${esc(f.web||f.url)}" ${(pvI===0&&coverPic(editing))||f.thumb?`poster="${esc((pvI===0&&coverPic(editing))||f.thumb)}"`:""} controls playsinline preload="metadata"></video>`;
     box.innerHTML=`<div class="pv"><div class="pv-stage">${media}
         ${many?`<button type="button" class="pv-nav l" data-pvgo="-1" aria-label="Previous">‹</button><button type="button" class="pv-nav r" data-pvgo="1" aria-label="Next">›</button><span class="pv-count">${pvI+1} / ${fs.length}</span>`:""}</div>
       <div class="pv-bar"><span class="pv-name">${esc(f.name||"File")}</span>
@@ -4956,11 +4975,29 @@ async function luOne(file){
   else if(isI){const w=await luShrink(file,1600),t=await luShrink(file,480,.78);if(w)out.web=await luPut(w,file.name.replace(/\.\w+$/,"")+"-web.jpg");if(t)out.thumb=await luPut(t,file.name.replace(/\.\w+$/,"")+"-thumb.jpg")}
   return out;
 }
+/* the post's thumbnail: its own upload, never mixed with the video */
+function renderCoverBox(){
+  const box=document.getElementById("e-cover");if(!box||!editing)return;const sp=splitFiles(editing),c=sp.cover;
+  box.innerHTML=`${c?`<div class="ufile covf"><img src="${esc(c.web||c.url)}" alt="Thumbnail"><span class="un">${esc(c.name||"Thumbnail")}</span><button type="button" class="btn ghost small" data-cvdl>⤓ Download</button><button type="button" class="btn ghost small" data-cvrm>Remove</button></div>`:""}
+    <label class="udrop"><input type="file" accept="image/*" hidden><b>${c?"Change the thumbnail":"⤒ Upload the thumbnail"}</b><small>one picture, portrait or landscape</small><span class="prog" hidden><i></i></span></label>`;
+  const drop=()=>{if(!editing.cover&&c)editing.libFiles=(editing.libFiles||[]).filter(f=>f!==c);editing.cover=null};
+  const d=box.querySelector("[data-cvdl]");if(d)d.onclick=()=>{toast("Downloading…");pvDl(c.url,c.name)};
+  const r=box.querySelector("[data-cvrm]");if(r)r.onclick=()=>{if(!r.dataset.sure){r.dataset.sure=1;r.textContent="Sure?";return}drop();renderFileBox()};
+  const z=box.querySelector(".udrop"),inp=z.querySelector("input");
+  const go=async files=>{const f=[...files][0];if(!f||luBusy)return;if(!/^image\//.test(f.type)){toast("Pick a picture for the thumbnail");return}if(!auth.currentUser){toast("Sign in first");return}
+    luBusy=true;const keep=editing;z.querySelector("b").textContent="Uploading…";
+    try{const o=await luOne(f);if(editing===keep)drop();else if(!keep.cover&&c)keep.libFiles=(keep.libFiles||[]).filter(x=>x!==c);keep.cover=o;toast("Thumbnail uploaded. Press Save to keep it.")}
+    catch(e){console.error(e);toast("Upload failed. Check your connection and try again.")}
+    finally{luBusy=false;if(editing===keep)renderFileBox()}};
+  inp.onchange=()=>go(inp.files);
+  z.ondragover=e=>{e.preventDefault();z.classList.add("on")};z.ondragleave=()=>z.classList.remove("on");z.ondrop=e=>{e.preventDefault();z.classList.remove("on");go(e.dataTransfer.files)};
+}
 function renderFileBox(){
-  const box=document.getElementById("e-files");if(!box||!editing)return;try{renderPostView(true)}catch(e){}const fs=editing.libFiles||[];
-  box.innerHTML=`${fs.map((f,i)=>`<div class="ufile">${f.thumb||f.t==="image"?`<img src="${esc(f.thumb||f.web||f.url)}" alt="">`:`<span class="uic">▶</span>`}<span class="un">${esc(f.name||"file")}${f.drive?' <em class="ud">✓ on Drive</em>':f.at?' <em class="uw">goes to Drive once Scheduled</em>':""}</span><button type="button" class="btn ghost small" data-ufrm="${i}">Remove</button></div>`).join("")}
+  const box=document.getElementById("e-files");if(!box||!editing)return;try{renderPostView(true)}catch(e){}renderCoverBox();const fs=editing.libFiles||[],hasV=fs.some(f=>f.t==="video");
+  box.innerHTML=`${fs.map((f,i)=>`<div class="ufile">${f.thumb||f.t==="image"?`<img src="${esc(f.thumb||f.web||f.url)}" alt="">`:`<span class="uic">▶</span>`}<span class="un">${esc(f.name||"file")}${f.drive?' <em class="ud">✓ on Drive</em>':f.at?' <em class="uw">goes to Drive once Scheduled</em>':""}</span>${hasV&&f.t!=="video"?`<button type="button" class="btn ghost small" data-ufcov="${i}">Use as thumbnail</button>`:""}<button type="button" class="btn ghost small" data-ufrm="${i}">Remove</button></div>`).join("")}
     <label class="udrop"><input type="file" accept="video/*,image/*" multiple hidden><b>${fs.length?"＋ Add more (e.g. carousel slides)":"⤒ Upload the final video or carousel"}</b><small>or drop files here · they go to the Library and the right Drive folder</small><span class="prog" hidden><i></i></span></label>`;
   box.querySelectorAll("[data-ufrm]").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sure?";return}const a=[...(editing.libFiles||[])];a.splice(+b.dataset.ufrm,1);editing.libFiles=a;renderFileBox()});
+  box.querySelectorAll("[data-ufcov]").forEach(b=>b.onclick=()=>{const a=[...(editing.libFiles||[])],[f]=a.splice(+b.dataset.ufcov,1);editing.libFiles=a;editing.cover=f;renderFileBox();toast("Set as the thumbnail. Press Save to keep it.")});
   const z=box.querySelector(".udrop"),inp=z.querySelector("input");
   const go=async files=>{files=[...files];if(!files.length||luBusy)return;if(!auth.currentUser){toast("Sign in first");return}
     luBusy=true;const bar=z.querySelector(".prog");bar.hidden=false;const keep=editing;let n=0;
