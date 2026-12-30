@@ -432,6 +432,8 @@ details.fpast>summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--m
 .tile.views{border-top:4px solid var(--orange)}
 .tile.posts{border-top:4px solid var(--navy)}
 .tile.avg{border-top:4px solid var(--burnt)}
+.ytsep{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.ytsep strong,.ytsep b{color:var(--ink)}.ytsep i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.ytsep small{font-size:11.5px}
 .tile small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 .block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
 .block-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
@@ -1894,7 +1896,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
     </details>
 
     <details class="block dd" data-dd="byplatform">
-      <summary><span class="tri" aria-hidden="true">▼</span><h3>By platform</h3><span class="hint">Averages only use posts with views logged</span></summary>
+      <summary><span class="tri" aria-hidden="true">▼</span><h3>By platform</h3><span class="hint">Averages only use posts with views logged. YouTube is left out of the All platforms average</span></summary>
       <div class="dd-body">
       <div class="tablewrap" id="byplat"></div>
       </div>
@@ -4362,8 +4364,19 @@ function statItems(){
   const[f,t]=statRange();
   return Object.values(items).filter(it=>it.date&&it.date>=f&&it.date<=t&&!sHiddenCats.has(it.category||"none")&&(!stat.plat||(it.platforms||[]).includes(stat.plat)||hasPlat(it,stat.plat)));
 }
-function avgViews(s){return s.logged?fmt(Math.round(s.views/s.logged)):"–"}
-function sumOf(list,plat){if(plat===undefined)plat=stat.plat;const s={logged:list.filter(it=>mval(it,"views",plat)!==null).length,posts:list.filter(it=>plat?!isDP(it,plat):!allDP(it)).length,views:0,saves:0,shares:0,follows:0};list.forEach(it=>METRICS.forEach(k=>s[k]+=mval(it,k,plat)||0));return s}
+function avgViews(s){return s.avgN?fmt(Math.round(s.avgV/s.avgN)):"–"}
+/* YouTube (long videos and Shorts) has its own purpose, so it never counts in the averages. Pick YouTube as the platform to see its own. */
+const NO_AVG=["youtube","ytshorts"];
+function avgVal(it,plat){
+  if(plat)return pval(it,plat,"views");
+  if(!hasSplit(it))return num(it.views);
+  let v=null;PLATFORMS.forEach(p=>{if(NO_AVG.includes(p.id))return;const x=pval(it,p.id,"views");if(x!==null)v=(v||0)+x});return v;
+}
+function ytSeparate(list){
+  const rows=NO_AVG.map(id=>{const p=platById(id),on=list.filter(it=>(it.platforms||[]).includes(id)||hasPlat(it,id));return{p,on,s:sumOf(on,id)}}).filter(r=>r.on.length);
+  return rows.length?`<div class="ytsep"><strong>YouTube, kept separate</strong>${rows.map(r=>`<span><i style="background:${r.p.color}"></i>${r.p.id==="youtube"?"Long videos":"Shorts"}: <b>${fmt(r.s.views)}</b> views${r.s.avgN?` · <b>${avgViews(r.s)}</b> on average from ${fmt(r.s.avgN)}`:" · no views added yet"}</span>`).join("")}<small>Not counted in Avg views per reel. Totals still include it.</small></div>`:"";
+}
+function sumOf(list,plat){if(plat===undefined)plat=stat.plat;const s={logged:list.filter(it=>mval(it,"views",plat)!==null).length,posts:list.filter(it=>plat?!isDP(it,plat):!allDP(it)).length,views:0,saves:0,shares:0,follows:0};list.forEach(it=>METRICS.forEach(k=>s[k]+=mval(it,k,plat)||0));s.avgV=0;s.avgN=0;list.forEach(it=>{const v=avgVal(it,plat);if(v!==null){s.avgV+=v;s.avgN++}});return s}
 function periodItems(){const[f,t]=statRange();return Object.values(items).filter(it=>it.date&&it.date>=f&&it.date<=t&&!sHiddenCats.has(it.category||"none"))}
 function groupKeyG(ds,g){
   if(g==="month")return ds.slice(0,7);
@@ -4741,7 +4754,7 @@ function renderStats(){
   const list=statItems();const tot=sumOf(list);
   $("#tiles").innerHTML=[["posts","Posts"],["views","Views"],["saves","Saves"],["shares","Shares"],["follows","Follows"]]
     .map(([k,l])=>`<div class="tile ${k}"><b>${fmt(tot[k])}</b><span>${l}</span></div>`).join("")
-    +`<div class="tile avg" title="Views divided by the posts that have views added, for the period, platform and categories picked above"><b>${avgViews(tot)}</b><span>Avg views per reel</span>${tot.logged?`<small>from ${fmt(tot.logged)} post${tot.logged===1?"":"s"} with views</small>`:""}</div>`;
+    +`<div class="tile avg" title="Views divided by the posts that have views added, for the period, platform and categories picked above. YouTube is left out unless you pick it."><b>${avgViews(tot)}</b><span>Avg views per reel</span>${tot.avgN?`<small>from ${fmt(tot.avgN)} post${tot.avgN===1?"":"s"} with views${stat.plat?"":", YouTube left out"}</small>`:""}</div>`+(stat.plat?"":ytSeparate(list));
   renderFollowers();
   renderAudience();
   renderBest(list);
@@ -4759,7 +4772,7 @@ function renderStats(){
     :`<div class="empty">No posts in this period yet.</div>`;
   renderPlatCompare(plist);
   $("#byplat").querySelectorAll("[data-plat]").forEach(r=>r.onclick=()=>{stat.plat=stat.plat===r.dataset.plat?"":r.dataset.plat;renderStats()});
-  $("#bycathint").textContent=stat.plat?platById(stat.plat).name+" only":"All platforms added together";
+  $("#bycathint").textContent=stat.plat?platById(stat.plat).name+" only":"All platforms added together, YouTube left out of the averages";
 
   // By category
   const cats=settings.categories.filter(c=>!sHiddenCats.has(c.id));
