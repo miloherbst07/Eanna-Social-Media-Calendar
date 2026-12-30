@@ -432,6 +432,7 @@ details.fpast>summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--m
 .tile.views{border-top:4px solid var(--orange)}
 .tile.posts{border-top:4px solid var(--navy)}
 .tile.avg{border-top:4px solid var(--burnt)}
+.stabs{margin:0 0 12px}.ytsw{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px;font-size:14px;font-weight:600;color:var(--muted)}.ytsw[hidden]{display:none}#view-stats.ytonly #followers,#view-stats.ytonly #audience{display:none!important}
 .ytsep{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
 .ytsep strong,.ytsep b{color:var(--ink)}.ytsep i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.ytsep small{font-size:11.5px}
 .tile small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
@@ -1835,6 +1836,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
   <!-- Stats -->
   <section class="view" id="view-stats">
     <div class="page-head"><h2>Stats</h2><span class="hint">Results from every dated post. Tap any row to open the post.</span></div>
+    <div class="seg stabs" id="stabs" role="group" aria-label="Which stats to show"><button data-t="all" aria-pressed="true">All content</button><button data-t="yt" aria-pressed="false">YouTube only</button></div>
     <div class="statbar">
       <select id="speriod" aria-label="Period">
         <option value="thisweek">This week</option>
@@ -1854,6 +1856,7 @@ body.menu-open header.top{-webkit-backdrop-filter:none!important;backdrop-filter
     </div>
     <div class="filters" id="sfilters" data-fdd="Categories" data-fdd-multi></div>
 
+    <div class="ytsw" id="ytsw"><span id="ytswl">Posts and views</span><div class="seg" role="group" aria-labelledby="ytswl"><button data-y="1" aria-pressed="true">With YouTube</button><button data-y="0" aria-pressed="false">Without YouTube</button></div></div>
     <div class="tiles" id="tiles"></div>
     <details class="block fol" id="followers"></details>
     <details class="block dd" id="audience" data-dd="audience"></details>
@@ -2289,7 +2292,7 @@ let settings=clone(DEFAULT_SETTINGS), items={};
 let calMode="month", cursor=startOfDay(new Date());
 let range={from:ymd(startOfDay(new Date())),to:ymd(addDays(startOfDay(new Date()),6))};
 let hiddenCats=new Set(), sHiddenCats=new Set();
-let stat={pmetric:"views",pgroup:"day",bmetric:"views",split:"category",open:new Set(),period:"thismonth",from:"",to:"",plat:"",group:"week",metric:"views",sort:{key:"date",dir:-1}};
+let stat={pmetric:"views",pgroup:"day",bmetric:"views",split:"category",open:new Set(),period:"thismonth",from:"",to:"",plat:"",group:"week",metric:"views",sort:{key:"date",dir:-1},tab:"all",noyt:(()=>{try{return localStorage.getItem("statNoYt")==="1"}catch(e){return false}})()};
 let editing=null;
 let recs={task:{},approval:{},shoot:{},msg:{},evt:{},goal:{}}, recEditing=null;
 let taskGroup="stage", taskPerson="all", shootFilter="all";
@@ -4360,24 +4363,32 @@ function statRange(){
     default:return["0000-01-01","9999-12-31"];
   }
 }
+/* Which platforms the Stats page is counting: all, all but YouTube (switch), or only YouTube (tab) */
+const SPL=()=>stat.tab==="yt"?PLATFORMS.filter(p=>NO_AVG.includes(p.id)):stat.noyt&&!stat.plat?PLATFORMS.filter(p=>!NO_AVG.includes(p.id)):PLATFORMS;
+const SP=()=>new Set(SPL().map(p=>p.id));
+function sval(it,k,plat){if(plat)return pval(it,plat,k);if(!hasSplit(it))return stat.tab==="yt"?null:num(it[k]);let v=null;SPL().forEach(p=>{const x=pval(it,p.id,k);if(x!==null)v=(v||0)+x});return v}
+function onSPL(it){const pl=postPlats(it);return pl.length?pl.some(p=>SP().has(p)):stat.tab!=="yt"}
+function dpSPL(it){const s=SP(),pl=postPlats(it).filter(p=>s.has(p));return pl.length>0&&pl.every(p=>isDP(it,p))}
+const sAllName=()=>stat.tab==="yt"?"All YouTube":stat.noyt?"All, without YouTube":"All platforms";
 function statItems(){
   const[f,t]=statRange();
-  return Object.values(items).filter(it=>it.date&&it.date>=f&&it.date<=t&&!sHiddenCats.has(it.category||"none")&&(!stat.plat||(it.platforms||[]).includes(stat.plat)||hasPlat(it,stat.plat)));
+  return Object.values(items).filter(it=>it.date&&it.date>=f&&it.date<=t&&!sHiddenCats.has(it.category||"none")&&(!stat.plat||(it.platforms||[]).includes(stat.plat)||hasPlat(it,stat.plat))&&(stat.plat||onSPL(it)));
 }
 function avgViews(s){return s.avgN?fmt(Math.round(s.avgV/s.avgN)):"–"}
 /* YouTube (long videos and Shorts) has its own purpose, so it never counts in the averages. Pick YouTube as the platform to see its own. */
 const NO_AVG=["youtube","ytshorts"];
 function avgVal(it,plat){
   if(plat)return pval(it,plat,"views");
-  if(!hasSplit(it))return num(it.views);
-  let v=null;PLATFORMS.forEach(p=>{if(NO_AVG.includes(p.id))return;const x=pval(it,p.id,"views");if(x!==null)v=(v||0)+x});return v;
+  if(!hasSplit(it))return stat.tab==="yt"?null:num(it.views);
+  let v=null;PLATFORMS.forEach(p=>{if(NO_AVG.includes(p.id)!==(stat.tab==="yt"))return;const x=pval(it,p.id,"views");if(x!==null)v=(v||0)+x});return v;
 }
 function ytSeparate(list){
   const rows=NO_AVG.map(id=>{const p=platById(id),on=list.filter(it=>(it.platforms||[]).includes(id)||hasPlat(it,id));return{p,on,s:sumOf(on,id)}}).filter(r=>r.on.length);
-  return rows.length?`<div class="ytsep"><strong>YouTube, kept separate</strong>${rows.map(r=>`<span><i style="background:${r.p.color}"></i>${r.p.id==="youtube"?"Long videos":"Shorts"}: <b>${fmt(r.s.views)}</b> views${r.s.avgN?` · <b>${avgViews(r.s)}</b> on average from ${fmt(r.s.avgN)}`:" · no views added yet"}</span>`).join("")}<small>Not counted in Avg views per reel. Totals still include it.</small></div>`:"";
+  return rows.length?`<div class="ytsep"><strong>YouTube, kept separate</strong>${rows.map(r=>`<span><i style="background:${r.p.color}"></i>${r.p.id==="youtube"?"Long videos":"Shorts"}: <b>${fmt(r.s.views)}</b> views${r.s.avgN?` · <b>${avgViews(r.s)}</b> on average from ${fmt(r.s.avgN)}`:" · no views added yet"}</span>`).join("")}<small>Not counted in Avg views per reel.${stat.noyt?" Left out of posts and views too.":""}</small></div>`:"";
 }
-function sumOf(list,plat){if(plat===undefined)plat=stat.plat;const s={logged:list.filter(it=>mval(it,"views",plat)!==null).length,posts:list.filter(it=>plat?!isDP(it,plat):!allDP(it)).length,views:0,saves:0,shares:0,follows:0};list.forEach(it=>METRICS.forEach(k=>s[k]+=mval(it,k,plat)||0));s.avgV=0;s.avgN=0;list.forEach(it=>{const v=avgVal(it,plat);if(v!==null){s.avgV+=v;s.avgN++}});return s}
+function sumOf(list,plat){if(plat===undefined)plat=stat.plat;const s={logged:list.filter(it=>sval(it,"views",plat)!==null).length,posts:list.filter(it=>plat?!isDP(it,plat):!dpSPL(it)).length,views:0,saves:0,shares:0,follows:0};list.forEach(it=>METRICS.forEach(k=>s[k]+=sval(it,k,plat)||0));s.avgV=0;s.avgN=0;list.forEach(it=>{const v=avgVal(it,plat);if(v!==null){s.avgV+=v;s.avgN++}});return s}
 function periodItems(){const[f,t]=statRange();return Object.values(items).filter(it=>it.date&&it.date>=f&&it.date<=t&&!sHiddenCats.has(it.category||"none"))}
+function periodOn(){return periodItems().filter(onSPL)}
 function groupKeyG(ds,g){
   if(g==="month")return ds.slice(0,7);
   if(g==="day")return ds;
@@ -4443,7 +4454,7 @@ function renderPlatCompare(plist){
   document.querySelectorAll("#pgroup button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===stat.pgroup));
   const box=$("#pchart");if(!box)return;
   const mk=stat.pmetric,g=stat.pgroup,mname=METRIC_NAMES[mk].toLowerCase();
-  const plats=PLATFORMS.filter(p=>plist.some(it=>(it.platforms||[]).includes(p.id)||hasPlat(it,p.id)));
+  const plats=SPL().filter(p=>plist.some(it=>(it.platforms||[]).includes(p.id)||hasPlat(it,p.id)));
   if(!plist.length||!plats.length){box.innerHTML=`<div class="empty">No posts in this period yet.</div>`;$("#plegend").innerHTML="";$("#psum").innerHTML="";$("#ptable").innerHTML="";return}
   let[f,t]=statRange();const ds=plist.map(it=>it.date).sort();
   if(f<ds[0]&&(stat.period==="all"||f==="0000-01-01"))f=ds[0];
@@ -4698,21 +4709,33 @@ function renderAudience(){
 function renderBest(list){
   document.querySelectorAll("#bmetric button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===stat.bmetric));
   const m=stat.bmetric;
-  const top=list.map(it=>({it,v:mval(it,m,stat.plat)})).filter(o=>o.v!==null&&o.v>0).sort((a,b)=>b.v-a.v).slice(0,5);
-  const el=$("#best");
+  const top=list.map(it=>({it,v:sval(it,m,stat.plat)})).filter(o=>o.v!==null&&o.v>0).sort((a,b)=>b.v-a.v).slice(0,5);
+  const el=$("#best"),yt=stat.tab==="yt";
   if(!top.length){el.innerHTML=`<div class="empty">No ${METRIC_NAMES[m].toLowerCase()} logged ${stat.plat?"on "+platById(stat.plat).name+" ":""}in this period yet.</div>`;return}
   const max=top[0].v;
   el.innerHTML=`<div class="best">${top.map((o,i)=>{const c=catById(o.it.category);const tl=timeLabel(o.it);
     return `<button class="brow" data-open="${o.it.id}" style="--c:${esc(catColor(o.it))}"><span class="rk">${i+1}</span>
       <span class="bt"><strong>${esc(o.it.title||"Untitled")}</strong><small>${shortDate(o.it.date)}${tl?" · "+esc(tl):""}${c?" · "+esc(c.name):""} ${platsHTML(o.it)}</small></span>
       <span class="bar" style="width:${Math.max(2,o.v/max*100)}%"></span><span class="bv">${fmt(o.v)}</span></button>`}).join("")}</div>
-    <p class="foot">Top 5 ${stat.plat?"on "+platById(stat.plat).name:"across all platforms"} for the period above. Bar colour is the post's category.</p>`;
+    <p class="foot">Top 5 ${stat.plat?"on "+platById(stat.plat).name:yt?"on YouTube":stat.noyt?"without YouTube":"across all platforms"} for the period above. Bar colour is the post's category.</p>`;
   el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openEditor(items[b.dataset.open]));
+}
+
+/* YouTube tab: only what YouTube gives us. Subscribers come from the daily channel check. */
+function ytTiles(list){
+  const all=sumOf(list),ch=(recs.ytchan||{}).ytchan_main||{},one=id=>sumOf(list.filter(it=>(it.platforms||[]).includes(id)||hasPlat(it,id)),id),L=one("youtube"),S=one("ytshorts");
+  const avg=(s,l)=>`<div class="tile avg"><b>${avgViews(s)}</b><span>${l}</span>${s.avgN?`<small>from ${fmt(s.avgN)} with views</small>`:""}</div>`;
+  const t=(c,v,l,n)=>`<div class="tile ${c}"><b>${v}</b><span>${l}</span>${n?`<small>${n}</small>`:""}</div>`;
+  return t("posts",fmt(all.posts),"YouTube posts",stat.plat?"":`${fmt(L.posts)} long, ${fmt(S.posts)} Shorts`)+t("views",fmt(all.views),"Views",stat.plat?"":`${fmt(L.views)} long, ${fmt(S.views)} Shorts`)
+    +(stat.plat==="ytshorts"?"":avg(L,"Avg views per long video"))+(stat.plat==="youtube"?"":avg(S,"Avg views per Short"))+(ch.subs!=null?t("follows",fmt(ch.subs),"Subscribers","whole channel, today"):"");
 }
 
 function renderStats(){
   // platform select
-  const ps=$("#splat");if(ps.options.length===1)PLATFORMS.forEach(p=>ps.add(new Option(p.name,p.id)));
+  const yt=stat.tab==="yt";$("#view-stats").classList.toggle("ytonly",yt);
+  document.querySelectorAll("#stabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===stat.tab));
+  const sw=$("#ytsw");sw.hidden=yt||!!stat.plat;sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.y==="0")===stat.noyt));
+  const ps=$("#splat");if(ps.dataset.t!==stat.tab){ps.dataset.t=stat.tab;ps.innerHTML="";ps.add(new Option(yt?"Long videos and Shorts":"All platforms (totals)",""));(yt?SPL():PLATFORMS).forEach(p=>ps.add(new Option(yt&&p.id==="youtube"?"Long videos":yt?"Shorts":p.name,p.id)))}
   ps.value=stat.plat;$("#speriod").value=stat.period;
   $("#scustom").style.display=stat.period==="custom"?"inline-flex":"none";
   $("#sfrom").value=stat.from;$("#sto").value=stat.to;
@@ -4725,7 +4748,7 @@ function renderStats(){
   const now=new Date();
   const missing=Object.values(items).filter(it=>it.date&&now>=dueAt(it)&&missingPlats(it).length).sort((a,b)=>b.date.localeCompare(a.date));
   const mb=$("#missingblock");
-  if(!missing.length){mb.style.display="none";mb.innerHTML=""}
+  if(!missing.length||yt){mb.style.display="none";mb.innerHTML=""}
   else{
     mb.style.display="";
     const typing=mb.contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
@@ -4752,27 +4775,28 @@ function renderStats(){
   }
 
   const list=statItems();const tot=sumOf(list);
-  $("#tiles").innerHTML=[["posts","Posts"],["views","Views"],["saves","Saves"],["shares","Shares"],["follows","Follows"]]
+  if(yt)$("#tiles").innerHTML=ytTiles(list);
+  else $("#tiles").innerHTML=[["posts","Posts"],["views","Views"],["saves","Saves"],["shares","Shares"],["follows","Follows"]]
     .map(([k,l])=>`<div class="tile ${k}"><b>${fmt(tot[k])}</b><span>${l}</span></div>`).join("")
-    +`<div class="tile avg" title="Views divided by the posts that have views added, for the period, platform and categories picked above. YouTube is left out unless you pick it."><b>${avgViews(tot)}</b><span>Avg views per reel</span>${tot.avgN?`<small>from ${fmt(tot.avgN)} post${tot.avgN===1?"":"s"} with views${stat.plat?"":", YouTube left out"}</small>`:""}</div>`+(stat.plat?"":ytSeparate(list));
+    +`<div class="tile avg" title="Views divided by the posts that have views added, for the period, platform and categories picked above. YouTube is left out unless you pick it."><b>${avgViews(tot)}</b><span>Avg views per reel</span>${tot.avgN?`<small>from ${fmt(tot.avgN)} post${tot.avgN===1?"":"s"} with views${stat.plat?"":", YouTube left out"}</small>`:""}</div>`+(stat.plat?"":ytSeparate(periodItems()));
   renderFollowers();
   renderAudience();
   renderBest(list);
 
   // By platform (ignores the platform dropdown so all four can be compared)
-  const plist=periodItems();
-  const prow=PLATFORMS.map(p=>{const on=plist.filter(it=>(it.platforms||[]).includes(p.id)||hasPlat(it,p.id));return{p,s:sumOf(on,p.id)}});
-  const leg=plist.filter(hasLegacy);const legS=sumOf(leg,"");
+  const plist=periodOn();
+  const prow=SPL().map(p=>{const on=plist.filter(it=>(it.platforms||[]).includes(p.id)||hasPlat(it,p.id));return{p,s:sumOf(on,p.id)}});
+  const leg=yt?[]:plist.filter(hasLegacy);const legS=sumOf(leg,"");
   const ptot={views:0,saves:0,shares:0,follows:0};prow.forEach(r=>METRICS.forEach(k=>ptot[k]+=r.s[k]));if(leg.length)METRICS.forEach(k=>ptot[k]+=legS[k]);
   const pcell=(s,posts)=>`<td class="num">${fmt(posts)}</td>${METRICS.map(k=>`<td class="num">${fmt(s[k])}</td>`).join("")}<td class="num">${avgViews(s)}</td>`;
   $("#byplat").innerHTML=plist.length?`<table class="data"><thead><tr><th>Platform</th><th class="num">Posts</th><th class="num">Views</th><th class="num">Saves</th><th class="num">Shares</th><th class="num">Follows</th><th class="num">Avg views</th></tr></thead><tbody>
     ${prow.map(r=>`<tr class="click${stat.plat===r.p.id?" sel":""}" data-plat="${r.p.id}"><td><span class="catcell"><i style="background:${r.p.color};border-radius:50%"></i>${r.p.name}</span></td>${pcell(r.s,r.s.posts)}</tr>`).join("")}
     ${leg.length?`<tr><td><span class="catcell"><i style="background:#9AA0C8;border-radius:50%"></i>Earlier, not split</span></td>${pcell(legS,leg.length)}</tr>`:""}
-    <tr class="total"><td>All platforms</td><td class="num">${fmt(sumOf(plist,"").posts)}</td>${METRICS.map(k=>`<td class="num">${fmt(ptot[k])}</td>`).join("")}<td class="num">${avgViews(sumOf(plist,""))}</td></tr></tbody></table>${plist.some(it=>PLATFORMS.some(p=>isDP(it,p.id)))?`<p class="foot">Posts count only where it actually went up. Didn't-post entries are left out.</p>`:""}`
+    <tr class="total"><td>${sAllName()}</td><td class="num">${fmt(sumOf(plist,"").posts)}</td>${METRICS.map(k=>`<td class="num">${fmt(ptot[k])}</td>`).join("")}<td class="num">${avgViews(sumOf(plist,""))}</td></tr></tbody></table>${plist.some(it=>PLATFORMS.some(p=>isDP(it,p.id)))?`<p class="foot">Posts count only where it actually went up. Didn't-post entries are left out.</p>`:""}`
     :`<div class="empty">No posts in this period yet.</div>`;
   renderPlatCompare(plist);
   $("#byplat").querySelectorAll("[data-plat]").forEach(r=>r.onclick=()=>{stat.plat=stat.plat===r.dataset.plat?"":r.dataset.plat;renderStats()});
-  $("#bycathint").textContent=stat.plat?platById(stat.plat).name+" only":"All platforms added together, YouTube left out of the averages";
+  $("#bycathint").textContent=stat.plat?platById(stat.plat).name+" only":yt?"Long videos and Shorts added together":stat.noyt?"YouTube left out":"All platforms added together, YouTube left out of the averages";
 
   // By category
   const cats=settings.categories.filter(c=>!sHiddenCats.has(c.id));
@@ -4793,9 +4817,9 @@ function renderStats(){
   const mk=stat.metric;
   let cols,cval,tval;
   if(byPlat){
-    cols=PLATFORMS.filter(p=>tlist.some(it=>(it.platforms||[]).includes(p.id)||hasPlat(it,p.id))).map(p=>({name:p.name,color:p.color,round:true,id:p.id}));
+    cols=SPL().filter(p=>tlist.some(it=>(it.platforms||[]).includes(p.id)||hasPlat(it,p.id))).map(p=>({name:p.name,color:p.color,round:true,id:p.id}));
     cval=(arr,c)=>{const on=arr.filter(it=>(it.platforms||[]).includes(c.id)||hasPlat(it,c.id));return sumOf(on,c.id)[mk]};
-    tval=arr=>mk==="posts"?sumOf(arr,"").posts:cols.reduce((a,c)=>a+cval(arr,c),0)+sumOf(arr.filter(hasLegacy),"")[mk];
+    tval=arr=>mk==="posts"?sumOf(arr,"").posts:cols.reduce((a,c)=>a+cval(arr,c),0)+(yt?0:sumOf(arr.filter(hasLegacy),"")[mk]);
   }else{
     cols=cats.filter(c=>tlist.some(it=>it.category===c.id)).map(c=>({name:c.name,color:c.color,id:c.id}));
     cval=(arr,c)=>sumOf(arr.filter(it=>it.category===c.id))[mk];
@@ -4818,14 +4842,14 @@ function renderStats(){
     if(s.key==="title"){x=(a.title||"").toLowerCase();y=(b.title||"").toLowerCase()}
     else if(s.key==="category"){x=((catById(a.category)||{}).name||"");y=((catById(b.category)||{}).name||"")}
     else if(s.key==="date"){x=a.date;y=b.date}
-    else{x=mval(a,s.key,stat.plat);y=mval(b,s.key,stat.plat);if(x===null)return 1;if(y===null)return -1}
+    else{x=sval(a,s.key,stat.plat);y=sval(b,s.key,stat.plat);if(x===null)return 1;if(y===null)return -1}
     return (x<y?-1:x>y?1:0)*s.dir;
   });
   let anyStar=false;
   const th=(k,l,n)=>`<th class="sortable${n?" num":""}" data-sort="${k}">${l}${s.key===k?` <span class="arr">${s.dir>0?"↑":"↓"}</span>`:""}</th>`;
   $("#allposts").innerHTML=sorted.length?`<table class="data"><thead><tr>${th("date","Date")}${th("title","Post")}${th("category","Category")}<th>On</th>${th("views","Views",1)}${th("saves","Saves",1)}${th("shares","Shares",1)}${th("follows","Follows",1)}</tr></thead><tbody>
-    ${sorted.map(it=>{const c=catById(it.category);const pl=postPlats(it);const canX=!stat.plat&&pl.length>0;const isOpen=canX&&stat.open.has(it.id);
-      const main=`<tr class="click" data-open="${it.id}"><td>${canX?`<button class="xbtn" data-x="${it.id}" aria-label="Show each platform" aria-expanded="${isOpen}">${isOpen?"▾":"▸"}</button>`:""}${shortDate(it.date)}</td><td class="ttl"><strong>${esc(it.title||"Untitled")}</strong></td><td>${c?`<span class="catcell"><i style="background:${esc(c.color)}"></i>${esc(c.name)}</span>`:"–"}</td><td>${platsHTML(it)||"–"}</td>${METRICS.map(k=>{const v=mval(it,k,stat.plat);const star=v===null&&(stat.plat?isDP(it,stat.plat):allDP(it));if(star)anyStar=true;return `<td class="num">${star?'<span class="star">*</span>':v===null?'<span class="hint">–</span>':fmt(v)}</td>`}).join("")}</tr>`;
+    ${sorted.map(it=>{const c=catById(it.category);const pl=postPlats(it).filter(p=>SP().has(p));const canX=!stat.plat&&pl.length>0;const isOpen=canX&&stat.open.has(it.id);
+      const main=`<tr class="click" data-open="${it.id}"><td>${canX?`<button class="xbtn" data-x="${it.id}" aria-label="Show each platform" aria-expanded="${isOpen}">${isOpen?"▾":"▸"}</button>`:""}${shortDate(it.date)}</td><td class="ttl"><strong>${esc(it.title||"Untitled")}</strong></td><td>${c?`<span class="catcell"><i style="background:${esc(c.color)}"></i>${esc(c.name)}</span>`:"–"}</td><td>${platsHTML(it)||"–"}</td>${METRICS.map(k=>{const v=sval(it,k,stat.plat);const star=v===null&&(stat.plat?isDP(it,stat.plat):dpSPL(it));if(star)anyStar=true;return `<td class="num">${star?'<span class="star">*</span>':v===null?'<span class="hint">–</span>':fmt(v)}</td>`}).join("")}</tr>`;
       const subs=isOpen?pl.map(id=>{const p=platById(id);return `<tr class="sub"><td colspan="4"><span class="catcell"><i style="background:${p.color};border-radius:50%"></i>${p.name}${isDP(it,id)?' <span class="star">*</span>':""}</span></td>${METRICS.map(k=>{const v=pval(it,id,k);if(isDP(it,id))anyStar=true;return `<td class="num">${isDP(it,id)?'<span class="star">*</span>':v===null?"–":fmt(v)}</td>`}).join("")}</tr>`}).join("")+(hasLegacy(it)?`<tr class="sub"><td colspan="4">Earlier, not split</td>${METRICS.map(k=>`<td class="num">${num(it[k])===null?"–":fmt(it[k])}</td>`).join("")}</tr>`:""):"";
       return main+subs}).join("")}</tbody></table>`+(anyStar?'':'')
     :`<div class="empty">No posts in this period yet.</div>`;
@@ -4837,6 +4861,8 @@ function renderStats(){
 setInterval(()=>{if($("#view-stats").classList.contains("active")&&!document.querySelector("#scrim.open"))renderStats()},5*60*1000);
 $("#speriod").onchange=e=>{stat.period=e.target.value;renderStats()};
 $("#splat").onchange=e=>{stat.plat=e.target.value;renderStats()};
+document.querySelectorAll("#stabs button").forEach(b=>b.onclick=()=>{if(stat.tab===b.dataset.t)return;stat.tab=b.dataset.t;stat.plat="";renderStats()});
+document.querySelectorAll("#ytsw button").forEach(b=>b.onclick=()=>{stat.noyt=b.dataset.y==="0";try{localStorage.setItem("statNoYt",stat.noyt?"1":"0")}catch(e){}renderStats()});
 $("#sfrom").onchange=e=>{stat.from=e.target.value;renderStats()};
 $("#sto").onchange=e=>{stat.to=e.target.value;renderStats()};
 document.querySelectorAll("#bmetric button").forEach(b=>b.onclick=()=>{stat.bmetric=b.dataset.m;renderStats()});
