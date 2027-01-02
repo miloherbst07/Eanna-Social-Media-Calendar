@@ -5,16 +5,17 @@ Once the post's stage is Scheduled or Posted, every file added through the uploa
 isn't on Drive yet is copied into the Finished Videos folder for the post's category, named after the
 post title, and marked with drive=<file id>. It doesn't matter who scheduled it.
 
-Needs the FIREBASE_SERVICE_ACCOUNT secret (same as notifications). That service account must:
-  1) have the Google Drive API switched on in Google Cloud project eanna-media-calendar, and
-  2) be added (Content manager / Editor) to the Finished Videos folder in Drive.
-The run log prints the account's email if Drive refuses it.
+The calendar is read with the FIREBASE_SERVICE_ACCOUNT secret (same as notifications). Drive uploads are made
+as the owner of the Finished Videos folder, because service accounts have no Drive storage of their own. That needs
+three more secrets: GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET and GDRIVE_REFRESH_TOKEN (scope: auth/drive).
+A file that fails is skipped and tried again next run; the run is still marked failed so it gets noticed.
 """
 import json, os, re, sys, tempfile, time
 import requests
 import firebase_admin
 from firebase_admin import credentials, firestore
-from google.oauth2 import service_account
+from google.auth.exceptions import RefreshError
+from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from googleapiclient.errors import HttpError
@@ -33,15 +34,23 @@ if not key:
 info = json.loads(key)
 firebase_admin.initialize_app(credentials.Certificate(info))
 db = firestore.client()
-drive = build("drive", "v3", credentials=service_account.Credentials.from_service_account_info(
-    info, scopes=["https://www.googleapis.com/auth/drive"]), cache_discovery=False)
+
+login = {k: os.environ.get(k, "").strip() for k in ("GDRIVE_CLIENT_ID", "GDRIVE_CLIENT_SECRET", "GDRIVE_REFRESH_TOKEN")}
+missing = [k for k, v in login.items() if not v]
+if missing:
+    sys.exit("Google Drive login isn't set up yet. Missing GitHub secrets: " + ", ".join(missing))
+drive = build("drive", "v3", cache_discovery=False, credentials=Credentials(
+    None, refresh_token=login["GDRIVE_REFRESH_TOKEN"], client_id=login["GDRIVE_CLIENT_ID"],
+    client_secret=login["GDRIVE_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token"))
 
 try:
     drive.files().get(fileId=ROOT, fields="id,name", supportsAllDrives=True).execute()
     print("Drive access OK")
+except RefreshError as e:
+    sys.exit(f"Google didn't accept the Drive login ({e}). Make a new GDRIVE_REFRESH_TOKEN and save it in GitHub secrets.")
 except HttpError as e:
-    sys.exit(f"Drive can't open Finished Videos yet ({e.status_code}). Share that folder with {info.get('client_email')} "
-             "as Content manager, and switch on the Google Drive API for project eanna-media-calendar.")
+    sys.exit(f"Drive can't open Finished Videos ({e}). Check the login is for the account that owns the folder, "
+             "and that the Google Drive API is on for the login's Google Cloud project.")
 
 settings = (db.collection("config").document("settings").get().to_dict() or {})
 stage_ok = {s["id"] for s in settings.get("statuses", []) if str(s.get("name", "")).strip().lower() in SEND_STAGES}
@@ -59,7 +68,7 @@ def existing(folder, name):
     r = drive.files().list(q=q, fields="files(id)", supportsAllDrives=True, includeItemsFromAllDrives=True).execute()
     return (r.get("files") or [{}])[0].get("id")
 
-sent = 0
+sent, failed = 0, 0
 for snap in db.collection("items").stream():
     it = snap.to_dict() or {}
     if it.get("kind") or not it.get("date") or it.get("status") not in stage_ok:
@@ -85,10 +94,10 @@ for snap in db.collection("items").stream():
                     media = MediaFileUpload(tmp.name, resumable=True, chunksize=32 << 20)
                     fid = drive.files().create(body={"name": name, "parents": [folder]}, media_body=media,
                                                fields="id", supportsAllDrives=True).execute()["id"]
-        except HttpError as e:
-            print(f"Drive refused {name}: {e}. Share the Finished Videos folder with {info.get('client_email')} "
-                  "and make sure the Google Drive API is on for project eanna-media-calendar.")
-            sys.exit(1)
+        except (HttpError, requests.RequestException, OSError) as e:
+            failed += 1
+            print(f"Skipped {name}, will try again next run: {e}")
+            continue
 
         @firestore.transactional
         def mark(tx, ref=snap.reference, url=f["url"], fid=fid):
@@ -100,4 +109,6 @@ for snap in db.collection("items").stream():
         mark(db.transaction())
         sent += 1
         print(f"→ Drive: {name} ({it.get('title')})")
-print(f"done, {sent} file(s) copied to Drive")
+print(f"done, {sent} file(s) copied to Drive, {failed} failed")
+if failed:
+    sys.exit(1)
